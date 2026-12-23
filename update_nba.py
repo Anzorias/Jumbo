@@ -1530,6 +1530,48 @@ def extract_snippet_from_html(page_html: str, headline: str = "") -> str:
     return ""
 
 
+NBA_BAD_PARA = (
+    "cookie", "subscribe", "sign up", "privacy policy", "terms of", "all rights reserved",
+    "newsletter", "advertisement", "download the app", "follow us on", "click here",
+)
+
+
+def extract_article_body_html(page_html: str, max_chars: int = 2800, max_paras: int = 10) -> str:
+    if not page_html:
+        return ""
+    cleaned = re.sub(
+        r"<(?:script|style|nav|header|footer|aside|form|noscript|iframe|svg)[^>]*>.*?</(?:script|style|nav|header|footer|aside|form|noscript|iframe|svg)>",
+        " ",
+        str(page_html),
+        flags=re.I | re.S,
+    )
+    scope = cleaned
+    for tag in ("article", "main"):
+        m = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", cleaned, flags=re.I | re.S)
+        if m and len(strip_html(m.group(1))) >= 240:
+            scope = m.group(1)
+            break
+    paras = []
+    seen = set()
+    total = 0
+    for pm in re.finditer(r"<p[^>]*>(.*?)</p>", scope, flags=re.I | re.S):
+        p = strip_html(pm.group(1))
+        if len(p) < 35:
+            continue
+        low = p.lower()
+        if any(b in low for b in NBA_BAD_PARA):
+            continue
+        k = re.sub(r"[^a-z0-9]+", "", low)[:48]
+        if not k or k in seen:
+            continue
+        seen.add(k)
+        paras.append(p)
+        total += len(p)
+        if len(paras) >= max_paras or total >= max_chars:
+            break
+    return "\n\n".join(paras)
+
+
 def fetch_article_snippet(url: str, headline: str = "") -> str:
     try:
         r = requests.get(url, headers=HTML_HEADERS, timeout=12, allow_redirects=True)
@@ -1537,6 +1579,16 @@ def fetch_article_snippet(url: str, headline: str = "") -> str:
             return extract_snippet_from_html(r.text, headline)
     except Exception as exc:
         print(f"Snippet fetch skipped ({url[:45]}): {exc}")
+    return ""
+
+
+def fetch_article_body(url: str) -> str:
+    try:
+        r = requests.get(url, headers=HTML_HEADERS, timeout=12, allow_redirects=True)
+        if r.status_code == 200 and r.text:
+            return extract_article_body_html(r.text)
+    except Exception as exc:
+        print(f"NBA body fetch skipped ({url[:45]}): {exc}")
     return ""
 
 
@@ -1689,37 +1741,51 @@ def translate_text_tr(text: str):
 
 
 def translate_with_gemini(items, api_key: str):
-    prompt = (
-        "Aşağıdaki NBA haberlerini Türk basketbol takipçileri için akıcı ve vurucu Türkçeye çevir.\n"
-        "- Başlık: kısa, dikkat çekici ve doğal Türkçe olsun.\n"
-        "- Özet: 1-2 cümlelik akıcı bir özet yaz; tüm detayı vermek yerine merak uyandırıp alttaki haber linkine tıklamaya teşvik etsin.\n"
-        "- Oyuncu, takım ve NBA terimlerini doğal kullan.\n"
-        "Sadece JSON dizisi döndür: [{\"title\": \"...\", \"summary\": \"...\"}].\n\n"
-        + json.dumps(
-            [{"title": it["title"], "summary": it["summary"], "source": it["src"]} for it in items],
-            ensure_ascii=False,
-        )
-    )
+    out = []
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    resp = requests.post(
-        url,
-        json={
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.45},
-        },
-        timeout=35,
-    )
-    resp.raise_for_status()
-    data = resp.json()
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    parsed = json.loads(text)
-    if len(parsed) != len(items):
-        raise ValueError("Gemini output length mismatch")
-    print(f"News translated via Gemini ({len(parsed)} items)")
-    return [
-        [parsed[i]["title"].strip(), parsed[i]["summary"].strip(), items[i]["src"], items[i]["url"]]
-        for i in range(len(items))
-    ]
+    for start in range(0, len(items), 4):
+        chunk = items[start:start + 4]
+        prompt = (
+            "Aşağıdaki NBA haberlerini Türk basketbol takipçileri için akıcı ve doğal Türkçeye çevir.\n"
+            "- title: kısa, net Türkçe başlık.\n"
+            "- summary: 1-2 cümlelik kısa özet.\n"
+            "- body: haberin tam metnini paragraflar halinde (paragraflar arası \\n\\n ile) akıcı Türkçeye çevir.\n"
+            "- Oyuncu, takım ve NBA terimlerini doğal kullan.\n"
+            "Sadece JSON dizisi döndür: [{\"title\": \"...\", \"summary\": \"...\", \"body\": \"...\"}].\n\n"
+            + json.dumps(
+                [
+                    {
+                        "title": it["title"],
+                        "summary": it["summary"],
+                        "body": (it.get("body") or it["summary"])[:2400],
+                        "source": it["src"],
+                    }
+                    for it in chunk
+                ],
+                ensure_ascii=False,
+            )
+        )
+        resp = requests.post(
+            url,
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.35},
+            },
+            timeout=50,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = json.loads(text)
+        if len(parsed) != len(chunk):
+            raise ValueError("Gemini output length mismatch")
+        for i, it in enumerate(chunk):
+            t_tr = parsed[i]["title"].strip()
+            s_tr = parsed[i]["summary"].strip()
+            b_tr = (parsed[i].get("body") or s_tr).strip()
+            out.append([t_tr, s_tr, it["src"], it["url"], "", b_tr])
+    print(f"News translated via Gemini ({len(out)} items)")
+    return out
 
 
 def translate_news_fallback(items):
@@ -1728,12 +1794,24 @@ def translate_news_fallback(items):
     for it in items:
         title_tr, m1 = translate_text_tr(it["title"])
         methods.add(m1)
-        time.sleep(0.2)
+        time.sleep(0.15)
         summary_tr, m2 = translate_text_tr(it["summary"]) if it["summary"] else ("", "empty")
         methods.add(m2)
-        time.sleep(0.2)
+        time.sleep(0.15)
         teaser_tr = make_teaser_tr(summary_tr, title_tr)
-        out.append([title_tr, teaser_tr, it["src"], it["url"]])
+        raw_body = it.get("body") or ""
+        if len(raw_body) > len(it["summary"]) + 40:
+            paras = [p.strip() for p in raw_body.split("\n\n") if p.strip()][:10]
+            tr_paras = []
+            for p in paras:
+                tp, _ = translate_text_tr(p[:1400])
+                if tp:
+                    tr_paras.append(tp)
+                time.sleep(0.15)
+            body_tr = "\n\n".join(tr_paras) or teaser_tr
+        else:
+            body_tr = teaser_tr
+        out.append([title_tr, teaser_tr, it["src"], it["url"], "", body_tr])
     print(f"News translated via fallback methods: {sorted(methods)}")
     return out
 
@@ -1746,6 +1824,9 @@ def fetch_news(fallback_news):
         raw_items = interleave_news(espn_items, yahoo_items, total_limit=8)
         if not raw_items:
             return fallback_news
+        for it in raw_items:
+            b = fetch_article_body(it["url"])
+            it["body"] = b if len(b) > len(it["summary"]) else it["summary"]
         gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
         if gemini_key:
             try:

@@ -79,7 +79,22 @@ a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#
 .nb-f1{background:#ef444426;color:#fca5a5;border:1px solid #ef444455}
 .nb-football{background:#22c55e26;color:#86efac;border:1px solid #22c55e55}
 .nw-c p{margin:2px 0 4px;font-size:14px;color:#e5dcc6}
-.nw-lnk{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.nw-c{cursor:pointer;transition:transform .12s,border-color .15s}
+.nw-c:active{transform:scale(.985)}
+.nw-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:12.5px;color:var(--ac,#DDBB76);font-weight:700}
+dialog#nmod{margin:auto;width:min(520px,94vw);max-height:86vh;overflow:auto;padding:18px 18px 22px;border-radius:20px;border:1px solid #ffffff28;background:var(--bg,#0E1830);color:#F0E6D0;box-shadow:0 20px 50px #000a}
+dialog#nmod::backdrop{background:#0009;backdrop-filter:blur(4px)}
+dialog#nmod[open]{animation:pop .2s ease}
+.nm-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nm-x{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800;flex:none;cursor:pointer}
+.nm-title{font-size:19px;line-height:1.3;color:#F0E6D0;margin:0 0 8px}
+.nm-meta{font-size:12.5px;color:#C3B798;margin-bottom:14px;display:block}
+.nm-body{font-size:15.5px;line-height:1.68;color:#ede4d0}
+.nm-body p{margin:0 0 13px}
+.nm-body p:last-child{margin-bottom:0}
+.nm-act{display:flex;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid #ffffff1a}
+.nm-act a,.nm-act button{flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:12px;font-weight:700;font-size:14px}
+.nm-act a{background:var(--card,#182648);border:1px solid #2C3D66;color:var(--ac,#DDBB76)}
 .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .g .wd{padding:2px 0 4px;font-size:11px;font-weight:700;color:#C3B798}
 .cal-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;padding:4px 0;font-size:13px;font-weight:600;border-radius:12px;position:relative}
@@ -126,7 +141,7 @@ a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#
 #tp i{width:18px;height:18px;border-radius:50%;border:1px solid #ffffff66;flex:none;display:inline-block}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
-</style></head><body><nav></nav><main></main><button id="th" aria-label="Tema seç" aria-expanded="false">🎨</button><div id="tp" role="menu"></div><script>
+</style></head><body><nav></nav><main></main><dialog id="nmod"></dialog><button id="th" aria-label="Tema seç" aria-expanded="false">🎨</button><div id="tp" role="menu"></div><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S={lessons:[],exams:[],abs:{},days:{},notes:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.asistan||'{}'))}catch(e){}
@@ -410,11 +425,29 @@ function calendarView(){
   return top+fltBar+grid+selHtml+mListHtml;
 }
 const NW_META={nba:['🏀 NBA','nb-nba','nw-nba'],fb:['💛 FB','nb-fb','nw-fb'],cs2:['🎯 CS2','nb-cs2','nw-cs2'],f1:['🏎️ F1','nb-f1','nw-f1'],football:['⚽ Futbol','nb-football','nw-football']};
-function newsCard(cat,[t,s,k,u,dt]){
+let NEWS_CUR=[];
+function newsCard(cat,item,idx){
+  const [t,s,k,u,dt]=item;
   const [lbl,bCls,cCls]=NW_META[cat]||['📰 Haber','nb-nba','nw-nba'];
+  return `<article class="c nw-c ${cCls}" data-do="rn" data-v="${idx}" role="button" tabindex="0"><div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>Tamamını oku ›</span></div></article>`;
+}
+function openNewsModal(idx){
+  const entry=NEWS_CUR[idx];if(!entry)return;
+  const [cat,item]=entry;
+  const [t,s,k,u,dt,body]=item;
+  const [lbl,bCls]=NW_META[cat]||['📰 Haber','nb-nba'];
+  const full=String(body||s||'').trim();
+  const paras=full.split(/\n\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')||`<p>${esc(s||'')}</p>`;
   const isHltv=/hltv\.org/i.test(String(u||''));
-  const lnk=/^https?:\/\//.test(String(u||''))?`<a class="nw-lnk" href="${esc(u)}" target="_blank" rel="noopener">${isHltv?'HLTV\'de aç ↗':'Habere git ↗'}</a>`:'';
-  return `<article class="c nw-c ${cCls}"><div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,1500))}</p>${lnk}</article>`;
+  const ext=/^https?:\/\//.test(String(u||''))?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${isHltv?'HLTV\'de aç ↗':'Kaynağa git ↗'}</a>`:'';
+  const m=$('#nmod');
+  m.innerHTML=`<div class="nm-hd"><span class="nw-b ${bCls}">${lbl}</span><button type="button" class="nm-x" data-nmclose aria-label="Kapat">✕</button></div>`
+    +`<h3 class="nm-title">${esc(t)}</h3>`
+    +`<span class="nm-meta">${esc(k)}${dt?' · '+esc(dt):''}</span>`
+    +`<div class="nm-body">${paras}</div>`
+    +`<div class="nm-act">${ext}<button type="button" class="on" data-nmclose>Kapat</button></div>`;
+  m.scrollTop=0;
+  m.showModal();
 }
 function newsView(){
   const flts=[['all','Tümü'],['nba','🏀 NBA'],['fb','💛 FB'],['cs2','🎯 CS2'],['f1','🏎️ F1'],['football','⚽ Futbol']];
@@ -436,7 +469,8 @@ function newsView(){
   }else{
     list=buckets[newsFlt]||[];
   }
-  const body=list.length?list.map(([cat,item])=>newsCard(cat,item)).join(''):'<div class="c"><small>Bu kategori için henüz haber verisi yok.</small></div>';
+  NEWS_CUR=list;
+  const body=list.length?list.map(([cat,item],i)=>newsCard(cat,item,i)).join(''):'<div class="c"><small>Bu kategori için henüz haber verisi yok.</small></div>';
   return `<h2>📰 Spor Haberleri</h2>`+bar+body;
 }
 const V=[
@@ -472,6 +506,7 @@ document.addEventListener('click',e=>{
   else if(a=='tadd'){addOpen=!addOpen;draw()}
   else if(a=='cf'){calFlt=v;draw()}
   else if(a=='nf'){newsFlt=v;draw()}
+  else if(a=='rn'){openNewsModal(+v)}
   else if(a=='td'){const n=new Date();month=new Date(n.getFullYear(),n.getMonth(),1);sel=iso(n);draw()}
   else if(a=='sn'){saveNote(v,false)}
   else if(a=='dc'){if(confirm(v+' dersi, tarihleri, notları ve devamsızlığıyla silinsin mi?')){S.lessons=S.lessons.filter(l=>l.n!=v);S.exams=S.exams.filter(x=>x.n!=v);delete S.abs[v];delete S.notes[v];if(open==v)open='';save()}}
@@ -485,6 +520,7 @@ document.addEventListener('click',e=>{
   else if(a=='dx'&&confirm('Bu kayıt silinsin mi?')){S.exams.splice(+v,1);save()}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();o.s=(o.s||'').trim();o.h=(o.h||'').trim();S.lessons.push(o);open=o.n;addOpen=false}else{o.desc=(o.desc||'').trim();S.exams.push({...o,n:f.dataset.n})}save()});
+$('#nmod').addEventListener('click',e=>{if(e.target===$('#nmod')||e.target.closest('[data-nmclose]'))$('#nmod').close()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 window.addEventListener('focus',()=>draw());
 draw();
