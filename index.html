@@ -431,7 +431,17 @@ let NEWS_CUR=[];
 function newsCard(cat,item,idx){
   const [t,s,k,u,dt]=item;
   const [lbl,bCls,cCls]=NW_META[cat]||['📰 Haber','nb-nba','nw-nba'];
-  return `<article class="c nw-c ${cCls}" data-do="rn" data-v="${idx}" role="button" tabindex="0"><div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>Tamamını oku ›</span></div></article>`;
+  const isHltv=/hltv\.org/i.test(String(u||''));
+  const safeU=/^https?:\/\//.test(String(u||''))?esc(u):'';
+  const footLbl=isHltv?'HLTV\'de aç ↗':'Kaynağa git ↗';
+  const inner=`<div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>${footLbl}</span></div>`;
+  if(isHltv){
+    return `<article class="c nw-c ${cCls}" data-do="rn" data-v="${idx}" role="button" tabindex="0">${inner}</article>`;
+  }
+  if(safeU){
+    return `<a class="c nw-c ${cCls}" href="${safeU}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">${inner}</a>`;
+  }
+  return `<article class="c nw-c ${cCls}">${inner}</article>`;
 }
 function openNewsModal(idx){
   const entry=NEWS_CUR[idx];if(!entry)return;
@@ -440,8 +450,7 @@ function openNewsModal(idx){
   const [lbl,bCls]=NW_META[cat]||['📰 Haber','nb-nba'];
   const full=String(body||s||'').trim();
   const paras=full.split(/\n\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')||`<p>${esc(s||'')}</p>`;
-  const isHltv=/hltv\.org/i.test(String(u||''));
-  const ext=/^https?:\/\//.test(String(u||''))?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${isHltv?'HLTV\'de aç ↗':'Kaynağa git ↗'}</a>`:'';
+  const ext=/^https?:\/\//.test(String(u||''))?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">HLTV\'de aç ↗</a>`:'';
   const m=$('#nmod');
   m.innerHTML=`<div class="nm-hd"><span class="nw-b ${bCls}">${lbl}</span><button type="button" class="nm-x" data-nmclose aria-label="Kapat">✕</button></div>`
     +`<h3 class="nm-title">${esc(t)}</h3>`
