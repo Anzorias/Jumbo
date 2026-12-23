@@ -1758,6 +1758,336 @@ def fetch_news(fallback_news):
         return fallback_news
 
 
+
+TR_MONTH_NAME_TO_NUM = {
+    "ocak": 1, "şubat": 2, "subat": 2, "mart": 3, "nisan": 4,
+    "mayıs": 5, "mayis": 5, "haziran": 6, "temmuz": 7,
+    "ağustos": 8, "agustos": 8, "eylül": 9, "eylul": 9,
+    "ekim": 10, "kasım": 11, "kasim": 11, "aralık": 12, "aralik": 12,
+}
+
+# Official 2027 FIA Formula 1 Calendar (Qualifying & Race in Turkey Time, UTC+3)
+F1_2027_FALLBACK = [
+    ["2027-03-13", "19:00", "Sıralama", "Bahreyn GP", "Sakhir", "🇧🇭"],
+    ["2027-03-14", "18:00", "Yarış", "Bahreyn GP", "Sakhir", "🇧🇭"],
+    ["2027-03-20", "20:00", "Sıralama", "Suudi Arabistan GP", "Cidde", "🇸🇦"],
+    ["2027-03-21", "21:00", "Yarış", "Suudi Arabistan GP", "Cidde", "🇸🇦"],
+    ["2027-04-03", "08:00", "Sıralama", "Avustralya GP", "Melbourne", "🇦🇺"],
+    ["2027-04-04", "08:00", "Yarış", "Avustralya GP", "Melbourne", "🇦🇺"],
+    ["2027-04-10", "09:00", "Sıralama", "Japonya GP", "Suzuka", "🇯🇵"],
+    ["2027-04-11", "09:00", "Yarış", "Japonya GP", "Suzuka", "🇯🇵"],
+    ["2027-04-17", "11:00", "Sıralama", "Çin GP", "Şanghay", "🇨🇳"],
+    ["2027-04-18", "10:00", "Yarış", "Çin GP", "Şanghay", "🇨🇳"],
+    ["2027-05-01", "23:00", "Sıralama", "Miami GP", "Miami", "🇺🇸"],
+    ["2027-05-02", "23:00", "Yarış", "Miami GP", "Miami", "🇺🇸"],
+    ["2027-05-22", "23:00", "Sıralama", "Kanada GP", "Montreal", "🇨🇦"],
+    ["2027-05-23", "22:00", "Yarış", "Kanada GP", "Montreal", "🇨🇦"],
+    ["2027-06-05", "17:00", "Sıralama", "Monako GP", "Monte Carlo", "🇲🇨"],
+    ["2027-06-06", "16:00", "Yarış", "Monako GP", "Monte Carlo", "🇲🇨"],
+    ["2027-06-19", "18:00", "Sıralama", "Portekiz GP", "Portimão", "🇵🇹"],
+    ["2027-06-20", "17:00", "Yarış", "Portekiz GP", "Portimão", "🇵🇹"],
+    ["2027-07-03", "18:00", "Sıralama", "Britanya GP", "Silverstone", "🇬🇧"],
+    ["2027-07-04", "17:00", "Yarış", "Britanya GP", "Silverstone", "🇬🇧"],
+    ["2027-07-10", "17:00", "Sıralama", "Avusturya GP", "Red Bull Ring", "🇦🇹"],
+    ["2027-07-11", "16:00", "Yarış", "Avusturya GP", "Red Bull Ring", "🇦🇹"],
+    ["2027-07-24", "17:00", "Sıralama", "Belçika GP", "Spa-Francorchamps", "🇧🇪"],
+    ["2027-07-25", "16:00", "Yarış", "Belçika GP", "Spa-Francorchamps", "🇧🇪"],
+    ["2027-07-31", "17:00", "Sıralama", "Macaristan GP", "Hungaroring", "🇭🇺"],
+    ["2027-08-01", "16:00", "Yarış", "Macaristan GP", "Hungaroring", "🇭🇺"],
+    ["2027-09-04", "17:00", "Sıralama", "İtalya GP", "Monza", "🇮🇹"],
+    ["2027-09-05", "16:00", "Yarış", "İtalya GP", "Monza", "🇮🇹"],
+    ["2027-09-11", "17:00", "Sıralama", "İspanya GP", "Madrid", "🇪🇸"],
+    ["2027-09-12", "16:00", "Yarış", "İspanya GP", "Madrid", "🇪🇸"],
+    ["2027-09-25", "15:00", "Sıralama", "Azerbaycan GP", "Bakü", "🇦🇿"],
+    ["2027-09-26", "14:00", "Yarış", "Azerbaycan GP", "Bakü", "🇦🇿"],
+    ["2027-10-02", "16:00", "Sıralama", "Türkiye GP", "İstanbul Park", "🇹🇷"],
+    ["2027-10-03", "15:00", "Yarış", "Türkiye GP", "İstanbul Park", "🇹🇷"],
+    ["2027-10-09", "16:00", "Sıralama", "Singapur GP", "Marina Bay", "🇸🇬"],
+    ["2027-10-10", "15:00", "Yarış", "Singapur GP", "Marina Bay", "🇸🇬"],
+    ["2027-10-24", "00:00", "Sıralama", "ABD GP", "Austin", "🇺🇸"],
+    ["2027-10-24", "23:00", "Yarış", "ABD GP", "Austin", "🇺🇸"],
+    ["2027-10-31", "00:00", "Sıralama", "Meksika GP", "Mexico City", "🇲🇽"],
+    ["2027-10-31", "23:00", "Yarış", "Meksika GP", "Mexico City", "🇲🇽"],
+    ["2027-11-06", "21:00", "Sıralama", "Brezilya GP", "Interlagos", "🇧🇷"],
+    ["2027-11-07", "20:00", "Yarış", "Brezilya GP", "Interlagos", "🇧🇷"],
+    ["2027-11-20", "07:00", "Sıralama", "Las Vegas GP", "Las Vegas", "🇺🇸"],
+    ["2027-11-21", "07:00", "Yarış", "Las Vegas GP", "Las Vegas", "🇺🇸"],
+    ["2027-12-04", "21:00", "Sıralama", "Katar GP", "Lusail", "🇶🇦"],
+    ["2027-12-05", "19:00", "Yarış", "Katar GP", "Lusail", "🇶🇦"],
+    ["2027-12-11", "17:00", "Sıralama", "Abu Dabi GP", "Yas Marina", "🇦🇪"],
+    ["2027-12-12", "16:00", "Yarış", "Abu Dabi GP", "Yas Marina", "🇦🇪"],
+]
+
+F1_COUNTRY_TR = {
+    "Bahrain": ("Bahreyn GP", "🇧🇭"),
+    "Saudi Arabia": ("Suudi Arabistan GP", "🇸🇦"),
+    "Australia": ("Avustralya GP", "🇦🇺"),
+    "Japan": ("Japonya GP", "🇯🇵"),
+    "China": ("Çin GP", "🇨🇳"),
+    "USA": ("ABD GP", "🇺🇸"),
+    "United States": ("ABD GP", "🇺🇸"),
+    "Canada": ("Kanada GP", "🇨🇦"),
+    "Monaco": ("Monako GP", "🇲🇨"),
+    "Portugal": ("Portekiz GP", "🇵🇹"),
+    "UK": ("Britanya GP", "🇬🇧"),
+    "Great Britain": ("Britanya GP", "🇬🇧"),
+    "Austria": ("Avusturya GP", "🇦🇹"),
+    "Belgium": ("Belçika GP", "🇧🇪"),
+    "Hungary": ("Macaristan GP", "🇭🇺"),
+    "Netherlands": ("Hollanda GP", "🇳🇱"),
+    "Italy": ("İtalya GP", "🇮🇹"),
+    "Spain": ("İspanya GP", "🇪🇸"),
+    "Azerbaijan": ("Azerbaycan GP", "🇦🇿"),
+    "Turkey": ("Türkiye GP", "🇹🇷"),
+    "Türkiye": ("Türkiye GP", "🇹🇷"),
+    "Singapore": ("Singapur GP", "🇸🇬"),
+    "Mexico": ("Meksika GP", "🇲🇽"),
+    "Brazil": ("Brezilya GP", "🇧🇷"),
+    "Qatar": ("Katar GP", "🇶🇦"),
+    "UAE": ("Abu Dabi GP", "🇦🇪"),
+}
+
+
+def _infer_year_for_month(month: int, now_tr: datetime) -> int:
+    year = now_tr.year
+    if month < now_tr.month - 6:
+        year += 1
+    elif month > now_tr.month + 6:
+        year -= 1
+    return year
+
+
+def _parse_dated_ssport_html(page_html: str, now_tr: datetime, default_channel="S Sport"):
+    """Extract dated S Sport NBA fixtures: list of (iso_date, hhmm, code1, code2, channel)."""
+    if not page_html:
+        return []
+    vis = re.sub(r"<script[^>]*>.*?</script>", "\n", page_html, flags=re.I | re.S)
+    vis = re.sub(r"<style[^>]*>.*?</style>", "\n", vis, flags=re.I | re.S)
+    vis = re.sub(r"</?(?:p|li|h[1-6]|div|br|tr|td|section|article)[^>]*>", "\n", vis, flags=re.I)
+    vis = html.unescape(re.sub(r"<[^>]+>", " ", vis))
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in vis.splitlines()]
+    lines = [ln for ln in lines if ln]
+
+    team_names_sorted = sorted(TEAM_NAME_TO_CODE.keys(), key=len, reverse=True)
+    team_alt = "|".join(re.escape(tn) for tn in team_names_sorted)
+    pair_re = re.compile(rf"\b({team_alt})\s*(?:vs\.?\s*[-–—]?|[-–—@])\s*({team_alt})\b", re.I)
+    month_alt = "|".join(sorted(TR_MONTH_NAME_TO_NUM.keys(), key=len, reverse=True))
+    date_tr_re = re.compile(rf"\b(\d{{1,2}})\s+({month_alt})(?:\s+(20\d{{2}}))?\b", re.I)
+    date_num_re = re.compile(r"\b(\d{1,2})[./](\d{1,2})(?:[./](20\d{2}))?\b")
+    time_re = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
+
+    results = []
+    cur_date = None
+    for idx, line in enumerate(lines):
+        # Update current date if line has a Turkish or numeric date
+        dm = date_tr_re.search(line)
+        if dm:
+            day = int(dm.group(1))
+            mon = TR_MONTH_NAME_TO_NUM.get(dm.group(2).lower(), 0)
+            yr = int(dm.group(3)) if dm.group(3) else _infer_year_for_month(mon, now_tr)
+            if 1 <= day <= 31 and 1 <= mon <= 12:
+                try:
+                    cur_date = datetime(yr, mon, day).strftime("%Y-%m-%d")
+                except ValueError:
+                    pass
+        else:
+            dn = date_num_re.search(line)
+            if dn:
+                day, mon = int(dn.group(1)), int(dn.group(2))
+                yr = int(dn.group(3)) if dn.group(3) else _infer_year_for_month(mon, now_tr)
+                if 1 <= day <= 31 and 1 <= mon <= 12:
+                    try:
+                        cur_date = datetime(yr, mon, day).strftime("%Y-%m-%d")
+                    except ValueError:
+                        pass
+
+        pm = pair_re.search(line)
+        if not pm:
+            continue
+        c1 = TEAM_NAME_TO_CODE.get(re.sub(r"\s+", " ", pm.group(1)).strip().lower())
+        c2 = TEAM_NAME_TO_CODE.get(re.sub(r"\s+", " ", pm.group(2)).strip().lower())
+        if not c1 or not c2 or c1 == c2:
+            continue
+
+        # Check if time is already on this line; only look ahead 1 line when time is missing (hero card layout)
+        tm_here = time_re.search(line)
+        next_line = lines[idx + 1] if idx + 1 < len(lines) else ""
+        window = line if tm_here else (line + " " + next_line)
+
+        ev_date = cur_date
+        if not tm_here and next_line:
+            dm2 = date_tr_re.search(next_line)
+            if dm2:
+                day = int(dm2.group(1))
+                mon = TR_MONTH_NAME_TO_NUM.get(dm2.group(2).lower(), 0)
+                yr = int(dm2.group(3)) if dm2.group(3) else _infer_year_for_month(mon, now_tr)
+                if 1 <= day <= 31 and 1 <= mon <= 12:
+                    try:
+                        ev_date = datetime(yr, mon, day).strftime("%Y-%m-%d")
+                    except ValueError:
+                        pass
+
+        tm = tm_here or time_re.search(next_line)
+        if not ev_date or not tm:
+            continue
+        hhmm = f"{int(tm.group(1)):02d}:{tm.group(2)}"
+        low_win = window.lower()
+        if "s sport plus" in low_win and re.search(r"s sport(?!\s*plus)", low_win):
+            ch = "S Sport / S Sport Plus"
+        elif "s sport plus" in low_win:
+            ch = "S Sport Plus"
+        elif "s sport 2" in low_win:
+            ch = "S Sport 2"
+        else:
+            ch = default_channel
+        results.append((ev_date, hhmm, c1, c2, ch))
+    return results
+
+
+def fetch_ssport_calendar(now_tr: datetime, existing_list, upcoming_tuples, tr_tv):
+    """Build & persist monthly calendar of all scheduled S Sport NBA broadcasts."""
+    # 1) Fetch ESPN upcoming 10-day schedule so we know exact away @ home order
+    espn_order = {}  # (date_iso, frozenset({a,h})) -> (away, home, hhmm)
+    base = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+    for ahead in range(0, 11):
+        target = (now_tr + timedelta(days=ahead)).strftime("%Y%m%d")
+        try:
+            sb = fetch_json(f"{base}/scoreboard", params={"dates": target}, retries=1)
+        except Exception:
+            continue
+        for ev in sb.get("events") or []:
+            comp = (ev.get("competitions") or [{}])[0]
+            comps = comp.get("competitors") or []
+            home = next((c for c in comps if c.get("homeAway") == "home"), None)
+            away = next((c for c in comps if c.get("homeAway") == "away"), None)
+            raw_date = ev.get("date") or comp.get("date")
+            if not (home and away and raw_date):
+                continue
+            try:
+                dt_tr = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(TR_TZ)
+            except Exception:
+                continue
+            a = norm_abbr((away.get("team") or {}).get("abbreviation", ""))
+            h = norm_abbr((home.get("team") or {}).get("abbreviation", ""))
+            if a and h:
+                d_iso = dt_tr.strftime("%Y-%m-%d")
+                espn_order[(d_iso, frozenset((a, h)))] = (a, h, dt_tr.strftime("%H:%M"))
+
+    # 2) Seed from existing calendar (retain last 35 days + future)
+    cutoff = (now_tr - timedelta(days=35)).strftime("%Y-%m-%d")
+    merged = {}  # (date_iso, frozenset({a,h})) -> [date_iso, hhmm, away, home, ch]
+    for item in (existing_list or []):
+        if isinstance(item, list) and len(item) >= 4 and str(item[0]) >= cutoff:
+            d, t, a, h = str(item[0]), str(item[1]), str(item[2]), str(item[3])
+            ch = str(item[4]) if len(item) >= 5 else "S Sport"
+            merged[(d, frozenset((a, h)))] = [d, t, a, h, ch]
+
+    # 3) Add today/tomorrow's confirmed tr_tv matches
+    for dt_tr, a, h in (upcoming_tuples or []):
+        key_tv = f"{a}@{h}"
+        chs = (tr_tv or {}).get(key_tv) or (tr_tv or {}).get(f"{h}@{a}")
+        if chs:
+            d = dt_tr.strftime("%Y-%m-%d")
+            t = dt_tr.strftime("%H:%M")
+            merged[(d, frozenset((a, h)))] = [d, t, a, h, " / ".join(chs)]
+
+    # 4) Scrape S Sport Plus NBA page & Sporekrani for full upcoming S Sport NBA schedule
+    sources = [
+        ("https://www.ssportplus.com/nba/", "S Sport"),
+        ("https://www.sporekrani.com/home/channel/s-sport", "S Sport"),
+        ("https://www.sporekrani.com/home/channel/s-sport-plus", "S Sport Plus"),
+        ("https://www.sporekrani.com/home/channel/s-sport-2", "S Sport 2"),
+    ]
+    for url, def_ch in sources:
+        try:
+            r = requests.get(url, headers=HTML_HEADERS, timeout=15, allow_redirects=True)
+            if r.status_code != 200 or not r.text:
+                continue
+            parsed = _parse_dated_ssport_html(r.text, now_tr, default_channel=def_ch)
+            for d, t, c1, c2, ch in parsed:
+                if d < cutoff:
+                    continue
+                pair = frozenset((c1, c2))
+                # Resolve exact away @ home using ESPN if available (Turkish sites often list Home – Away)
+                if (d, pair) in espn_order:
+                    a, h, espn_t = espn_order[(d, pair)]
+                    t = espn_t or t
+                else:
+                    # Turkish broadcast listings typically put Home first, Away second
+                    a, h = c2, c1
+                merged[(d, pair)] = [d, t, a, h, ch]
+        except Exception as exc:
+            print(f"S Sport calendar source skipped ({url}): {exc}")
+
+    out = sorted(merged.values(), key=lambda x: (x[0], x[1], x[2]))
+    print(f"S Sport NBA calendar entries: {len(out)}")
+    return out
+
+
+def fetch_f1_calendar(now_tr: datetime, existing_list):
+    """Fetch F1 Qualifying & Race schedule in Turkey Time (UTC+3) via Jolpica API with 2027 fallback."""
+    years = [now_tr.year]
+    if now_tr.month >= 10:
+        years.append(now_tr.year + 1)
+
+    events = []
+    seen = set()
+
+    def add_ev(d_iso, hhmm, kind, gp_name, circuit, flag):
+        k = (d_iso, kind, gp_name)
+        if k not in seen:
+            seen.add(k)
+            events.append([d_iso, hhmm, kind, gp_name, circuit, flag])
+
+    for yr in years:
+        try:
+            data = fetch_json(f"https://api.jolpi.ca/ergast/f1/{yr}.json", retries=2)
+            races = (((data or {}).get("MRData") or {}).get("RaceTable") or {}).get("Races") or []
+            for r in races:
+                loc = ((r.get("Circuit") or {}).get("Location") or {})
+                country = loc.get("country") or ""
+                locality = loc.get("locality") or (r.get("Circuit") or {}).get("circuitName") or ""
+                rname = r.get("raceName") or ""
+                if "Miami" in rname:
+                    gp_tr, flag = "Miami GP", "🇺🇸"
+                elif "Las Vegas" in rname:
+                    gp_tr, flag = "Las Vegas GP", "🇺🇸"
+                elif country in F1_COUNTRY_TR:
+                    gp_tr, flag = F1_COUNTRY_TR[country]
+                else:
+                    gp_tr, flag = rname.replace("Grand Prix", "GP"), "🏁"
+
+                # Qualifying
+                q = r.get("Qualifying") or {}
+                if q.get("date") and q.get("time"):
+                    try:
+                        dt_q = datetime.fromisoformat(f"{q['date']}T{q['time'].replace('Z', '+00:00')}").astimezone(TR_TZ)
+                        add_ev(dt_q.strftime("%Y-%m-%d"), dt_q.strftime("%H:%M"), "Sıralama", gp_tr, locality, flag)
+                    except Exception:
+                        pass
+                # Race
+                if r.get("date") and r.get("time"):
+                    try:
+                        dt_r = datetime.fromisoformat(f"{r['date']}T{r['time'].replace('Z', '+00:00')}").astimezone(TR_TZ)
+                        add_ev(dt_r.strftime("%Y-%m-%d"), dt_r.strftime("%H:%M"), "Yarış", gp_tr, locality, flag)
+                    except Exception:
+                        pass
+        except Exception as exc:
+            print(f"F1 calendar fetch skipped for {yr}: {exc}")
+
+    # Ensure 2027 official FIA schedule is present if 2027 wasn't returned by Jolpica yet
+    has_2027 = any(e[0].startswith("2027-") for e in events)
+    if not has_2027:
+        for row in F1_2027_FALLBACK:
+            add_ev(*row)
+
+    if not events and existing_list:
+        return existing_list
+
+    events.sort(key=lambda x: (x[0], x[1], x[2]))
+    print(f"F1 calendar entries: {len(events)}")
+    return events
+
 def main():
     existing = {}
     if os.path.exists("nba-data.json"):
@@ -1790,6 +2120,8 @@ def main():
         raise RuntimeError("ESPN'den maç verisi alınamadı, mevcut nba-data.json korundu.")
 
     tr_tv = fetch_tr_broadcasts(upcoming_tuples)
+    ssport_cal = fetch_ssport_calendar(now_tr, existing.get("ssportCal"), upcoming_tuples, tr_tv)
+    f1_cal = fetch_f1_calendar(now_tr, existing.get("f1Cal"))
     standings = fetch_standings(existing.get("standings"))
     team_hist = fetch_team_histories(team_map, existing.get("teamHist"))
     player_hist = update_player_history(
@@ -1808,6 +2140,8 @@ def main():
         "nextDay": next_day,
         "next": next_str,
         "trTv": tr_tv,
+        "ssportCal": ssport_cal,
+        "f1Cal": f1_cal,
         "standings": standings,
         "injuries": injuries,
         "leaders": leaders,

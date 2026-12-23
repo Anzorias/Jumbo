@@ -12532,5 +12532,435 @@
       "Yahoo Sports",
       "https://sports.yahoo.com/nba/articles/former-lakers-guard-shannon-browns-173654486.html"
     ]
+  ],
+  "ssportCal": [
+    [
+      "2026-12-24",
+      "03:30",
+      "HOU",
+      "PHI",
+      "S Sport"
+    ],
+    [
+      "2026-12-25",
+      "20:00",
+      "SAS",
+      "NYK",
+      "S Sport / S Sport Plus"
+    ],
+    [
+      "2026-12-25",
+      "22:30",
+      "MIA",
+      "BOS",
+      "S Sport / S Sport Plus"
+    ],
+    [
+      "2026-12-26",
+      "01:00",
+      "PHI",
+      "LAL",
+      "S Sport / S Sport Plus"
+    ],
+    [
+      "2026-12-26",
+      "23:30",
+      "CHA",
+      "ATL",
+      "S Sport / S Sport Plus"
+    ],
+    [
+      "2026-12-27",
+      "23:30",
+      "OKC",
+      "HOU",
+      "S Sport / S Sport Plus"
+    ]
+  ],
+  "f1Cal": [
+    [
+      "2027-03-13",
+      "19:00",
+      "Sıralama",
+      "Bahreyn GP",
+      "Sakhir",
+      "🇧🇭"
+    ],
+    [
+      "2027-03-14",
+      "18:00",
+      "Yarış",
+      "Bahreyn GP",
+      "Sakhir",
+      "🇧🇭"
+    ],
+    [
+      "2027-03-20",
+      "20:00",
+      "Sıralama",
+      "Suudi Arabistan GP",
+      "Cidde",
+      "🇸🇦"
+    ],
+    [
+      "2027-03-21",
+      "21:00",
+      "Yarış",
+      "Suudi Arabistan GP",
+      "Cidde",
+      "🇸🇦"
+    ],
+    [
+      "2027-04-03",
+      "08:00",
+      "Sıralama",
+      "Avustralya GP",
+      "Melbourne",
+      "🇦🇺"
+    ],
+    [
+      "2027-04-04",
+      "08:00",
+      "Yarış",
+      "Avustralya GP",
+      "Melbourne",
+      "🇦🇺"
+    ],
+    [
+      "2027-04-10",
+      "09:00",
+      "Sıralama",
+      "Japonya GP",
+      "Suzuka",
+      "🇯🇵"
+    ],
+    [
+      "2027-04-11",
+      "09:00",
+      "Yarış",
+      "Japonya GP",
+      "Suzuka",
+      "🇯🇵"
+    ],
+    [
+      "2027-04-17",
+      "11:00",
+      "Sıralama",
+      "Çin GP",
+      "Şanghay",
+      "🇨🇳"
+    ],
+    [
+      "2027-04-18",
+      "10:00",
+      "Yarış",
+      "Çin GP",
+      "Şanghay",
+      "🇨🇳"
+    ],
+    [
+      "2027-05-01",
+      "23:00",
+      "Sıralama",
+      "Miami GP",
+      "Miami",
+      "🇺🇸"
+    ],
+    [
+      "2027-05-02",
+      "23:00",
+      "Yarış",
+      "Miami GP",
+      "Miami",
+      "🇺🇸"
+    ],
+    [
+      "2027-05-22",
+      "23:00",
+      "Sıralama",
+      "Kanada GP",
+      "Montreal",
+      "🇨🇦"
+    ],
+    [
+      "2027-05-23",
+      "22:00",
+      "Yarış",
+      "Kanada GP",
+      "Montreal",
+      "🇨🇦"
+    ],
+    [
+      "2027-06-05",
+      "17:00",
+      "Sıralama",
+      "Monako GP",
+      "Monte Carlo",
+      "🇲🇨"
+    ],
+    [
+      "2027-06-06",
+      "16:00",
+      "Yarış",
+      "Monako GP",
+      "Monte Carlo",
+      "🇲🇨"
+    ],
+    [
+      "2027-06-19",
+      "18:00",
+      "Sıralama",
+      "Portekiz GP",
+      "Portimão",
+      "🇵🇹"
+    ],
+    [
+      "2027-06-20",
+      "17:00",
+      "Yarış",
+      "Portekiz GP",
+      "Portimão",
+      "🇵🇹"
+    ],
+    [
+      "2027-07-03",
+      "18:00",
+      "Sıralama",
+      "Britanya GP",
+      "Silverstone",
+      "🇬🇧"
+    ],
+    [
+      "2027-07-04",
+      "17:00",
+      "Yarış",
+      "Britanya GP",
+      "Silverstone",
+      "🇬🇧"
+    ],
+    [
+      "2027-07-10",
+      "17:00",
+      "Sıralama",
+      "Avusturya GP",
+      "Red Bull Ring",
+      "🇦🇹"
+    ],
+    [
+      "2027-07-11",
+      "16:00",
+      "Yarış",
+      "Avusturya GP",
+      "Red Bull Ring",
+      "🇦🇹"
+    ],
+    [
+      "2027-07-24",
+      "17:00",
+      "Sıralama",
+      "Belçika GP",
+      "Spa-Francorchamps",
+      "🇧🇪"
+    ],
+    [
+      "2027-07-25",
+      "16:00",
+      "Yarış",
+      "Belçika GP",
+      "Spa-Francorchamps",
+      "🇧🇪"
+    ],
+    [
+      "2027-07-31",
+      "17:00",
+      "Sıralama",
+      "Macaristan GP",
+      "Hungaroring",
+      "🇭🇺"
+    ],
+    [
+      "2027-08-01",
+      "16:00",
+      "Yarış",
+      "Macaristan GP",
+      "Hungaroring",
+      "🇭🇺"
+    ],
+    [
+      "2027-09-04",
+      "17:00",
+      "Sıralama",
+      "İtalya GP",
+      "Monza",
+      "🇮🇹"
+    ],
+    [
+      "2027-09-05",
+      "16:00",
+      "Yarış",
+      "İtalya GP",
+      "Monza",
+      "🇮🇹"
+    ],
+    [
+      "2027-09-11",
+      "17:00",
+      "Sıralama",
+      "İspanya GP",
+      "Madrid",
+      "🇪🇸"
+    ],
+    [
+      "2027-09-12",
+      "16:00",
+      "Yarış",
+      "İspanya GP",
+      "Madrid",
+      "🇪🇸"
+    ],
+    [
+      "2027-09-25",
+      "15:00",
+      "Sıralama",
+      "Azerbaycan GP",
+      "Bakü",
+      "🇦🇿"
+    ],
+    [
+      "2027-09-26",
+      "14:00",
+      "Yarış",
+      "Azerbaycan GP",
+      "Bakü",
+      "🇦🇿"
+    ],
+    [
+      "2027-10-02",
+      "16:00",
+      "Sıralama",
+      "Türkiye GP",
+      "İstanbul Park",
+      "🇹🇷"
+    ],
+    [
+      "2027-10-03",
+      "15:00",
+      "Yarış",
+      "Türkiye GP",
+      "İstanbul Park",
+      "🇹🇷"
+    ],
+    [
+      "2027-10-09",
+      "16:00",
+      "Sıralama",
+      "Singapur GP",
+      "Marina Bay",
+      "🇸🇬"
+    ],
+    [
+      "2027-10-10",
+      "15:00",
+      "Yarış",
+      "Singapur GP",
+      "Marina Bay",
+      "🇸🇬"
+    ],
+    [
+      "2027-10-24",
+      "00:00",
+      "Sıralama",
+      "ABD GP",
+      "Austin",
+      "🇺🇸"
+    ],
+    [
+      "2027-10-24",
+      "23:00",
+      "Yarış",
+      "ABD GP",
+      "Austin",
+      "🇺🇸"
+    ],
+    [
+      "2027-10-31",
+      "00:00",
+      "Sıralama",
+      "Meksika GP",
+      "Mexico City",
+      "🇲🇽"
+    ],
+    [
+      "2027-10-31",
+      "23:00",
+      "Yarış",
+      "Meksika GP",
+      "Mexico City",
+      "🇲🇽"
+    ],
+    [
+      "2027-11-06",
+      "21:00",
+      "Sıralama",
+      "Brezilya GP",
+      "Interlagos",
+      "🇧🇷"
+    ],
+    [
+      "2027-11-07",
+      "20:00",
+      "Yarış",
+      "Brezilya GP",
+      "Interlagos",
+      "🇧🇷"
+    ],
+    [
+      "2027-11-20",
+      "07:00",
+      "Sıralama",
+      "Las Vegas GP",
+      "Las Vegas",
+      "🇺🇸"
+    ],
+    [
+      "2027-11-21",
+      "07:00",
+      "Yarış",
+      "Las Vegas GP",
+      "Las Vegas",
+      "🇺🇸"
+    ],
+    [
+      "2027-12-04",
+      "21:00",
+      "Sıralama",
+      "Katar GP",
+      "Lusail",
+      "🇶🇦"
+    ],
+    [
+      "2027-12-05",
+      "19:00",
+      "Yarış",
+      "Katar GP",
+      "Lusail",
+      "🇶🇦"
+    ],
+    [
+      "2027-12-11",
+      "17:00",
+      "Sıralama",
+      "Abu Dabi GP",
+      "Yas Marina",
+      "🇦🇪"
+    ],
+    [
+      "2027-12-12",
+      "16:00",
+      "Yarış",
+      "Abu Dabi GP",
+      "Yas Marina",
+      "🇦🇪"
+    ]
   ]
 }

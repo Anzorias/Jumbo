@@ -14,7 +14,6 @@ nav button{flex:1;padding:2px;font-size:11px;font-weight:700}
 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r>*{flex:1}
 img{width:34px;height:34px;flex:none!important}
 a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#DDBB76)}
-.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.g button{padding:0;font-size:13px}
 .m{display:block;text-decoration:none;color:#F0E6D0!important}.m.hi{border:2px solid var(--ac,#DDBB76)}
 .t{display:flex;align-items:center;gap:10px;padding:3px 0}.t span{flex:1}.t b{font-size:20px;font-variant-numeric:tabular-nums}.lose{opacity:.6}
 .nx{display:flex;flex-direction:column;gap:8px;padding:12px 14px}
@@ -50,6 +49,51 @@ a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#
 .slot-row:last-child,.item-row:last-child{border-bottom:0}
 .sm-btn{min-height:32px;padding:2px 10px;font-size:12px;flex:none!important}
 .note-st{font-size:12px;color:var(--ac,#DDBB76);min-height:18px;display:inline-block}
+.add-box{padding:0;overflow:hidden}
+.add-tog{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:0;border-radius:0;background:transparent;font-weight:700;cursor:pointer;text-align:left}
+.add-tog .chv{transition:transform .2s;color:var(--ac,#DDBB76);font-size:16px}
+.add-box.open .add-tog .chv{transform:rotate(180deg)}
+.add-body{display:none;padding:0 12px 12px;border-top:1px solid #ffffff14}
+.add-box.open .add-body{display:block;animation:slideD .2s ease}
+@keyframes slideD{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Takvim */
+.cal-top{display:flex;align-items:center;gap:6px;margin:8px 0}
+.cal-top b{flex:1;text-align:center;font-size:17px}
+.cal-nav{min-height:38px;width:40px;padding:0;flex:none;font-size:18px;font-weight:700}
+.cal-td{min-height:38px;padding:0 12px;flex:none;font-size:12px;font-weight:700}
+.cal-flt{display:flex;gap:5px;margin:8px 0 10px;overflow-x:auto}
+.cal-flt button{flex:1;min-height:34px;padding:4px 8px;font-size:12px;font-weight:700;border-radius:99px;white-space:nowrap}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.g .wd{padding:2px 0 4px;font-size:11px;font-weight:700;color:#C3B798}
+.cal-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;padding:4px 0;font-size:13px;font-weight:600;border-radius:12px;position:relative}
+.cal-d.is-td{border-color:var(--ac,#DDBB76)}
+.cal-d.on .dots i{box-shadow:0 0 0 1px #0E1830}
+.dots{display:flex;gap:3px;height:6px;align-items:center;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.d-sch{background:#DDBB76}.d-nba{background:#fb923c}.d-f1{background:#ef4444}
+.cal-leg{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0 4px;font-size:11.5px;color:#C3B798}
+.cal-leg span{display:inline-flex;align-items:center;gap:5px}
+.cal-leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.ev-card{display:flex;flex-direction:column;gap:7px;padding:11px 13px}
+.ev-nba{border-left:3px solid #fb923c}
+.ev-f1{border-left:3px solid #ef4444}
+.ev-sch{border-left:3px solid var(--ac,#DDBB76)}
+.ev-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ev-t{font-size:14px;font-weight:800;color:var(--ac,#DDBB76);font-variant-numeric:tabular-nums}
+.ev-nba-m{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ev-tm{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.ev-tm img{width:22px;height:22px}
+.ev-at{color:#C3B798;font-weight:800;font-size:12px;padding:0 2px}
+.f1-b{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;line-height:1.35}
+.f1-race{background:#ef44442b;color:#ff8686;border:1px solid #ef444466}
+.f1-quali{background:#a855f72b;color:#d8b4fe;border:1px solid #a855f766}
+.f1-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.m-list{margin-top:12px}
+.m-row{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:40px;margin:4px 0;border-radius:12px;text-align:left;font-size:13px;cursor:pointer}
+.m-row .md{font-weight:800;color:var(--ac,#DDBB76);min-width:46px;font-variant-numeric:tabular-nums;flex:none}
+.m-row .mt{font-size:12px;color:#C3B798;min-width:38px;font-variant-numeric:tabular-nums;flex:none}
+.m-row .mi{flex:1;min-width:0;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-row img{width:18px;height:18px}
 #th{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--card,#182648);border:1px solid #ffffff30;box-shadow:0 6px 20px #0007;display:grid;place-items:center;font-size:19px;cursor:pointer;z-index:50;transition:transform .2s}
 #th:active{transform:scale(.92)}
 #tp{position:fixed;right:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:18px;background:var(--bg,#0E1830);border:1px solid #ffffff28;box-shadow:0 12px 32px #0009;display:none;flex-direction:column;gap:4px;z-index:50;min-width:176px}
@@ -71,15 +115,12 @@ if(!Array.isArray(S.exams))S.exams=[];
 const save=()=>{try{localStorage.asistan=JSON.stringify(S)}catch(e){alert('Kaydedilemedi')}draw()};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const G=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],GS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-let N={},tab=0,sel=iso(new Date()),month=new Date(),open='';
+let N={},tab=0,sel=iso(new Date()),month=new Date(),open='',addOpen=false,calFlt='all';
 const courses=()=>[...new Set(S.lessons.map(l=>l.n))];
 const LG={GSW:'gs',NYK:'ny',SAS:'sa',NOP:'no',UTA:'utah',WAS:'wsh'},logo=t=>`<img alt="" src="https://a.espncdn.com/i/teamlogos/nba/500/${esc(LG[t]||t.toLowerCase())}.png" onerror="this.remove()">`;
 const next=()=>(N.next||'').split(',').filter(Boolean).map(x=>x.trim().split(' '));
 function nextDate(){const [g,a]=(N.nextDay||'').split(' '),m=AY.indexOf(a),n=new Date();if(m<0)return'';return iso(new Date(n.getFullYear()+(m<n.getMonth()-6?1:0),m,+g))}
-// TSİ 02:00'ye kadar başlayanlar (öğleden sonrakiler dahil); Rockets her zaman
-const watch=([t,a,h])=>a=='HOU'||h=='HOU'||t<='02:00'||t>='12:00';
 const kindIcon=k=>k=='Ödev'?'📝 ':k=='Quiz'?'✏️ ':'🎓 ';
-function events(d){const e=S.exams.filter(x=>x.d==d).map(x=>[x.t||'',kindIcon(x.k)+x.n+' '+x.k+(x.desc?' ('+x.desc+')':'')]);if(d==nextDate())next().filter(watch).forEach(([t,a,h])=>e.push([t,(a=='HOU'||h=='HOU'?'🚀 ':'🏀 ')+a+' @ '+h]));return e.sort()}
 const TM={
   bej:['Lacivert ve bej','#0E1830','#14244a','#DDBB76','#182648'],
   mor:['Koyu mor','#10072a','#2b175e','#a98bff','#1a1138'],
@@ -193,17 +234,112 @@ function coursesView(){
         +`<div class="sub-sec"><div class="r"><button type="button" data-do="am" data-v="${esc(c)}">Devamsızlık −1</button><button type="button" data-do="ap" data-v="${esc(c)}">Devamsızlık +1</button></div><p class="r" style="margin-bottom:0"><button type="button" data-do="dc" data-v="${esc(c)}">Bu dersi kaldır</button></p></div>`
         :'')
       +`</div>`;
-  }).join(''):'<div class="c"><small>Henüz ders eklemedin. Aşağıdan yeni ders ekleyebilirsin.</small></div>';
+  }).join(''):'<div class="c"><small>Henüz ders eklemedin. Aşağıdaki <b>Ders Ekle</b> bölümüne dokunarak ekleyebilirsin.</small></div>';
   const dlOpts=cList.map(c=>`<option value="${esc(c)}">`).join('');
-  const addForm=`<form class="c" id="lf"><b>➕ Ders ekle</b><p class="r"><input name="n" list="c-list" placeholder="Ders adı" required><input name="s" placeholder="Sınıf" required></p><datalist id="c-list">${dlOpts}</datalist><p class="r"><select name="g">${G.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}</select><input type="time" name="a" required><input type="time" name="b" required></p><p class="r"><input name="h" placeholder="Hoca (isteğe bağlı)"><button class="on">Dersi kaydet</button></p></form>`;
-  return `<h2>📚 Dersler</h2>`+listHtml+addForm+`<p class="r" style="margin-top:16px"><button type="button" class="danger" data-do="new">⚠️ Yeni döneme başla</button></p>`;
+  const addBox=`<div class="c add-box ${addOpen?'open':''}">`
+    +`<button type="button" class="add-tog" data-do="tadd"><span>➕ Ders Ekle</span><span class="chv">▾</span></button>`
+    +`<div class="add-body"><form id="lf"><p class="r"><input name="n" list="c-list" placeholder="Ders adı" required><input name="s" placeholder="Sınıf" required></p><datalist id="c-list">${dlOpts}</datalist><p class="r"><select name="g">${G.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}</select><input type="time" name="a" required><input type="time" name="b" required></p><p class="r" style="margin-bottom:0"><input name="h" placeholder="Hoca (isteğe bağlı)"><button class="on">Dersi kaydet</button></p></form></div></div>`;
+  return `<h2>📚 Dersler</h2>`+listHtml+addBox+`<p class="r" style="margin-top:16px"><button type="button" class="danger" data-do="new">⚠️ Yeni döneme başla</button></p>`;
+}
+function getSSportCal(){
+  const list=Array.isArray(N.ssportCal)?N.ssportCal.slice():[];
+  const nd=nextDate();
+  if(nd&&N.trTv){
+    next().forEach(([t,a,h])=>{
+      const chs=N.trTv[a+'@'+h]||N.trTv[h+'@'+a];
+      if(!chs||!chs.length)return;
+      const exists=list.some(x=>x[0]==nd&&((x[2]==a&&x[3]==h)||(x[2]==h&&x[3]==a)));
+      if(!exists)list.push([nd,t,a,h,chs.join(' / ')]);
+    });
+  }
+  return list.sort((x,y)=>(x[0]+x[1]).localeCompare(y[0]+y[1]));
+}
+function getF1Cal(){
+  return Array.isArray(N.f1Cal)?N.f1Cal:[];
+}
+function dayEvents(d,flt='all'){
+  const out=[];
+  if(flt=='all'||flt=='sch'){
+    S.exams.filter(x=>x.d==d).forEach(x=>out.push({type:'sch',t:x.t||'',k:x.k,n:x.n,desc:x.desc||''}));
+  }
+  if(flt=='all'||flt=='nba'){
+    getSSportCal().filter(x=>x[0]==d).forEach(x=>out.push({type:'nba',t:x[1]||'',a:x[2],h:x[3],ch:x[4]||'S Sport'}));
+  }
+  if(flt=='all'||flt=='f1'){
+    getF1Cal().filter(x=>x[0]==d).forEach(x=>out.push({type:'f1',t:x[1]||'',kind:x[2],gp:x[3],circ:x[4]||'',flag:x[5]||'🏁'}));
+  }
+  return out.sort((x,y)=>(x.t||'99:99').localeCompare(y.t||'99:99'));
+}
+function fmtSelDate(dStr){
+  const [y,m,d]=dStr.split('-').map(Number);
+  if(!y||!m||!d)return dStr;
+  const dt=new Date(y,m-1,d);
+  return `${d} ${AY[m-1]} ${y}, ${G[(dt.getDay()+6)%7]}`;
+}
+function renderEventCard(ev){
+  if(ev.type=='nba'){
+    return `<div class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}">`
+      +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><span class="tv-b tv-ss">${TV_SVG}${esc(ev.ch)}</span></div>`
+      +`<div class="ev-nba-m"><span class="ev-tm">${logo(ev.a)}${esc(TN[ev.a]||ev.a)}</span><span class="ev-at">@</span><span class="ev-tm">${logo(ev.h)}${esc(TN[ev.h]||ev.h)}</span></div>`
+      +`</div>`;
+  }
+  if(ev.type=='f1'){
+    const isRace=ev.kind=='Yarış';
+    return `<div class="c ev-card ev-f1">`
+      +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><span class="f1-b ${isRace?'f1-race':'f1-quali'}">${isRace?'🏁 Yarış':'⏱️ Sıralama'}</span></div>`
+      +`<div class="f1-title"><span>${esc(ev.flag)}</span><span>${esc(ev.gp)}</span>${ev.circ?`<small>· ${esc(ev.circ)}</small>`:''}</div>`
+      +`</div>`;
+  }
+  return `<div class="c ev-card ev-sch">`
+    +`<div class="ev-hd"><span>${kindIcon(ev.k)}<b>${esc(ev.n)}</b> · ${esc(ev.k)}</span>${ev.t?`<span class="ev-t">${esc(ev.t)}</span>`:''}</div>`
+    +(ev.desc?`<small>${esc(ev.desc)}</small>`:'')
+    +`</div>`;
+}
+function calendarView(){
+  const y=month.getFullYear(),m=month.getMonth(),ym=`${y}-${String(m+1).padStart(2,'0')}`,todayIso=iso(new Date());
+  const top=`<div class="cal-top"><button type="button" class="cal-nav" data-do="mo" data-v="-1">‹</button><b>${AY[m]} ${y}</b><button type="button" class="cal-td" data-do="td">Bugün</button><button type="button" class="cal-nav" data-do="mo" data-v="1">›</button></div>`;
+  const flts=[['all','Tümü'],['sch','📚 Okul'],['nba','🏀 S Sport'],['f1','🏎️ F1']];
+  const fltBar=`<div class="cal-flt">${flts.map(([k,lbl])=>`<button type="button" class="${calFlt==k?'on':''}" data-do="cf" data-v="${k}">${lbl}</button>`).join('')}</div>`;
+  let grid=`<div class="g">${GS.map(g=>`<span class="wd">${g}</span>`).join('')}${'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7)}`;
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  for(let d=1;d<=daysInMonth;d++){
+    const k=iso(new Date(y,m,d));
+    const evs=dayEvents(k,calFlt);
+    const hasSch=evs.some(e=>e.type=='sch'),hasNba=evs.some(e=>e.type=='nba'),hasF1=evs.some(e=>e.type=='f1');
+    const dots=(hasSch?'<i class="d-sch"></i>':'')+(hasNba?'<i class="d-nba"></i>':'')+(hasF1?'<i class="d-f1"></i>':'');
+    grid+=`<button type="button" class="cal-d ${k==sel?'on':''} ${k==todayIso?'is-td':''}" data-do="day" data-v="${k}"><span>${d}</span><span class="dots">${dots}</span></button>`;
+  }
+  grid+=`</div><div class="cal-leg"><span><i class="d-sch"></i>Okul</span><span><i class="d-nba"></i>NBA (S Sport)</span><span><i class="d-f1"></i>Formula 1</span></div>`;
+
+  const selEvs=dayEvents(sel,calFlt);
+  const selHtml=`<h2>${esc(fmtSelDate(sel))}</h2>`+(selEvs.length?selEvs.map(renderEventCard).join(''):'<div class="c"><small>Bu gün için kayıtlı etkinlik yok.</small></div>');
+
+  // Monthly S Sport & F1 summary list
+  const monthItems=[];
+  if(calFlt=='all'||calFlt=='nba'){
+    getSSportCal().filter(x=>x[0].startsWith(ym)).forEach(x=>monthItems.push({d:x[0],t:x[1],type:'nba',a:x[2],h:x[3]}));
+  }
+  if(calFlt=='all'||calFlt=='f1'){
+    getF1Cal().filter(x=>x[0].startsWith(ym)).forEach(x=>monthItems.push({d:x[0],t:x[1],type:'f1',kind:x[2],gp:x[3],flag:x[5]||'🏁'}));
+  }
+  monthItems.sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t));
+  const mListHtml=monthItems.length?`<div class="m-list"><h2>${AY[m]} S Sport & F1</h2>${monthItems.map(it=>{
+    const dayNum=Number(it.d.slice(8,10));
+    const lbl=it.type=='nba'
+      ?`${logo(it.a)}<span>${esc(it.a)} @ ${esc(it.h)}</span>${logo(it.h)}`
+      :`<span>${esc(it.flag)} ${esc(it.gp)} · ${esc(it.kind)}</span>`;
+    return `<button type="button" class="m-row" data-do="day" data-v="${esc(it.d)}"><span class="md">${dayNum} ${AY[m].slice(0,3)}</span><span class="mt">${esc(it.t)}</span><span class="mi">${lbl}</span></button>`;
+  }).join('')}</div>`:'';
+
+  return top+fltBar+grid+selHtml+mListHtml+`<p style="margin-top:14px"><button type="button" style="width:100%" data-do="ics">⏰ 07:30 hatırlatmasını takvime ekle</button></p>`;
 }
 const V=[
 ()=>`<h2>📰 NBA haberleri</h2>`+((N.news||[]).map(([t,s,k,u])=>`<div class="c"><small>Kaynak: ${esc(k)}</small><br><b>${esc(t)}</b><p>${esc(String(s).slice(0,1500))}</p>${/^https:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">Habere git</a>`:''}</div>`).join('')||'<p>Haber verisi yok.</p>'),
 matches,
 timetable,
 coursesView,
-()=>{const y=month.getFullYear(),m=month.getMonth();let h=`<div class="r"><button data-do="mo" data-v="-1">‹</button><b style="text-align:center">${AY[m]} ${y}</b><button data-do="mo" data-v="1">›</button></div><div class="g">${G.map(g=>`<small>${g.slice(0,3)}</small>`).join('')}${'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7)}`;for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=iso(new Date(y,m,d));h+=`<button class="${k==sel?'on':''}" data-do="day" data-v="${k}">${d}${events(k).length?' •':''}</button>`}return h+`</div><h2>${esc(sel)}</h2>`+(events(sel).map(([t,n])=>`<div class="c"><b>${esc(t)}</b> ${esc(n)}</div>`).join('')||'<p>Etkinlik yok.</p>')+`<button data-do="ics">⏰ 07:30 hatırlatmasını takvime ekle</button>`}];
+calendarView
+];
 function draw(){const now=new Date(),k=iso(now),td=(now.getDay()+6)%7,today=[...new Set(S.lessons.filter(l=>l.g==td).map(l=>l.n))];
 const ask=today.length&&!S.days[k]&&now.toTimeString()>='07:30';
 $('nav').innerHTML=['📰<br>Haber','🏆<br>Maçlar','🏫<br>Ders Programı','📚<br>Dersler','📅<br>Takvim'].map((t,i)=>`<button class="${i==tab?'on':''}" data-do="tab" data-v="${i}">${t}</button>`).join('');
@@ -227,16 +363,21 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,v=b.dataset.v,k=iso(new Date());
   if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
   else if(a=='go'){const go=()=>{open=v;tab=3;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
+  else if(a=='tadd'){addOpen=!addOpen;draw()}
+  else if(a=='cf'){calFlt=v;draw()}
+  else if(a=='td'){const n=new Date();month=new Date(n.getFullYear(),n.getMonth(),1);sel=iso(n);draw()}
   else if(a=='sn'){saveNote(v,false)}
   else if(a=='dc'){if(confirm(v+' dersi, tarihleri, notları ve devamsızlığıyla silinsin mi?')){S.lessons=S.lessons.filter(l=>l.n!=v);S.exams=S.exams.filter(x=>x.n!=v);delete S.abs[v];delete S.notes[v];if(open==v)open='';save()}}
   else if(a=='new'){if(confirm('Tüm dersler, ödev/sınav tarihleri, notlar ve devamsızlıklar silinecek. Emin misin?')){S={lessons:[],exams:[],abs:{},days:{},notes:{}};open='';save()}}
-  else if(a=='open'){open=open==v?'':v;draw()}else if(a=='day'){sel=v;draw()}else if(a=='mo'){month=new Date(month.getFullYear(),month.getMonth()+ +v,1);draw()}
+  else if(a=='open'){open=open==v?'':v;draw()}
+  else if(a=='day'){sel=v;const[y,m]=v.split('-').map(Number);if(y&&m)month=new Date(y,m-1,1);draw()}
+  else if(a=='mo'){month=new Date(month.getFullYear(),month.getMonth()+ +v,1);draw()}
   else if(a=='yes'||a=='no'){S.days[k]=a;if(a=='no'){const td=(new Date().getDay()+6)%7;new Set(S.lessons.filter(l=>l.g==td).map(l=>l.n)).forEach(n=>S.abs[n]=(S.abs[n]||0)+1)}save()}
   else if(a=='ap'||a=='am'){S.abs[v]=Math.max(0,(S.abs[v]||0)+(a=='ap'?1:-1));save()}
   else if(a=='dl'&&confirm('Bu ders saati silinsin mi?')){S.lessons.splice(+v,1);save()}
   else if(a=='dx'&&confirm('Bu kayıt silinsin mi?')){S.exams.splice(+v,1);save()}
   else if(a=='ics'){const s=k.replace(/-/g,''),t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:asistan','BEGIN:VEVENT','UID:asistan-0730','DTSTAMP:'+s+'T000000Z','DTSTART:'+s+'T073000','RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR','SUMMARY:Okula gittin mi? '+location.href,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Okul','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));l.download='okul.ics';l.click()}
 });
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();o.s=(o.s||'').trim();o.h=(o.h||'').trim();S.lessons.push(o);open=o.n}else{o.desc=(o.desc||'').trim();S.exams.push({...o,n:f.dataset.n})}save()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();o.s=(o.s||'').trim();o.h=(o.h||'').trim();S.lessons.push(o);open=o.n;addOpen=false}else{o.desc=(o.desc||'').trim();S.exams.push({...o,n:f.dataset.n})}save()});
 draw();fetch('nba-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{N=d;if(tab!=2&&tab!=3)draw()}).catch(()=>{});
 </script></body></html>
