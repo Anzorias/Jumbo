@@ -270,7 +270,7 @@ dialog#modal{padding:16px 14px 20px;border-radius:22px}
 }
 </style>
 </head>
-<body>
+<body><a href="./" style="display:block;padding:12px 16px;color:inherit;font-weight:700">‹ Asistanım</a>
 <div id="bg" aria-hidden="true"></div>
 <button id="th" popovertarget="tp" aria-label="Tema seç">🎨</button>
 <div id="tp" popover></div>
@@ -426,7 +426,7 @@ function lbsToKg(val, disp) {
 }
 
 let DATA = { u: 0, when: 'Yükleniyor…', prev: [], det: [], nextDay: '', next: '', news: [] };
-let gm = null;
+let gm = new URLSearchParams(location.search).get('g'); gm = gm === null ? null : Number(gm);
 try {
   const cached = JSON.parse(localStorage.nba_cache || 'null');
   if (cached && cached.u > DATA.u) DATA = cached;
