@@ -1,20 +1,19 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'>
-<defs>
-  <linearGradient id='bg' x1='0' y1='0' x2='0' y2='1'>
-    <stop stop-color='#2b175e'/>
-    <stop offset='1' stop-color='#10072a'/>
-  </linearGradient>
-  <radialGradient id='ball' cx='35%' cy='30%' r='70%'>
-    <stop stop-color='#ff9c4a'/>
-    <stop offset='0.65' stop-color='#e86220'/>
-    <stop offset='1' stop-color='#9b310a'/>
-  </radialGradient>
-  <clipPath id='r'><rect width='512' height='512' rx='116'/></clipPath>
-</defs>
-<g clip-path='url(#r)'>
-  <rect width='512' height='512' fill='url(#bg)'/>
-  <circle cx='256' cy='256' r='160' fill='url(#ball)' stroke='#1a1138' stroke-width='16'/>
-  <path d='M96 256H416M256 96V416' stroke='#1a1138' stroke-width='14' fill='none'/>
-  <path d='M145 142Q228 256 145 370M367 142Q284 256 367 370' stroke='#1a1138' stroke-width='14' fill='none'/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#182648" />
+      <stop offset="100%" stop-color="#0E1830" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0E6D0" />
+      <stop offset="50%" stop-color="#DDBB76" />
+      <stop offset="100%" stop-color="#B9924A" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)" />
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#2C3D66" stroke-width="8" />
+  
+  <path d="M256 108 C264 196 316 248 404 256 C316 264 264 316 256 404 C248 316 196 264 108 256 C196 248 248 196 256 108 Z" fill="url(#gold)" />
+  
+  <path d="M364 118 C367 142 380 155 404 158 C380 161 367 174 364 198 C361 174 348 161 324 158 C348 155 361 142 364 118 Z" fill="#F0E6D0" opacity="0.9" />
 </svg>
