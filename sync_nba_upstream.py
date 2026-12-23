@@ -71,6 +71,10 @@ def patch_upstream_html(raw_html: str) -> str:
             count=1,
         )
 
+    # 5) Point nba.html data fetch directly to friend's live nba-data.json so updates appear instantly
+    html_out = html_out.replace("'./nba-data.json?t='", "'https://djuliann.github.io/Gunluk-NBA-Guncelleme/nba-data.json?t='")
+    html_out = html_out.replace('"./nba-data.json?t="', '"https://djuliann.github.io/Gunluk-NBA-Guncelleme/nba-data.json?t="')
+
     return html_out
 
 

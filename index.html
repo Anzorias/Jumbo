@@ -523,10 +523,33 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();o.s=(o.s||'').trim();o.h=(o.h||'').trim();S.lessons.push(o);open=o.n;addOpen=false}else{o.desc=(o.desc||'').trim();S.exams.push({...o,n:f.dataset.n})}save()});
 $('#nmod').addEventListener('click',e=>{if(e.target===$('#nmod')||e.target.closest('[data-nmclose]'))$('#nmod').close()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+const UP_NBA='https://djuliann.github.io/Gunluk-NBA-Guncelleme/nba-data.json';
+let lastNbaSync=0;
+function mergeNBA(loc,up){
+  loc=loc||{};up=up||{};
+  const useUp=up.prev&&((+up.u||0)>=(+loc.u||0)||!loc.prev);
+  const m=useUp?Object.assign({},loc,up):Object.assign({},up,loc);
+  if(loc.ssportCal&&loc.ssportCal.length)m.ssportCal=loc.ssportCal;
+  if(loc.f1Cal&&loc.f1Cal.length)m.f1Cal=loc.f1Cal;
+  const hasFull=Array.isArray(loc.news)&&loc.news.some(x=>Array.isArray(x)&&x.length>=6&&String(x[5]||'').length>180);
+  if(hasFull||(!m.news&&loc.news))m.news=loc.news;
+  return m;
+}
+function loadNBA(){
+  lastNbaSync=Date.now();
+  const q='?t='+lastNbaSync;
+  const pLoc=fetch('nba-data.json'+q,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const pUp=fetch(UP_NBA+q,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  Promise.all([pLoc,pUp]).then(([loc,up])=>{
+    if(!loc&&!up)return;
+    N=mergeNBA(loc,up);
+    if(tab!=2&&tab!=3)draw();
+  });
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();if(Date.now()-lastNbaSync>300000)loadNBA()}});
 window.addEventListener('focus',()=>draw());
 draw();
-fetch('nba-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{N=d;if(tab!=2&&tab!=3)draw()}).catch(()=>{});
-fetch('euroleague-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{E=d;if(tab==1||tab==4)draw()}).catch(()=>{});
-fetch('news-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{NW=d;if(tab==0)draw()}).catch(()=>{});
+loadNBA();
+fetch('euroleague-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{E=d;if(tab==1||tab==4)draw()}).catch(()=>{});
+fetch('news-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{NW=d;if(tab==0)draw()}).catch(()=>{});
 </script></body></html>

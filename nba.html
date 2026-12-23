@@ -1083,17 +1083,18 @@ async function loadInjuriesFallback() {
 }
 
 async function loadFresh() {
-  try {
-    const r = await fetch('./nba-data.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return;
-    const fresh = await r.json();
-    if (fresh && fresh.prev) {
-      DATA = fresh;
-      try { localStorage.nba_cache = JSON.stringify(fresh); } catch (e) {}
-      if (gm !== null && (!DATA.prev || !DATA.prev[gm])) gm = null;
-      render();
-    }
-  } catch (e) {}
+  const q = '?t=' + Date.now();
+  const [up, loc] = await Promise.all([
+    fetch('https://djuliann.github.io/Gunluk-NBA-Guncelleme/nba-data.json' + q, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./nba-data.json' + q, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+  ]);
+  const fresh = (up && up.prev && ((!loc || !loc.prev) || (+up.u || 0) >= (+loc.u || 0))) ? up : (loc || up);
+  if (fresh && fresh.prev) {
+    DATA = fresh;
+    try { localStorage.nba_cache = JSON.stringify(fresh); } catch (e) {}
+    if (gm !== null && (!DATA.prev || !DATA.prev[gm])) gm = null;
+    render();
+  }
   loadInjuriesFallback();
 }
 
