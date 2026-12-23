@@ -1536,9 +1536,47 @@ NBA_BAD_PARA = (
 )
 
 
-def extract_article_body_html(page_html: str, max_chars: int = 2800, max_paras: int = 10) -> str:
+def extract_jsonld_body_nba(page_html: str) -> str:
     if not page_html:
         return ""
+    best = ""
+    for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page_html, flags=re.I | re.S):
+        blob = m.group(1).strip()
+        if not blob:
+            continue
+        try:
+            data = json.loads(blob)
+        except Exception:
+            continue
+        stack = data if isinstance(data, list) else [data]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, list):
+                stack.extend(node)
+            elif isinstance(node, dict):
+                ab = node.get("articleBody")
+                if isinstance(ab, str) and len(ab.strip()) > len(best):
+                    best = ab.strip()
+                if "@graph" in node and isinstance(node["@graph"], list):
+                    stack.extend(node["@graph"])
+    if not best:
+        return ""
+    best = html.unescape(best)
+    if "\n\n" in best:
+        paras = [re.sub(r"\s+", " ", p).strip() for p in best.split("\n\n") if len(p.strip()) >= 25]
+        return "\n\n".join(paras)[:12000]
+    if "\n" in best:
+        paras = [re.sub(r"\s+", " ", p).strip() for p in best.split("\n") if len(p.strip()) >= 25]
+        return "\n\n".join(paras)[:12000]
+    sents = re.split(r"(?<=[.!?])\s+(?=[A-Z'])", re.sub(r"\s+", " ", best).strip())
+    chunks = [" ".join(sents[i:i + 3]) for i in range(0, len(sents), 3)]
+    return "\n\n".join(chunks)[:12000]
+
+
+def extract_article_body_html(page_html: str, max_chars: int = 12000, max_paras: int = 35) -> str:
+    if not page_html:
+        return ""
+    ld_body = extract_jsonld_body_nba(page_html)
     cleaned = re.sub(
         r"<(?:script|style|nav|header|footer|aside|form|noscript|iframe|svg)[^>]*>.*?</(?:script|style|nav|header|footer|aside|form|noscript|iframe|svg)>",
         " ",
@@ -1554,9 +1592,9 @@ def extract_article_body_html(page_html: str, max_chars: int = 2800, max_paras: 
     paras = []
     seen = set()
     total = 0
-    for pm in re.finditer(r"<p[^>]*>(.*?)</p>", scope, flags=re.I | re.S):
+    for pm in re.finditer(r"<(?:p|blockquote|h2|h3)[^>]*>(.*?)</(?:p|blockquote|h2|h3)>", scope, flags=re.I | re.S):
         p = strip_html(pm.group(1))
-        if len(p) < 35:
+        if len(p) < 28:
             continue
         low = p.lower()
         if any(b in low for b in NBA_BAD_PARA):
@@ -1569,7 +1607,8 @@ def extract_article_body_html(page_html: str, max_chars: int = 2800, max_paras: 
         total += len(p)
         if len(paras) >= max_paras or total >= max_chars:
             break
-    return "\n\n".join(paras)
+    html_body = "\n\n".join(paras)
+    return ld_body if len(ld_body) > len(html_body) + 150 else html_body
 
 
 def fetch_article_snippet(url: str, headline: str = "") -> str:
@@ -1824,16 +1863,14 @@ def fetch_news(fallback_news):
         raw_items = interleave_news(espn_items, yahoo_items, total_limit=8)
         if not raw_items:
             return fallback_news
+        out = []
         for it in raw_items:
             b = fetch_article_body(it["url"])
-            it["body"] = b if len(b) > len(it["summary"]) else it["summary"]
-        gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-        if gemini_key:
-            try:
-                return translate_with_gemini(raw_items, gemini_key)
-            except Exception as exc:
-                print(f"Gemini translate failed, falling back to translator chain: {exc}")
-        return translate_news_fallback(raw_items)
+            body = b if len(b) > len(it["summary"]) else it["summary"]
+            summary = it["summary"] or (body.split("\n\n")[0][:260] if body else "")
+            out.append([it["title"], summary, it["src"], it["url"], "", body])
+        print(f"NBA news saved in original English ({len(out)} full articles)")
+        return out
     except Exception as exc:
         print(f"News fetch failed, preserving previous news: {exc}")
         return fallback_news
