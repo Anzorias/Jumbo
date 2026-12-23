@@ -1,20 +1,42 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Asistanım</title><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Asistanım</title><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
 <style>
-*{box-sizing:border-box}body{margin:0 auto;max-width:520px;padding:0 14px 24px;background:#0E1830;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
-nav{position:sticky;top:0;background:#0E1830;display:flex;gap:5px;padding:10px 0}
-button,input,select{font:inherit;min-height:44px;border-radius:12px;border:1px solid #2C3D66;background:#182648;color:inherit;padding:4px 10px}
-nav button{flex:1;padding:2px;font-size:11px;font-weight:700}.on{background:#DDBB76;color:#0E1830;border-color:#DDBB76}
-.c{background:#182648;border-radius:16px;padding:12px;margin:8px 0}.hi{border:2px solid #DDBB76}.r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r>*{flex:1}
-img{width:34px;height:34px;flex:none!important}a{color:#DDBB76}small{color:#C3B798}h2{font-size:19px;color:#DDBB76}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
+nav{position:sticky;top:0;background:var(--bg,#0E1830);display:flex;gap:5px;padding:10px 14px;margin:0 -14px;z-index:2}
+button,input,select{font:inherit;min-height:44px;border-radius:12px;border:1px solid #2C3D66;background:var(--card,#182648);color:inherit;padding:4px 10px}
+nav button{flex:1;padding:2px;font-size:11px;font-weight:700}
+.on,button.on,nav button.on{background:var(--ac,#DDBB76);color:#0E1830;border-color:var(--ac,#DDBB76)}
+.c{background:var(--card,#182648);border-radius:16px;padding:12px;margin:8px 0;border:1px solid #ffffff18}
+.hi{border:2px solid var(--ac,#DDBB76)}
+.r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r>*{flex:1}
+img{width:34px;height:34px;flex:none!important}
+a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#DDBB76)}
 .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.g button{padding:0;font-size:13px}
-body{background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh}
-nav{background:var(--bg,#0E1830);z-index:2;margin:0 -14px;padding:10px 14px}nav button,.c,input,select,main button{background:var(--card,#182648)}
-.on,button.on,nav button.on{background:var(--ac,#DDBB76);color:#0E1830;border-color:var(--ac,#DDBB76)}h2,a{color:var(--ac,#DDBB76)}
-.m{display:block;text-decoration:none;color:#F0E6D0!important;border:1px solid #ffffff1f}.m.hi{border:2px solid var(--ac,#DDBB76)}
+.m{display:block;text-decoration:none;color:#F0E6D0!important}.m.hi{border:2px solid var(--ac,#DDBB76)}
 .t{display:flex;align-items:center;gap:10px;padding:3px 0}.t span{flex:1}.t b{font-size:20px;font-variant-numeric:tabular-nums}.lose{opacity:.6}
-.up{display:flex;align-items:center;gap:8px}.up b{width:48px}.up span{flex:1}
+.nx{display:flex;flex-direction:column;gap:8px;padding:12px 14px}
+.nx-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nx-time{font-size:16px;font-weight:800;color:var(--ac,#DDBB76);font-variant-numeric:tabular-nums}
+.nx-teams{display:flex;flex-direction:column;gap:6px}
+.nx-row{display:flex;align-items:center;gap:8px;min-height:34px}
+.nx-at{width:16px;text-align:center;color:#C3B798;font-size:13px;font-weight:700;flex:none}
+.nx-row img{width:28px;height:28px}
+.nx-name{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-pill{font-size:12px;font-weight:700;color:#C3B798;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff1a;flex:none}
+.tv-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid #ffffff18}
+.tv-b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;letter-spacing:.2px;line-height:1.3}
+.tv-b svg{width:12px;height:12px;flex:none}
+.tv-ss{background:#e5393528;color:#ff8481;border:1px solid #e5393566}
+#th{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--card,#182648);border:1px solid #ffffff30;box-shadow:0 6px 20px #0007;display:grid;place-items:center;font-size:19px;cursor:pointer;z-index:50;transition:transform .2s}
+#th:active{transform:scale(.92)}
+#tp{position:fixed;right:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:18px;background:var(--bg,#0E1830);border:1px solid #ffffff28;box-shadow:0 12px 32px #0009;display:none;flex-direction:column;gap:4px;z-index:50;min-width:176px}
+#tp.open{display:flex;animation:pop .2s cubic-bezier(.3,1.5,.5,1)}
+#tp button{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 10px;border-radius:12px;border:1px solid transparent;background:transparent;font-size:13px;font-weight:600;text-align:left;cursor:pointer;width:100%}
+#tp button:hover,#tp button.act{background:#ffffff14;border-color:#ffffff24}
+#tp i{width:18px;height:18px;border-radius:50%;border:1px solid #ffffff66;flex:none;display:inline-block}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
-</style></head><body><nav></nav><main></main><script>
+</style></head><body><nav></nav><main></main><button id="th" aria-label="Tema seç" aria-expanded="false">🎨</button><div id="tp" role="menu"></div><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S={lessons:[],exams:[],abs:{},days:{}};try{S=Object.assign(S,JSON.parse(localStorage.asistan||'{}'))}catch(e){}
 const save=()=>{try{localStorage.asistan=JSON.stringify(S)}catch(e){alert('Kaydedilemedi')}draw()};
@@ -23,20 +45,63 @@ const G=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'
 let N={},tab=0,sel=iso(new Date()),month=new Date(),open='';
 const courses=()=>[...new Set(S.lessons.map(l=>l.n))];
 const LG={GSW:'gs',NYK:'ny',SAS:'sa',NOP:'no',UTA:'utah',WAS:'wsh'},logo=t=>`<img alt="" src="https://a.espncdn.com/i/teamlogos/nba/500/${esc(LG[t]||t.toLowerCase())}.png" onerror="this.remove()">`;
-const match=(a,mid,h)=>`<div class="c r ${a=='HOU'||h=='HOU'?'hi':''}">${logo(a)}<span>${esc(a)}</span><b style="text-align:center">${esc(mid)}</b><span style="text-align:right">${esc(h)}</span>${logo(h)}</div>`;
 const next=()=>(N.next||'').split(',').filter(Boolean).map(x=>x.trim().split(' '));
 function nextDate(){const [g,a]=(N.nextDay||'').split(' '),m=AY.indexOf(a),n=new Date();if(m<0)return'';return iso(new Date(n.getFullYear()+(m<n.getMonth()-6?1:0),m,+g))}
 // TSİ 02:00'ye kadar başlayanlar (öğleden sonrakiler dahil); Rockets her zaman
 const watch=([t,a,h])=>a=='HOU'||h=='HOU'||t<='02:00'||t>='12:00';
-function events(d){const e=S.exams.filter(x=>x.d==d).map(x=>[x.t||'',(x.k=='Quiz'?'✏️ ':'🎓 ')+x.n+' '+x.k]);if(d==nextDate())next().filter(watch).forEach(([t,a,h])=>e.push([t,(a=='HOU'||h=='HOU'?'🚀 ':'🏀 ')+a+' – '+h]));return e.sort()}
-const TM={bej:['Lacivert ve bej','#0E1830','#14244a','#DDBB76','#182648'],mor:['Koyu mor','#10072a','#2b175e','#a98bff','#1a1138'],lacivert:['Koyu lacivert','#040a1d','#10245a','#7d9cff','#0c1533'],yesil:['Koyu yeşil','#021510','#0b3a2a','#52d3a0','#09241c'],gul:['Koyu gül','#1c0611','#521536','#ff8fbd','#290e1d']};
+function events(d){const e=S.exams.filter(x=>x.d==d).map(x=>[x.t||'',(x.k=='Quiz'?'✏️ ':'🎓 ')+x.n+' '+x.k]);if(d==nextDate())next().filter(watch).forEach(([t,a,h])=>e.push([t,(a=='HOU'||h=='HOU'?'🚀 ':'🏀 ')+a+' @ '+h]));return e.sort()}
+const TM={
+  bej:['Lacivert ve bej','#0E1830','#14244a','#DDBB76','#182648'],
+  mor:['Koyu mor','#10072a','#2b175e','#a98bff','#1a1138'],
+  lacivert:['Koyu lacivert','#040a1d','#10245a','#7d9cff','#0c1533'],
+  yesil:['Koyu yeşil','#021510','#0b3a2a','#52d3a0','#09241c'],
+  gul:['Koyu gül','#1c0611','#521536','#ff8fbd','#290e1d'],
+  koyu:['Gece siyahı','#050508','#15151f','#a98bff','#121219']
+};
 let theme='bej';try{theme=TM[localStorage.asistanTema]?localStorage.asistanTema:'bej'}catch(e){}
-function paint(){const[,bg,mid,ac,card]=TM[theme];for(const[k,v]of Object.entries({bg,mid,ac,card}))document.documentElement.style.setProperty('--'+k,v)}paint();
+function paint(){
+  const[,bg,mid,ac,card]=TM[theme];
+  for(const[k,v]of Object.entries({bg,mid,ac,card}))document.documentElement.style.setProperty('--'+k,v);
+  const mc=$('meta[name="theme-color"]');if(mc)mc.content=bg;
+  $('#tp').innerHTML=Object.entries(TM).map(([k,v])=>`<button type="button" data-th="${k}" class="${k==theme?'act':''}"><i style="background:linear-gradient(135deg,${v[2]},${v[3]})"></i>${esc(v[0])}</button>`).join('');
+}
+paint();
 const TN={ATL:'Hawks',BOS:'Celtics',BKN:'Nets',CHA:'Hornets',CHI:'Bulls',CLE:'Cavaliers',DAL:'Mavericks',DEN:'Nuggets',DET:'Pistons',GSW:'Warriors',HOU:'Rockets',IND:'Pacers',LAC:'Clippers',LAL:'Lakers',MEM:'Grizzlies',MIA:'Heat',MIL:'Bucks',MIN:'Timberwolves',NOP:'Pelicans',NYK:'Knicks',OKC:'Thunder',ORL:'Magic',PHI:'76ers',PHX:'Suns',POR:'Trail Blazers',SAC:'Kings',SAS:'Spurs',TOR:'Raptors',UTA:'Jazz',WAS:'Wizards'};
 const sum=q=>(q||[]).reduce((p,c)=>p+c,0),hou=(a,h)=>a=='HOU'||h=='HOU';
 const row=(t,pts,lose)=>`<div class="t ${lose?'lose':''}">${logo(t)}<span>${esc(TN[t]||t)}</span><b>${pts}</b></div>`;
-function matches(){const prev=(N.prev||[]).map((g,i)=>[g,i]).sort((x,y)=>hou(y[0][0],y[0][1])-hou(x[0][0],x[0][1]));
-return `<h2>Son maçlar</h2><small>İstatistikler için maça dokun.</small>`+prev.map(([[a,h,x,y],i])=>{const p=sum(x),q=sum(y),star=N.det&&N.det[i]&&N.det[i].s;return `<a class="c m ${hou(a,h)?'hi':''}" href="nba.html?g=${i}">${row(a,p,p<q)}${row(h,q,q<p)}${star?`<small>⭐ ${esc(star)}</small>`:''}</a>`}).join('')+`<h2>${esc(N.nextDay||'Sıradaki maçlar')}</h2>`+next().map(([t,a,h])=>`<div class="c up ${hou(a,h)?'hi':''}"><b>${esc(t)}</b>${logo(a)}<span>${esc(TN[a]||a)}<br>${esc(TN[h]||h)}</span>${logo(h)}</div>`).join('')+`<p><a href="nba.html">Puan durumu, sakatlıklar ve liderler</a></p>`}
+function wlOf(code){
+  const st=N.standings;if(!st)return'';
+  for(const k of ['east','west']){
+    const r=(st[k]||[]).find(x=>x[0]==code);
+    if(r)return r[1]+'-'+r[2];
+  }
+  return'';
+}
+const TV_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></svg>';
+function tvHtml(a,h){
+  const map=N.trTv;if(!map)return'';
+  const raw=map[a+'@'+h]||map[h+'@'+a];if(!raw||!raw.length)return'';
+  const list=raw.filter(ch=>/s\s*sport/i.test(ch));if(!list.length)return'';
+  return `<div class="tv-row">${list.map(ch=>`<span class="tv-b tv-ss">${TV_SVG}${esc(ch)}</span>`).join('')}</div>`;
+}
+function nextCard([t,a,h]){
+  const wla=wlOf(a),wlh=wlOf(h),tv=tvHtml(a,h);
+  return `<div class="c nx ${hou(a,h)?'hi':''}">`
+    +`<div class="nx-top"><span class="nx-time">${esc(t)}</span>${hou(a,h)?'<small>🚀 Rockets</small>':''}</div>`
+    +`<div class="nx-teams">`
+    +`<div class="nx-row"><span class="nx-at"></span>${logo(a)}<span class="nx-name">${esc(TN[a]||a)}</span>${wla?`<span class="wl-pill">${esc(wla)}</span>`:''}</div>`
+    +`<div class="nx-row"><span class="nx-at">@</span>${logo(h)}<span class="nx-name">${esc(TN[h]||h)}</span>${wlh?`<span class="wl-pill">${esc(wlh)}</span>`:''}</div>`
+    +`</div>${tv}</div>`;
+}
+function matches(){
+  const prev=(N.prev||[]).map((g,i)=>[g,i]).sort((x,y)=>hou(y[0][0],y[0][1])-hou(x[0][0],x[0][1]));
+  const nxt=next().sort((x,y)=>hou(y[1],y[2])-hou(x[1],x[2]));
+  return `<h2>Son maçlar</h2><small>İstatistikler için maça dokun.</small>`
+    +prev.map(([[a,h,x,y],i])=>{const p=sum(x),q=sum(y),star=N.det&&N.det[i]&&N.det[i].s;return `<a class="c m ${hou(a,h)?'hi':''}" href="nba.html?g=${i}">${row(a,p,p<q)}${row(h,q,q<p)}${star?`<small>⭐ ${esc(star)}</small>`:''}</a>`}).join('')
+    +`<h2>${esc(N.nextDay||'Sıradaki maçlar')}</h2><small>Saatler TSİ · @ ev sahibi takım</small>`
+    +(nxt.length?nxt.map(nextCard).join(''):'<p class="c">Yaklaşan maç bulunamadı.</p>')
+    +`<p><a href="nba.html">Puan durumu, sakatlıklar ve liderler</a></p>`;
+}
 const V=[
 ()=>`<h2>📰 NBA haberleri</h2>`+((N.news||[]).map(([t,s,k,u])=>`<div class="c"><small>Kaynak: ${esc(k)}</small><br><b>${esc(t)}</b><p>${esc(String(s).slice(0,1500))}</p>${/^https:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">Habere git</a>`:''}</div>`).join('')||'<p>Haber verisi yok.</p>'),
 matches,
@@ -47,13 +112,24 @@ function draw(){const now=new Date(),k=iso(now),td=(now.getDay()+6)%7,today=[...
 const ask=today.length&&!S.days[k]&&now.toTimeString()>='07:30';
 $('nav').innerHTML=['📰<br>Haber','🏆<br>Maçlar','🏫<br>Ders Programı','📚<br>Dersler','📅<br>Takvim'].map((t,i)=>`<button class="${i==tab?'on':''}" data-do="tab" data-v="${i}">${t}</button>`).join('');
 const soon=S.exams.filter(x=>{const f=(new Date(x.d)-new Date(k))/864e5;return f>=0&&f<=7}).map(x=>`<div class="c hi">⏰ ${esc(x.n)} ${esc(x.k)}: ${esc(x.d)}</div>`).join('');
-$('main').innerHTML=ask?`<div class="c hi"><h2>🎒 Bugün okula gittin mi?</h2><div class="r"><button class="on" data-do="yes">Evet</button><button data-do="no">Hayır</button></div></div>`:soon+V[tab]();$('nav').hidden=!!ask;if(!ask)$('main').insertAdjacentHTML('beforeend',`<p class="r"><small>Tema</small><select id="tm" aria-label="Tema">${Object.entries(TM).map(([k,v])=>`<option value="${k}" ${k==theme?'selected':''}>${v[0]}</option>`).join('')}</select></p>`)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,v=b.dataset.v,k=iso(new Date());
-if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}else if(a=='dc'){if(confirm(v+' dersi, tarihleri ve devamsızlığıyla silinsin mi?')){S.lessons=S.lessons.filter(l=>l.n!=v);S.exams=S.exams.filter(x=>x.n!=v);delete S.abs[v];save()}}else if(a=='new'){if(confirm('Tüm dersler, sınav tarihleri ve devamsızlıklar silinecek. Emin misin?')){S={lessons:[],exams:[],abs:{},days:{}};save()}}else if(a=='open'){open=open==v?'':v;draw()}else if(a=='go'){open=v;tab=3;draw()}else if(a=='day'){sel=v;draw()}else if(a=='mo'){month=new Date(month.getFullYear(),month.getMonth()+ +v,1);draw()}
-else if(a=='yes'||a=='no'){S.days[k]=a;if(a=='no'){const td=(new Date().getDay()+6)%7;new Set(S.lessons.filter(l=>l.g==td).map(l=>l.n)).forEach(n=>S.abs[n]=(S.abs[n]||0)+1)}save()}
-else if(a=='ap'||a=='am'){S.abs[v]=Math.max(0,(S.abs[v]||0)+(a=='ap'?1:-1));save()}else if(a=='dl'&&confirm('Ders silinsin mi?')){S.lessons.splice(+v,1);save()}else if(a=='dx'&&confirm('Tarih silinsin mi?')){S.exams.splice(+v,1);save()}
-else if(a=='ics'){const s=k.replace(/-/g,''),t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:asistan','BEGIN:VEVENT','UID:asistan-0730','DTSTAMP:'+s+'T000000Z','DTSTART:'+s+'T073000','RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR','SUMMARY:Okula gittin mi? '+location.href,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Okul','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));l.download='okul.ics';l.click()}});
-document.addEventListener('change',e=>{if(e.target.id!='tm')return;theme=e.target.value;try{localStorage.asistanTema=theme;if(theme!='bej')localStorage.tema2=theme}catch(x){}paint()});
+$('main').innerHTML=ask?`<div class="c hi"><h2>🎒 Bugün okula gittin mi?</h2><div class="r"><button class="on" data-do="yes">Evet</button><button data-do="no">Hayır</button></div></div>`:soon+V[tab]();$('nav').hidden=!!ask}
+$('#th').addEventListener('click',e=>{e.stopPropagation();const o=$('#tp').classList.toggle('open');$('#th').setAttribute('aria-expanded',o)});
+$('#tp').addEventListener('click',e=>{
+  const b=e.target.closest('[data-th]');if(!b)return;
+  theme=b.dataset.th;try{localStorage.asistanTema=theme;if(theme!='bej')localStorage.tema2=theme}catch(x){}
+  paint();$('#tp').classList.remove('open');$('#th').setAttribute('aria-expanded','false');
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#tp')&&!e.target.closest('#th')){$('#tp').classList.remove('open');$('#th').setAttribute('aria-expanded','false')}
+  const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,v=b.dataset.v,k=iso(new Date());
+  if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
+  else if(a=='dc'){if(confirm(v+' dersi, tarihleri ve devamsızlığıyla silinsin mi?')){S.lessons=S.lessons.filter(l=>l.n!=v);S.exams=S.exams.filter(x=>x.n!=v);delete S.abs[v];save()}}
+  else if(a=='new'){if(confirm('Tüm dersler, sınav tarihleri ve devamsızlıklar silinecek. Emin misin?')){S={lessons:[],exams:[],abs:{},days:{}};save()}}
+  else if(a=='open'){open=open==v?'':v;draw()}else if(a=='go'){open=v;tab=3;draw()}else if(a=='day'){sel=v;draw()}else if(a=='mo'){month=new Date(month.getFullYear(),month.getMonth()+ +v,1);draw()}
+  else if(a=='yes'||a=='no'){S.days[k]=a;if(a=='no'){const td=(new Date().getDay()+6)%7;new Set(S.lessons.filter(l=>l.g==td).map(l=>l.n)).forEach(n=>S.abs[n]=(S.abs[n]||0)+1)}save()}
+  else if(a=='ap'||a=='am'){S.abs[v]=Math.max(0,(S.abs[v]||0)+(a=='ap'?1:-1));save()}else if(a=='dl'&&confirm('Ders silinsin mi?')){S.lessons.splice(+v,1);save()}else if(a=='dx'&&confirm('Tarih silinsin mi?')){S.exams.splice(+v,1);save()}
+  else if(a=='ics'){const s=k.replace(/-/g,''),t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:asistan','BEGIN:VEVENT','UID:asistan-0730','DTSTAMP:'+s+'T000000Z','DTSTART:'+s+'T073000','RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR','SUMMARY:Okula gittin mi? '+location.href,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Okul','END:VALARM','END:VEVENT','END:VCALENDAR'].join('
+');const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));l.download='okul.ics';l.click()}
+});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();S.lessons.push(o)}else S.exams.push({...o,n:f.dataset.n});save()});
 draw();fetch('nba-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{N=d;if(tab!=2&&tab!=3)draw()}).catch(()=>{});
-</script></body></html>
