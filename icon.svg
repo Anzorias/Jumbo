@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'>
+<defs>
+  <linearGradient id='bg' x1='0' y1='0' x2='0' y2='1'>
+    <stop stop-color='#2b175e'/>
+    <stop offset='1' stop-color='#10072a'/>
+  </linearGradient>
+  <radialGradient id='ball' cx='35%' cy='30%' r='70%'>
+    <stop stop-color='#ff9c4a'/>
+    <stop offset='0.65' stop-color='#e86220'/>
+    <stop offset='1' stop-color='#9b310a'/>
+  </radialGradient>
+  <clipPath id='r'><rect width='512' height='512' rx='116'/></clipPath>
+</defs>
+<g clip-path='url(#r)'>
+  <rect width='512' height='512' fill='url(#bg)'/>
+  <circle cx='256' cy='256' r='160' fill='url(#ball)' stroke='#1a1138' stroke-width='16'/>
+  <path d='M96 256H416M256 96V416' stroke='#1a1138' stroke-width='14' fill='none'/>
+  <path d='M145 142Q228 256 145 370M367 142Q284 256 367 370' stroke='#1a1138' stroke-width='14' fill='none'/>
+</g>
+</svg>

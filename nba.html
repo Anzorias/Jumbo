@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>NBA Takip</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10072a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecff;--card:#fff;--ink:#1d1a4a;--mute:#6b6894;--line:#dcdef5;--ac:#6c4cff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15122e;--card:#221e45;--ink:#f1efff;--mute:#a7a2d0;--line:#37325f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15122e;--card:#221e45;--ink:#f1efff;--mute:#a7a2d0;--line:#37325f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{min-height:100%;height:auto;background:var(--solid,#2a1a6b);scroll-behavior:smooth}
+body{min-height:100vh;height:auto;background:none;color:var(--ink);font:500 15px 'Baloo 2',system-ui,sans-serif;display:block;padding:24px 20px 64px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;transition:transform .2s cubic-bezier(.3,2,.5,1)}
+button:hover{transform:scale(1.03)}
+button:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{max-width:1180px;width:100%;margin:0 auto;overflow:visible;background:var(--card);border-radius:28px;padding:30px 34px 44px;transform-origin:0 0;box-shadow:0 16px 48px #0004}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:clamp(24px,3vw,36px);font-weight:800;margin-right:auto;line-height:1.1}
+.pill{background:var(--bg);border-radius:99px;padding:6px 16px}
+h2{margin:32px 0 14px;font-size:23px}
+.sub{margin:0 0 14px;color:var(--mute);font-size:13px}
+@keyframes in{from{opacity:0;translate:-20px}}
+@keyframes pop2{from{scale:.6;opacity:0}}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.box{background:var(--bg);border-radius:20px;padding:16px 18px}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#bg svg{width:100%;height:100%}
+#bg em{position:absolute;display:block;animation-iteration-count:infinite;animation-timing-function:linear}
+#bg .cloud{width:220px;height:55px;border-radius:60px;background:var(--c);opacity:.65;left:-300px;animation-name:drift}#bg .cloud:before{content:"";position:absolute;width:105px;height:105px;border-radius:50%;background:inherit;left:55px;top:-50px}@keyframes drift{to{translate:calc(100vw + 600px) 0}}
+#bg .bird{width:28px;height:9px;left:-60px;animation-name:drift}.bird:before,.bird:after{content:"";position:absolute;width:14px;height:9px;border-top:3px solid #241a36;border-radius:50%}.bird:after{left:13px}
+#bg .leaf{width:11px;height:7px;border-radius:50%;background:#d8e4c0;left:-20px;animation-name:blow}@keyframes blow{to{translate:calc(100vw + 60px) 30vh;rotate:720deg}}
+#bg .wind{width:220px;height:2px;left:-240px;background:linear-gradient(90deg,#0000,#ffffffa0);animation-name:gust}@keyframes gust{60%,to{translate:calc(100vw + 480px) -30px}}
+#bg .glint{width:200%;left:-200px;height:2px;background:repeating-linear-gradient(90deg,#ffffff5c 0 45px,#0000 45px 200px);animation-name:gl}@keyframes gl{to{translate:200px 0}}
+#bg .fly{width:5px;height:5px;border-radius:50%;background:#ffe97a;box-shadow:0 0 9px 3px #ffe97a80;animation-name:fly;animation-direction:alternate}@keyframes fly{50%{opacity:.15}to{translate:40px -55px}}
+#bg .tw{width:3px;height:3px;border-radius:50%;background:#fff;animation-name:tw;animation-duration:2s;animation-direction:alternate}@keyframes tw{to{opacity:.1}}
+#bg .bub{width:var(--s);height:var(--s);border-radius:50%;background:#ffffff10;border:1px solid #ffffff26;bottom:-60px;animation-name:up}@keyframes up{to{translate:40px -115vh}}
+
+.pk{display:flex;gap:10px;justify-content:center;align-items:flex-start}.pk>div{position:relative}.pk [data-grp]{padding:6px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.opts{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50%;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:18px;background:var(--solid);box-shadow:0 10px 30px #0007;white-space:nowrap;visibility:hidden;opacity:0;scale:.6;transform-origin:bottom;transition:.3s cubic-bezier(.3,1.6,.5,1);z-index:5}.open .opts{visibility:visible;opacity:1;scale:1}
+.opts button{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 8px}.opts i{width:18px;height:18px;border-radius:50%;border:1px solid #fff6}.open .opts button{animation:in .35s backwards;animation-delay:calc(var(--i)*45ms)}
+
+#th{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:38px;height:38px;border-radius:50%;background:var(--solid);border:1px solid var(--line);z-index:50}
+#tp{position:fixed;inset:auto 12px calc(58px + env(safe-area-inset-bottom,0px)) auto;margin:0;border:1px solid var(--line);border-radius:18px;padding:10px;background:var(--solid);color:var(--ink)}#tp:popover-open{animation:pop2 .3s cubic-bezier(.3,1.5,.5,1)}
+#tp .opts{position:static;translate:none;display:none;box-shadow:none}#tp .open .opts{display:flex}
+
+.sec{margin-top:26px}
+.sec:first-of-type{margin-top:8px}
+.sec-hd{width:100%;display:flex;align-items:center;gap:10px;padding:10px 16px;margin-bottom:14px;border-radius:18px;background:var(--bg);text-align:left;transition:background .2s,transform .18s}
+.sec-hd:hover{transform:none;background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
+.sec-hd:active{transform:scale(.99)}
+.sec-hd h2{margin:0;font-size:22px;line-height:1.2;margin-right:auto}
+.sec-meta{font-size:13px;color:var(--mute);font-weight:600}
+.chev{font-style:normal;font-size:18px;color:var(--ac);transition:transform .25s ease;display:inline-block}
+.sec.closed .sec-hd{margin-bottom:0}
+.sec.closed .chev{transform:rotate(-90deg)}
+.sec.closed .sec-body{display:none}
+.nb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(275px,100%),1fr));gap:16px}
+.nb.news-grid{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:18px}
+.tm{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.tm-txt{display:flex;flex-direction:column;line-height:1.15}
+.tm-main{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.wl{font-size:11.5px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+.sb tr.qhd th{font-size:11.5px;font-weight:700;color:var(--mute);padding:2px 4px 5px;border-bottom:1px solid var(--line)}
+.sb tr.qhd th:first-child{text-align:left}
+.nx-teams{flex:1;min-width:0}
+.nx-row{display:flex;align-items:center;gap:6px;width:100%}
+.wl-pill{margin-left:auto;font-size:12px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--line) 45%,transparent);flex:none}
+.aw-src{font-size:12px;color:var(--ac);font-weight:700;text-decoration:none}
+.aw-src:hover{text-decoration:underline}
+.nx-wrap{display:flex;flex-direction:column;gap:8px}
+.nx-main{display:flex;gap:14px;align-items:center}
+.nx-main>b{font-size:20px;color:var(--ac);min-width:54px}
+.tv-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px solid var(--line)}
+.tv-b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.2px;line-height:1.4}
+.tv-b svg{width:12px;height:12px;flex:none}
+.tv-ss{background:#e5393524;color:#ff7b78;border:1px solid #e5393555}
+.inj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px}
+.inj-card h3{font-size:17px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inj-card h3 small{font-size:12px;color:var(--mute);font-weight:500}
+.inj-list{display:flex;flex-direction:column;gap:4px}
+.inj-row{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:var(--bg);text-align:left;transition:background .15s,transform .18s}
+.inj-row:last-child{border-bottom:0}
+.inj-row:hover{transform:none;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.inj-row .pimg{width:36px;height:36px}
+.inj-info{flex:1;min-width:0}
+.inj-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-weight:700;font-size:14.5px}
+.inj-sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:12px;color:var(--mute)}
+.inj-sub .tlg{width:16px;height:16px}
+.inj-type{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--ink);font-weight:600;font-size:12px}
+.inj-ic{display:inline-flex;width:15px;height:15px;color:var(--ac);flex:none}
+.inj-ic svg{width:15px;height:15px}
+.inj-right{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.inj-st{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.inj-st.out{background:#ff7b9326;color:#ff7b93}
+.inj-st.dtd{background:#ffb74d26;color:#ffca7a}
+.inj-ret{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.inj-empty{padding:14px 6px;color:var(--mute);font-size:14px}
+.tlg{width:26px;height:26px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 3px #0005)}
+.tbtn{display:inline-flex;align-items:center;gap:8px;padding:3px 7px;margin:-3px -7px;border-radius:10px;text-align:left;transition:background .15s}
+.tbtn:hover{transform:none;background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.tbtn:active{transform:scale(.97)}
+.pos-tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac);letter-spacing:.3px;line-height:1.35;margin-left:5px;vertical-align:middle}
+.sb{display:block;width:100%;text-align:left}
+.sb table{width:100%;border-collapse:collapse;margin:8px 0 6px}
+.sb td,.sb th{padding:5px 4px;text-align:right}
+.sb td:first-child{text-align:left}
+.sb .q{color:var(--mute);font-size:13px}
+.sb tr:not(.win){opacity:.65}
+.sb .win th{color:var(--ac);font-size:21px}
+.pf{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+.pf th,.pf td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+.pf th:first-child,.pf td:first-child{text-align:left;position:sticky;left:0;background:var(--solid);z-index:1}
+.pl-btn{display:inline-flex;align-items:center;gap:9px;padding:3px 8px 3px 3px;margin:-3px -8px -3px -3px;border-radius:12px;text-align:left;transition:background .15s}
+.pl-btn:hover{transform:none;background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.pl-btn:active{transform:scale(.98)}
+.pimg{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top center;background:var(--bg);border:1px solid var(--line);flex:none}
+.mvp-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.mvp-bar .pimg{width:36px;height:36px;border-color:var(--ac)}
+.mvp-pills{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.mvp-pill{display:inline-flex;align-items:baseline;gap:4px;padding:4px 10px;border-radius:10px;background:color-mix(in srgb,var(--line) 42%,transparent);font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.2}
+.mvp-pill b{color:var(--ink);font-size:14px;font-weight:800}
+.pf tr.dnp-first td{border-top:2px solid var(--line)}
+.pf tr.dnp-row{opacity:.76}
+.pf tr.dnp-row:hover{opacity:1}
+.pf td.dnp-cell{text-align:left;color:var(--mute);font-size:13px;font-style:italic;padding-left:12px}
+.pf td.dnp-cell.dnp-inj{font-style:normal}
+.dnp-wrap{display:inline-flex;align-items:center;gap:6px}
+.med-ic{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;background:#ff475726;color:#ff4d5e;font-size:11px;font-weight:900;line-height:1;flex:none;border:1px solid #ff475755}
+.nx{display:flex;gap:14px;align-items:center}
+.nx>b{font-size:20px;color:var(--ac);min-width:54px}
+.nx-teams{display:flex;flex-direction:column;gap:5px;min-width:0}
+.nx-row{display:flex;align-items:center;gap:6px}
+.nx-at{color:var(--mute);font-size:12px;width:14px;text-align:center}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:18px}
+.st-card h3{font-size:18px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+.st-card h3 small{font-size:12px;color:var(--mute);font-weight:500}
+.st-tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-tbl th,.st-tbl td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+.st-tbl th{color:var(--mute);font-size:12px;font-weight:700}
+.st-tbl th:nth-child(1),.st-tbl td:nth-child(1){text-align:center;width:28px;color:var(--mute);font-weight:700}
+.st-tbl th:nth-child(2),.st-tbl td:nth-child(2){text-align:left}
+.st-tbl .tlg{width:22px;height:22px}
+.st-tbl tr.po td:first-child{color:var(--ac)}
+.st-tbl tr.cut-po td{border-bottom:2px dashed color-mix(in srgb,var(--ac) 65%,transparent)}
+.st-tbl tr.cut-pi td{border-bottom:2px dashed var(--mute)}
+.st-tbl tr[data-team]{cursor:pointer;transition:background .15s}
+.st-tbl tr[data-team]:hover{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.st-tbl .sr-w,.res-w{color:#52d3a0;font-weight:700}
+.st-tbl .sr-l,.res-l{color:#ff7b93;font-weight:700}
+.aw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px;margin-top:18px}
+.aw-card h3{font-size:17px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+.aw-card h3 small{font-size:12px;color:var(--mute);font-weight:500}
+.aw-list{display:flex;flex-direction:column;gap:4px}
+.aw-row{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border-bottom:1px solid var(--line);text-align:left;transition:background .15s}
+.aw-row:last-child{border-bottom:0}
+.aw-row:hover{transform:none;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.aw-rk{width:22px;text-align:center;font-weight:800;font-size:15px;color:var(--mute);flex:none}
+.aw-row.top1 .aw-rk{color:var(--ac);font-size:17px}
+.aw-row .pimg{width:36px;height:36px}
+.aw-info{flex:1;min-width:0}
+.aw-name{font-weight:700;font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.aw-sub{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px;margin-top:1px}
+.aw-sub .tlg{width:16px;height:16px}
+.aw-stats{text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.aw-stats b{display:block;font-size:14.5px;color:var(--ac)}
+.aw-stats small{font-size:12px;color:var(--mute)}
+.ldr-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:20px}
+.ldr-col h3{font-size:19px;margin:0 0 12px;color:var(--ink)}
+.ldr-stack{display:flex;flex-direction:column;gap:14px}
+.ldr-box{background:var(--bg);border-radius:20px;padding:14px 16px}
+.ldr-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--mute);text-transform:uppercase}
+.ldr-row{width:100%;display:flex;align-items:center;gap:10px;padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;border-radius:10px;transition:background .15s}
+.ldr-row:last-child{border-bottom:0}
+.ldr-row:hover{transform:none;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.ldr-rk{width:18px;text-align:center;color:var(--mute);font-size:13px;font-weight:700;flex:none}
+.ldr-row .pimg{width:32px;height:32px}
+.ldr-name{flex:1;min-width:0;font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ldr-name small{font-weight:600;color:var(--mute);margin-left:5px;font-size:12px}
+.ldr-val{font-size:16px;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums;flex:none}
+.news{display:flex;flex-direction:column;gap:8px}
+.news-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.news-badge{font-size:11px;font-weight:700;letter-spacing:.3px;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--ac);border:1px solid var(--line)}
+.news b{font-size:16.5px;line-height:1.3}
+.news p{margin:2px 0 6px;line-height:1.5;color:var(--ink);opacity:.92}
+.news a{margin-top:auto;display:inline-flex;align-items:center;gap:5px;color:var(--ac);font-weight:700;text-decoration:none}
+.news a:hover{text-decoration:underline}
+.star{color:#ffd24c;font-style:normal;text-shadow:0 0 8px #ffd24c88}
+.mvp-line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink)}
+.mvp-chips{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px}
+.mvp-chip{display:inline-flex;align-items:baseline;gap:3px;padding:2px 7px;border-radius:8px;background:color-mix(in srgb,var(--line) 42%,transparent);font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.mvp-chip b{color:var(--ink);font-size:12px;font-weight:800}
+.cmp{width:100%;border-collapse:collapse;text-align:center}
+.cmp td,.cmp th{padding:7px;border-bottom:1px solid var(--line)}
+.cmp td:nth-child(2){color:var(--mute);font-size:13px}
+.cmp th .tbtn{justify-content:center}
+dialog#modal{margin:auto;border:1px solid var(--line);border-radius:26px;background:var(--solid);color:var(--ink);padding:22px 24px 26px;width:min(860px,95vw);max-height:88vh;overflow:auto;box-shadow:0 24px 64px #0009}
+dialog#modal[open]{animation:pop2 .28s cubic-bezier(.3,1.4,.5,1)}
+dialog#modal::backdrop{background:#0009;backdrop-filter:blur(4px)}
+.m-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.m-head .tlg{width:42px;height:42px}
+.m-head .pimg{width:54px;height:54px;border-width:2px;border-color:var(--ac)}
+.m-title{flex:1;min-width:0}
+.m-title h3{font-size:21px;line-height:1.2}
+.m-title small{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+.m-title small .tlg{width:18px;height:18px}
+.m-close{width:36px;height:36px;border-radius:50%;background:var(--bg);font-size:18px;display:grid;place-items:center;flex:none}
+.m-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.m-chip{background:var(--bg);border-radius:14px;padding:7px 12px;text-align:center;min-width:68px}
+.m-chip b{display:block;font-size:17px;color:var(--ac);line-height:1.1}
+.m-chip small{font-size:11px;color:var(--mute)}
+.m-chip.bio{border:1px solid var(--line)}
+.m-chip.bio b{color:var(--ink);font-size:16px}
+.htbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.htbl th,.htbl td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+.htbl th{color:var(--mute);font-size:12px;position:sticky;top:0;background:var(--solid)}
+.htbl th:nth-child(1),.htbl td:nth-child(1),.htbl th:nth-child(2),.htbl td:nth-child(2){text-align:left}
+.htbl .tlg{width:22px;height:22px}
+.badge-r{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.badge-w{background:#52d3a026;color:#52d3a0}
+.badge-l{background:#ff7b9326;color:#ff7b93}
+.m-msg{padding:18px 8px;text-align:center;color:var(--mute)}
+@media(max-width:700px){
+body{padding:10px 8px 54px}
+main{padding:16px 12px 28px;border-radius:22px}
+.sec{margin-top:18px}
+.sec-hd{padding:9px 13px;margin-bottom:10px}
+.sec-hd h2{font-size:19px}
+.nb,.nb.news-grid,.st-grid,.inj-grid,.ldr-cols{gap:12px}
+.box,.ldr-box{padding:14px}
+.tlg{width:22px;height:22px}
+.pimg{width:26px;height:26px}
+.st-tbl{font-size:13px}
+.st-tbl th,.st-tbl td{padding:6px 4px}
+dialog#modal{padding:16px 14px 20px;border-radius:22px}
+.htbl{font-size:13px}
+.htbl th,.htbl td{padding:7px 5px}
+.aw-row{padding:7px 6px;gap:8px}
+.aw-stats b{font-size:13px}
+}
+@media(min-width:701px){
+.nba-det .pill{font-size:15px;padding:6px 18px}
+.nba-det .sb{padding:20px 24px}
+.nba-det .sb table{font-size:17px}
+.nba-det .sb td,.nba-det .sb th{padding:7px 9px}
+.nba-det .sb .q{font-size:15px}
+.nba-det .sb th{font-size:22px}
+.nba-det .sb .win th{font-size:26px}
+.nba-det .sb small{font-size:15px}
+.nba-det .tlg{width:30px;height:30px}
+.nba-det h2{font-size:24px;margin:30px 0 14px}
+.nba-det .cmp{font-size:17px;font-variant-numeric:tabular-nums}
+.nba-det .cmp td,.nba-det .cmp th{padding:10px 14px}
+.nba-det .cmp td:nth-child(2){font-size:15px}
+.nba-det .cmp small{font-size:14px}
+.nba-det .pf{font-size:16px;font-variant-numeric:tabular-nums}
+.nba-det .pf th,.nba-det .pf td{padding:9px 11px}
+.nba-det .pf th{font-size:14.5px}
+.nba-det .pimg{width:34px;height:34px}
+.st-tbl{font-size:15px}
+.st-tbl .tlg{width:25px;height:25px}
+.htbl{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<button id="th" popovertarget="tp" aria-label="Tema seç">🎨</button>
+<div id="tp" popover></div>
+<main id="main"></main>
+<dialog id="modal"></dialog>
+<script>
+const $ = s => document.querySelector(s);
+const main = $('#main');
+const modal = $('#modal');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+const TH={mor:['Koyu mor','#10072a','#2b175e','#a98bff','#1a1138'],lacivert:['Koyu lacivert','#040a1d','#10245a','#7d9cff','#0c1533'],yesil:['Koyu yeşil','#021510','#0b3a2a','#52d3a0','#09241c'],gul:['Koyu gül','#1c0611','#521536','#ff8fbd','#290e1d'],koyu:['Gece siyahı','#050508','#15151f','#a98bff','#121219'],
+ucurum:['Uçurum rüzgârı','#3a76b4','#9cc6dd','#7cc4ff','#173349','#76a1a4','#4d8848','#d3e1e8'],batim:['Gün batımı','#43377c','#dc9672','#ffab84','#37233f','#855875','#3f5438','#e8bcb0'],deniz:['Deniz kıyısı','#2f7ca8','#a3d0d8','#62d6e8','#12384a','#22728f','#c2ac74','#d2e2e6'],gece:['Ateş böcekleri','#090e2e','#34427c','#9fb4ff','#131a36','#243760','#11213a','#6975a8']};
+const sp=(n,c,f)=>Array.from({length:n},(_,i)=>`<em class="${c}" style="${f(i)}"></em>`).join('');
+const rn=(i,m)=>(i*137.5+i*i*7)%m;
+const clouds=(n,c)=>sp(n,'cloud',i=>`--c:${c};top:${8+i*13}%;scale:${1-i*.22};animation-duration:${90+i*35}s;animation-delay:-${i*37+20}s`);
+const birds=n=>sp(n,'bird',i=>`top:${14+rn(i,24)}%;scale:${.7+i%3*.25};animation-duration:${28+i*5}s;animation-delay:-${i*6+4}s`);
+const glint=n=>sp(n,'glint',i=>`bottom:${4+i*3.4}%;animation-duration:${5+i%4*2}s;animation-delay:-${i}s;margin-left:${rn(i,90)}px`);
+function scene(k,far,gr,cl){
+ const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),P=(f,d)=>`<path fill="${f}" d="${d}"/>`,C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
+ let s,e;
+ if(k=='ucurum'){
+  s=C(200,650,120,cl,.5)+C(350,610,165,cl,.5)+C(500,660,115,cl,.5)+P(far,'M0 640Q200 560 420 640T820 620T1200 600V800H0Z')+P('#8cc3d2','M300 800Q420 720 360 690T520 640L545 645Q400 690 480 730T430 800Z')+P('#75645a','M690 330L800 400L770 470L850 560L820 660L880 800H1200V270Z')+P(gr,'M1200 260Q950 265 690 330Q800 365 900 345Q1050 325 1200 345Z')+`<path d="M950 300q-5-70 35-120" stroke="#553c30" stroke-width="14" fill="none"/>`+C(958,170,48,'#3a7042')+C(1010,145,64,'#44804a')+C(1068,182,42,'#3a7042')+R(36,i=>`<path d="M${705+i*13} ${334-i*1.6}q2-14 15-19" stroke="#3d763a" stroke-width="3" fill="none"/>`);
+  e=clouds(3,cl)+sp(5,'wind',i=>`top:${22+i*13}%;animation-duration:${7+i}s;animation-delay:-${i*1.7}s`)+sp(9,'leaf',i=>`top:${rn(i,70)}%;animation-duration:${11+i%4*3}s;animation-delay:-${i*1.9}s`);
+ }else if(k=='batim'){
+  s=C(600,570,240,'#ffd49a',.16)+C(600,570,180,'#ffd49a',.28)+C(600,570,128,'#f7c97e')+R(5,i=>`<rect x="${100+rn(i,820)}" y="${220+i*50}" width="${270-i*24}" height="11" rx="6" fill="${cl}" opacity=".45"/>`)+P(far,'M0 600L190 430L330 560L430 500L600 640L800 480L930 560L1060 420L1200 540V800H0Z')+P('#573a60','M0 660L150 560L330 660L520 650L700 675L930 560L1200 650V800H0Z')+P('#694674','M0 690H1200V800H0Z')+P(gr,'M0 710Q160 690 340 800H0ZM1200 700Q1000 690 850 800H1200Z');
+  e=birds(7)+glint(5);
+ }else if(k=='deniz'){
+  s=C(930,190,52,'#f3d794')+P(far,'M0 500H1200V800H0Z')+P('#4f5f68','M0 500Q110 440 220 470T420 570L0 610Z')+P('#e6dfcd','M300 480L315 270H355L370 480Z')+P('#a94a45','M309 345H361L364 385H306ZM313 292H357L359 320H311Z')+P('#263540','M310 270V242L335 224L360 242V270Z')+C(335,255,9,'#ffe08a')+P('#eee8da','M735 580V440L820 572ZM725 580V475L675 572Z')+P('#733b35','M655 584H850L818 615H690Z')+P(gr,'M520 800Q820 665 1200 700V800Z');
+  e=clouds(2,cl)+birds(3)+glint(9);
+ }else{
+  const pine=(x,y,h,f)=>P(f,`M${x} ${y-h}L${x+h*.27} ${y}H${x-h*.27}Z`);
+  s=P('#eee9c6','M300 110A68 68 0 1 0 366 214A54 54 0 1 1 300 110Z')+R(50,i=>C(rn(i,1200),rn(i+9,420),1+i%3*.4,'#fff',.6))+R(24,i=>pine(i*52,640-rn(i,50),120+rn(i,90),far))+P(far,'M0 625H1200V800H0Z')+R(12,i=>pine(i<6?i*58:820+(i-6)*75,740+rn(i,30),170+rn(i,120),gr))+P(gr,'M0 720Q300 690 450 800H0ZM1200 720Q950 690 770 800H1200Z')+`<ellipse cx="600" cy="755" rx="230" ry="38" fill="#2f477c"/><ellipse cx="560" cy="750" rx="40" ry="8" fill="#eee9c6" opacity=".6"/>`+P('#291d2d','M770 700V645L815 610L860 645V700Z')+'<rect x="802" y="655" width="26" height="24" fill="#ffcb66"/>';
+  e=sp(18,'fly',i=>`left:${rn(i,100)}%;bottom:${rn(i+4,38)}%;animation-duration:${4+i%5}s;animation-delay:-${i*.6}s`)+sp(10,'tw',i=>`left:${rn(i+2,100)}%;top:${rn(i+5,45)}%;animation-delay:-${i*.4}s`);
+ }
+ return `<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">${s}</svg>${e}`;
+}
+let mode,shown;const auto=()=>{const h=new Date().getHours();return h<6||h>=20?'gece':h<11?'ucurum':h<17?'deniz':'batim'};
+setInterval(()=>{if(mode=='oto')theme('oto')},60000);
+function theme(k){
+ if(k!='oto'&&!TH[k])k='oto';mode=k;try{localStorage.tema2=k}catch(e){}if(k=='oto')k=auto();if(k==shown)return;shown=k;const[,a,b,ac,tint,far,gr,cl]=TH[k],root=document.documentElement;
+ const v={ac,solid:tint,card:tint+'e8',ink:'#f1eadb',mute:'#c6c1cf',bg:'#ffffff14',line:'#ffffff24'};
+ for(const n in v)root.style.setProperty('--'+n,v[n]);root.style.colorScheme='dark';
+ const bg=$('#bg');bg.style.background=`linear-gradient(170deg,${a},${b})`;
+ bg.innerHTML=far?scene(k,far,gr,cl):sp(10,'bub',i=>`left:${rn(i,100)}%;--s:${10+i*7%34}px;animation-duration:${16+i%5*4}s;animation-delay:-${i*3}s`);
+ 
+}
+const picker=()=>`<div class="pk">${['🎨 Renkler','🏞️ Manzaralar'].map((t,g)=>`<div><button data-grp>${t}</button><div class="opts">${g?'<button data-th="oto" style="--i:0">⏰ Saate göre</button>':''}${Object.entries(TH).filter(([,v])=>!!v[5]==!!g).map(([k,v],i)=>`<button data-th="${k}" style="--i:${i}"><i style="background:linear-gradient(135deg,${v[1]},${v[3]})"></i>${v[0]}</button>`).join('')}</div></div>`).join('')}</div>`;
+function pk(e){const g=e.target.closest('[data-grp]'),t=e.target.closest('[data-th]');
+ if(g){const o=g.parentNode,was=o.classList.contains('open');o.parentNode.querySelectorAll('.open').forEach(x=>x.classList.remove('open'));o.classList.toggle('open',!was)}
+ if(t){theme(t.dataset.th);t.closest('.open').classList.remove('open')}}
+$('#tp').innerHTML=picker();$('#tp').onclick=pk;
+
+let saved;
+try { saved = localStorage.tema2; } catch (e) {}
+theme(saved);
+</script>
+<script>
+const TN = {
+  ATL:'Hawks',BOS:'Celtics',BKN:'Nets',CHA:'Hornets',CHI:'Bulls',CLE:'Cavaliers',
+  DAL:'Mavericks',DEN:'Nuggets',DET:'Pistons',GSW:'Warriors',HOU:'Rockets',IND:'Pacers',
+  LAC:'Clippers',LAL:'Lakers',MEM:'Grizzlies',MIA:'Heat',MIL:'Bucks',MIN:'Timberwolves',
+  NOP:'Pelicans',NYK:'Knicks',OKC:'Thunder',ORL:'Magic',PHI:'76ers',PHX:'Suns',
+  POR:'Trail Blazers',SAC:'Kings',SAS:'Spurs',TOR:'Raptors',UTA:'Jazz',WAS:'Wizards'
+};
+const NBA_ID = {
+  ATL:1610612737,BOS:1610612738,BKN:1610612751,CHA:1610612766,CHI:1610612741,CLE:1610612739,
+  DAL:1610612742,DEN:1610612743,DET:1610612765,GSW:1610612744,HOU:1610612745,IND:1610612754,
+  LAC:1610612746,LAL:1610612747,MEM:1610612763,MIA:1610612748,MIL:1610612749,MIN:1610612750,
+  NOP:1610612740,NYK:1610612752,OKC:1610612760,ORL:1610612753,PHI:1610612755,PHX:1610612756,
+  POR:1610612757,SAC:1610612758,SAS:1610612759,TOR:1610612761,UTA:1610612762,WAS:1610612764
+};
+const ESPN_TID = {
+  ATL:1,BOS:2,NOP:3,CHI:4,CLE:5,DAL:6,DEN:7,DET:8,GSW:9,HOU:10,
+  IND:11,LAC:12,LAL:13,MIA:14,MIL:15,MIN:16,BKN:17,NYK:18,ORL:19,PHI:20,
+  PHX:21,POR:22,SAC:23,SAS:24,OKC:25,UTA:26,WAS:27,TOR:28,MEM:29,CHA:30
+};
+const LG_FB = { GSW:'gs', NOP:'no', NYK:'ny', SAS:'sa', UTA:'utah', WAS:'wsh' };
+const ESPN_ABBR = { GS:'GSW', NY:'NYK', NO:'NOP', SA:'SAS', UTAH:'UTA', UTH:'UTA', WSH:'WAS', PHO:'PHX', BRK:'BKN', CHO:'CHA' };
+const AY_S = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+
+function normCode(c) {
+  const up = String(c || '').toUpperCase();
+  return ESPN_ABBR[up] || up;
+}
+function tlogo(a) {
+  const id = NBA_ID[a];
+  const fb = 'https://a.espncdn.com/i/teamlogos/nba/500/' + (LG_FB[a] || String(a).toLowerCase()) + '.png';
+  const src = id ? ('https://cdn.nba.com/logos/nba/' + id + '/primary/L/logo.svg') : fb;
+  return `<img class="tlg" src="${src}" alt="${esc(a)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fb}'}else{this.style.display='none'}">`;
+}
+function phead(h) {
+  if (!h) return '';
+  const src = String(h).startsWith('http') ? h : ('https://a.espncdn.com/i/headshots/nba/players/full/' + h + '.png');
+  return `<img class="pimg" src="${esc(src)}" alt="" loading="lazy" onerror="this.style.display='none'">`;
+}
+function fmtShortDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return isNaN(d.getTime()) ? '' : (d.getDate() + ' ' + AY_S[d.getMonth()]);
+}
+function posTag(p) {
+  return p ? `<span class="pos-tag">${esc(p)}</span>` : '';
+}
+function norm5Pos(raw, hCm) {
+  const p = String(raw || '').trim().toUpperCase();
+  if (p === 'PG' || p === 'SG' || p === 'SF' || p === 'PF' || p === 'C') return p;
+  if (p === 'G' || p === 'GUARD') return (hCm && hCm <= 193) ? 'PG' : 'SG';
+  if (p === 'G-F' || p === 'F-G') return (hCm && hCm >= 198) ? 'SF' : 'SG';
+  if (p === 'F' || p === 'FORWARD') return (hCm && hCm >= 204) ? 'PF' : 'SF';
+  if (p === 'F-C' || p === 'C-F') return (hCm && hCm >= 210) ? 'C' : 'PF';
+  return '';
+}
+function mvpStatItems(det) {
+  if (!det || !det.s || !det.p) return [];
+  for (let ti = 0; ti < det.p.length; ti++) {
+    const rows = String(det.p[ti] || '').split(';').filter(Boolean);
+    for (let ri = 0; ri < rows.length; ri++) {
+      const c = rows[ri].split(',');
+      if (c[0] === det.s) {
+        const items = [[c[2], 'SAY'], [c[3], 'RİB'], [c[4], 'AST']];
+        if (Number(c[5]) >= 2) items.push([c[5], 'TÇ']);
+        if (Number(c[6]) >= 2) items.push([c[6], 'BLK']);
+        return items;
+      }
+    }
+  }
+  return [];
+}
+function mvpPillsHtml(det, compact) {
+  const items = mvpStatItems(det);
+  if (!items.length) return '';
+  if (compact) {
+    return `<span class="mvp-chips">${items.map(([v, l]) => `<span class="mvp-chip"><b>${esc(v)}</b>${l}</span>`).join('')}</span>`;
+  }
+  return `<div class="mvp-pills">${items.map(([v, l]) => `<span class="mvp-pill"><b>${esc(v)}</b>${l}</span>`).join('')}</div>`;
+}
+function wlOf(code) {
+  const rec = findTeamRecord(code);
+  return rec ? (rec.w + '-' + rec.l) : '';
+}
+function inToCm(val, disp) {
+  const n = parseFloat(val);
+  if (n > 40) return Math.round(n * 2.54);
+  const m = String(disp || '').match(/(\d+)\s*'\s*(\d+)/);
+  return m ? Math.round((Number(m[1]) * 12 + Number(m[2])) * 2.54) : 0;
+}
+function lbsToKg(val, disp) {
+  const n = parseFloat(val);
+  if (n > 90) return Math.round(n * 0.45359237);
+  const m = String(disp || '').match(/(\d+)/);
+  return (m && Number(m[1]) > 90) ? Math.round(Number(m[1]) * 0.45359237) : 0;
+}
+
+let DATA = { u: 0, when: 'Yükleniyor…', prev: [], det: [], nextDay: '', next: '', news: [] };
+let gm = null;
+try {
+  const cached = JSON.parse(localStorage.nba_cache || 'null');
+  if (cached && cached.u > DATA.u) DATA = cached;
+} catch (e) {}
+
+let secState = { prev: true, next: true, standings: true, injDaily: true, injGeneral: true, leaders: true, news: true };
+try {
+  const s = JSON.parse(localStorage.nba_sec || 'null');
+  if (s && typeof s === 'object') secState = Object.assign({}, secState, s);
+} catch (e) {}
+
+function saveSec() {
+  try { localStorage.nba_sec = JSON.stringify(secState); } catch (e) {}
+}
+function sectionWrap(id, title, meta, body) {
+  const isOpen = secState[id] !== false;
+  return `<section class="sec ${isOpen ? '' : 'closed'}" data-sec="${id}"><button class="sec-hd" data-toggle="${id}" aria-expanded="${isOpen}"><h2>${title}</h2>${meta ? `<span class="sec-meta">${esc(meta)}</span>` : ''}<i class="chev">▾</i></button><div class="sec-body">${body}</div></section>`;
+}
+
+function render() {
+  try {
+    main.innerHTML = nbaView();
+  } catch (err) {
+    main.innerHTML = `<div class="box"><b>Görünüm yüklenirken hata oluştu</b><p style="margin-top:8px;color:var(--mute)">${esc(err && err.message ? err.message : err)}</p></div>`;
+  }
+}
+function openDetail(el) {
+  const a = el.getBoundingClientRect();
+  const b = main.getBoundingClientRect();
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  main.animate(
+    [
+      { transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`, opacity: 0.2 },
+      { transform: 'none', opacity: 1 }
+    ],
+    { duration: 450, easing: 'cubic-bezier(.2,.9,.25,1.08)' }
+  );
+}
+
+function tvBadgesHtml(away, home) {
+  const map = DATA.trTv;
+  if (!map) return '';
+  const raw = map[away + '@' + home] || map[home + '@' + away];
+  if (!raw || !raw.length) return '';
+  const list = raw.filter(ch => /s\s*sport/i.test(ch));
+  if (!list.length) return '';
+  const tvIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></svg>';
+  const badges = list.map(ch => `<span class="tv-b tv-ss">${tvIcon}${esc(ch)}</span>`).join('');
+  return `<div class="tv-row">${badges}</div>`;
+}
+
+function injIcon(kind) {
+  const icons = {
+    knee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1 7-2 4 1 7"/><path d="M14 3l-1 7 2 4-1 7"/><circle cx="12" cy="12" r="2.6"/></svg>',
+    ankle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10l-4 4a2 2 0 0 0 1.4 3.4H18a2 2 0 0 0 0-4h-3l-1-3V3"/><circle cx="11.5" cy="15.5" r="2"/></svg>',
+    foot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17c0-3 3-5 7-5h4a4 4 0 0 1 0 8H8a3 3 0 0 1-3-3z"/><path d="M9 12V6m4 6V7"/></svg>',
+    achilles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3v12l-5 4h13"/><path d="M14 6l-3 5 3 2-3 4"/></svg>',
+    muscle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16c1-5 4-9 7-9s6 4 7 9"/><path d="M8 15c1-3 2.5-5 4-5s3 2 4 5"/><path d="M12 7v11"/></svg>',
+    hip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8c2-2 12-2 14 0l-2 7c-2 2-8 2-10 0z"/><path d="M9 15l-1 6m7-6l1 6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 6h8M7 10h10M8 14h8M9 18h6"/></svg>',
+    shoulder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.5"/><path d="M5 14c0-3 3-5 7-5s7 2 7 5v5H5z"/><circle cx="7.5" cy="12" r="2"/></svg>',
+    hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v5m0-6a1.5 1.5 0 0 1 3 0v6m0-5a1.5 1.5 0 0 1 3 0v6a6 6 0 0 1-6 6H9a4 4 0 0 1-4-4v-3a1.5 1.5 0 0 1 3 0"/></svg>',
+    arm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19l5-7-3-7"/><path d="M18 19l-7-7"/><circle cx="11" cy="12" r="2.2"/></svg>',
+    head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="6"/><path d="M9 19h6M12 8v3m0 3h.01"/></svg>',
+    torso: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l2 6-2 8H7l-2-8z"/><path d="M9 10h6M9 14h6"/></svg>',
+    illness: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 11v5"/></svg>',
+    rest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg>',
+    general: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'
+  };
+  return `<span class="inj-ic" aria-hidden="true">${icons[kind] || icons.general}</span>`;
+}
+
+function renderInjuryCards(rows, emptyMsg) {
+  if (!rows || !rows.length) return `<p class="box inj-empty">${esc(emptyMsg)}</p>`;
+  return `<div class="inj-grid">${rows.map(r => {
+    const [pid, name, team, pos, status, statusKey, type, icon, ret] = r;
+    const b = (DATA.bio && pid) ? DATA.bio[pid] : null;
+    const p5 = norm5Pos(pos || (b ? b[0] : ''), b ? b[1] : 0);
+    const stLabel = statusKey === 'out' ? 'OUT' : 'Day to Day';
+    return `<button class="inj-row" data-pid="${esc(pid)}" data-pname="${esc(name)}" data-pteam="${esc(team)}" data-ppos="${esc(p5)}" title="Sezon istatistikleri">${phead(pid)}<div class="inj-info"><div class="inj-top"><span>${esc(name)}</span>${posTag(p5)}</div><div class="inj-sub">${team ? tlogo(team) : ''}<span>${esc(team)}</span><span class="inj-type">${injIcon(icon)}<span>${esc(type)}</span></span></div></div><div class="inj-right"><span class="inj-st ${statusKey === 'out' ? 'out' : 'dtd'}">${esc(stLabel)}</span><span class="inj-ret">Dönüş: ${esc(ret || 'Belirsiz')}</span></div></button>`;
+  }).join('')}</div>`;
+}
+
+function dailyInjuriesHtml(inj) {
+  const daily = (inj && inj.daily) ? inj.daily : [];
+  const meta = daily.length ? (daily.length + ' oyuncu') : 'Günün maçları';
+  const body = `<p class="sub">Son 24 saatteki yeni sakatlık bildirimleri · Detay için oyuncuya dokun.</p>${renderInjuryCards(daily, 'Son 24 saatte yeni sakatlık bildirimi yok.')}`;
+  return sectionWrap('injDaily', 'Günlük sakatlık raporu', meta, body);
+}
+
+function generalInjuriesHtml(inj) {
+  const stars = (inj && inj.stars) ? inj.stars : [];
+  const meta = stars.length ? (stars.length + ' yıldız') : 'Lig geneli';
+  const body = `<p class="sub">Ligin önde gelen sakat oyuncuları, sakatlık türü ve tahmini dönüş tarihleri · Detay için oyuncuya dokun.</p>${renderInjuryCards(stars, 'Yıldız oyuncu sakatlık verileri yükleniyor…')}`;
+  return sectionWrap('injGeneral', 'Genel sakatlık raporu', meta, body);
+}
+
+function standingsHtml(st) {
+  if (!st || ((!st.east || !st.east.length) && (!st.west || !st.west.length))) return '';
+  const tbl = (title, rows) => {
+    if (!rows || !rows.length) return '';
+    const body = rows.map((r, idx) => {
+      const [code, w, l, pct, gb, strk, l10] = r;
+      const rank = idx + 1;
+      const cls = [rank <= 6 ? 'po' : '', rank === 6 ? 'cut-po' : '', rank === 10 ? 'cut-pi' : ''].filter(Boolean).join(' ');
+      const sc = String(strk || '').startsWith('G') ? 'sr-w' : (String(strk || '').startsWith('M') ? 'sr-l' : '');
+      return `<tr class="${cls}" data-team="${esc(code)}" title="${esc(TN[code] || code)} sezon maçları"><td>${rank}</td><td><span class="tm">${tlogo(code)}<span><b>${esc(code)}</b> <small>${TN[code] || ''}</small></span></span></td><td>${w}</td><td>${l}</td><td>${esc(pct)}</td><td>${esc(gb)}</td><td>${esc(l10 || '-')}</td><td class="${sc}">${esc(strk || '-')}</td></tr>`;
+    }).join('');
+    return `<div class="box st-card"><h3>${title}<small>İlk 6 Playoff · 7–10 Play-In</small></h3><div class="scroll"><table class="st-tbl"><tr><th>#</th><th>Takım</th><th>G</th><th>M</th><th>%</th><th>Fark</th><th>S10</th><th>Seri</th></tr>${body}</table></div></div>`;
+  };
+  return sectionWrap(
+    'standings',
+    'Puan durumu',
+    'Doğu · Batı',
+    `<p class="sub">Sezon başından beri tüm maçları görmek için bir takıma dokun.</p><div class="st-grid">${tbl('Doğu Konferansı', st.east)}${tbl('Batı Konferansı', st.west)}</div>`
+  );
+}
+
+function leadersHtml(ldr) {
+  if (!ldr || (!ldr.off && !ldr.def)) return '';
+  const box = (title, abbr, rows) => {
+    if (!rows || !rows.length) return '';
+    const items = rows.map(r => {
+      const [rk, pid, name, team, val, pos] = r;
+      const b = (DATA.bio && pid) ? DATA.bio[pid] : null;
+      const p5 = norm5Pos(pos || (b ? b[0] : ''), b ? b[1] : 0);
+      return `<button class="ldr-row" data-pid="${esc(pid)}" data-pname="${esc(name)}" data-pteam="${esc(team)}" data-ppos="${esc(p5)}" title="Sezon istatistikleri"><span class="ldr-rk">${rk}</span>${phead(pid)}<span class="ldr-name">${esc(name)}${posTag(p5)}<small>${esc(team)}</small></span><span class="ldr-val">${esc(val)}</span></button>`;
+    }).join('');
+    return `<div class="ldr-box"><div class="ldr-head"><span>${title}</span><span>${abbr}</span></div>${items}</div>`;
+  };
+  const off = ldr.off || {};
+  const def = ldr.def || {};
+  const body = `<p class="sub">Sezon ortalamalarına göre ilk 5 · Detaylar için oyuncuya dokun.</p><div class="ldr-cols"><div class="ldr-col"><h3>Hücum Liderleri</h3><div class="ldr-stack">${box('Sayı', 'SAY', off.pts)}${box('Asist', 'AST', off.ast)}${box('3 Sayı İsabeti', '3İS', off.tpm)}</div></div><div class="ldr-col"><h3>Savunma Liderleri</h3><div class="ldr-stack">${box('Ribaund', 'RİB', def.reb)}${box('Blok', 'BLK', def.blk)}${box('Top Çalma', 'TÇ', def.stl)}</div></div></div>`;
+  return sectionWrap('leaders', 'İstatistik liderleri', 'Hücum · Savunma', body);
+}
+
+function nbaView() {
+  const n = DATA;
+  const tm = a => {
+    const wl = wlOf(a);
+    return `<span class="tm">${tlogo(a)}<span class="tm-txt"><span class="tm-main"><b>${esc(a)}</b> <small>${TN[a] || ''}</small></span>${wl ? `<span class="wl">${esc(wl)}</span>` : ''}</span></span>`;
+  };
+  const tmBtn = a => `<button class="tbtn" data-team="${esc(a)}" title="${esc(TN[a] || a)} sezon maçları">${tlogo(a)}<span><b>${esc(a)}</b> <small>${TN[a] || ''}</small></span></button>`;
+  const tmShortBtn = a => `<button class="tbtn" data-team="${esc(a)}" title="${esc(TN[a] || a)} sezon maçları">${tlogo(a)}<b>${esc(a)}</b></button>`;
+  const sum = q => q.reduce((a, b) => a + (+b || 0), 0);
+  const qHeader = cols => {
+    const heads = [];
+    for (let i = 0; i < cols; i++) heads.push(i < 4 ? ('P' + (i + 1)) : ('OT' + (i - 3)));
+    return `<tr class="qhd"><th>Takım</th>${heads.map(h => `<th>${h}</th>`).join('')}<th>T</th></tr>`;
+  };
+  const row = (t, q, w, cols) => {
+    const cells = [];
+    for (let i = 0; i < cols; i++) cells.push(`<td class="q">${i < q.length ? (+q[i]) : '-'}</td>`);
+    return `<tr class="${w ? 'win' : ''}"><td>${tm(t)}</td>${cells.join('')}<th>${sum(q)}</th></tr>`;
+  };
+  const board = ([a, h, x, y]) => {
+    const cols = Math.max((x || []).length, (y || []).length, 4);
+    return `<table>${qHeader(cols)}${row(a, x || [], sum(x || []) > sum(y || []), cols)}${row(h, y || [], sum(y || []) > sum(x || []), cols)}</table>`;
+  };
+  const star = '<i class="star">★</i>';
+  const g = (gm !== null && n.prev) ? n.prev[gm] : null;
+  const d = (g && n.det) ? n.det[gm] : null;
+
+  if (d) {
+    const ts = d.t.map(x => String(x).split(','));
+    const pct = v => {
+      const parts = String(v).split('/');
+      return parts[1] ? `${esc(v)} <small>%${Math.round(parts[0] / parts[1] * 100) || 0}</small>` : esc(v);
+    };
+    const cmpLabels = ['Saha içi','3 sayı','Serbest atış','Ribaund','Asist','Top kaybı','Top çalma','Blok','Boyalı alan'];
+    const cmp = cmpLabels.map((l, i) => `<tr><td>${pct(ts[0][i] != null ? ts[0][i] : '-')}</td><td>${l}</td><td>${pct(ts[1][i] != null ? ts[1][i] : '-')}</td></tr>`).join('');
+    const hd = ['Oyuncu','DK','SAY','RİB','AST','TÇ','BLK','TK','Şut','3’lük','SA','+/-'];
+    let mvpPhoto = '';
+    let mvpTeam = '';
+    let mvpPos = '';
+    const team = i => {
+      const pRows = String(d.p[i] || '').split(';').filter(Boolean).map(r => {
+        const c = r.split(',');
+        const hid = c[12] || '';
+        const bioE = (n.bio && hid) ? n.bio[hid] : null; const pos = norm5Pos(c[13] || (bioE ? bioE[0] : ''), bioE ? bioE[1] : 0);
+        if (c[0] === d.s) {
+          if (hid) mvpPhoto = hid;
+          mvpTeam = g[i];
+          mvpPos = pos;
+        }
+        const cells = c.slice(0, 12);
+        return `<tr>${cells.map((v, j) => j === 0
+          ? `<td><button class="pl-btn" data-pid="${esc(hid)}" data-pname="${esc(v)}" data-pteam="${esc(g[i])}" data-ppos="${esc(pos)}" title="Sezon istatistikleri">${phead(hid)}<span>${esc(v)}${posTag(pos)}${v === d.s ? ' ' + star : ''}</span></button></td>`
+          : `<td>${esc(v)}</td>`
+        ).join('')}</tr>`;
+      }).join('');
+      const playedSet = new Set(String(d.p[i] || '').split(';').filter(Boolean).map(r => foldNameJs(r.split(',')[0])));
+      const rawDnp = (d.dnp && Array.isArray(d.dnp[i])) ? d.dnp[i].slice() : [];
+      const seenDnp = new Set(rawDnp.map(x => foldNameJs(x[1])));
+      const injBuckets = (n.injuries ? [].concat(n.injuries.daily || [], n.injuries.stars || []) : []);
+      for (let bi = 0; bi < injBuckets.length; bi++) {
+        const ir = injBuckets[bi];
+        if (!ir || ir[2] !== g[i]) continue;
+        const fn = foldNameJs(ir[1]);
+        if (!fn || playedSet.has(fn) || seenDnp.has(fn)) continue;
+        seenDnp.add(fn);
+        rawDnp.push([ir[0] || '', ir[1], ir[3] || '', 'inj', ir[6] || 'Sakat']);
+      }
+      rawDnp.sort((a, b) => (a[3] === 'cd' ? 0 : 1) - (b[3] === 'cd' ? 0 : 1) || String(a[1]).localeCompare(String(b[1])));
+      const dnpRows = rawDnp.map((item, idx) => {
+        const [hid, nm, rawPos, kind, reason] = item;
+        const bioE = (n.bio && hid) ? n.bio[hid] : null;
+        const pos = norm5Pos(rawPos || (bioE ? bioE[0] : ''), bioE ? bioE[1] : 0);
+        const isInj = kind === 'inj';
+        const cdTxt = (!reason || /koçun kararı/i.test(reason)) ? "Coach's Decision" : reason;
+        const noteHtml = isInj
+          ? `<span class="dnp-wrap"><span class="med-ic" title="Sakat">✚</span><span>${esc(reason || 'Sakat')}</span></span>`
+          : `<span>${esc(cdTxt)}</span>`;
+        return `<tr class="dnp-row${idx === 0 ? ' dnp-first' : ''}"><td><button class="pl-btn" data-pid="${esc(hid || '')}" data-pname="${esc(nm)}" data-pteam="${esc(g[i])}" data-ppos="${esc(pos)}" title="Sezon istatistikleri">${phead(hid)}<span>${esc(nm)}${posTag(pos)}</span></button></td><td colspan="11" class="dnp-cell${isInj ? ' dnp-inj' : ''}">${noteHtml}</td></tr>`;
+      }).join('');
+      return `<h2>${tmBtn(g[i])}</h2><div class="scroll"><table class="pf"><tr>${hd.map(x => `<th>${x}</th>`).join('')}</tr>${pRows}${dnpRows}</table></div>`;
+    };
+    const t0 = team(0);
+    const t1 = team(1);
+    return `<div class="nba-det"><button class="pill" data-gm="">‹ Tüm maçlar</button><div class="box sb" style="margin:14px 0">${board(g)}<div class="mvp-bar"><button class="pl-btn" data-pid="${esc(mvpPhoto)}" data-pname="${esc(d.s)}" data-pteam="${esc(mvpTeam)}" data-ppos="${esc(mvpPos)}">${phead(mvpPhoto)}<small>${star} Maçın oyuncusu: <b>${esc(d.s)}</b>${posTag(mvpPos)} ›</small></button>${mvpPillsHtml(d, false)}</div></div><p class="sub">Sezon başından beri istatistikler için oyuncu veya takım adına dokun.</p><h2>Takım karşılaştırması</h2><table class="cmp"><tr><th>${tmShortBtn(g[0])}</th><th></th><th>${tmShortBtn(g[1])}</th></tr>${cmp}</table>${t0}${t1}</div>`;
+  }
+
+  const prevList = n.prev || [];
+  const games = prevList.length
+    ? prevList.map((x, i) => {
+        const dt = n.det && n.det[i];
+        const pills = dt ? mvpPillsHtml(dt, true) : '';
+        return `<button class="box sb" data-gm="${i}"><small>Maç sonu, istatistikler ›</small>${board(x)}${dt && dt.s ? `<div class="mvp-line"><span>${star} <b>${esc(dt.s)}</b></span>${pills}</div>` : ''}</button>`;
+      }).join('')
+    : '<p class="box">Veriler yükleniyor…</p>';
+  const nextList = (n.next || '').trim() ? n.next.split(',').filter(Boolean) : [];
+  const next = nextList.length
+    ? nextList.map(x => {
+        const [t, a, h] = x.split(' ');
+        const wla = wlOf(a), wlh = wlOf(h);
+        const tv = tvBadgesHtml(a, h);
+        return `<div class="box nx-wrap"><div class="nx-main"><b>${esc(t)}</b><div class="nx-teams"><div class="nx-row"><span class="nx-at"></span>${tmBtn(a)}${wla ? `<span class="wl-pill">${esc(wla)}</span>` : ''}</div><div class="nx-row"><span class="nx-at">@</span>${tmBtn(h)}${wlh ? `<span class="wl-pill">${esc(wlh)}</span>` : ''}</div></div></div>${tv}</div>`;
+      }).join('')
+    : '<p class="box">Yaklaşan maç bulunamadı.</p>';
+  const newsList = n.news || [];
+  const news = newsList.length
+    ? newsList.map(([t, x, src, url]) => `<article class="box news"><div class="news-top"><span class="news-badge">${esc(src)}</span></div><b>${esc(t)}</b><p>${esc(x)}</p>${String(url).startsWith('https://') ? `<a href="${esc(url)}" target="_blank" rel="noopener">Haberin devamını oku (${esc(src)}) ↗</a>` : ''}</article>`).join('')
+    : '<p class="box">Haber bulunamadı.</p>';
+
+  return `<header><h1>🏀 NBA</h1><span class="pill">Güncelleme: ${esc(n.when)}</span></header>`
+    + sectionWrap('prev', 'Son maçlar', prevList.length ? (prevList.length + ' maç') : '', `<div class="nb">${games}</div>`)
+    + sectionWrap('next', 'Sıradaki maçlar' + (n.nextDay ? ', ' + esc(n.nextDay) : ''), nextList.length ? (nextList.length + ' maç') : '', `<p class="sub">Saatler Türkiye saatidir. Sezon maçları için takıma dokun.</p><div class="nb">${next}</div>`)
+    + standingsHtml(n.standings)
+    + dailyInjuriesHtml(n.injuries)
+    + generalInjuriesHtml(n.injuries)
+    + leadersHtml(n.leaders)
+    + sectionWrap('news', 'Haberler', newsList.length ? (newsList.length + ' haber') : '', `<div class="nb news-grid">${news}</div>`);
+}
+
+const teamCache = {};
+const playerCache = {};
+const bioCache = {};
+
+function findTeamRecord(code) {
+  const st = DATA.standings;
+  if (!st) return null;
+  const confs = [['east', 'Doğu'], ['west', 'Batı']];
+  for (let ci = 0; ci < confs.length; ci++) {
+    const k = confs[ci][0];
+    const lab = confs[ci][1];
+    const arr = st[k] || [];
+    const idx = arr.findIndex(r => r[0] === code);
+    if (idx >= 0) {
+      const r = arr[idx];
+      return { conf: lab, rank: idx + 1, w: r[1], l: r[2], pct: r[3], strk: r[5], l10: r[6] };
+    }
+  }
+  return null;
+}
+
+function renderTeamModal(code, games, loading, err) {
+  const rec = findTeamRecord(code);
+  const sub = rec ? `${rec.conf} #${rec.rank} · ${rec.w}G-${rec.l}M (${rec.pct}) · Seri: ${rec.strk}` : 'NBA Takımı';
+  let body = '';
+  if (loading) {
+    body = '<p class="m-msg">Sezon maçları yükleniyor…</p>';
+  } else if (!games || !games.length) {
+    body = `<p class="m-msg">${esc(err || 'Sezon maç verisi bulunamadı.')}</p>`;
+  } else {
+    const wCount = games.filter(g => g[5]).length;
+    const lCount = games.length - wCount;
+    const pfVal = games.reduce((a, g) => a + (+g[3] || 0), 0) / games.length;
+    const paVal = games.reduce((a, g) => a + (+g[4] || 0), 0) / games.length;
+    const diff = pfVal - paVal;
+    const rows = games.map(([dt, opp, home, ms, os, win]) => `<tr><td>${esc(dt)}</td><td><span class="tm"><small style="color:var(--mute);width:16px">${home ? 'vs' : '@'} </small>${tlogo(opp)}<b>${esc(opp)}</b> <small>${TN[opp] || ''}</small></span></td><td><b>${ms}</b> – ${os}</td><td><span class="badge-r ${win ? 'badge-w' : 'badge-l'}">${win ? 'G' : 'M'}</span></td></tr>`).join('');
+    body = `<div class="m-chips"><div class="m-chip"><b>${games.length}</b><small>Oynanan</small></div><div class="m-chip"><b>${wCount}G-${lCount}M</b><small>Sezon</small></div><div class="m-chip"><b>${pfVal.toFixed(1)}</b><small>Atılan Ort.</small></div><div class="m-chip"><b>${paVal.toFixed(1)}</b><small>Yenen Ort.</small></div><div class="m-chip"><b>${diff >= 0 ? '+' : ''}${diff.toFixed(1)}</b><small>Sayı Farkı</small></div></div><div class="scroll"><table class="htbl"><tr><th>Tarih</th><th>Rakip</th><th>Skor</th><th>Sonuç</th></tr>${rows}</table></div>`;
+  }
+  modal.innerHTML = `<div class="m-head">${tlogo(code)}<div class="m-title"><h3>${esc(TN[code] || code)} <small style="display:inline;color:var(--mute)">${esc(code)}</small></h3><small>${esc(sub)}</small></div><button class="m-close" data-mclose aria-label="Kapat">✕</button></div>${body}`;
+}
+
+async function openTeamModal(code) {
+  const local = DATA.teamHist ? DATA.teamHist[code] : null;
+  if (local && local.length) { renderTeamModal(code, local, false, ''); modal.showModal(); return; }
+  if (teamCache[code]) { renderTeamModal(code, teamCache[code], false, ''); modal.showModal(); return; }
+  renderTeamModal(code, null, true, '');
+  modal.showModal();
+  try {
+    const tid = ESPN_TID[code] || LG_FB[code] || code.toLowerCase();
+    const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/' + tid + '/schedule?seasontype=2');
+    if (!r.ok) throw new Error('Veri alınamadı');
+    const d = await r.json();
+    const list = [];
+    const events = d.events || [];
+    for (let i = 0; i < events.length; i++) {
+      const ev = events[i];
+      const stObj = ev.seasonType || {};
+      if (String(stObj.type || '') === '1' || /preseason/i.test(stObj.name || '')) continue;
+      const comp = (ev.competitions || [])[0];
+      if (!comp) continue;
+      const cst = (comp.status && comp.status.type) ? comp.status.type : {};
+      const est = (ev.status && ev.status.type) ? ev.status.type : {};
+      const completed = Boolean(cst.completed || cst.state === 'post' || est.completed || est.state === 'post');
+      const cs = comp.competitors || [];
+      const me = cs.find(c => String((c.team && c.team.id) || '') === String(tid) || normCode(c.team && c.team.abbreviation) === code);
+      const op = cs.find(c => c !== me);
+      if (!me || !op) continue;
+      const readSc = c => {
+        if (c.score && typeof c.score === 'object') {
+          const v = (c.score.value !== undefined && c.score.value !== null) ? c.score.value : c.score.displayValue;
+          return Number(v) || 0;
+        }
+        return Number(c.score) || 0;
+      };
+      const ms = readSc(me);
+      const os = readSc(op);
+      if (!completed && !(ms > 0 && os > 0)) continue;
+      if (ms === 0 && os === 0) continue;
+      list.push({
+        ts: Date.parse(ev.date || 0) || 0,
+        row: [fmtShortDate(ev.date), normCode(op.team && op.team.abbreviation), me.homeAway === 'home' ? 1 : 0, ms, os, ms > os ? 1 : 0]
+      });
+    }
+    list.sort((a, b) => b.ts - a.ts);
+    const full = list.map(x => x.row);
+    if (full.length) teamCache[code] = full;
+    if (modal.open) renderTeamModal(code, full, false, full.length ? '' : 'Bu takım için tamamlanmış sezon maçı bulunamadı.');
+  } catch (e) {
+    if (modal.open) renderTeamModal(code, [], false, 'Sezon maçları şu an alınamadı. Günlük güncelleme çalıştığında otomatik kaydedilir.');
+  }
+}
+
+function getLocalBio(pid, fallbackPos, fallbackTeam) {
+  if (bioCache[pid]) return bioCache[pid];
+  const b = (DATA.bio && pid) ? DATA.bio[pid] : null;
+  if (b) return { pos: norm5Pos(b[0] || fallbackPos || '', b[1] || 0), h: b[1] || 0, w: b[2] || 0, team: b[3] || fallbackTeam || '' };
+  return { pos: fallbackPos || '', h: 0, w: 0, team: fallbackTeam || '' };
+}
+
+function renderPlayerModal(pid, name, team, bio, games, loading, err) {
+  const bioChips = [];
+  if (bio && bio.pos) bioChips.push(`<div class="m-chip bio"><b>${esc(bio.pos)}</b><small>Pozisyon</small></div>`);
+  if (bio && bio.h) bioChips.push(`<div class="m-chip bio"><b>${bio.h} cm</b><small>Boy</small></div>`);
+  if (bio && bio.w) bioChips.push(`<div class="m-chip bio"><b>${bio.w} kg</b><small>Kilo</small></div>`);
+
+  let body = '';
+  if (loading) {
+    body = (bioChips.length ? `<div class="m-chips">${bioChips.join('')}</div>` : '') + '<p class="m-msg">Sezon başından beri istatistikler yükleniyor…</p>';
+  } else if (!games || !games.length) {
+    body = (bioChips.length ? `<div class="m-chips">${bioChips.join('')}</div>` : '') + `<p class="m-msg">${esc(err || 'Bu oyuncu için sezon istatistiği bulunamadı.')}</p>`;
+  } else {
+    const n = games.length;
+    const avg = idx => (games.reduce((a, g) => a + (parseFloat(g[idx]) || 0), 0) / n).toFixed(1);
+    const rows = games.map(g => {
+      const [dt, atVs, opp, res, min, pts, reb, ast, stl, blk, fg, tp] = g;
+      const rawRes = String(res || '').trim();
+      const rCls = /^[GW]\b/i.test(rawRes) ? 'res-w' : (/^[ML]\b/i.test(rawRes) ? 'res-l' : '');
+      const dispRes = rawRes.replace(/^[GWML]\s+/i, '').trim() || '-';
+      return `<tr><td>${esc(dt)}</td><td><span class="tm"><small style="color:var(--mute)">${esc(atVs)}</small>${opp ? tlogo(opp) : ''}<b>${esc(opp || '-')}</b></span></td><td class="${rCls}">${esc(dispRes)}</td><td>${esc(min)}</td><td><b>${esc(pts)}</b></td><td>${esc(reb)}</td><td>${esc(ast)}</td><td>${esc(stl)}</td><td>${esc(blk)}</td><td>${esc(fg)}</td><td>${esc(tp)}</td></tr>`;
+    }).join('');
+    const statChips = [
+      `<div class="m-chip"><b>${n}</b><small>Maç</small></div>`,
+      `<div class="m-chip"><b>${avg(5)}</b><small>SAY Ort.</small></div>`,
+      `<div class="m-chip"><b>${avg(6)}</b><small>RİB Ort.</small></div>`,
+      `<div class="m-chip"><b>${avg(7)}</b><small>AST Ort.</small></div>`,
+      `<div class="m-chip"><b>${avg(8)}</b><small>TÇ Ort.</small></div>`,
+      `<div class="m-chip"><b>${avg(9)}</b><small>BLK Ort.</small></div>`,
+      `<div class="m-chip"><b>${avg(4)}</b><small>DK Ort.</small></div>`
+    ].concat(bioChips).join('');
+    body = `<div class="m-chips">${statChips}</div><div class="scroll"><table class="htbl"><tr><th>Tarih</th><th>Rakip</th><th>Sonuç</th><th>DK</th><th>SAY</th><th>RİB</th><th>AST</th><th>TÇ</th><th>BLK</th><th>Şut</th><th>3’lük</th></tr>${rows}</table></div>`;
+  }
+  const tCode = team || (bio && bio.team) || '';
+  const subTeam = tCode ? `${tlogo(tCode)}<span>${esc(TN[tCode] || tCode)} · 2026–27 Sezonu</span>` : '2026–27 Sezonu';
+  modal.innerHTML = `<div class="m-head">${phead(pid)}<div class="m-title"><h3>${esc(name)}</h3><small>${subTeam}</small></div><button class="m-close" data-mclose aria-label="Kapat">✕</button></div>${body}`;
+}
+
+async function fetchPlayerBio(pid, base) {
+  try {
+    const r = await fetch('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/' + encodeURIComponent(pid));
+    if (!r.ok) return base;
+    const d = await r.json();
+    const a = d.athlete || d || {};
+    const next = {
+      pos: norm5Pos((a.position && a.position.abbreviation) || base.pos || '', inToCm(a.height, a.displayHeight) || base.h || 0),
+      h: inToCm(a.height, a.displayHeight) || base.h || 0,
+      w: lbsToKg(a.weight, a.displayWeight) || base.w || 0,
+      team: normCode((a.team && a.team.abbreviation) || base.team || '')
+    };
+    bioCache[pid] = next;
+    return next;
+  } catch (e) {
+    return base;
+  }
+}
+
+async function openPlayerModal(pid, name, team, pos) {
+  const key = pid || name;
+  let bio = getLocalBio(pid, pos || '', team);
+  const local = DATA.playerHist ? (DATA.playerHist[key] || DATA.playerHist[name]) : null;
+  if (!pid) {
+    renderPlayerModal(pid, name, team, bio, local || [], false, 'Oyuncu ID verisi günlük güncelleme sonrası dolduğunda sezon istatistikleri otomatik açılır.');
+    modal.showModal();
+    return;
+  }
+  if (playerCache[key]) {
+    renderPlayerModal(pid, name, team, bio, playerCache[key], false, '');
+    modal.showModal();
+    if (!bio.h || !bio.w || !bio.pos) {
+      fetchPlayerBio(pid, bio).then(b => { if (b && modal.open) renderPlayerModal(pid, name, team, b, playerCache[key], false, ''); });
+    }
+    return;
+  }
+  renderPlayerModal(pid, name, team, bio, null, true, '');
+  modal.showModal();
+  const bioPromise = (!bio.h || !bio.w || !bio.pos) ? fetchPlayerBio(pid, bio) : Promise.resolve(bio);
+  try {
+    const results = await Promise.all([
+      fetch('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/' + encodeURIComponent(pid) + '/gamelog'),
+      bioPromise
+    ]);
+    const r = results[0];
+    const fetchedBio = results[1];
+    if (fetchedBio) bio = fetchedBio;
+    if (!r.ok) throw new Error('Veri alınamadı');
+    const d = await r.json();
+    const labels = (d.labels || []).map(x => String(x).toUpperCase());
+    const evMap = d.events || {};
+    const idx = k => labels.indexOf(k);
+    const iMin = idx('MIN'), iPts = idx('PTS'), iReb = idx('REB'), iAst = idx('AST'), iStl = idx('STL'), iBlk = idx('BLK'), iFg = idx('FG'), iTp = idx('3PT');
+    const allTypes = d.seasonTypes || [];
+    const regTypes = allTypes.filter(st => String(st.id || '') === '2' || /regular/i.test(st.displayName || ''));
+    const targetTypes = regTypes.length ? regTypes : allTypes.filter(st => !/preseason/i.test(st.displayName || ''));
+    const useTypes = targetTypes.length ? targetTypes : allTypes;
+    const rows = [];
+    const seen = new Set();
+    for (let si = 0; si < useTypes.length; si++) {
+      const cats = useTypes[si].categories || [];
+      for (let ci = 0; ci < cats.length; ci++) {
+        const evs = cats[ci].events || [];
+        for (let ei = 0; ei < evs.length; ei++) {
+          const ev = evs[ei];
+          const eid = String(ev.eventId || '');
+          if (!eid || seen.has(eid)) continue;
+          const stats = ev.stats || [];
+          if (!stats.length) continue;
+          seen.add(eid);
+          const meta = evMap[eid] || {};
+          const opp = normCode(meta.opponent && meta.opponent.abbreviation);
+          const atVs = meta.atVs === '@' ? '@' : 'vs';
+          let res = '';
+          if (meta.gameResult || meta.score) {
+            const gr = String(meta.gameResult || '').toUpperCase();
+            let sc = String(meta.score || '').trim();
+            if (sc && !/OT/i.test(sc)) {
+              const otText = String(meta.shortDetail || meta.statusDetail || meta.status || '');
+              const otM = otText.match(/(\d*OT)/i);
+              if (otM) sc += ' ' + otM[1].toUpperCase();
+              else if (Number(meta.period) > 4) {
+                const otN = Number(meta.period) - 4;
+                sc += otN === 1 ? ' OT' : (' ' + otN + 'OT');
+              }
+            }
+            res = (gr === 'W' ? 'G' : (gr === 'L' ? 'M' : gr)) + (sc ? (' ' + sc) : '');
+          }
+          const val = i => (i >= 0 && stats[i] != null) ? String(stats[i]).replace(/-/g, '/') : '-';
+          const minV = (iMin >= 0 && stats[iMin] != null) ? String(stats[iMin]).split(':')[0] : '-';
+          rows.push({
+            ts: Date.parse(meta.gameDate || 0) || 0,
+            row: [fmtShortDate(meta.gameDate), atVs, opp, res, minV, val(iPts), val(iReb), val(iAst), val(iStl), val(iBlk), val(iFg), val(iTp)]
+          });
+        }
+      }
+    }
+    rows.sort((a, b) => b.ts - a.ts);
+    const fullSeason = rows.map(x => x.row);
+    if (fullSeason.length) {
+      playerCache[key] = fullSeason;
+      if (modal.open) renderPlayerModal(pid, name, team, bio, fullSeason, false, '');
+      return;
+    }
+    if (local && local.length) {
+      if (modal.open) renderPlayerModal(pid, name, team, bio, local, false, '');
+      return;
+    }
+    if (modal.open) renderPlayerModal(pid, name, team, bio, [], false, 'Bu sezon için kayıtlı maç istatistiği bulunamadı.');
+  } catch (e) {
+    const fbBio = await bioPromise.catch(() => bio);
+    if (local && local.length) {
+      if (modal.open) renderPlayerModal(pid, name, team, fbBio || bio, local, false, '');
+      return;
+    }
+    if (modal.open) renderPlayerModal(pid, name, team, fbBio || bio, [], false, 'Oyuncu geçmişi şu an ESPN üzerinden alınamadı (reklam engelleyici veya ağ kısıtlaması olabilir).');
+  }
+}
+
+modal.addEventListener('click', e => {
+  if (e.target === modal || e.target.closest('[data-mclose]')) modal.close();
+});
+
+main.addEventListener('click', e => {
+  const tog = e.target.closest('[data-toggle]');
+  if (tog) {
+    const id = tog.dataset.toggle;
+    secState[id] = secState[id] === false;
+    saveSec();
+    const sec = tog.closest('.sec');
+    sec.classList.toggle('closed', !secState[id]);
+    tog.setAttribute('aria-expanded', String(secState[id]));
+    return;
+  }
+  const pl = e.target.closest('[data-pname]');
+  if (pl) {
+    openPlayerModal(pl.dataset.pid || '', pl.dataset.pname, pl.dataset.pteam || '', pl.dataset.ppos || '');
+    return;
+  }
+  const tmEl = e.target.closest('[data-team]');
+  if (tmEl) {
+    openTeamModal(tmEl.dataset.team);
+    return;
+  }
+  const t = e.target.closest('[data-gm]');
+  if (t) {
+    gm = t.dataset.gm === '' ? null : Number(t.dataset.gm);
+    openDetail(t);
+  }
+});
+
+const INJ_PARTS_JS = [
+  [['achilles'], 'Aşil Tendonu', 'achilles'],
+  [['knee','acl','mcl','meniscus','patella'], 'Diz', 'knee'],
+  [['ankle'], 'Ayak Bileği', 'ankle'],
+  [['foot','toe','heel','plantar','metatarsal'], 'Ayak', 'foot'],
+  [['hamstring'], 'Arka Adale', 'muscle'],
+  [['calf'], 'Baldır', 'muscle'],
+  [['quad','thigh'], 'Üst Bacak', 'muscle'],
+  [['groin','adductor'], 'Kasık', 'muscle'],
+  [['hip','pelvis','glute'], 'Kalça', 'hip'],
+  [['back','spine','lumbar','neck'], 'Bel / Sırt', 'back'],
+  [['shoulder','rotator','clavicle','collarbone'], 'Omuz', 'shoulder'],
+  [['wrist'], 'El Bileği', 'hand'],
+  [['hand','thumb','finger','knuckle'], 'El / Parmak', 'hand'],
+  [['elbow','arm','bicep','tricep','forearm'], 'Dirsek / Kol', 'arm'],
+  [['concussion','head','nose','face','eye','jaw','orbital','mouth'], 'Baş / Yüz', 'head'],
+  [['rib','chest','abdominal','oblique','core','sternum'], 'Gövde / Kaburga', 'torso'],
+  [['illness','flu','sick','virus','respiratory','stomach','migraine'], 'Hastalık', 'illness'],
+  [['rest','load','personal','conditioning'], 'Dinlenme / Kişisel', 'rest']
+];
+const INJ_DET_JS = [
+  ['acl','Ön Çapraz Bağ'],['mcl','İç Yan Bağ'],['meniscus','Menisküs'],['concussion','Beyin Sarsıntısı'],
+  ['surgery','Ameliyat'],['tear','Yırtık'],['torn','Yırtık'],['fracture','Kırık'],['broken','Kırık'],
+  ['sprain','Burkulma'],['strain','Zorlanma'],['soreness','Ağrı'],['contusion','Ezilme'],
+  ['inflammation','İltihaplanma'],['tendinitis','Tendinit'],['tendonitis','Tendinit'],
+  ['spasm','Spazm'],['tightness','Gerginlik'],['swelling','Şişlik']
+];
+const KNOWN_STARS_JS = new Set([
+  'nikola jokic','luka doncic','shai gilgeous alexander','giannis antetokounmpo','victor wembanyama',
+  'jayson tatum','anthony edwards','stephen curry','lebron james','kevin durant','joel embiid',
+  'anthony davis','jaylen brown','donovan mitchell','devin booker','jalen brunson','tyrese haliburton',
+  'paolo banchero','ja morant','kawhi leonard','kyrie irving','damian lillard','jimmy butler',
+  'trae young','cade cunningham','alperen sengun','karl anthony towns','domantas sabonis',
+  'bam adebayo','de aaron fox','lamelo ball','zion williamson','chet holmgren','jalen williams',
+  'franz wagner','evan mobley','scottie barnes','tyrese maxey','paul george','james harden',
+  'cooper flagg','lauri markkanen','jaren jackson jr','darius garland','desmond bane','jamal murray'
+]);
+function foldNameJs(s) {
+  return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function classifyInjJs(rawType, rawDet, side, comment) {
+  const comb = (rawType + ' ' + rawDet + ' ' + comment).toLowerCase();
+  let part = 'Sakatlık', ic = 'general';
+  for (let i = 0; i < INJ_PARTS_JS.length; i++) {
+    if (INJ_PARTS_JS[i][0].some(k => comb.includes(k))) { part = INJ_PARTS_JS[i][1]; ic = INJ_PARTS_JS[i][2]; break; }
+  }
+  let det = '';
+  for (let i = 0; i < INJ_DET_JS.length; i++) {
+    if (comb.includes(INJ_DET_JS[i][0])) { det = INJ_DET_JS[i][1]; break; }
+  }
+  const sLow = String(side || '').toLowerCase();
+  const sTr = sLow === 'left' ? 'Sol ' : (sLow === 'right' ? 'Sağ ' : '');
+  const lbl = (ic === 'illness' || ic === 'rest') ? part : (det ? (sTr + part + ' (' + det + ')') : (sTr + part));
+  return [lbl, ic];
+}
+function fmtRetJs(retDate, comment, stLow) {
+  const cLow = String(comment || '').toLowerCase();
+  if (cLow.includes('out for the season') || cLow.includes('out for season') || cLow.includes('season-ending')) return 'Sezonu kapattı';
+  if (retDate) { const d = fmtShortDate(retDate); if (d) return '~' + d; }
+  if (stLow.includes('day-to-day') || stLow.includes('questionable') || stLow.includes('probable')) return 'Maç saatinde netleşir';
+  return 'Belirsiz';
+}
+async function loadInjuriesFallback() {
+  if (DATA.injuries && ((DATA.injuries.daily && DATA.injuries.daily.length) || (DATA.injuries.stars && DATA.injuries.stars.length))) return;
+  try {
+    const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries');
+    if (!r.ok) return;
+    const d = await r.json();
+    const activeTeams = new Set();
+    (DATA.prev || []).forEach(g => { activeTeams.add(g[0]); activeTeams.add(g[1]); });
+    ((DATA.next || '').trim() ? DATA.next.split(',').filter(Boolean) : []).forEach(x => {
+      const p = x.split(' '); if (p[1]) activeTeams.add(p[1]); if (p[2]) activeTeams.add(p[2]);
+    });
+    const nowMs = Date.now();
+    const all = [];
+    const stTrMap = { out:'OUT', 'day-to-day':'Day to Day', questionable:'Day to Day', doubtful:'Day to Day', probable:'Day to Day', suspension:'OUT', suspended:'OUT' };
+    (d.injuries || []).forEach(grp => {
+      (grp.injuries || []).forEach(inj => {
+        const ath = inj.athlete || {};
+        const pid = String(ath.id || '');
+        const name = String(ath.displayName || ath.shortName || '').trim();
+        if (!name) return;
+        const bioE = (DATA.bio && pid) ? DATA.bio[pid] : null;
+        const tcode = normCode((ath.team && ath.team.abbreviation) || (bioE ? bioE[3] : '') || '');
+        const pos = norm5Pos((bioE ? bioE[0] : '') || (ath.position && ath.position.abbreviation) || '', bioE ? bioE[1] : 0);
+        const det = inj.details || {};
+        const comment = String(inj.shortComment || inj.longComment || '');
+        const stLow = String(inj.status || '').toLowerCase();
+        const stTr = stTrMap[stLow] || inj.status || 'Sakat';
+        const [lbl, ic] = classifyInjJs(det.type || '', det.detail || '', det.side || '', comment);
+        const ret = fmtRetJs(det.returnDate || '', comment, stLow);
+        const ageH = inj.date ? Math.max(0, (nowMs - Date.parse(inj.date)) / 3600000) : 9999;
+        const isStar = KNOWN_STARS_JS.has(foldNameJs(name));
+        all.push({
+          row: [pid, name, tcode, pos, stTr, (stLow === 'out' || stLow.includes('suspend')) ? 'out' : 'dtd', lbl, ic, ret],
+          ageH, active: activeTeams.has(tcode), isStar
+        });
+      });
+    });
+    const daily = all.filter(e => e.ageH <= 24)
+      .sort((a, b) => (b.active - a.active) || (b.isStar - a.isStar) || (a.ageH - b.ageH))
+      .slice(0, 14).map(e => e.row);
+    const stars = all.filter(e => e.isStar)
+      .sort((a, b) => (a.row[5] === 'out' ? 0 : 1) - (b.row[5] === 'out' ? 0 : 1))
+      .slice(0, 14).map(e => e.row);
+    if (daily.length || stars.length) {
+      DATA.injuries = { daily, stars };
+      render();
+    }
+  } catch (e) {}
+}
+
+async function loadFresh() {
+  try {
+    const r = await fetch('./nba-data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const fresh = await r.json();
+    if (fresh && fresh.prev) {
+      DATA = fresh;
+      try { localStorage.nba_cache = JSON.stringify(fresh); } catch (e) {}
+      if (gm !== null && (!DATA.prev || !DATA.prev[gm])) gm = null;
+      render();
+    }
+  } catch (e) {}
+  loadInjuriesFallback();
+}
+
+let lastCheck = Date.now();
+render();
+loadFresh().finally(() => { lastCheck = Date.now(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Date.now() - lastCheck > 600000) {
+    lastCheck = Date.now();
+    loadFresh();
+  }
+});
+</script>
+</body>
+</html>
