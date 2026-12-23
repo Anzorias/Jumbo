@@ -11,12 +11,13 @@ nav button{flex:1;padding:2px;font-size:11px;font-weight:700}
 .danger:active{background:#a51d1d}
 .c{background:var(--card,#182648);border-radius:16px;padding:12px;margin:8px 0;border:1px solid #ffffff18}
 .hi{border:2px solid var(--ac,#DDBB76)}
+.fb-hi{border:2px solid #facc15!important;box-shadow:0 0 0 1px #facc1533}
 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r>*{flex:1}
-img{width:34px;height:34px;flex:none!important}
+img{width:34px;height:34px;flex:none!important;object-fit:contain}
 a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#DDBB76)}
 .m{display:block;text-decoration:none;color:#F0E6D0!important}.m.hi{border:2px solid var(--ac,#DDBB76)}
 .t{display:flex;align-items:center;gap:10px;padding:3px 0}.t span{flex:1}.t b{font-size:20px;font-variant-numeric:tabular-nums}.lose{opacity:.6}
-.nx{display:flex;flex-direction:column;gap:8px;padding:12px 14px}
+.nx{display:flex;flex-direction:column;gap:8px;padding:12px 14px;text-decoration:none;color:#F0E6D0!important}
 .nx-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .nx-time{font-size:16px;font-weight:800;color:var(--ac,#DDBB76);font-variant-numeric:tabular-nums}
 .nx-teams{display:flex;flex-direction:column;gap:6px}
@@ -25,10 +26,12 @@ a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#
 .nx-row img{width:28px;height:28px}
 .nx-name{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wl-pill{font-size:12px;font-weight:700;color:#C3B798;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff1a;flex:none}
+.fb-tag{font-size:11px;font-weight:800;color:#fde047;background:#facc1520;border:1px solid #facc1555;padding:2px 8px;border-radius:99px}
 .tv-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid #ffffff18}
 .tv-b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;letter-spacing:.2px;line-height:1.3}
 .tv-b svg{width:12px;height:12px;flex:none}
 .tv-ss{background:#e5393528;color:#ff8481;border:1px solid #e5393566}
+.el-b{background:#f9731628;color:#fdba74;border:1px solid #f9731666}
 .tt-wrap{margin:10px 0 14px;user-select:none}
 .tt-head{display:grid;padding-left:44px;gap:4px;margin-bottom:6px;text-align:center;font-size:13px;font-weight:700;color:#C3B798}
 .tt-head .today{color:var(--ac,#DDBB76)}
@@ -61,8 +64,8 @@ a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#
 .cal-top b{flex:1;text-align:center;font-size:17px}
 .cal-nav{min-height:38px;width:40px;padding:0;flex:none;font-size:18px;font-weight:700}
 .cal-td{min-height:38px;padding:0 12px;flex:none;font-size:12px;font-weight:700}
-.cal-flt{display:flex;gap:5px;margin:8px 0 10px;overflow-x:auto}
-.cal-flt button{flex:1;min-height:34px;padding:4px 8px;font-size:12px;font-weight:700;border-radius:99px;white-space:nowrap}
+.cal-flt{display:flex;gap:4px;margin:8px 0 10px;overflow-x:auto}
+.cal-flt button{flex:1;min-height:34px;padding:4px 7px;font-size:11.5px;font-weight:700;border-radius:99px;white-space:nowrap}
 .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .g .wd{padding:2px 0 4px;font-size:11px;font-weight:700;color:#C3B798}
 .cal-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;padding:4px 0;font-size:13px;font-weight:600;border-radius:12px;position:relative}
@@ -70,15 +73,16 @@ a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#
 .cal-d.on .dots i{box-shadow:0 0 0 1px #0E1830}
 .dots{display:flex;gap:3px;height:6px;align-items:center;justify-content:center}
 .dots i{width:6px;height:6px;border-radius:50%;display:inline-block}
-.d-sch{background:#DDBB76}.d-nba{background:#fb923c}.d-f1{background:#ef4444}
-.cal-leg{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0 4px;font-size:11.5px;color:#C3B798}
+.d-sch{background:#34d399}.d-nba{background:#3b82f6}.d-fb{background:#fb923c}.d-f1{background:#ef4444}
+.cal-leg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 4px;font-size:11.5px;color:#C3B798}
 .cal-leg span{display:inline-flex;align-items:center;gap:5px}
 .cal-leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
 .ev-card{display:flex;flex-direction:column;gap:7px;padding:11px 13px}
-.ev-nba{border-left:3px solid #fb923c}
+.ev-sch{border-left:3px solid #34d399}
+.ev-nba{border-left:3px solid #3b82f6}
+.ev-fb{border-left:3px solid #fb923c}
 .ev-f1{border-left:3px solid #ef4444}
-.ev-sch{border-left:3px solid var(--ac,#DDBB76)}
-.ev-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ev-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ev-t{font-size:14px;font-weight:800;color:var(--ac,#DDBB76);font-variant-numeric:tabular-nums}
 .ev-nba-m{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ev-tm{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
@@ -94,6 +98,7 @@ a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#
 .m-row .mt{font-size:12px;color:#C3B798;min-width:38px;font-variant-numeric:tabular-nums;flex:none}
 .m-row .mi{flex:1;min-width:0;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-row img{width:18px;height:18px}
+.m-dot{width:7px;height:7px;border-radius:50%;flex:none}
 #th{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--card,#182648);border:1px solid #ffffff30;box-shadow:0 6px 20px #0007;display:grid;place-items:center;font-size:19px;cursor:pointer;z-index:50;transition:transform .2s}
 #th:active{transform:scale(.92)}
 #tp{position:fixed;right:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:18px;background:var(--bg,#0E1830);border:1px solid #ffffff28;box-shadow:0 12px 32px #0009;display:none;flex-direction:column;gap:4px;z-index:50;min-width:176px}
@@ -115,9 +120,10 @@ if(!Array.isArray(S.exams))S.exams=[];
 const save=()=>{try{localStorage.asistan=JSON.stringify(S)}catch(e){alert('Kaydedilemedi')}draw()};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const G=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],GS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-let N={},tab=0,sel=iso(new Date()),month=new Date(),open='',addOpen=false,calFlt='all';
+let N={},E={},tab=0,sel=iso(new Date()),month=new Date(),open='',addOpen=false,calFlt='all';
 const courses=()=>[...new Set(S.lessons.map(l=>l.n))];
 const LG={GSW:'gs',NYK:'ny',SAS:'sa',NOP:'no',UTA:'utah',WAS:'wsh'},logo=t=>`<img alt="" src="https://a.espncdn.com/i/teamlogos/nba/500/${esc(LG[t]||t.toLowerCase())}.png" onerror="this.remove()">`;
+const elLogo=c=>{const u=(E.logos||{})[c];return u?`<img alt="" src="${esc(u)}" onerror="this.remove()">`:''};
 const next=()=>(N.next||'').split(',').filter(Boolean).map(x=>x.trim().split(' '));
 function nextDate(){const [g,a]=(N.nextDay||'').split(' '),m=AY.indexOf(a),n=new Date();if(m<0)return'';return iso(new Date(n.getFullYear()+(m<n.getMonth()-6?1:0),m,+g))}
 const kindIcon=k=>k=='Ödev'?'📝 ':k=='Quiz'?'✏️ ':'🎓 ';
@@ -164,14 +170,46 @@ function nextCard([t,a,h]){
     +`<div class="nx-row"><span class="nx-at">@</span>${logo(h)}<span class="nx-name">${esc(TN[h]||h)}</span>${wlh?`<span class="wl-pill">${esc(wlh)}</span>`:''}</div>`
     +`</div>${tv}</div>`;
 }
+function dayDiff(dStr){
+  const [y,m,d]=String(dStr||'').split('-').map(Number);
+  if(!y||!m||!d)return 999;
+  const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=new Date(y,m-1,d);
+  return Math.round((b-a)/864e5);
+}
+function fbPrevCard(g){
+  return `<a class="c m fb-hi" href="euroleague.html">`
+    +`<div class="nx-top" style="margin-bottom:4px"><span class="fb-tag">💛💙 EuroLeague · Hafta ${esc(g.round)}</span><small>${esc(g.date.slice(8,10))} ${AY[Number(g.date.slice(5,7))-1]}</small></div>`
+    +`<div class="t ${g.awayScore<g.homeScore?'lose':''}">${elLogo(g.away)}<span>${esc(g.awayName)}</span><b>${g.awayScore}</b></div>`
+    +`<div class="t ${g.homeScore<g.awayScore?'lose':''}">${elLogo(g.home)}<span>@ ${esc(g.homeName)}</span><b>${g.homeScore}</b></div>`
+    +(E.record?`<small>🏆 Sezon: ${esc(E.record)} · Seri: ${esc(E.streak||'-')}</small>`:'')
+    +`</a>`;
+}
+function fbNextCard(g){
+  const isFbA=['ULK','FBB','FEN'].includes(g.away),isFbH=['ULK','FBB','FEN'].includes(g.home);
+  const rec=E.record||'';
+  return `<a class="c nx fb-hi" href="euroleague.html">`
+    +`<div class="nx-top"><span class="nx-time">${esc(g.time)}</span><span class="fb-tag">💛💙 EuroLeague</span></div>`
+    +`<div class="nx-teams">`
+    +`<div class="nx-row"><span class="nx-at"></span>${elLogo(g.away)}<span class="nx-name">${esc(g.awayName)}</span>${isFbA&&rec?`<span class="wl-pill">${esc(rec)}</span>`:''}</div>`
+    +`<div class="nx-row"><span class="nx-at">@</span>${elLogo(g.home)}<span class="nx-name">${esc(g.homeName)}</span>${isFbH&&rec?`<span class="wl-pill">${esc(rec)}</span>`:''}</div>`
+    +`</div><div class="tv-row"><span class="tv-b tv-ss">${TV_SVG}${esc(g.tv||'S Sport')}</span>${g.venue?`<small style="margin-left:auto">🏟️ ${esc(g.venue)}</small>`:''}</div></a>`;
+}
 function matches(){
   const prev=(N.prev||[]).map((g,i)=>[g,i]).sort((x,y)=>hou(y[0][0],y[0][1])-hou(x[0][0],x[0][1]));
   const nxt=next().sort((x,y)=>hou(y[1],y[2])-hou(x[1],x[2]));
+  // Fenerbahçe recent result (played today, yesterday, or within 2 days)
+  const fbPastTop=(E.past||[]).filter(g=>{const df=dayDiff(g.date);return df>=-2&&df<=0}).map(fbPrevCard).join('');
+  // Fenerbahçe upcoming match (today, tomorrow, or same date as NBA nextDay)
+  const nd=nextDate();
+  const fbNextTop=(E.upcoming||[]).filter(g=>{const df=dayDiff(g.date);return(df>=0&&df<=1)||(nd&&g.date==nd)}).map(fbNextCard).join('');
+
   return `<h2>Son maçlar</h2><small>İstatistikler için maça dokun.</small>`
+    +fbPastTop
     +prev.map(([[a,h,x,y],i])=>{const p=sum(x),q=sum(y),star=N.det&&N.det[i]&&N.det[i].s;return `<a class="c m ${hou(a,h)?'hi':''}" href="nba.html?g=${i}">${row(a,p,p<q)}${row(h,q,q<p)}${star?`<small>⭐ ${esc(star)}</small>`:''}</a>`}).join('')
     +`<h2>${esc(N.nextDay||'Sıradaki maçlar')}</h2><small>Saatler TSİ · @ ev sahibi takım</small>`
-    +(nxt.length?nxt.map(nextCard).join(''):'<p class="c">Yaklaşan maç bulunamadı.</p>')
-    +`<p><a href="nba.html">Puan durumu, sakatlıklar ve liderler</a></p>`;
+    +fbNextTop
+    +(nxt.length?nxt.map(nextCard).join(''):(!fbNextTop?'<p class="c">Yaklaşan maç bulunamadı.</p>':''))
+    +`<div class="c" style="display:flex;flex-direction:column;gap:8px"><a href="euroleague.html">💛💙 Fenerbahçe Beko EuroLeague fikstürü ve sonuçları →</a><a href="nba.html">🏀 NBA puan durumu, sakatlıklar ve liderler →</a></div>`;
 }
 const PAL=['#c2dca7','#f2bfc6','#f5da88','#b6ccf2','#d4c1f0','#f7c9a6','#a9dfd8','#e6c5a3'];
 const toMin=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return(h||0)*60+(m||0)};
@@ -254,8 +292,10 @@ function getSSportCal(){
   }
   return list.sort((x,y)=>(x[0]+x[1]).localeCompare(y[0]+y[1]));
 }
-function getF1Cal(){
-  return Array.isArray(N.f1Cal)?N.f1Cal:[];
+function getF1Cal(){return Array.isArray(N.f1Cal)?N.f1Cal:[]}
+function getFbCal(){
+  const all=[...(E.past||[]),...(E.upcoming||[])];
+  return all.sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
 }
 function dayEvents(d,flt='all'){
   const out=[];
@@ -264,6 +304,9 @@ function dayEvents(d,flt='all'){
   }
   if(flt=='all'||flt=='nba'){
     getSSportCal().filter(x=>x[0]==d).forEach(x=>out.push({type:'nba',t:x[1]||'',a:x[2],h:x[3],ch:x[4]||'S Sport'}));
+  }
+  if(flt=='all'||flt=='fb'){
+    getFbCal().filter(x=>x.date==d).forEach(x=>out.push({type:'fb',t:x.time||'',g:x}));
   }
   if(flt=='all'||flt=='f1'){
     getF1Cal().filter(x=>x[0]==d).forEach(x=>out.push({type:'f1',t:x[1]||'',kind:x[2],gp:x[3],circ:x[4]||'',flag:x[5]||'🏁'}));
@@ -283,6 +326,14 @@ function renderEventCard(ev){
       +`<div class="ev-nba-m"><span class="ev-tm">${logo(ev.a)}${esc(TN[ev.a]||ev.a)}</span><span class="ev-at">@</span><span class="ev-tm">${logo(ev.h)}${esc(TN[ev.h]||ev.h)}</span></div>`
       +`</div>`;
   }
+  if(ev.type=='fb'){
+    const g=ev.g,done=g.homeScore!=null;
+    return `<a class="c ev-card ev-fb" href="euroleague.html" style="text-decoration:none;color:inherit">`
+      +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><div style="display:flex;gap:5px"><span class="tv-b el-b">EuroLeague</span><span class="tv-b tv-ss">${TV_SVG}${esc(g.tv||'S Sport')}</span></div></div>`
+      +`<div class="ev-nba-m"><span class="ev-tm">${elLogo(g.away)}${esc(g.awayName)}${done?' ('+g.awayScore+')':''}</span><span class="ev-at">@</span><span class="ev-tm">${elLogo(g.home)}${esc(g.homeName)}${done?' ('+g.homeScore+')':''}</span></div>`
+      +(g.venue?`<small>🏟️ ${esc(g.venue)}</small>`:'')
+      +`</a>`;
+  }
   if(ev.type=='f1'){
     const isRace=ev.kind=='Yarış';
     return `<div class="c ev-card ev-f1">`
@@ -298,37 +349,42 @@ function renderEventCard(ev){
 function calendarView(){
   const y=month.getFullYear(),m=month.getMonth(),ym=`${y}-${String(m+1).padStart(2,'0')}`,todayIso=iso(new Date());
   const top=`<div class="cal-top"><button type="button" class="cal-nav" data-do="mo" data-v="-1">‹</button><b>${AY[m]} ${y}</b><button type="button" class="cal-td" data-do="td">Bugün</button><button type="button" class="cal-nav" data-do="mo" data-v="1">›</button></div>`;
-  const flts=[['all','Tümü'],['sch','📚 Okul'],['nba','🏀 S Sport'],['f1','🏎️ F1']];
+  const flts=[['all','Tümü'],['sch','📚 Okul'],['nba','🏀 NBA'],['fb','💛 FB EL'],['f1','🏎️ F1']];
   const fltBar=`<div class="cal-flt">${flts.map(([k,lbl])=>`<button type="button" class="${calFlt==k?'on':''}" data-do="cf" data-v="${k}">${lbl}</button>`).join('')}</div>`;
   let grid=`<div class="g">${GS.map(g=>`<span class="wd">${g}</span>`).join('')}${'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7)}`;
   const daysInMonth=new Date(y,m+1,0).getDate();
   for(let d=1;d<=daysInMonth;d++){
     const k=iso(new Date(y,m,d));
     const evs=dayEvents(k,calFlt);
-    const hasSch=evs.some(e=>e.type=='sch'),hasNba=evs.some(e=>e.type=='nba'),hasF1=evs.some(e=>e.type=='f1');
-    const dots=(hasSch?'<i class="d-sch"></i>':'')+(hasNba?'<i class="d-nba"></i>':'')+(hasF1?'<i class="d-f1"></i>':'');
+    const hasSch=evs.some(e=>e.type=='sch'),hasNba=evs.some(e=>e.type=='nba'),hasFb=evs.some(e=>e.type=='fb'),hasF1=evs.some(e=>e.type=='f1');
+    const dots=(hasSch?'<i class="d-sch"></i>':'')+(hasNba?'<i class="d-nba"></i>':'')+(hasFb?'<i class="d-fb"></i>':'')+(hasF1?'<i class="d-f1"></i>':'');
     grid+=`<button type="button" class="cal-d ${k==sel?'on':''} ${k==todayIso?'is-td':''}" data-do="day" data-v="${k}"><span>${d}</span><span class="dots">${dots}</span></button>`;
   }
-  grid+=`</div><div class="cal-leg"><span><i class="d-sch"></i>Okul</span><span><i class="d-nba"></i>NBA (S Sport)</span><span><i class="d-f1"></i>Formula 1</span></div>`;
+  grid+=`</div><div class="cal-leg"><span><i class="d-sch"></i>Okul</span><span><i class="d-nba"></i>NBA</span><span><i class="d-fb"></i>FB EuroLeague</span><span><i class="d-f1"></i>F1</span></div>`;
 
   const selEvs=dayEvents(sel,calFlt);
   const selHtml=`<h2>${esc(fmtSelDate(sel))}</h2>`+(selEvs.length?selEvs.map(renderEventCard).join(''):'<div class="c"><small>Bu gün için kayıtlı etkinlik yok.</small></div>');
 
-  // Monthly S Sport & F1 summary list
   const monthItems=[];
   if(calFlt=='all'||calFlt=='nba'){
     getSSportCal().filter(x=>x[0].startsWith(ym)).forEach(x=>monthItems.push({d:x[0],t:x[1],type:'nba',a:x[2],h:x[3]}));
+  }
+  if(calFlt=='all'||calFlt=='fb'){
+    getFbCal().filter(x=>x.date.startsWith(ym)).forEach(x=>monthItems.push({d:x.date,t:x.time,type:'fb',g:x}));
   }
   if(calFlt=='all'||calFlt=='f1'){
     getF1Cal().filter(x=>x[0].startsWith(ym)).forEach(x=>monthItems.push({d:x[0],t:x[1],type:'f1',kind:x[2],gp:x[3],flag:x[5]||'🏁'}));
   }
   monthItems.sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t));
-  const mListHtml=monthItems.length?`<div class="m-list"><h2>${AY[m]} S Sport & F1</h2>${monthItems.map(it=>{
+  const mListHtml=monthItems.length?`<div class="m-list"><h2>${AY[m]} Ayında İzlenebilecekler</h2>${monthItems.map(it=>{
     const dayNum=Number(it.d.slice(8,10));
+    const dot=it.type=='nba'?'d-nba':it.type=='fb'?'d-fb':'d-f1';
     const lbl=it.type=='nba'
       ?`${logo(it.a)}<span>${esc(it.a)} @ ${esc(it.h)}</span>${logo(it.h)}`
+      :it.type=='fb'
+      ?`${elLogo(it.g.away)}<span>${esc(it.g.awayName)} @ ${esc(it.g.homeName)}</span>${elLogo(it.g.home)}`
       :`<span>${esc(it.flag)} ${esc(it.gp)} · ${esc(it.kind)}</span>`;
-    return `<button type="button" class="m-row" data-do="day" data-v="${esc(it.d)}"><span class="md">${dayNum} ${AY[m].slice(0,3)}</span><span class="mt">${esc(it.t)}</span><span class="mi">${lbl}</span></button>`;
+    return `<button type="button" class="m-row" data-do="day" data-v="${esc(it.d)}"><i class="m-dot ${dot}"></i><span class="md">${dayNum} ${AY[m].slice(0,3)}</span><span class="mt">${esc(it.t)}</span><span class="mi">${lbl}</span></button>`;
   }).join('')}</div>`:'';
 
   return top+fltBar+grid+selHtml+mListHtml+`<p style="margin-top:14px"><button type="button" style="width:100%" data-do="ics">⏰ 07:30 hatırlatmasını takvime ekle</button></p>`;
@@ -379,5 +435,7 @@ document.addEventListener('click',e=>{
   else if(a=='ics'){const s=k.replace(/-/g,''),t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:asistan','BEGIN:VEVENT','UID:asistan-0730','DTSTAMP:'+s+'T000000Z','DTSTART:'+s+'T073000','RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR','SUMMARY:Okula gittin mi? '+location.href,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Okul','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));l.download='okul.ics';l.click()}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();o.s=(o.s||'').trim();o.h=(o.h||'').trim();S.lessons.push(o);open=o.n;addOpen=false}else{o.desc=(o.desc||'').trim();S.exams.push({...o,n:f.dataset.n})}save()});
-draw();fetch('nba-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{N=d;if(tab!=2&&tab!=3)draw()}).catch(()=>{});
+draw();
+fetch('nba-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{N=d;if(tab!=2&&tab!=3)draw()}).catch(()=>{});
+fetch('euroleague-data.json?t='+Date.now()).then(r=>r.json()).then(d=>{E=d;if(tab==1||tab==4)draw()}).catch(()=>{});
 </script></body></html>
