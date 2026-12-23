@@ -120,6 +120,8 @@ dialog#nmod[open]{animation:pop .2s ease}
 .ev-fb-em{display:flex;align-items:center;gap:10px;padding:2px 0}
 .ev-fb-em img{width:30px;height:30px}
 .ev-fb-sc{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.fb-sep{display:inline-flex;align-items:center;justify-content:center;color:var(--ac,#DDBB76);font-weight:900;font-size:14px;padding:0 5px;opacity:.9}
+.fb-sep-pill{display:inline-flex;align-items:center;justify-content:center;padding:1px 9px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff22;color:#C3B798;font-size:12px;font-weight:800}
 .el-code{font-size:12px;font-weight:800;color:#fde047}
 .f1-b{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;line-height:1.35}
 .f1-race{background:#ef44442b;color:#ff8686;border:1px solid #ef444466}
@@ -362,10 +364,10 @@ function renderEventCard(ev){
       +`</div>`;
   }
   if(ev.type=='fb'){
-    const g=ev.g,done=g.homeScore!=null;
+    const g=ev.g,done=g.homeScore!=null,fbHome=['ULK','FBB','FEN'].includes(g.home);
     return `<a class="c ev-card ev-fb" href="euroleague.html" style="text-decoration:none;color:inherit">`
-      +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><div style="display:flex;gap:5px"><span class="tv-b el-b">EuroLeague</span><span class="tv-b tv-ss">${TV_SVG}${esc(g.tv||'S Sport')}</span></div></div>`
-      +`<div class="ev-fb-em">${elLogo(g.away,g.awayName)}${done?`<b class="ev-fb-sc">${g.awayScore}</b>`:''}<span class="ev-at">@</span>${done?`<b class="ev-fb-sc">${g.homeScore}</b>`:''}${elLogo(g.home,g.homeName)}</div>`
+      +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><div style="display:flex;gap:5px"><span class="tv-b el-b">${fbHome?'🏠 Ev':'✈️ Dep'}</span><span class="tv-b tv-ss">${TV_SVG}${esc(g.tv||'S Sport')}</span></div></div>`
+      +`<div class="ev-fb-em">${elLogo(g.away,g.awayName)}${done?`<b class="ev-fb-sc">${g.awayScore}</b>`:''}<span class="fb-sep-pill">—</span>${done?`<b class="ev-fb-sc">${g.homeScore}</b>`:''}${elLogo(g.home,g.homeName)}</div>`
       +(g.venue?`<small>🏟️ ${esc(g.venue)}</small>`:'')
       +`</a>`;
   }
@@ -417,7 +419,7 @@ function calendarView(){
     const lbl=it.type=='nba'
       ?`${logo(it.a)}<span>${esc(it.a)} @ ${esc(it.h)}</span>${logo(it.h)}`
       :it.type=='fb'
-      ?`${elLogo(it.g.away,it.g.awayName)}<span class="ev-at">@</span>${elLogo(it.g.home,it.g.homeName)}`
+      ?`${elLogo(it.g.away,it.g.awayName)}<span class="fb-sep">—</span>${elLogo(it.g.home,it.g.homeName)}`
       :`<span>${esc(it.flag)} ${esc(it.gp)} · ${esc(it.kind)}</span>`;
     return `<button type="button" class="m-row" data-do="day" data-v="${esc(it.d)}"><i class="m-dot ${dot}"></i><span class="md">${dayNum} ${AY[m].slice(0,3)}</span><span class="mt">${esc(it.t)}</span><span class="mi">${lbl}</span></button>`;
   }).join('')}</div>`:'';
