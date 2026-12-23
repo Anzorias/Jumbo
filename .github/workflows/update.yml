@@ -28,9 +28,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python update_nba.py
 
+      - name: Arkadasinin NBA guncellemelerini esitle
+        run: python sync_nba_upstream.py
+
       - name: Degisiklik varsa kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nba-data.json
+          git add nba-data.json nba.html
           git diff --staged --quiet || (git commit -m "NBA guncelleme $(date -u +%Y-%m-%d)" && git push)
