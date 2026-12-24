@@ -1497,22 +1497,23 @@ function renderPlayerModal(pid, name, team, bio, games, loading, err, backLabel)
     }).join('');
     const vPts = parseFloat(avg(5)), vReb = parseFloat(avg(6)), vAst = parseFloat(avg(7)), vStl = parseFloat(avg(8)), vBlk = parseFloat(avg(9));
     const ldrList = (DATA.leaders && DATA.leaders.off && DATA.leaders.def) ? DATA.leaders : null;
-    const findRank = (arr, pid, nm) => {
-      if (!Array.isArray(arr)) return 0;
-      const fn = foldNameJs(nm);
-      for (let i = 0; i < arr.length; i++) {
-        const it = arr[i];
-        if ((pid && String(it[1]) === String(pid)) || (fn && foldNameJs(it[2]) === fn)) return Number(it[0]) || (i + 1);
-      }
-      return 0;
-    };
-    const evalBadge = (arr, val, eliteMin) => {
-      const rk = findRank(arr, pid, name);
+    // Etiketler maç sayısına göre düzeltilmiş ortalamaya bakar: (toplam + K x lig ort.) / (maç + K), K=5
+    const tumu = Object.values(DATA.rosters || {}).flat();
+    const ben = tumu.find(r => String(r[0]) === String(pid));
+    const evalBadge = (col, eliteMin) => {
+      const list = tumu.filter(r => +r[3] > 0 && Number.isFinite(parseFloat(r[col])));
+      const mac = list.reduce((t, r) => t + +r[3], 0);
+      if (!mac || !ben || !list.includes(ben)) return null;
+      const lg = list.reduce((t, r) => t + parseFloat(r[col]) * r[3], 0) / mac;
+      const adj = r => (parseFloat(r[col]) * r[3] + 5 * lg) / (+r[3] + 5);
+      const val = adj(ben), rk = 1 + list.filter(r => adj(r) > val).length;
       if (rk === 1) return { cls: 'hi hi-top1', txt: '🏆 #1 LİDER' };
-      if (rk >= 2 && rk <= 5) return { cls: 'hi', txt: '🔥 TOP ' + rk };
+      if (rk <= 5) return { cls: 'hi', txt: '🔥 TOP ' + rk };
       if (val >= eliteMin) return { cls: 'hi', txt: '⚡ ELİT' };
       return null;
     };
+    const takimMac = ((DATA.teamHist || {})[team] || []).length;
+    const macYazi = ben && takimMac ? `<br>${ben[3]}/${takimMac} maç` : '';
     const mkChip = (val, lbl, badge) => badge
       ? `<div class="m-chip ${badge.cls}"><b>${esc(val)}</b><small>${lbl}</small><span class="hi-rk">${esc(badge.txt)}</span></div>`
       : `<div class="m-chip"><b>${esc(val)}</b><small>${lbl}</small></div>`;
@@ -1533,11 +1534,11 @@ function renderPlayerModal(pid, name, team, bio, games, loading, err, backLabel)
     };
     const statChips = [
       mkChip(String(n), 'Maç', null),
-      mkChip(avg(5), 'SAY Ort.', evalBadge(ldrList?.off?.pts, vPts, 25)),
-      mkChip(avg(6), 'RİB Ort.', evalBadge(ldrList?.def?.reb, vReb, 10)),
-      mkChip(avg(7), 'AST Ort.', evalBadge(ldrList?.off?.ast, vAst, 7.5)),
-      mkChip(avg(8), 'TÇ Ort.', evalBadge(ldrList?.def?.stl, vStl, 1.8)),
-      mkChip(avg(9), 'BLK Ort.', evalBadge(ldrList?.def?.blk, vBlk, 1.8)),
+      mkChip(avg(5), 'SAY Ort.' + macYazi, evalBadge(5, 25)),
+      mkChip(avg(6), 'RİB Ort.' + macYazi, evalBadge(6, 10)),
+      mkChip(avg(7), 'AST Ort.' + macYazi, evalBadge(7, 7.5)),
+      mkChip(avg(8), 'TÇ Ort.' + macYazi, evalBadge(8, 1.8)),
+      mkChip(avg(9), 'BLK Ort.' + macYazi, evalBadge(9, 1.8)),
       mkChip(avg(4), 'DK Ort.', null),
       shotChip(10, 'FG'),
       shotChip(11, '3PT'),
