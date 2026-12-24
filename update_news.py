@@ -335,7 +335,22 @@ def fetch_hltv_via_bluesky(limit: int = 25):
     return items
 
 
+def is_fresh(date_str: str) -> bool:
+    """'24 Ara 09:20' biçimindeki tarih son 3 gün içinde mi? Tarihsiz haber alınmaz."""
+    try:
+        day, mon, clock = date_str.split()
+        hour, minute = clock.split(":")
+        now = datetime.now(TR_TZ)
+        dt = datetime(now.year, AY_SHORT.index(mon) + 1, int(day), int(hour), int(minute), tzinfo=TR_TZ)
+        if dt - now > timedelta(days=2):
+            dt = dt.replace(year=now.year - 1)
+        return now - dt <= timedelta(days=3)
+    except Exception:
+        return False
+
+
 def dedup_items(items, limit: int):
+    items = [it for it in items if is_fresh(it.get("date", ""))]
     out = []
     seen_u = set()
     seen_t = set()
@@ -468,6 +483,64 @@ def fetch_football_news(fallback):
     return pack_items(picked) if picked else (fallback or [])
 
 
+def fetch_nba_news(known_urls):
+    raw = []
+    for url, src in (
+        ("https://www.espn.com/espn/rss/nba/news", "ESPN"),
+        ("https://sports.yahoo.com/nba/rss/", "Yahoo Sports"),
+        ("https://news.google.com/rss/search?q=site:nba.com/news+when:3d&hl=en-US&gl=US&ceid=US:en", "NBA.com"),
+    ):
+        items = fetch_rss(url, src, limit=8)
+        print(f"NBA {src}: {len(items)}")
+        for it in items:
+            it["title"] = re.sub(r"\s+[-|]\s+NBA(\.com)?$", "", it["title"])
+        raw.extend(items)
+    new = [it for it in dedup_items(raw, limit=24) if it["url"] not in known_urls]
+    out = []
+    for it in enrich_bodies(new):  # yalnızca yeni haberler çevrilir
+        out.extend(pack_items([it], "Haberin tamamını okumak için dokun."))
+    return out
+
+
+def summarize(items):
+    """Açılınca gösterilen metin: haberin kendi dilinde, kendi cümlelerimizle kısa özet.
+    Haberin tam metni depoya kaydedilmez."""
+    key = os.environ.get("GEMINI_API_KEY", "")
+    todo = [x for x in items if len(x) < 7]  # 7. alan: özetlendi işareti
+    done = {}
+    if key and todo:
+        prompt = (
+            "For each news item write a short summary (90-150 words) in your own words, in the SAME language "
+            "as the article. Never copy sentences from the article. Use only facts in the text. "
+            'Return a JSON array of objects {"i": number, "s": summary}.\n'
+            + json.dumps([{"i": i, "title": x[0], "text": (x[5] if len(x) > 5 else x[1])[:5000]} for i, x in enumerate(todo)], ensure_ascii=False)
+        )
+        try:
+            r = requests.post(
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+                headers={"x-goog-api-key": key},
+                json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
+                timeout=120,
+            )
+            r.raise_for_status()
+            done = {int(o["i"]): o["s"] for o in json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])}
+        except Exception as exc:
+            print(f"Ozet cikarilamadi: {type(exc).__name__}")
+    for i, x in enumerate(todo):
+        short = x[1][:320]
+        body = "📝 Jumbo özeti\n\n" + done[i] if i in done else short
+        x[1:] = [short, x[2], x[3], x[4], body] + (["o"] if i in done else [])
+    print(f"Ozet: {len(done)}/{len(todo)}")
+
+
+def news_time(x):
+    day, mon, clock = x[4].split()
+    hour, minute = clock.split(":")
+    now = datetime.now(TR_TZ)
+    dt = datetime(now.year, AY_SHORT.index(mon) + 1, int(day), int(hour), int(minute), tzinfo=TR_TZ)
+    return dt.replace(year=now.year - 1) if dt - now > timedelta(days=2) else dt
+
+
 def main():
     existing = {}
     if os.path.exists("news-data.json"):
@@ -477,29 +550,34 @@ def main():
         except Exception:
             existing = {}
 
-    now_tr = datetime.now(TR_TZ)
-    fb_news = fetch_fb_euroleague_news(existing.get("fb"))
-    cs2_news = fetch_cs2_hltv_news(existing.get("cs2"))
-    f1_news = fetch_f1_news(existing.get("f1"))
-    football_news = fetch_football_news(existing.get("football"))
-
-    payload = {
-        "u": int(time.time() * 1000),
-        "when": fmt_tr_full(now_tr),
-        "fb": fb_news,
-        "cs2": cs2_news,
-        "f1": f1_news,
-        "football": football_news,
+    keys = ("nba", "fb", "cs2", "f1", "football")
+    fetched = {
+        "nba": fetch_nba_news({x[3] for x in existing.get("nba", [])}),
+        "fb": fetch_fb_euroleague_news(None),
+        "cs2": fetch_cs2_hltv_news(None),
+        "f1": fetch_f1_news(None),
+        "football": fetch_football_news(None),
     }
+    # eskiler durur, yalnızca yeniler eklenir
+    pool, seen = [], set()
+    for key in keys:
+        for x in existing.get(key, []) + fetched[key]:
+            if len(x) > 4 and is_fresh(x[4]) and x[3] not in seen and x[0] not in seen:
+                seen.update((x[3], x[0]))
+                pool.append((news_time(x), key, x))
+    # toplam en fazla 30: en eskiler çıkar
+    pool.sort(key=lambda p: p[0], reverse=True)
+    pool = pool[:30]
+    summarize([x for _, _, x in pool])
+
+    payload = {"u": int(time.time() * 1000), "when": fmt_tr_full(datetime.now(TR_TZ))}
+    for key in keys:
+        payload[key] = [x for _, k, x in pool if k == key]
 
     with open("news-data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
-
-    print(
-        f"Updated news-data.json: FB={len(fb_news)}, CS2={len(cs2_news)}, "
-        f"F1={len(f1_news)}, Football={len(football_news)}"
-    )
+    print("Haber sayisi:", {k: len(payload[k]) for k in keys})
 
 
 if __name__ == "__main__":

@@ -474,29 +474,35 @@ function openNewsModal(idx){
   m.scrollTop=0;
   m.showModal();
 }
+// "24 Ara 09:20" -> zaman damgası (yıl yazmadığı için tahmin edilir)
+function newsTs(d){const m=/^(\d+) (\S+) (\d+):(\d+)/.exec(d||''),a=m?AY.findIndex(x=>x.slice(0,3)==m[2]):-1;if(a<0)return 0;
+  const n=new Date(),t=new Date(n.getFullYear(),a,+m[1],+m[3],+m[4]);if(t-n>2*864e5)t.setFullYear(t.getFullYear()-1);return t.getTime()}
+const itemTs=([cat,x])=>newsTs(x[4]);
+// güncelleme saatleri (UTC): TSİ 07, 13, 16, 18, 21
+const SLOTS=[[4,0],[10,0],[13,0],[15,0],[18,0]];
+function slot(dir){const now=Date.now(),all=[];for(const g of[-1,0,1]){const d=new Date(now+g*864e5);for(const[h,m]of SLOTS)all.push(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h,m))}return dir>0?all.find(t=>t>now):all.filter(t=>t<=now).pop()}
+const waiting=()=>(+NW.u||0)<slot(-1)-9e5&&Date.now()-slot(-1)<3*36e5;
+function cdText(){if(waiting())return '⏳ Yeni haberler hazırlanıyor…';const s=Math.floor((slot(1)-Date.now())/1000),p=n=>String(n).padStart(2,'0');return `⏱️ Yeni haberlere ${p(s/3600|0)}:${p(s/60%60|0)}:${p(s%60)} kaldı`}
+let lastPoll=0;
+setInterval(()=>{const e=$('#cd');if(e)e.textContent=cdText();if(waiting()&&Date.now()-lastPoll>12e4){lastPoll=Date.now();fetch('news-data.json?t='+lastPoll,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.u!=NW.u){NW=d;if(tab==0)draw()}}).catch(()=>{})}},1000);
 function newsView(){
   const flts=[['all','Tümü'],['nba','🏀 NBA'],['fb','💛 FB'],['cs2','🎯 CS2'],['f1','🏎️ F1'],['football','⚽ Futbol']];
   const bar=`<div class="nw-flt">${flts.map(([k,l])=>`<button type="button" class="${newsFlt==k?'on':''}" data-do="nf" data-v="${k}">${l}</button>`).join('')}</div>`;
   const buckets={
-    nba:(N.news||[]).map(x=>['nba',x]),
+    nba:(NW.nba||[]).map(x=>['nba',x]),
     fb:(NW.fb||[]).map(x=>['fb',x]),
     cs2:(NW.cs2||[]).map(x=>['cs2',x]),
     f1:(NW.f1||[]).map(x=>['f1',x]),
     football:(NW.football||[]).map(x=>['football',x]),
   };
-  let list=[];
-  if(newsFlt=='all'){
-    const order=['nba','fb','cs2','f1','football'];
-    const mx=Math.max(...order.map(k=>buckets[k].length),0);
-    for(let i=0;i<mx;i++){
-      for(const k of order){if(i<buckets[k].length)list.push(buckets[k][i])}
-    }
-  }else{
-    list=buckets[newsFlt]||[];
-  }
+  // en fazla 3 günlük, en yeniden eskiye, toplam 30 haber
+  const fresh=Object.values(buckets).flat().filter(e=>itemTs(e)>=Date.now()-3*864e5).sort((p,q)=>itemTs(q)-itemTs(p)).slice(0,30);
+  const list=newsFlt=='all'?fresh:fresh.filter(e=>e[0]==newsFlt);
+  const when=NW.u?new Date(+NW.u).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'henüz yok';
+  const info=`<div class="c"><b id="cd">${cdText()}</b><br><small>Son güncelleme: ${when}</small></div>`;
   NEWS_CUR=list;
   const body=list.length?list.map(([cat,item],i)=>newsCard(cat,item,i)).join(''):'<div class="c"><small>Bu kategori için henüz haber verisi yok.</small></div>';
-  return `<h2>📰 Spor Haberleri</h2>`+bar+body;
+  return `<h2>📰 Spor Haberleri</h2>`+info+bar+body;
 }
 const V=[
 newsView,
