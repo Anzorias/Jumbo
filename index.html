@@ -599,7 +599,7 @@ main.in>:nth-child(2){animation-delay:.03s}main.in>:nth-child(3){animation-delay
 (()=>{const m=document.querySelector('main'),n=document.querySelector('nav');let last,timer,x,y;
 new MutationObserver(()=>{const b=n.querySelector('.on'),v=b&&b.dataset.v;if(v===last)return;last=v;m.classList.add('in');clearTimeout(timer);timer=setTimeout(()=>m.classList.remove('in'),600)}).observe(m,{childList:true});
 // sağa-sola kaydırınca sekme değiştir
-m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,select,textarea'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,select,textarea,.nw-flt'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
 m.addEventListener('touchend',e=>{if(x==null||n.hidden)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)/2)return;const t=n.querySelector('.on');const next=t&&(dx<0?t.nextElementSibling:t.previousElementSibling);if(next)next.click()},{passive:true});
 })();
 </script>
@@ -622,4 +622,5 @@ document.querySelector('#syncBtn').onclick=()=>{if(!ls.ghToken){const t=prompt('
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});sync();
 })();
 </script>
+<style>.nw-flt{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:6px}.nw-flt button{flex:1 0 auto}</style>
 </body></html>
