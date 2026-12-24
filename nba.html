@@ -483,8 +483,8 @@ function boxStatCell(v, j, isTopPts) {
   if (j === 2) {
     const n = Number(v);
     if (n >= 40) tier = 'st-epic';
-    else if (n >= 30) tier = 'st-hi';
     else if (isTopPts && n > 0) tier = 'st-top-pts';
+    else if (n >= 30) tier = 'st-hi';
   }
   else if (j === 3) { const n = Number(v); if (n >= 16) tier = 'st-epic'; else if (n >= 13) tier = 'st-hi'; }
   else if (j === 4) { const n = Number(v); if (n >= 13) tier = 'st-epic'; else if (n >= 10) tier = 'st-hi'; }
@@ -729,12 +729,8 @@ function nbaView() {
     let mvpPhoto = '';
     let mvpTeam = '';
     let mvpPos = '';
-    let topPts = 0;
-    [0, 1].forEach(ti => String((d.p && d.p[ti]) || '').split(';').filter(Boolean).forEach(r => {
-      const pts = Number(r.split(',')[2]) || 0;
-      if (pts > topPts) topPts = pts;
-    }));
     const team = i => {
+      const teamTop = Math.max(0, ...String(d.p[i] || '').split(';').filter(Boolean).map(r => Number(r.split(',')[2]) || 0));
       const pRows = String(d.p[i] || '').split(';').filter(Boolean).map(r => {
         const c = r.split(',');
         const hid = c[12] || '';
@@ -747,7 +743,7 @@ function nbaView() {
         const cells = c.slice(0, 12);
         return `<tr>${cells.map((v, j) => j === 0
           ? `<td><button class="pl-btn" data-pid="${esc(hid)}" data-pname="${esc(v)}" data-pteam="${esc(g[i])}" data-ppos="${esc(pos)}" title="Sezon istatistikleri">${phead(hid)}<span>${plNameHtml(v)}${posTag(pos)}${v === d.s ? ' ' + star : ''}</span></button></td>`
-          : boxStatCell(v, j, j === 2 && Number(v) === topPts)
+          : boxStatCell(v, j, j === 2 && teamTop > 0 && Number(v) === teamTop)
         ).join('')}</tr>`;
       }).join('');
       const playedSet = new Set(String(d.p[i] || '').split(';').filter(Boolean).map(r => foldNameJs(r.split(',')[0])));
@@ -1342,19 +1338,15 @@ function renderGameBoxModal(box, backTeamCode, loading, err) {
   const cmpLabels = ['Saha içi','3 sayı','Serbest atış','Ribaund','Asist','Top kaybı','Top çalma','Blok','Boyalı alan'];
   const cmpRows = cmpLabels.map((l, i) => `<tr><td>${pct(box.teamStats[0][i] ?? '-')}</td><td>${l}</td><td>${pct(box.teamStats[1][i] ?? '-')}</td></tr>`).join('');
 
-  let topPts = 0;
-  (box.players || []).forEach(arr => (arr || []).forEach(c => {
-    const pts = Number(c && c[2]) || 0;
-    if (pts > topPts) topPts = pts;
-  }));
   const hd = ['Oyuncu','DK','SAY','RİB','AST','TÇ','BLK','TK','Şut','3’lük','SA','+/-'];
   const renderTeamTable = (idx, tcode) => {
+    const teamTop = Math.max(0, ...(box.players[idx] || []).map(c => Number(c && c[2]) || 0));
     const pRows = (box.players[idx] || []).map(c => {
       const hid = c[12] || '', pos = c[13] || '';
       const isMvp = box.mvp && c[0] === box.mvp.name;
       return `<tr>${c.slice(0, 12).map((v, j) => j === 0
         ? `<td><button class="pl-btn" data-pid="${esc(hid)}" data-pname="${esc(v)}" data-pteam="${esc(tcode)}" data-ppos="${esc(pos)}" data-frommodal="game" title="Sezon istatistikleri">${phead(hid)}<span>${plNameHtml(v)}${posTag(pos)}${isMvp ? ' ' + star : ''}</span></button></td>`
-        : boxStatCell(v, j, j === 2 && Number(v) === topPts)
+        : boxStatCell(v, j, j === 2 && teamTop > 0 && Number(v) === teamTop)
       ).join('')}</tr>`;
     }).join('');
     const dnpRows = (box.dnp[idx] || []).map((item, di) => {
