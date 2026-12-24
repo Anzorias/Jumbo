@@ -145,14 +145,14 @@ dialog#nmod[open]{animation:pop .2s ease}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
 </style></head><body><nav></nav><main></main><dialog id="nmod"></dialog><button id="th" aria-label="Tema seç" aria-expanded="false">🎨</button><div id="tp" role="menu"></div><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let S={lessons:[],exams:[],abs:{},days:{},notes:{}};
+let S={lessons:[],exams:[],abs:{},days:{},notes:{},saved:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.asistan||'{}'))}catch(e){}
 if(!S.notes||typeof S.notes!='object')S.notes={};
 if(!S.abs||typeof S.abs!='object')S.abs={};
 if(!S.days||typeof S.days!='object')S.days={};
 if(!Array.isArray(S.lessons))S.lessons=[];
 if(!Array.isArray(S.exams))S.exams=[];
-const save=()=>{try{localStorage.asistan=JSON.stringify(S)}catch(e){alert('Kaydedilemedi')}draw()};
+const save=()=>{S.mt=Date.now();window.syncPush&&syncPush();try{localStorage.asistan=JSON.stringify(S)}catch(e){alert('Kaydedilemedi')}draw()};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const G=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],GS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 let N={},E={},NW={},tab=0,sel=iso(new Date()),month=new Date(),open='',addOpen=false,calFlt='all',newsFlt='all';
@@ -448,15 +448,10 @@ function newsCard(cat,item,idx){
   const isHltv=/hltv\.org/i.test(String(u||''));
   const safeU=/^https?:\/\//.test(String(u||''))?esc(u):'';
   const footLbl=isHltv?'HLTV\'de aç ↗':'Kaynağa git ↗';
-  const inner=`<div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>${footLbl}</span></div>`;
-  if(isHltv){
-    return `<article class="c nw-c ${cCls}" data-do="rn" data-v="${idx}" role="button" tabindex="0">${inner}</article>`;
-  }
-  if(safeU){
-    return `<a class="c nw-c ${cCls}" href="${safeU}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">${inner}</a>`;
-  }
-  return `<article class="c nw-c ${cCls}">${inner}</article>`;
+  const inner=`<div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>Oku ›</span><button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'✅ Kaydedildi':'🔖 Kaydet'}</button></div>`;
+  return `<article class="c nw-c ${cCls}" data-do="rn" data-v="${idx}" role="button" tabindex="0">${inner}</article>`;
 }
+const isSaved=it=>(S.saved||[]).some(e=>e[1][3]==it[3]);
 function openNewsModal(idx){
   const entry=NEWS_CUR[idx];if(!entry)return;
   const [cat,item]=entry;
@@ -464,13 +459,13 @@ function openNewsModal(idx){
   const [lbl,bCls]=NW_META[cat]||['📰 Haber','nb-nba'];
   const full=String(body||s||'').trim();
   const paras=full.split(/\n\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')||`<p>${esc(s||'')}</p>`;
-  const ext=/^https?:\/\//.test(String(u||''))?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">HLTV\'de aç ↗</a>`:'';
+  const ext=/^https?:\/\//.test(String(u||''))?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Kaynağa git ↗</a>`:'';
   const m=$('#nmod');
   m.innerHTML=`<div class="nm-hd"><span class="nw-b ${bCls}">${lbl}</span><button type="button" class="nm-x" data-nmclose aria-label="Kapat">✕</button></div>`
     +`<h3 class="nm-title">${esc(t)}</h3>`
     +`<span class="nm-meta">${esc(k)}${dt?' · '+esc(dt):''}</span>`
     +`<div class="nm-body">${paras}</div>`
-    +`<div class="nm-act">${ext}<button type="button" class="on" data-nmclose>Kapat</button></div>`;
+    +`<div class="nm-act">${ext}<button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'✅ Kaydedildi':'🔖 Kaydet'}</button><button type="button" class="on" data-nmclose>Kapat</button></div>`;
   m.scrollTop=0;
   m.showModal();
 }
@@ -487,6 +482,7 @@ let lastPoll=0;
 setInterval(()=>{const e=$('#cd');if(e)e.textContent=cdText();if(waiting()&&Date.now()-lastPoll>12e4){lastPoll=Date.now();fetch('news-data.json?t='+lastPoll,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.u!=NW.u){NW=d;if(tab==0)draw()}}).catch(()=>{})}},1000);
 function newsView(){
   const flts=[['all','Tümü'],['nba','🏀 NBA'],['fb','💛 FB'],['cs2','🎯 CS2'],['f1','🏎️ F1'],['football','⚽ Futbol']];
+  flts.push(['saved','🔖 Kaydedilenler']);
   const bar=`<div class="nw-flt">${flts.map(([k,l])=>`<button type="button" class="${newsFlt==k?'on':''}" data-do="nf" data-v="${k}">${l}</button>`).join('')}</div>`;
   const buckets={
     nba:(NW.nba||[]).map(x=>['nba',x]),
@@ -497,7 +493,7 @@ function newsView(){
   };
   // en fazla 3 günlük, en yeniden eskiye, toplam 30 haber
   const fresh=Object.values(buckets).flat().filter(e=>itemTs(e)>=Date.now()-3*864e5).sort((p,q)=>itemTs(q)-itemTs(p)).slice(0,30);
-  const list=newsFlt=='all'?fresh:fresh.filter(e=>e[0]==newsFlt);
+  const list=newsFlt=='saved'?(S.saved||[]):newsFlt=='all'?fresh:fresh.filter(e=>e[0]==newsFlt);
   const when=NW.u?new Date(+NW.u).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'henüz yok';
   const info=`<div class="c"><b id="cd">${cdText()}</b><br><small>Son güncelleme: ${when}</small></div>`;
   NEWS_CUR=list;
@@ -538,10 +534,11 @@ document.addEventListener('click',e=>{
   else if(a=='cf'){calFlt=v;draw()}
   else if(a=='nf'){newsFlt=v;draw()}
   else if(a=='rn'){openNewsModal(+v)}
+  else if(a=='sv'){const en=NEWS_CUR[+v];if(!en)return;const was=isSaved(en[1]);S.saved=was?S.saved.filter(x=>x[1][3]!=en[1][3]):[en,...(S.saved||[])];if($('#nmod').open)b.textContent=was?'🔖 Kaydet':'✅ Kaydedildi';save()}
   else if(a=='td'){const n=new Date();month=new Date(n.getFullYear(),n.getMonth(),1);sel=iso(n);draw()}
   else if(a=='sn'){saveNote(v,false)}
   else if(a=='dc'){if(confirm(v+' dersi, tarihleri, notları ve devamsızlığıyla silinsin mi?')){S.lessons=S.lessons.filter(l=>l.n!=v);S.exams=S.exams.filter(x=>x.n!=v);delete S.abs[v];delete S.notes[v];if(open==v)open='';save()}}
-  else if(a=='new'){if(confirm('Tüm dersler, ödev/sınav tarihleri, notlar ve devamsızlıklar silinecek. Emin misin?')){S={lessons:[],exams:[],abs:{},days:{},notes:{}};open='';save()}}
+  else if(a=='new'){if(confirm('Tüm dersler, ödev/sınav tarihleri, notlar ve devamsızlıklar silinecek. Emin misin?')){S={lessons:[],exams:[],abs:{},days:{},notes:{},saved:S.saved};open='';save()}}
   else if(a=='open'){open=open==v?'':v;draw()}
   else if(a=='day'){sel=v;const[y,m]=v.split('-').map(Number);if(y&&m)month=new Date(y,m-1,1);draw()}
   else if(a=='mo'){month=new Date(month.getFullYear(),month.getMonth()+ +v,1);draw()}
@@ -604,6 +601,25 @@ new MutationObserver(()=>{const b=n.querySelector('.on'),v=b&&b.dataset.v;if(v==
 // sağa-sola kaydırınca sekme değiştir
 m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,select,textarea'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
 m.addEventListener('touchend',e=>{if(x==null||n.hidden)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)/2)return;const t=n.querySelector('.on');const next=t&&(dx<0?t.nextElementSibling:t.previousElementSibling);if(next)next.click()},{passive:true});
+})();
+</script>
+<p style="text-align:center"><button type="button" id="syncBtn">🔄 Cihazları eşitle</button><br><small id="syncMsg"></small></p>
+<script>
+// Veriler senin GitHub hesabındaki gizli bir Gist'te tutulur; anahtar yalnızca bu cihazda durur.
+(()=>{const F='jumbo-veri.json',ls=localStorage,msg=t=>{document.querySelector('#syncMsg').textContent=t};let timer,busy=false;
+async function api(path,method='GET',body){const r=await fetch('https://api.github.com'+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+ls.ghToken,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()}
+const files=()=>({files:{[F]:{content:JSON.stringify(S)}}});
+async function sync(){if(!ls.ghToken||busy)return;busy=true;try{
+ if(!ls.gistId){const g=(await api('/gists?per_page=100')).find(x=>x.files[F]);if(g)ls.gistId=g.id;else{ls.gistId=(await api('/gists','POST',{public:false,...files()})).id;ls.synced=1}}
+ const R=JSON.parse((await api('/gists/'+ls.gistId)).files[F].content);
+ const take=!ls.synced?confirm('Buluttaki kayıtlar bu cihaza alınsın mı? İptal: bu cihazdakiler buluta yazılır.'):(R.mt||0)>(S.mt||0);
+ if(take){S=Object.assign({lessons:[],exams:[],abs:{},days:{},notes:{},saved:[]},R);ls.asistan=JSON.stringify(S);draw()}
+ else if(!ls.synced||(S.mt||0)>(R.mt||0))await api('/gists/'+ls.gistId,'PATCH',files());
+ ls.synced=1;msg('Eşitlendi: '+new Date().toLocaleTimeString('tr-TR'))}
+ catch(e){msg('Eşitlenemedi ('+e.message+')')}finally{busy=false}}
+window.syncPush=()=>{clearTimeout(timer);timer=setTimeout(sync,1500)};
+document.querySelector('#syncBtn').onclick=()=>{if(!ls.ghToken){const t=prompt('GitHub anahtarını yapıştır (yalnızca Gists izni):');if(!t)return;ls.ghToken=t.trim()}sync()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});sync();
 })();
 </script>
 </body></html>
