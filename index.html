@@ -157,8 +157,12 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const G=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],GS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 let N={},E={},NW={},tab=0,sel=iso(new Date()),month=new Date(),open='',addOpen=false,calFlt='all',newsFlt='all';
 const courses=()=>[...new Set(S.lessons.map(l=>l.n))];
-const LG={GSW:'gs',NYK:'ny',SAS:'sa',NOP:'no',UTA:'utah',WAS:'wsh'},logo=t=>`<img alt="" src="https://a.espncdn.com/i/teamlogos/nba/500/${esc(LG[t]||t.toLowerCase())}.png" onerror="this.remove()">`;
-const elLogo=(c,t='')=>{const u=(E.logos||{})[c];return u?`<img alt="${esc(t||c)}" title="${esc(t||c)}" src="${esc(u)}" onerror="this.remove()">`:`<span class="el-code">${esc(c)}</span>`};
+const LG={GSW:'gs',NYK:'ny',SAS:'sa',NOP:'no',UTA:'utah',WAS:'wsh'},logo=t=>`<img alt="${esc(t)}" data-t="${esc(t)}" src="https://a.espncdn.com/i/teamlogos/nba/500/${esc(LG[t]||t.toLowerCase())}.png" onerror="logoFail(this)">`;
+// ESPN açılmazsa NBA sunucusu, o da açılmazsa takım kısaltması
+const NID='ATL BOS CLE NOP CHI DAL DEN GSW HOU LAC LAL MIA MIL MIN BKN NYK ORL IND PHI PHX POR SAC SAS OKC TOR UTA MEM WAS DET CHA'.split(' ');
+function logoFail(img){const i=NID.indexOf(img.dataset.t);if(i>=0&&!img.dataset.fb){img.dataset.fb=1;img.src=`https://cdn.nba.com/logos/nba/${1610612737+i}/primary/L/logo.svg`;return}
+const b=document.createElement('span');b.textContent=img.dataset.t||img.alt;b.style.cssText='flex:none;min-width:34px;height:34px;border-radius:17px;background:#ffffff1f;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center';img.replaceWith(b)}
+const elLogo=(c,t='')=>{const u=(E.logos||{})[c];return u?`<img alt="${esc(t||c)}" title="${esc(t||c)}" src="${esc(u)}" data-t="${esc(c)}" onerror="logoFail(this)">`:`<span class="el-code">${esc(c)}</span>`};
 const next=()=>(N.next||'').split(',').filter(Boolean).map(x=>x.trim().split(' '));
 function nextDate(){const [g,a]=(N.nextDay||'').split(' '),m=AY.indexOf(a),n=new Date();if(m<0)return'';return iso(new Date(n.getFullYear()+(m<n.getMonth()-6?1:0),m,+g))}
 const kindIcon=k=>k=='Ödev'?'📝 ':k=='Quiz'?'✏️ ':'🎓 ';
