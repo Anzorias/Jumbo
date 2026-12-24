@@ -286,8 +286,14 @@ main{padding:16px 12px 28px;border-radius:22px}
 .box,.ldr-box{padding:14px}
 .tlg{width:22px;height:22px}
 .pimg{width:26px;height:26px}
-.st-tbl{font-size:13px}
-.st-tbl th,.st-tbl td{padding:6px 4px}
+.st-card{padding:12px 10px}
+.st-card h3{flex-wrap:wrap;gap:6px;font-size:16.5px}
+.st-tbl{font-size:12px}
+.st-tbl th,.st-tbl td{padding:6px 3px}
+.st-tbl th:nth-child(1),.st-tbl td:nth-child(1){width:20px}
+.st-tbl .tlg{width:18px;height:18px}
+.st-tbl .tm{gap:5px}
+.st-tbl .tm small{display:none}
 dialog#modal{padding:16px 14px 20px;border-radius:22px}
 .htbl{font-size:13px}
 .htbl th,.htbl td{padding:7px 5px}
@@ -317,25 +323,48 @@ dialog#modal{padding:16px 14px 20px;border-radius:22px}
 .st-tbl .tlg{width:25px;height:25px}
 .htbl{font-size:15px}
 }
-/* Telefon: maç geçmişi ekrana tam sığar, box score oyuncu sütunu daralır */
-.pn-i{display:none}
+
+@keyframes hiStatPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 45%,transparent)}50%{box-shadow:0 0 16px 3px color-mix(in srgb,var(--ac) 42%,transparent)}}
+@keyframes statShine{0%{transform:translateX(-120%) skewX(-20deg)}45%,100%{transform:translateX(220%) skewX(-20deg)}}
+.m-chip{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.m-chip.hi{position:relative;overflow:hidden;border:1.5px solid var(--ac);background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 28%,var(--bg)),color-mix(in srgb,var(--ac) 10%,var(--bg)));animation:hiStatPulse 2.4s ease-in-out infinite}
+.m-chip.hi::after{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:statShine 3.2s ease-in-out infinite;pointer-events:none}
+.m-chip.hi b{color:var(--ink);font-size:18.5px;text-shadow:0 0 10px color-mix(in srgb,var(--ac) 65%,transparent)}
+.m-chip.hi .hi-rk{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:99px;background:var(--ac);color:var(--solid);font-size:9.5px;font-weight:800;letter-spacing:.35px;line-height:1.35}
+.m-chip.hi.hi-top1{border-width:2px;border-color:#ffd24c;background:linear-gradient(145deg,color-mix(in srgb,#ffd24c 26%,var(--bg)),color-mix(in srgb,var(--ac) 18%,var(--bg)))}
+.m-chip.hi.hi-top1 b{color:#ffd24c;text-shadow:0 0 10px #ffd24c66}
+.m-chip.hi.hi-top1 .hi-rk{background:#ffd24c;color:#1a1138}
+.nm-short{display:none}
 @media(max-width:700px){
-.htbl.sched{width:100%;font-size:13px}
-.htbl.sched th,.htbl.sched td{padding:8px 3px}
-.htbl.sched .tm small:last-child,.htbl.sched .g-arr{display:none}
-.pn-f{display:none}.pn-i{display:inline}
-.nba-det .pf .pl-btn,.m-box .pf .pl-btn{gap:6px}
-.nba-det .pf .pl-btn>:first-child,.m-box .pf .pl-btn>:first-child{width:26px;height:26px;flex:none}
-.nba-det .pf .pl-btn>span:last-child,.m-box .pf .pl-btn>span:last-child{display:flex;flex-direction:column;align-items:flex-start;font-size:13px;line-height:1.2}
-.nba-det .pf .pos-tag,.m-box .pf .pos-tag{margin:0;font-size:9px;padding:0 4px}
-.nba-det .pf th,.nba-det .pf td,.m-box .pf th,.m-box .pf td{padding-left:6px;padding-right:6px}
+.nm-full{display:none}
+.nm-short{display:inline}
+dialog#modal,dialog#modal.wide{width:96vw;max-width:96vw;padding:14px 10px 20px;border-radius:20px}
+dialog#modal .htbl{font-size:12px;width:100%}
+dialog#modal .htbl th,dialog#modal .htbl td{padding:6px 4px}
+dialog#modal .htbl .tlg{width:18px;height:18px}
+dialog#modal .htbl .tm{gap:4px}
+dialog#modal .htbl .tm small:not(:first-child){display:none}
+dialog#modal .htbl .badge-r{padding:2px 6px;font-size:11px}
+dialog#modal .htbl .g-arr{display:none}
+.nba-det .pf,.m-box .pf{font-size:12px}
+.nba-det .pf th,.nba-det .pf td,.m-box .pf th,.m-box .pf td{padding:6px 5px}
+.nba-det .pf th:first-child,.nba-det .pf td:first-child,.m-box .pf th:first-child,.m-box .pf td:first-child{max-width:136px;width:136px;padding-right:5px;vertical-align:middle}
+.nba-det .pl-btn,.m-box .pl-btn{display:flex;align-items:center;gap:5px;padding:2px 2px;margin:0;width:100%;max-width:130px;overflow:hidden}
+.nba-det .pl-btn>span,.m-box .pl-btn>span{display:inline-flex;align-items:center;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nba-det .nm-full,.nba-det .nm-short,.m-box .nm-full,.m-box .nm-short{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nba-det .pimg,.m-box .pimg{width:22px;height:22px;flex:none}
+.nba-det .pos-tag,.m-box .pos-tag{font-size:8.5px;padding:0 4px;margin-left:3px;flex:none}
+.nba-det .star,.m-box .star{font-size:11px;margin-left:2px;flex:none}
+.m-chips{gap:6px}
+.m-chip{min-width:58px;padding:6px 8px}
+.m-chip b{font-size:15.5px}
 }
-/* Ligde ilk 10'daki ortalamalar */
-.m-chip.elite{--au:#f5b820;position:relative;overflow:hidden;border:2px solid var(--au);background:color-mix(in srgb,var(--au) 18%,transparent);animation:elite 2.2s ease-in-out infinite}
-.m-chip.elite::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 2.8s infinite;pointer-events:none}
-.m-chip.elite em{display:block;font-style:normal;font-size:10px;font-weight:800;margin-top:2px;padding:0 6px;border-radius:6px;background:var(--au);color:#231a00}
-@keyframes elite{50%{box-shadow:0 0 14px color-mix(in srgb,var(--au) 75%,transparent)}}
-@keyframes shine{60%,100%{left:130%}}
+.st-pill{display:inline-flex;align-items:center;justify-content:center;min-width:28px;padding:2px 7px;border-radius:8px;font-weight:800;line-height:1.25;position:relative;overflow:hidden}
+.st-top-pts{border:1.5px solid color-mix(in srgb,var(--ac) 82%,#ffd24c);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 28%,transparent),color-mix(in srgb,#ffd24c 16%,transparent));color:var(--ink);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 35%,transparent)}
+.st-hi{border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ink);box-shadow:0 0 8px color-mix(in srgb,var(--ac) 28%,transparent)}
+.st-epic{border:1.5px solid #ffd24c;background:linear-gradient(135deg,color-mix(in srgb,#ffd24c 28%,var(--bg)),color-mix(in srgb,var(--ac) 16%,var(--bg)));color:#ffd24c;text-shadow:0 0 8px #ffd24c55;box-shadow:0 0 10px #ffd24c38}
+.st-epic::after{content:"";position:absolute;inset:0;width:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:statShine 3.4s ease-in-out infinite;pointer-events:none}
+@media(max-width:700px){.st-pill{min-width:22px;padding:1px 5px;border-radius:6px}}
 </style>
 </head>
 <body><a href="./" style="display:block;padding:12px 16px;color:inherit;font-weight:700;text-decoration:none">‹ Jumbo</a>
@@ -440,22 +469,29 @@ function fmtShortDate(iso) {
   const d = new Date(iso);
   return isNaN(d.getTime()) ? '' : (d.getDate() + ' ' + AY_S[d.getMonth()]);
 }
-function shortName(n) {
-  const [f, ...r] = String(n).split(' ');
-  return r.length ? `<span class="pn-f">${esc(f)}</span><span class="pn-i">${esc(f[0])}.</span> ${esc(r.join(' '))}` : esc(n);
+function shortName(nm) {
+  const parts = String(nm || '').trim().split(/\s+/);
+  if (parts.length < 2) return nm;
+  return parts[0][0] + '. ' + parts.slice(1).join(' ');
 }
-// Ligdeki sıra: maçların en az yarısında oynayan tüm oyuncular arasında
-function leagueRank(pid, col) {
-  const all = Object.values(DATA.rosters || {}).flat();
-  const min = Math.max(1, ...all.map(r => +r[3] || 0)) / 2;
-  const me = all.find(r => String(r[0]) === String(pid));
-  if (!me || +me[3] < min || !(+me[col] > 0)) return 0;
-  return 1 + all.filter(r => +r[3] >= min && +r[col] > +me[col]).length;
+function plNameHtml(nm) {
+  return `<span class="nm-full">${esc(nm)}</span><span class="nm-short">${esc(shortName(nm))}</span>`;
 }
-function avgChip(pid, col, val, label) {
-  const k = leagueRank(pid, col);
-  const top = k && k <= 10;
-  return `<div class="m-chip${top ? ' elite' : ''}"><b>${val}</b><small>${label}</small>${top ? `<em>Ligde ${k}.</em>` : ''}</div>`;
+function boxStatCell(v, j, isTopPts) {
+  const s = esc(v);
+  let tier = '';
+  if (j === 2) {
+    const n = Number(v);
+    if (n >= 40) tier = 'st-epic';
+    else if (n >= 30) tier = 'st-hi';
+    else if (isTopPts && n > 0) tier = 'st-top-pts';
+  }
+  else if (j === 3) { const n = Number(v); if (n >= 16) tier = 'st-epic'; else if (n >= 13) tier = 'st-hi'; }
+  else if (j === 4) { const n = Number(v); if (n >= 13) tier = 'st-epic'; else if (n >= 10) tier = 'st-hi'; }
+  else if (j === 5) { const n = Number(v); if (n >= 5) tier = 'st-epic'; else if (n >= 4) tier = 'st-hi'; }
+  else if (j === 6) { const n = Number(v); if (n >= 5) tier = 'st-epic'; else if (n >= 4) tier = 'st-hi'; }
+  else if (j === 9) { const m = parseInt(String(v).split('/')[0], 10) || 0; if (m >= 7) tier = 'st-epic'; else if (m >= 6) tier = 'st-hi'; }
+  return tier ? `<td><span class="st-pill ${tier}">${s}</span></td>` : `<td>${s}</td>`;
 }
 function posTag(p) {
   return p ? `<span class="pos-tag">${esc(p)}</span>` : '';
@@ -514,7 +550,9 @@ let DATA = { u: 0, when: 'Yükleniyor…', prev: [], det: [], nextDay: '', next:
 let gm = new URLSearchParams(location.search).get('g'); gm = gm === null ? null : Number(gm);
 try {
   const cached = JSON.parse(localStorage.nba_cache || 'null');
-  if (cached && cached.u > DATA.u) DATA = cached;
+  if (cached && typeof cached === 'object' && Array.isArray(cached.prev) && cached.prev.length && cached.u > DATA.u) {
+    DATA = cached;
+  }
 } catch (e) {}
 
 let secState = { prev: true, next: true, standings: true, injDaily: true, injGeneral: true, leaders: true, news: true };
@@ -533,9 +571,12 @@ function sectionWrap(id, title, meta, body) {
 
 function render() {
   try {
+    if (!main) return;
     main.innerHTML = nbaView();
   } catch (err) {
-    main.innerHTML = `<div class="box"><b>Görünüm yüklenirken hata oluştu</b><p style="margin-top:8px;color:var(--mute)">${esc(err && err.message ? err.message : err)}</p></div>`;
+    if (main) {
+      main.innerHTML = `<div class="box"><b>Görünüm yüklenirken hata oluştu</b><p style="margin-top:8px;color:var(--mute)">${esc(err && err.message ? err.message : err)}</p></div>`;
+    }
   }
 }
 function openDetail(el) {
@@ -668,7 +709,7 @@ function nbaView() {
     for (let i = 0; i < cols; i++) cells.push(`<td class="q">${i < q.length ? (+q[i]) : '-'}</td>`);
     return `<tr class="${w ? 'win' : ''}"><td>${tm(t)}</td>${cells.join('')}<th>${sum(q)}</th></tr>`;
   };
-  const board = ([a, h, x, y]) => {
+  const board = (item) => { if (!Array.isArray(item) || item.length < 4) return ''; const [a, h, x, y] = item;
     const cols = Math.max((x || []).length, (y || []).length, 4);
     return `<table>${qHeader(cols)}${row(a, x || [], sum(x || []) > sum(y || []), cols)}${row(h, y || [], sum(y || []) > sum(x || []), cols)}</table>`;
   };
@@ -688,6 +729,11 @@ function nbaView() {
     let mvpPhoto = '';
     let mvpTeam = '';
     let mvpPos = '';
+    let topPts = 0;
+    [0, 1].forEach(ti => String((d.p && d.p[ti]) || '').split(';').filter(Boolean).forEach(r => {
+      const pts = Number(r.split(',')[2]) || 0;
+      if (pts > topPts) topPts = pts;
+    }));
     const team = i => {
       const pRows = String(d.p[i] || '').split(';').filter(Boolean).map(r => {
         const c = r.split(',');
@@ -700,8 +746,8 @@ function nbaView() {
         }
         const cells = c.slice(0, 12);
         return `<tr>${cells.map((v, j) => j === 0
-          ? `<td><button class="pl-btn" data-pid="${esc(hid)}" data-pname="${esc(v)}" data-pteam="${esc(g[i])}" data-ppos="${esc(pos)}" title="Sezon istatistikleri">${phead(hid)}<span><b class="pn">${shortName(v)}</b>${posTag(pos)}${v === d.s ? ' ' + star : ''}</span></button></td>`
-          : `<td>${esc(v)}</td>`
+          ? `<td><button class="pl-btn" data-pid="${esc(hid)}" data-pname="${esc(v)}" data-pteam="${esc(g[i])}" data-ppos="${esc(pos)}" title="Sezon istatistikleri">${phead(hid)}<span>${plNameHtml(v)}${posTag(pos)}${v === d.s ? ' ' + star : ''}</span></button></td>`
+          : boxStatCell(v, j, j === 2 && Number(v) === topPts)
         ).join('')}</tr>`;
       }).join('');
       const playedSet = new Set(String(d.p[i] || '').split(';').filter(Boolean).map(r => foldNameJs(r.split(',')[0])));
@@ -726,7 +772,7 @@ function nbaView() {
         const noteHtml = isInj
           ? `<span class="dnp-wrap"><span class="med-ic" title="Sakat">✚</span><span>${esc(reason || 'Sakat')}</span></span>`
           : `<span>${esc(cdTxt)}</span>`;
-        return `<tr class="dnp-row${idx === 0 ? ' dnp-first' : ''}"><td><button class="pl-btn" data-pid="${esc(hid || '')}" data-pname="${esc(nm)}" data-pteam="${esc(g[i])}" data-ppos="${esc(pos)}" title="Sezon istatistikleri">${phead(hid)}<span><b class="pn">${shortName(nm)}</b>${posTag(pos)}</span></button></td><td colspan="11" class="dnp-cell${isInj ? ' dnp-inj' : ''}">${noteHtml}</td></tr>`;
+        return `<tr class="dnp-row${idx === 0 ? ' dnp-first' : ''}"><td><button class="pl-btn" data-pid="${esc(hid || '')}" data-pname="${esc(nm)}" data-pteam="${esc(g[i])}" data-ppos="${esc(pos)}" title="Sezon istatistikleri">${phead(hid)}<span>${plNameHtml(nm)}${posTag(pos)}</span></button></td><td colspan="11" class="dnp-cell${isInj ? ' dnp-inj' : ''}">${noteHtml}</td></tr>`;
       }).join('');
       return `<h2>${tmBtn(g[i])}</h2><div class="scroll"><table class="pf"><tr>${hd.map(x => `<th>${x}</th>`).join('')}</tr>${pRows}${dnpRows}</table></div>`;
     };
@@ -737,30 +783,16 @@ function nbaView() {
 
   const prevList = n.prev || [];
   const games = prevList.length
-    ? prevList.map((x, i) => {
+    ? prevList.filter(x => Array.isArray(x) && x.length >= 4).map((x, i) => {
         const dt = n.det && n.det[i];
         const pills = dt ? mvpPillsHtml(dt, true) : '';
         return `<button class="box sb" data-gm="${i}"><small>Maç sonu, istatistikler ›</small>${board(x)}${dt && dt.s ? `<div class="mvp-line"><span>${star} <b>${esc(dt.s)}</b></span>${pills}</div>` : ''}</button>`;
       }).join('')
     : '<p class="box">Veriler yükleniyor…</p>';
-  const fixCard = g => {
-    const saat = g.tip.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
-    const oynandi = g.st.state !== 'pre';
-    const durum = g.st.state === 'post' ? 'Maç sonu' : g.st.state === 'in' ? 'Canlı' : '';
-    const row = (t, at) => `<div class="nx-row"><span class="nx-at">${at}</span>${tmBtn(t.ab)}${oynandi ? `<span class="wl-pill">${esc(t.score)}</span>` : wlOf(t.ab) ? `<span class="wl-pill">${esc(wlOf(t.ab))}</span>` : ''}</div>`;
-    return `<div class="box nx-wrap"><div class="nx-main"><b>${esc(durum || saat)}</b><div class="nx-teams">${row(g.a, '')}${row(g.h, '@')}</div></div>${oynandi ? '' : tvBadgesHtml(g.a.ab, g.h.ab)}</div>`;
-  };
-  // Biten maçın ayrıntısı nba-data.json'da varsa istatistikli kart gösterilir
-  const sonCard = g => {
-    const i = g.st.state === 'post' ? prevList.findIndex(p => p[0] === g.a.ab && p[1] === g.h.ab && String(p[2]) === String(g.a.q) && String(p[3]) === String(g.h.q)) : -1;
-    if (i < 0) return fixCard(g);
-    const dt = n.det && n.det[i];
-    return `<button class="box sb" data-gm="${i}"><small>Maç sonu, istatistikler ›</small>${board(prevList[i])}${dt && dt.s ? `<div class="mvp-line"><span>${star} <b>${esc(dt.s)}</b></span>${mvpPillsHtml(dt, true)}</div>` : ''}</button>`;
-  };
   const nextList = (n.next || '').trim() ? n.next.split(',').filter(Boolean) : [];
   const next = nextList.length
     ? nextList.map(x => {
-        const [t, a, h] = x.split(' ');
+        const parts = String(x || '').trim().split(/\s+/); const t = parts[0] || '', a = parts[1] || '', h = parts[2] || ''; if (!a || !h) return '';
         const wla = wlOf(a), wlh = wlOf(h);
         const tv = tvBadgesHtml(a, h);
         return `<div class="box nx-wrap"><div class="nx-main"><b>${esc(t)}</b><div class="nx-teams"><div class="nx-row"><span class="nx-at"></span>${tmBtn(a)}${wla ? `<span class="wl-pill">${esc(wla)}</span>` : ''}</div><div class="nx-row"><span class="nx-at">@</span>${tmBtn(h)}${wlh ? `<span class="wl-pill">${esc(wlh)}</span>` : ''}</div></div></div>${tv}</div>`;
@@ -772,12 +804,8 @@ function nbaView() {
     : '<p class="box">Haber bulunamadı.</p>';
 
   return `<header><h1>🏀 NBA</h1><span class="pill">Güncelleme: ${esc(n.when)}</span></header>`
-    + (SLATES
-      ? sectionWrap('prev', 'Son maçlar', SLATES.son.games.length + ' maç', `<div class="nb">${SLATES.son.games.map(sonCard).join('')}</div>`)
-      : sectionWrap('prev', 'Son maçlar', prevList.length ? (prevList.length + ' maç') : '', `<div class="nb">${games}</div>`))
-    + (SLATES && SLATES.next
-      ? sectionWrap('next', 'Sıradaki maçlar, ' + gunAdi(SLATES.next.day), SLATES.next.games.length + ' maç', `<p class="sub">Saatler Türkiye saatidir. Sezon maçları için takıma dokun.</p><div class="nb">${SLATES.next.games.map(fixCard).join('')}</div>`)
-      : sectionWrap('next', 'Sıradaki maçlar' + (n.nextDay ? ', ' + esc(n.nextDay) : ''), nextList.length ? (nextList.length + ' maç') : '', `<p class="sub">Saatler Türkiye saatidir. Sezon maçları için takıma dokun.</p><div class="nb">${next}</div>`))
+    + sectionWrap('prev', 'Son maçlar', prevList.length ? (prevList.length + ' maç') : '', `<div class="nb">${games}</div>`)
+    + sectionWrap('next', 'Sıradaki maçlar' + (n.nextDay ? ', ' + esc(n.nextDay) : ''), nextList.length ? (nextList.length + ' maç') : '', `<p class="sub">Saatler Türkiye saatidir. Sezon maçları için takıma dokun.</p><div class="nb">${next}</div>`)
     + standingsHtml(n.standings)
     + dailyInjuriesHtml(n.injuries)
     + generalInjuriesHtml(n.injuries)
@@ -925,7 +953,7 @@ function renderTeamModal(code, loadingGames, errGames, loadingRoster) {
       const [dt, opp, home, ms, os, win, eid] = g;
       return `<tr class="g-click" data-gidx="${idx}" data-geid="${esc(eid || '')}" data-gteam="${esc(code)}" title="Maç box score’unu aç"><td>${esc(dt)}</td><td><span class="tm"><small style="color:var(--mute);width:16px">${home ? 'vs' : '@'}</small>${tlogo(opp)}<b>${esc(opp)}</b> <small>${TN[opp] || ''}</small></span></td><td><b>${ms}</b> – ${os}</td><td><span class="badge-r ${win ? 'badge-w' : 'badge-l'}">${win ? 'G' : 'M'}</span><span class="g-arr"> ›</span></td></tr>`;
     }).join('');
-    gamesHtml = `<div class="m-sec-hd"><h4>Sezon Maçları (${games.length})</h4><small>Box score için maça dokun</small></div><div class="scroll"><table class="htbl sched"><tr><th>Tarih</th><th>Rakip</th><th>Skor</th><th>Sonuç</th></tr>${rows}</table></div>`;
+    gamesHtml = `<div class="m-sec-hd"><h4>Sezon Maçları (${games.length})</h4><small>Box score için maça dokun</small></div><div class="scroll"><table class="htbl"><tr><th>Tarih</th><th>Rakip</th><th>Skor</th><th>Sonuç</th></tr>${rows}</table></div>`;
   }
 
   modal.innerHTML = `<div class="m-head">${tlogo(code)}<div class="m-title"><h3>${esc(TN[code] || code)} <small style="display:inline;color:var(--mute)">${esc(code)}</small></h3><small>${esc(sub)}</small></div><button class="m-close" data-mclose aria-label="Kapat">✕</button></div>${chipsHtml}${rosterHtml}${gamesHtml}`;
@@ -1314,14 +1342,19 @@ function renderGameBoxModal(box, backTeamCode, loading, err) {
   const cmpLabels = ['Saha içi','3 sayı','Serbest atış','Ribaund','Asist','Top kaybı','Top çalma','Blok','Boyalı alan'];
   const cmpRows = cmpLabels.map((l, i) => `<tr><td>${pct(box.teamStats[0][i] ?? '-')}</td><td>${l}</td><td>${pct(box.teamStats[1][i] ?? '-')}</td></tr>`).join('');
 
+  let topPts = 0;
+  (box.players || []).forEach(arr => (arr || []).forEach(c => {
+    const pts = Number(c && c[2]) || 0;
+    if (pts > topPts) topPts = pts;
+  }));
   const hd = ['Oyuncu','DK','SAY','RİB','AST','TÇ','BLK','TK','Şut','3’lük','SA','+/-'];
   const renderTeamTable = (idx, tcode) => {
     const pRows = (box.players[idx] || []).map(c => {
       const hid = c[12] || '', pos = c[13] || '';
       const isMvp = box.mvp && c[0] === box.mvp.name;
       return `<tr>${c.slice(0, 12).map((v, j) => j === 0
-        ? `<td><button class="pl-btn" data-pid="${esc(hid)}" data-pname="${esc(v)}" data-pteam="${esc(tcode)}" data-ppos="${esc(pos)}" data-frommodal="game" title="Sezon istatistikleri">${phead(hid)}<span><b class="pn">${shortName(v)}</b>${posTag(pos)}${isMvp ? ' ' + star : ''}</span></button></td>`
-        : `<td>${esc(v)}</td>`
+        ? `<td><button class="pl-btn" data-pid="${esc(hid)}" data-pname="${esc(v)}" data-pteam="${esc(tcode)}" data-ppos="${esc(pos)}" data-frommodal="game" title="Sezon istatistikleri">${phead(hid)}<span>${plNameHtml(v)}${posTag(pos)}${isMvp ? ' ' + star : ''}</span></button></td>`
+        : boxStatCell(v, j, j === 2 && Number(v) === topPts)
       ).join('')}</tr>`;
     }).join('');
     const dnpRows = (box.dnp[idx] || []).map((item, di) => {
@@ -1330,7 +1363,7 @@ function renderGameBoxModal(box, backTeamCode, loading, err) {
       const noteHtml = isInj
         ? `<span class="dnp-wrap"><span class="med-ic" title="Sakat">✚</span><span>${esc(reason || 'Sakat')}</span></span>`
         : `<span>${esc(reason || "Coach's Decision")}</span>`;
-      return `<tr class="dnp-row${di === 0 ? ' dnp-first' : ''}"><td><button class="pl-btn" data-pid="${esc(hid || '')}" data-pname="${esc(nm)}" data-pteam="${esc(tcode)}" data-ppos="${esc(pos || '')}" data-frommodal="game" title="Sezon istatistikleri">${phead(hid)}<span><b class="pn">${shortName(nm)}</b>${posTag(pos)}</span></button></td><td colspan="11" class="dnp-cell${isInj ? ' dnp-inj' : ''}">${noteHtml}</td></tr>`;
+      return `<tr class="dnp-row${di === 0 ? ' dnp-first' : ''}"><td><button class="pl-btn" data-pid="${esc(hid || '')}" data-pname="${esc(nm)}" data-pteam="${esc(tcode)}" data-ppos="${esc(pos || '')}" data-frommodal="game" title="Sezon istatistikleri">${phead(hid)}<span>${plNameHtml(nm)}${posTag(pos)}</span></button></td><td colspan="11" class="dnp-cell${isInj ? ' dnp-inj' : ''}">${noteHtml}</td></tr>`;
     }).join('');
     return `<h4>${tlogo(tcode)}<span>${esc(TN[tcode] || tcode)}</span></h4><div class="scroll"><table class="pf"><tr>${hd.map(x => `<th>${x}</th>`).join('')}</tr>${pRows}${dnpRows}</table></div>`;
   };
@@ -1439,14 +1472,35 @@ function renderPlayerModal(pid, name, team, bio, games, loading, err, backLabel)
       const dispRes = rawRes.replace(/^[GWML]\s+/i, '').trim() || '-';
       return `<tr><td>${esc(dt)}</td><td><span class="tm"><small style="color:var(--mute)">${esc(atVs)}</small>${opp ? tlogo(opp) : ''}<b>${esc(opp || '-')}</b></span></td><td class="${rCls}">${esc(dispRes)}</td><td>${esc(min)}</td><td><b>${esc(pts)}</b></td><td>${esc(reb)}</td><td>${esc(ast)}</td><td>${esc(stl)}</td><td>${esc(blk)}</td><td>${esc(fg)}</td><td>${esc(tp)}</td></tr>`;
     }).join('');
+    const vPts = parseFloat(avg(5)), vReb = parseFloat(avg(6)), vAst = parseFloat(avg(7)), vStl = parseFloat(avg(8)), vBlk = parseFloat(avg(9));
+    const ldrList = (DATA.leaders && DATA.leaders.off && DATA.leaders.def) ? DATA.leaders : null;
+    const findRank = (arr, pid, nm) => {
+      if (!Array.isArray(arr)) return 0;
+      const fn = foldNameJs(nm);
+      for (let i = 0; i < arr.length; i++) {
+        const it = arr[i];
+        if ((pid && String(it[1]) === String(pid)) || (fn && foldNameJs(it[2]) === fn)) return Number(it[0]) || (i + 1);
+      }
+      return 0;
+    };
+    const evalBadge = (arr, val, eliteMin) => {
+      const rk = findRank(arr, pid, name);
+      if (rk === 1) return { cls: 'hi hi-top1', txt: '🏆 #1 LİDER' };
+      if (rk >= 2 && rk <= 5) return { cls: 'hi', txt: '🔥 TOP ' + rk };
+      if (val >= eliteMin) return { cls: 'hi', txt: '⚡ ELİT' };
+      return null;
+    };
+    const mkChip = (val, lbl, badge) => badge
+      ? `<div class="m-chip ${badge.cls}"><b>${esc(val)}</b><small>${lbl}</small><span class="hi-rk">${esc(badge.txt)}</span></div>`
+      : `<div class="m-chip"><b>${esc(val)}</b><small>${lbl}</small></div>`;
     const statChips = [
-      `<div class="m-chip"><b>${n}</b><small>Maç</small></div>`,
-      avgChip(pid, 5, avg(5), 'SAY Ort.'),
-      avgChip(pid, 6, avg(6), 'RİB Ort.'),
-      avgChip(pid, 7, avg(7), 'AST Ort.'),
-      avgChip(pid, 8, avg(8), 'TÇ Ort.'),
-      avgChip(pid, 9, avg(9), 'BLK Ort.'),
-      `<div class="m-chip"><b>${avg(4)}</b><small>DK Ort.</small></div>`
+      mkChip(String(n), 'Maç', null),
+      mkChip(avg(5), 'SAY Ort.', evalBadge(ldrList?.off?.pts, vPts, 25)),
+      mkChip(avg(6), 'RİB Ort.', evalBadge(ldrList?.def?.reb, vReb, 10)),
+      mkChip(avg(7), 'AST Ort.', evalBadge(ldrList?.off?.ast, vAst, 7.5)),
+      mkChip(avg(8), 'TÇ Ort.', evalBadge(ldrList?.def?.stl, vStl, 1.8)),
+      mkChip(avg(9), 'BLK Ort.', evalBadge(ldrList?.def?.blk, vBlk, 1.8)),
+      mkChip(avg(4), 'DK Ort.', null)
     ].concat(bioChips).join('');
     body = `<div class="m-chips">${statChips}</div><div class="scroll"><table class="htbl"><tr><th>Tarih</th><th>Rakip</th><th>Sonuç</th><th>DK</th><th>SAY</th><th>RİB</th><th>AST</th><th>TÇ</th><th>BLK</th><th>Şut</th><th>3’lük</th></tr>${rows}</table></div>`;
   }
@@ -1588,4 +1642,289 @@ modal.addEventListener('click', e => {
     fn();
     return;
   }
-  const backTeam 
+  const backTeam = e.target.closest('[data-backteam]');
+  if (backTeam) {
+    openTeamModal(backTeam.dataset.backteam);
+    return;
+  }
+  const gRow = e.target.closest('[data-gidx]');
+  if (gRow) {
+    const bt = gRow.dataset.gteam || activeTeamModalCode || '';
+    const idx = Number(gRow.dataset.gidx);
+    const games = getTeamGamesData(bt) || [];
+    const row = games[idx] || null;
+    const eid = gRow.dataset.geid || (row && row[6]) || '';
+    lastOpenedGame = { eid, bt, row };
+    openGameBoxModal(eid, bt, row);
+    return;
+  }
+  const pl = e.target.closest('[data-pname]');
+  if (pl) {
+    const origin = pl.dataset.frommodal;
+    let backLabel = '';
+    if (origin === 'team' && activeTeamModalCode) {
+      const savedCode = activeTeamModalCode;
+      modalBackFn = () => openTeamModal(savedCode);
+      backLabel = (TN[savedCode] || savedCode) + ' sayfasına dön';
+    } else if (origin === 'game' && lastOpenedGame) {
+      const lg = lastOpenedGame;
+      modalBackFn = () => openGameBoxModal(lg.eid, lg.bt, lg.row);
+      backLabel = 'Maç box score’una dön';
+    } else {
+      modalBackFn = null;
+    }
+    openPlayerModal(pl.dataset.pid || '', pl.dataset.pname, pl.dataset.pteam || '', pl.dataset.ppos || '', backLabel);
+  }
+});
+
+main.addEventListener('click', e => {
+  const tog = e.target.closest('[data-toggle]');
+  if (tog) {
+    const id = tog.dataset.toggle;
+    secState[id] = secState[id] === false;
+    saveSec();
+    const sec = tog.closest('.sec');
+    sec.classList.toggle('closed', !secState[id]);
+    tog.setAttribute('aria-expanded', String(secState[id]));
+    return;
+  }
+  const pl = e.target.closest('[data-pname]');
+  if (pl) {
+    modalBackFn = null;
+    openPlayerModal(pl.dataset.pid || '', pl.dataset.pname, pl.dataset.pteam || '', pl.dataset.ppos || '', '');
+    return;
+  }
+  const tmEl = e.target.closest('[data-team]');
+  if (tmEl) {
+    openTeamModal(tmEl.dataset.team);
+    return;
+  }
+  const t = e.target.closest('[data-gm]');
+  if (t) {
+    const nextGm = t.dataset.gm === '' ? null : Number(t.dataset.gm);
+    if (gm === null && nextGm !== null) {
+      gm = nextGm;
+      try { history.pushState({ nbaView: 'gm', gm }, ''); } catch (e) {}
+      openDetail(t);
+    } else if (gm !== null && nextGm === null) {
+      gm = null;
+      openDetail(t);
+      if (history.state && history.state.nbaView === 'gm') {
+        ignorePop = true;
+        try { history.back(); } catch (e) {}
+      }
+    } else {
+      gm = nextGm;
+      openDetail(t);
+    }
+  }
+});
+
+const INJ_PARTS_JS = [
+  [['achilles'], 'Aşil Tendonu', 'achilles'],
+  [['knee','acl','mcl','meniscus','patella'], 'Diz', 'knee'],
+  [['ankle'], 'Ayak Bileği', 'ankle'],
+  [['foot','toe','heel','plantar','metatarsal'], 'Ayak', 'foot'],
+  [['hamstring'], 'Arka Adale', 'muscle'],
+  [['calf'], 'Baldır', 'muscle'],
+  [['quad','thigh'], 'Üst Bacak', 'muscle'],
+  [['groin','adductor'], 'Kasık', 'muscle'],
+  [['hip','pelvis','glute'], 'Kalça', 'hip'],
+  [['back','spine','lumbar','neck'], 'Bel / Sırt', 'back'],
+  [['shoulder','rotator','clavicle','collarbone'], 'Omuz', 'shoulder'],
+  [['wrist'], 'El Bileği', 'hand'],
+  [['hand','thumb','finger','knuckle'], 'El / Parmak', 'hand'],
+  [['elbow','arm','bicep','tricep','forearm'], 'Dirsek / Kol', 'arm'],
+  [['concussion','head','nose','face','eye','jaw','orbital','mouth'], 'Baş / Yüz', 'head'],
+  [['rib','chest','abdominal','oblique','core','sternum'], 'Gövde / Kaburga', 'torso'],
+  [['illness','flu','sick','virus','respiratory','stomach','migraine'], 'Hastalık', 'illness'],
+  [['rest','load','personal','conditioning'], 'Dinlenme / Kişisel', 'rest']
+];
+const INJ_DET_JS = [
+  ['acl','Ön Çapraz Bağ'],['mcl','İç Yan Bağ'],['meniscus','Menisküs'],['concussion','Beyin Sarsıntısı'],
+  ['surgery','Ameliyat'],['tear','Yırtık'],['torn','Yırtık'],['fracture','Kırık'],['broken','Kırık'],
+  ['sprain','Burkulma'],['strain','Zorlanma'],['soreness','Ağrı'],['contusion','Ezilme'],
+  ['inflammation','İltihaplanma'],['tendinitis','Tendinit'],['tendonitis','Tendinit'],
+  ['spasm','Spazm'],['tightness','Gerginlik'],['swelling','Şişlik']
+];
+const KNOWN_STARS_JS = new Set([
+  'nikola jokic','luka doncic','shai gilgeous alexander','giannis antetokounmpo','victor wembanyama',
+  'jayson tatum','anthony edwards','stephen curry','lebron james','kevin durant','joel embiid',
+  'anthony davis','jaylen brown','donovan mitchell','devin booker','jalen brunson','tyrese haliburton',
+  'paolo banchero','ja morant','kawhi leonard','kyrie irving','damian lillard','jimmy butler',
+  'trae young','cade cunningham','alperen sengun','karl anthony towns','domantas sabonis',
+  'bam adebayo','de aaron fox','lamelo ball','zion williamson','chet holmgren','jalen williams',
+  'franz wagner','evan mobley','scottie barnes','tyrese maxey','paul george','james harden',
+  'cooper flagg','lauri markkanen','jaren jackson jr','darius garland','desmond bane','jamal murray'
+]);
+function foldNameJs(s) {
+  return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function classifyInjJs(rawType, rawDet, side, comment) {
+  const comb = (rawType + ' ' + rawDet + ' ' + comment).toLowerCase();
+  let part = 'Sakatlık', ic = 'general';
+  for (let i = 0; i < INJ_PARTS_JS.length; i++) {
+    if (INJ_PARTS_JS[i][0].some(k => comb.includes(k))) { part = INJ_PARTS_JS[i][1]; ic = INJ_PARTS_JS[i][2]; break; }
+  }
+  let det = '';
+  for (let i = 0; i < INJ_DET_JS.length; i++) {
+    if (comb.includes(INJ_DET_JS[i][0])) { det = INJ_DET_JS[i][1]; break; }
+  }
+  const sLow = String(side || '').toLowerCase();
+  const sTr = sLow === 'left' ? 'Sol ' : (sLow === 'right' ? 'Sağ ' : '');
+  const lbl = (ic === 'illness' || ic === 'rest') ? part : (det ? (sTr + part + ' (' + det + ')') : (sTr + part));
+  return [lbl, ic];
+}
+function fmtRetJs(retDate, comment, stLow) {
+  const cLow = String(comment || '').toLowerCase();
+  if (cLow.includes('out for the season') || cLow.includes('out for season') || cLow.includes('season-ending')) return 'Sezonu kapattı';
+  if (retDate) { const d = fmtShortDate(retDate); if (d) return '~' + d; }
+  if (stLow.includes('day-to-day') || stLow.includes('questionable') || stLow.includes('probable')) return 'Maç saatinde netleşir';
+  return 'Belirsiz';
+}
+async function loadInjuriesFallback() {
+  if (DATA.injuries && ((DATA.injuries.daily && DATA.injuries.daily.length) || (DATA.injuries.stars && DATA.injuries.stars.length))) return;
+  try {
+    const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries');
+    if (!r.ok) return;
+    const d = await r.json();
+    const activeTeams = new Set();
+    (DATA.prev || []).forEach(g => { activeTeams.add(g[0]); activeTeams.add(g[1]); });
+    ((DATA.next || '').trim() ? DATA.next.split(',').filter(Boolean) : []).forEach(x => {
+      const p = x.split(' '); if (p[1]) activeTeams.add(p[1]); if (p[2]) activeTeams.add(p[2]);
+    });
+    const nowMs = Date.now();
+    const all = [];
+    const stTrMap = { out:'OUT', 'day-to-day':'Day to Day', questionable:'Day to Day', doubtful:'Day to Day', probable:'Day to Day', suspension:'OUT', suspended:'OUT' };
+    (d.injuries || []).forEach(grp => {
+      (grp.injuries || []).forEach(inj => {
+        const ath = inj.athlete || {};
+        const pid = String(ath.id || '');
+        const name = String(ath.displayName || ath.shortName || '').trim();
+        if (!name) return;
+        const bioE = (DATA.bio && pid) ? DATA.bio[pid] : null;
+        const tcode = normCode((ath.team && ath.team.abbreviation) || (bioE ? bioE[3] : '') || '');
+        const pos = norm5Pos((bioE ? bioE[0] : '') || (ath.position && ath.position.abbreviation) || '', bioE ? bioE[1] : 0);
+        const det = inj.details || {};
+        const comment = String(inj.shortComment || inj.longComment || '');
+        const stLow = String(inj.status || '').toLowerCase();
+        const stTr = stTrMap[stLow] || inj.status || 'Sakat';
+        const [lbl, ic] = classifyInjJs(det.type || '', det.detail || '', det.side || '', comment);
+        const ret = fmtRetJs(det.returnDate || '', comment, stLow);
+        const ageH = inj.date ? Math.max(0, (nowMs - Date.parse(inj.date)) / 3600000) : 9999;
+        const isStar = KNOWN_STARS_JS.has(foldNameJs(name));
+        all.push({
+          row: [pid, name, tcode, pos, stTr, (stLow === 'out' || stLow.includes('suspend')) ? 'out' : 'dtd', lbl, ic, ret],
+          ageH, active: activeTeams.has(tcode), isStar
+        });
+      });
+    });
+    const daily = all.filter(e => e.ageH <= 24)
+      .sort((a, b) => (b.active - a.active) || (b.isStar - a.isStar) || (a.ageH - b.ageH))
+      .slice(0, 14).map(e => e.row);
+    const stars = all.filter(e => e.isStar)
+      .sort((a, b) => (a.row[5] === 'out' ? 0 : 1) - (b.row[5] === 'out' ? 0 : 1))
+      .slice(0, 14).map(e => e.row);
+    if (daily.length || stars.length) {
+      DATA.injuries = { daily, stars };
+      render();
+    }
+  } catch (e) {}
+}
+
+async function loadFresh() {
+  try {
+    const r = await fetch('https://djuliann.github.io/Gunluk-NBA-Guncelleme/nba-data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const fresh = await r.json();
+    if (fresh && fresh.prev) {
+      DATA = fresh;
+      try { const slim = Object.assign({}, fresh); delete slim.boxes; localStorage.nba_cache = JSON.stringify(slim); } catch (e) {}
+      if (gm !== null && (!DATA.prev || !DATA.prev[gm])) gm = null;
+      render();
+    }
+  } catch (e) {}
+  loadInjuriesFallback();
+}
+
+window.addEventListener('error', ev => {
+  if (main && !main.innerHTML.trim()) {
+    main.innerHTML = `<div class="box"><b>Sayfa yüklenemedi</b><p style="margin-top:8px;color:var(--mute)">${esc(ev && ev.message ? ev.message : 'Beklenmeyen hata')}</p></div>`;
+  }
+});
+window.addEventListener('unhandledrejection', ev => {
+  if (main && !main.innerHTML.trim()) {
+    main.innerHTML = `<div class="box"><b>Veri yüklenemedi</b><p style="margin-top:8px;color:var(--mute)">${esc(ev && ev.reason && ev.reason.message ? ev.reason.message : (ev && ev.reason) || 'Ağ hatası')}</p></div>`;
+  }
+});
+let modalPushed = false, ignorePop = false;
+const origShowModal = modal.showModal.bind(modal);
+modal.showModal = () => {
+  if (!modal.open) {
+    origShowModal();
+    if (!modalPushed) {
+      modalPushed = true;
+      try { history.pushState({ nbaView: 'modal' }, ''); } catch (e) {}
+    }
+  }
+};
+const origCloseModal = modal.close.bind(modal);
+modal.close = () => {
+  if (modal.open) {
+    origCloseModal();
+    if (modalPushed) {
+      modalPushed = false;
+      ignorePop = true;
+      try { history.back(); } catch (e) {}
+    }
+  }
+};
+// Handle hardware Escape / Android dialog cancel cleanly
+modal.addEventListener('cancel', e => {
+  e.preventDefault();
+  if (modalBackFn) {
+    const fn = modalBackFn;
+    fn();
+  } else {
+    modalBackFn = null;
+    activeTeamModalCode = '';
+    modal.close();
+  }
+});
+window.addEventListener('popstate', () => {
+  if (ignorePop) { ignorePop = false; return; }
+  if (modal.open) {
+    if (modalBackFn) {
+      // Navigate back inside modal (e.g. Player -> Game Box -> Team) and keep modal history guard
+      const fn = modalBackFn;
+      try { history.pushState({ nbaView: 'modal' }, ''); } catch (e) {}
+      modalPushed = true;
+      fn();
+      return;
+    }
+    modalPushed = false;
+    modalBackFn = null;
+    activeTeamModalCode = '';
+    origCloseModal();
+    return;
+  }
+  if (gm !== null) {
+    gm = null;
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+});
+
+let lastCheck = Date.now();
+let freshPromise = null;
+render();
+freshPromise = loadFresh().finally(() => { lastCheck = Date.now(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Date.now() - lastCheck > 600000) {
+    lastCheck = Date.now();
+    freshPromise = loadFresh();
+  }
+});
+</script>
+</body>
+</html>

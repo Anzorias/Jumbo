@@ -356,7 +356,17 @@ function fmtSelDate(dStr){
   const dt=new Date(y,m-1,d);
   return `${d} ${AY[m-1]} ${y}, ${G[(dt.getDay()+6)%7]}`;
 }
+function nbaScore(d,a,h){
+  const [,m,g]=d.split('-').map(Number),lab=g+' '+AY[m-1].slice(0,3);
+  const r=((N.teamHist||{})[a]||[]).find(x=>x[0]==lab&&x[1]==h);
+  return r?[r[3],r[4]]:null;
+}
 function renderEventCard(ev){
+  const sc=ev.type=='nba'&&nbaScore(sel,ev.a,ev.h);
+  if(sc){
+    const i=(N.prev||[]).findIndex(p=>p[0]==ev.a&&p[1]==ev.h);
+    return `<a class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}" href="nba.html${i<0?'':'?g='+i}" style="display:block;text-decoration:none;color:inherit"><small>✅ Maç bitti${i<0?'':' · istatistikler ›'}</small>${row(ev.a,sc[0],sc[0]<sc[1])}${row(ev.h,sc[1],sc[1]<sc[0])}</a>`;
+  }
   if(ev.type=='nba'){
     return `<div class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}">`
       +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><span class="tv-b tv-ss">${TV_SVG}${esc(ev.ch)}</span></div>`

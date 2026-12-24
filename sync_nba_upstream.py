@@ -80,7 +80,7 @@ def patch_upstream_html(raw_html: str) -> str:
 
 def sync_html():
     raw = fetch_first(UPSTREAM_HTML_URLS, as_json=False)
-    if not raw or "<html" not in raw.lower():
+    if not raw or "</html>" not in raw[-500:].lower():  # yarım dosyayı alma
         print("Upstream nba.html not fetched; keeping existing nba.html.")
         return False
 
