@@ -571,4 +571,29 @@ draw();
 loadNBA();
 fetch('euroleague-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{E=d;if(tab==1||tab==4)draw()}).catch(()=>{});
 fetch('news-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{NW=d;if(tab==0)draw()}).catch(()=>{});
-</script></body></html>
+</script><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style id="smooth">
+html{scroll-behavior:smooth}body,button,input,select,textarea{font-family:'Baloo 2',system-ui,sans-serif}
+body{-webkit-tap-highlight-color:transparent;padding-left:14px;padding-right:14px}
+nav{top:env(safe-area-inset-top,0px);margin:8px -6px;padding:6px;gap:2px;border-radius:24px;background:color-mix(in srgb,var(--bg,#0E1830) 78%,transparent);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0005}
+nav button{border:0!important;background:transparent!important;border-radius:18px!important;min-height:52px;line-height:1.15}
+nav button.on{background:var(--ac,#DDBB76)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--ac,#DDBB76) 45%,transparent)}
+.c{border:0;border-radius:22px;padding:15px 16px;margin:12px 0;background:color-mix(in srgb,var(--card,#182648) 90%,transparent);box-shadow:0 6px 18px #0003}
+.c.hi{border:2px solid var(--ac,#DDBB76)}h2{margin:22px 0 8px;font-size:21px}
+main button,input,select{border-radius:16px}
+button,a.c,.c[data-do]{transition:transform .2s cubic-bezier(.3,2,.5,1),background-color .2s;touch-action:manipulation}
+button:active,a.c:active,.c[data-do]:active{transform:scale(.96)}
+main.in>*{animation:up .34s cubic-bezier(.2,.8,.2,1) backwards}
+main.in>:nth-child(2){animation-delay:.03s}main.in>:nth-child(3){animation-delay:.06s}main.in>:nth-child(4){animation-delay:.09s}main.in>:nth-child(n+5){animation-delay:.12s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main.in>*{animation:none}button{transition:none}}
+</style>
+<script>
+(()=>{const m=document.querySelector('main'),n=document.querySelector('nav');let last,timer,x,y;
+new MutationObserver(()=>{const b=n.querySelector('.on'),v=b&&b.dataset.v;if(v===last)return;last=v;m.classList.add('in');clearTimeout(timer);timer=setTimeout(()=>m.classList.remove('in'),600)}).observe(m,{childList:true});
+// sağa-sola kaydırınca sekme değiştir
+m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,select,textarea'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+m.addEventListener('touchend',e=>{if(x==null||n.hidden)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)/2)return;const t=n.querySelector('.on');const next=t&&(dx<0?t.nextElementSibling:t.previousElementSibling);if(next)next.click()},{passive:true});
+})();
+</script>
+</body></html>
