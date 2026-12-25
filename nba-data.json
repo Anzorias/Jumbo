@@ -1,5 +1,5 @@
 {
-  "u": 1798156525610,
+  "u": 1798176679037,
   "when": "25 Aralık 2026 Cuma",
   "prev": [
     [
@@ -1632,19 +1632,19 @@
   "nextDay": "25 Aralık Cuma",
   "next": "20:00 SAS NYK,22:30 MIA BOS,01:00 PHI LAL,04:00 OKC MIN,06:30 DEN GSW",
   "trTv": {
-    "PHI@LAL": [
+    "SAS@NYK": [
       "S Sport"
     ],
     "MIA@BOS": [
       "S Sport"
     ],
-    "CHA@ATL": [
-      "S Sport"
-    ],
-    "SAS@NYK": [
+    "PHI@LAL": [
       "S Sport"
     ],
     "OKC@HOU": [
+      "S Sport"
+    ],
+    "CHA@ATL": [
       "S Sport"
     ]
   },
@@ -1931,11 +1931,11 @@
         "Luka Doncic",
         "LAL",
         "PG",
-        "Day to Day",
-        "dtd",
-        "Sağ Üst Bacak (Morarma)",
+        "OUT",
+        "out",
+        "Sağ Üst Bacak",
         "muscle",
-        "~25 Ara"
+        "~27 Ara"
       ],
       [
         "4594268",
@@ -1947,6 +1947,17 @@
         "Sağ Diz (Ameliyat)",
         "knee",
         "~18 Oca"
+      ],
+      [
+        "3975",
+        "Stephen Curry",
+        "GSW",
+        "PG",
+        "Day to Day",
+        "dtd",
+        "Sağ Dirsek / Kol",
+        "arm",
+        "~25 Ara"
       ],
       [
         "1966",
@@ -1971,28 +1982,6 @@
         "~26 Ara"
       ],
       [
-        "4395651",
-        "Coby White",
-        "CHA",
-        "PG",
-        "Day to Day",
-        "dtd",
-        "Sol Kasık",
-        "muscle",
-        "~26 Ara"
-      ],
-      [
-        "3155526",
-        "Dillon Brooks",
-        "PHX",
-        "SF",
-        "OUT",
-        "out",
-        "Sol Diz (Zorlanma)",
-        "knee",
-        "~30 Ara"
-      ],
-      [
         "4433247",
         "Jonathan Kuminga",
         "MIN",
@@ -2002,17 +1991,6 @@
         "Ayak (Yük Yönetimi)",
         "foot",
         "~25 Ara"
-      ],
-      [
-        "3135045",
-        "Grayson Allen",
-        "CHA",
-        "SG",
-        "Day to Day",
-        "dtd",
-        "Sağ Diz",
-        "knee",
-        "~26 Ara"
       ],
       [
         "4432847",
@@ -2037,37 +2015,15 @@
         "~27 Ara"
       ],
       [
-        "4278585",
-        "Collin Gillespie",
-        "PHX",
+        "4066436",
+        "De'Anthony Melton",
+        "GSW",
         "PG",
         "OUT",
         "out",
-        "Sağ Ayak Bileği (Burkulma)",
-        "ankle",
-        "~26 Ara"
-      ],
-      [
-        "5254165",
-        "Keaton Wagler",
-        "LAC",
-        "PG",
-        "OUT",
-        "out",
-        "Sol Kasık (Ağrı)",
-        "muscle",
-        "~26 Ara"
-      ],
-      [
-        "4594327",
-        "Keegan Murray",
-        "SAC",
-        "SF",
-        "OUT",
-        "out",
-        "Sol Ayak Bileği",
-        "ankle",
-        "~31 Ara"
+        "Sol Diz (Ağrı)",
+        "knee",
+        "~27 Ara"
       ],
       [
         "3914044",
@@ -2079,6 +2035,50 @@
         "Sağ Baldır",
         "muscle",
         "~27 Ara"
+      ],
+      [
+        "3978",
+        "DeMar DeRozan",
+        "DEN",
+        "SG",
+        "OUT",
+        "out",
+        "Dinlenme / Kişisel",
+        "rest",
+        "~2 Oca"
+      ],
+      [
+        "6589",
+        "Draymond Green",
+        "GSW",
+        "PF",
+        "OUT",
+        "out",
+        "Sol Sakatlık",
+        "general",
+        "~25 Ara"
+      ],
+      [
+        "5279133",
+        "Joan Beringer",
+        "MIN",
+        "C",
+        "OUT",
+        "out",
+        "Sol Diz (Burkulma)",
+        "knee",
+        "~27 Ara"
+      ],
+      [
+        "4698719",
+        "Trevon Brazile",
+        "DEN",
+        "PF",
+        "OUT",
+        "out",
+        "Sağ El / Parmak (Burkulma)",
+        "hand",
+        "~27 Ara"
       ]
     ],
     "stars": [
@@ -2087,11 +2087,11 @@
         "Luka Doncic",
         "LAL",
         "PG",
-        "Day to Day",
-        "dtd",
-        "Sağ Üst Bacak (Morarma)",
+        "OUT",
+        "out",
+        "Sağ Üst Bacak",
         "muscle",
-        "~25 Ara"
+        "~27 Ara"
       ],
       [
         "4594268",
@@ -2125,6 +2125,17 @@
         "Sol Ayak Bileği (Burkulma)",
         "ankle",
         "~29 Ara"
+      ],
+      [
+        "3975",
+        "Stephen Curry",
+        "GSW",
+        "PG",
+        "Day to Day",
+        "dtd",
+        "Sağ Dirsek / Kol",
+        "arm",
+        "~25 Ara"
       ],
       [
         "4432573",
@@ -2223,17 +2234,6 @@
         "out",
         "Sol Diz",
         "knee",
-        "~26 Ara"
-      ],
-      [
-        "4396907",
-        "Darius Garland",
-        "LAC",
-        "PG",
-        "Day to Day",
-        "dtd",
-        "Ayak Bileği",
-        "ankle",
         "~26 Ara"
       ]
     ]
@@ -12615,22 +12615,6 @@
         0
       ],
       [
-        "4592427",
-        "Spencer Jones",
-        "SG",
-        13,
-        "16.6",
-        "3.4",
-        "2.0",
-        "0.6",
-        "0.2",
-        "0.5",
-        "",
-        "",
-        "",
-        0
-      ],
-      [
         "3135046",
         "Tyus Jones",
         "PG",
@@ -12707,7 +12691,23 @@
         "0.6",
         "out",
         "Sağ El / Parmak (Burkulma)",
-        "~25 Ara",
+        "~27 Ara",
+        0
+      ],
+      [
+        "4592427",
+        "Spencer Jones",
+        "SG",
+        13,
+        "16.6",
+        "3.4",
+        "2.0",
+        "0.6",
+        "0.2",
+        "0.5",
+        "out",
+        "Sol El / Parmak (Burkulma)",
+        "~27 Ara",
         0
       ]
     ],
@@ -13013,9 +13013,9 @@
         "4.1",
         "0.8",
         "0.2",
-        "",
-        "",
-        "",
+        "dtd",
+        "Sağ Dirsek / Kol",
+        "~25 Ara",
         1
       ],
       [
@@ -13067,16 +13067,16 @@
         1
       ],
       [
-        "6589",
-        "Draymond Green",
+        "4397886",
+        "Charles Bassey",
         "C",
-        22,
-        "26.1",
-        "4.1",
-        "4.6",
-        "6.0",
-        "0.9",
-        "0.6",
+        28,
+        "18.5",
+        "9.7",
+        "6.9",
+        "1.2",
+        "0.4",
+        "0.8",
         "",
         "",
         "",
@@ -13093,22 +13093,6 @@
         "2.1",
         "0.8",
         "0.3",
-        "",
-        "",
-        "",
-        0
-      ],
-      [
-        "4397886",
-        "Charles Bassey",
-        "C",
-        28,
-        "18.5",
-        "9.7",
-        "6.9",
-        "1.2",
-        "0.4",
-        "0.8",
         "",
         "",
         "",
@@ -13239,6 +13223,22 @@
         "0.6",
         "out",
         "Sol Diz (Ağrı)",
+        "~27 Ara",
+        0
+      ],
+      [
+        "6589",
+        "Draymond Green",
+        "PF",
+        22,
+        "26.1",
+        "4.1",
+        "4.6",
+        "6.0",
+        "0.9",
+        "0.6",
+        "out",
+        "Sol Sakatlık",
         "~25 Ara",
         0
       ],
@@ -14131,19 +14131,19 @@
     ],
     "LAL": [
       [
-        "3945274",
-        "Luka Doncic",
+        "4277811",
+        "Collin Sexton",
         "PG",
-        25,
-        "35.9",
-        "36.0",
-        "6.5",
-        "7.8",
-        "1.7",
-        "0.5",
-        "dtd",
-        "Sağ Üst Bacak (Morarma)",
-        "~25 Ara",
+        29,
+        "17.2",
+        "10.1",
+        "1.8",
+        "2.2",
+        "0.6",
+        "0.2",
+        "",
+        "",
+        "",
         1
       ],
       [
@@ -14221,22 +14221,6 @@
         "3.0",
         "0.7",
         "0.3",
-        "",
-        "",
-        "",
-        0
-      ],
-      [
-        "4277811",
-        "Collin Sexton",
-        "PG",
-        29,
-        "17.2",
-        "10.1",
-        "1.8",
-        "2.2",
-        "0.6",
-        "0.2",
         "",
         "",
         "",
@@ -14432,6 +14416,22 @@
         "",
         "",
         "",
+        0
+      ],
+      [
+        "3945274",
+        "Luka Doncic",
+        "PG",
+        25,
+        "35.9",
+        "36.0",
+        "6.5",
+        "7.8",
+        "1.7",
+        "0.5",
+        "out",
+        "Sağ Üst Bacak",
+        "~27 Ara",
         0
       ]
     ],
@@ -16203,9 +16203,9 @@
         "0.6",
         "0.4",
         "1.0",
-        "",
-        "",
-        "",
+        "dtd",
+        "Sağ Arka Adale (Ağrı)",
+        "~25 Ara",
         1
       ],
       [
@@ -51248,7 +51248,7 @@
     ],
     "PHI": [
       "Nick Nurse",
-      "https://nbacoaches.com/wp-content/uploads/2021/09/NBCA-Hor-C-BlkBk@2x.png"
+      ""
     ],
     "MEM": [
       "Tuomas Iisalo",
@@ -51260,23 +51260,23 @@
     ],
     "LAL": [
       "JJ Redick",
-      "https://nbacoaches.com/wp-content/uploads/2021/09/NBCA-Hor-C-BlkBk@2x.png"
+      "https://cdn.nba.com/teams/uploads/sites/1610612747/2026/11/2627_lal_bops_web_coachesheadshots_1000x1000_redick_lo.jpg"
     ],
     "ORL": [
       "Sean Sweeney",
-      "https://nbacoaches.com/wp-content/uploads/2021/09/NBCA-Hor-C-BlkBk@2x.png"
+      ""
     ],
     "WAS": [
       "Adam Caporn",
-      "https://nbacoaches.com/wp-content/uploads/2021/09/NBCA-Hor-C-BlkBk@2x.png"
+      ""
     ],
     "SAC": [
       "Mike Woodson",
-      "https://nbacoaches.com/wp-content/uploads/2021/09/NBCA-Hor-C-BlkBk@2x.png"
+      ""
     ],
     "TOR": [
       "Darko Rajakovic",
-      "https://nbacoaches.com/wp-content/uploads/2021/09/NBCA-Hor-C-BlkBk@2x.png"
+      ""
     ]
   },
   "playerHist": {

@@ -493,7 +493,13 @@ function mvpPhoto(dt) {
   return '';
 }
 function coachHtml(code) {
-  const k = (DATA.coaches || {})[code];
+  let k = (DATA.coaches || {})[code];
+  // NBCA'da portre yerine logo olanlar için resmi takım sitesindeki vesikalık
+  const resmi = {
+    LAL: 'https://cdn.nba.com/teams/uploads/sites/1610612747/2026/11/2627_lal_bops_web_coachesheadshots_1000x1000_redick_lo.jpg',
+    ORL: 'https://cdn.nba.com/teams/uploads/sites/1610612753/2026/06/052726-headcoach-seansweeney-web.png'
+  };
+  if (k && (!k[1] || k[1].includes('NBCA-Hor'))) k = [k[0], resmi[code] || ''];
   return k ? `<div class="coach">${k[1] ? `<img src="${esc(k[1])}" alt="" onerror="this.style.display='none'">` : ''}<span><small>Baş antrenör</small><b>${esc(k[0])}</b></span></div>` : '';
 }
 function phead(h) {
@@ -976,7 +982,7 @@ function cardStat(pid, col, eliteMin, val, lbl) {
     const v = adj(me), rk = 1 + list.filter(r => adj(r) > v).length;
     if (rk === 1) { cls = 'cs-hi cs-top1'; txt = '🏆 LİDER'; }
     else if (rk <= 5) { cls = 'cs-hi'; txt = '🔥 TOP ' + rk; }
-    else if (v >= eliteMin) { cls = 'cs-hi'; txt = '⚡ ELİT'; }
+    else if (rk <= 10 || v >= eliteMin) { cls = 'cs-hi'; txt = '⚡ ELİT'; }
   }
   return `<span class="${cls}"><b>${esc(val)}</b>${lbl}${txt ? `<em>${txt}</em>` : ''}</span>`;
 }
@@ -1583,7 +1589,7 @@ function renderPlayerModal(pid, name, team, bio, games, loading, err, backLabel)
       const val = adj(ben), rk = 1 + list.filter(r => adj(r) > val).length;
       if (rk === 1) return { cls: 'hi hi-top1', txt: '🏆 #1 LİDER' };
       if (rk <= 5) return { cls: 'hi', txt: '🔥 TOP ' + rk };
-      if (val >= eliteMin) return { cls: 'hi', txt: '⚡ ELİT' };
+      if (rk <= 10 || val >= eliteMin) return { cls: 'hi', txt: '⚡ ELİT' };
       return null;
     };
     const takimMac = ((DATA.teamHist || {})[team] || []).length;
@@ -2085,464 +2091,155 @@ window.addEventListener('popstate', () => {
 
 
 // ---- 3D Courtside Ön Sıra Piksel Stadyum Animasyonu (Gerçek 3D Perspektif Kamera) ----
+// İkonik anlar. Koordinat: pota (0,0), x + hücumun sağı, z potadan orta sahaya (m). t: 0..1
+// yol: [t,x,z]  zıplama: [t,yükseklik]  top: [t, oyuncu | [x,y,z], kavis, 'd'=sürme]
+const oy = (team, no, skin, path, jump) => ({ ...team, no, skin, path, jump });
+const tk = (c, tr) => ({ c, tr });
+const POR = tk('#c8102e', '#ffffff'), OKC = tk('#007ac1', '#ef3b24'), TOR = tk('#ce1141', '#ffffff'), PHI = tk('#f4f6fa', '#006bb6'),
+  MIA = tk('#101014', '#f9a01b'), SAS = tk('#d7dbe0', '#111111'), CAV = tk('#6f263d', '#ffb81c'), WHT = tk('#f4f6fa', '#1d428a'), BLU = tk('#1d428a', '#ffc72c');
+const S1 = '#8d5a34', S2 = '#6e4326', S3 = '#e0ac69';
 const CLASSIC_PLAYS = [
-  {
-    id: 'lillard19', label: "LILLARD '19",
-    offC: '#E03A3E', offTrim: '#111111', defC: '#007AC1', defTrim: '#EF3B24', paintC: '#007AC1',
-    skinOff: '#b97a52', skinDef: '#8d5524',
-    clockStart: 3.4, buzzer: true, bounces: 0, passStep: false, wave: true,
-    shooterStart: [5.4, 8.6], shooterMove: [6.2, 8.9], defPos: [4.7, 7.6],
-    mates: [[-5.6, 3.2], [-2.8, 7.2], [1.4, 2.8]], defs: [[-4.4, 3.0], [-2.0, 6.2], [1.0, 2.3]],
-    arcH: 5.7
-  },
-  {
-    id: 'kawhi19', label: "KAWHI '19",
-    offC: '#CE1141', offTrim: '#111111', defC: '#006BB6', defTrim: '#ED174C', paintC: '#CE1141',
-    skinOff: '#7a4b2a', skinDef: '#5c3820',
-    clockStart: 4.2, buzzer: true, bounces: 4, passStep: false, wave: false,
-    shooterStart: [3.2, 7.2], shooterMove: [6.7, 2.0], defPos: [5.6, 2.3],
-    mates: [[-5.5, 2.8], [-1.5, 7.8], [1.5, 4.6]], defs: [[-4.2, 2.6], [-1.2, 6.6], [1.2, 3.8]],
-    arcH: 5.4
-  },
-  {
-    id: 'allen13', label: "R. ALLEN '13",
-    offC: '#F4F4F6', offTrim: '#98002E', defC: '#24262B', defTrim: '#C4CED4', paintC: '#98002E',
-    skinOff: '#c68642', skinDef: '#b87a4b',
-    clockStart: 6.8, buzzer: false, bounces: 0, passStep: true, wave: false,
-    passerPos: [1.1, 2.6], shooterStart: [5.6, 2.9], shooterMove: [6.8, 2.1], defPos: [5.5, 2.4],
-    mates: [[-4.2, 6.8], [1.1, 2.6], [-5.8, 2.4]], defs: [[-3.4, 5.8], [0.6, 2.2], [-4.5, 2.3]],
-    arcH: 5.2
-  },
-  {
-    id: 'kyrie16', label: "KYRIE '16",
-    offC: '#1B1D24', offTrim: '#860038', defC: '#F5F6FA', defTrim: '#1D428A', paintC: '#1D428A',
-    skinOff: '#9c643c', skinDef: '#e0ac69',
-    clockStart: 5.5, buzzer: false, bounces: 0, passStep: false, wave: false,
-    shooterStart: [3.8, 7.8], shooterMove: [4.8, 7.2], defPos: [3.7, 6.4],
-    mates: [[-5.6, 2.6], [-2.5, 7.6], [0.4, 3.4]], defs: [[-4.4, 2.6], [-1.8, 6.5], [0.2, 2.7]],
-    arcH: 5.3
-  },
-  {
-    id: 'curry16', label: "CURRY '16",
-    offC: '#1D428A', offTrim: '#FFC72C', defC: '#F4F6FA', defTrim: '#007AC1', paintC: '#007AC1',
-    skinOff: '#e0ac69', skinDef: '#7c4d2b',
-    clockStart: 3.8, buzzer: true, bounces: 0, passStep: false, wave: true,
-    shooterStart: [-2.4, 10.6], shooterMove: [-1.1, 9.8], defPos: [-0.4, 8.6],
-    mates: [[5.8, 2.8], [3.6, 7.0], [1.4, 3.0]], defs: [[4.7, 2.7], [2.9, 6.0], [0.9, 2.5]],
-    arcH: 6.2
-  }
+  { id: 'lillard19', label: "LILLARD '19", cam: [13, 6.5, 13], sec: [[0, 3.6], [.62, 0]], result: 'in', paint: '#c8102e',
+    players: [oy(POR, '0', S2, [[0, .4, 12.6], [.3, 1.6, 11], [.46, 2.6, 10.4], [.54, 3.3, 11.1]], [[.6, .7]]),
+      oy(OKC, '13', S1, [[0, .7, 10.9], [.3, 1.8, 9.6], [.46, 2.6, 9.3], [.6, 3.1, 10.3]], [[.62, .55]]),
+      oy(POR, '3', S1, [[0, -6.6, 1]]), oy(POR, '24', S2, [[0, 6.6, .8]]), oy(OKC, '0', S2, [[0, -2.5, 6], [1, -1.5, 5]]), oy(OKC, '12', S3, [[0, 1.5, 2.2]])],
+    ball: [[0, 0, 0, 'd'], [.54, 0], [.62, 0], [.82, [0, 3.05, 0], 3.2], [.9, [0, .2, .3]]] },
+  { id: 'kawhi19', label: "KAWHI '19", cam: [-5, 8, 12], sec: [[0, 4.2], [.64, 0]], result: 'bounce', paint: '#ce1141',
+    players: [oy(TOR, '2', S2, [[0, 0, 7.6], [.14, 1.4, 8.6], [.3, 4.2, 6.6], [.46, 6.1, 3.4], [.58, 6.6, .9], [.68, 6.7, .5]], [[.64, .75]]),
+      oy(PHI, '21', S1, [[0, 1.6, 4.2], [.14, 2.2, 6], [.3, 3.6, 5.6], [.46, 5.1, 3.4], [.58, 5.8, 1.5], [.68, 6, .9]], [[.66, .95]]),
+      oy(PHI, '25', S2, [[0, -.5, 6.8], [.16, .6, 8], [.34, 3.2, 7.6], [.6, 5.2, 4.6]]),
+      oy(TOR, '33', S3, [[0, -7.3, 6]]), oy(TOR, '7', S1, [[0, -3, 7], [1, -2, 5]]), oy(PHI, '23', S1, [[0, -2.5, 3]])],
+    ball: [[0, 3], [.13, 0, 1], [.14, 0, 0, 'd'], [.58, 0], [.66, 0], [.82, [.25, 3.1, .1], 3.4], [.86, [-.2, 3.5, 0], .1], [.9, [.2, 3.3, 0], .1], [.93, [-.1, 3.25, 0], .1], [.96, [0, 3.05, 0]], [1, [0, 1.6, 0]]] },
+  { id: 'allen13', label: "R. ALLEN '13", cam: [-6, 8, 10], sec: [[0, 19.4], [.3, 11], [.7, 5.2]], result: 'in', paint: '#98002e',
+    players: [oy(MIA, '34', S1, [[0, 1.6, 2.6], [.34, 2.2, 1.6], [.5, 5, .4], [.58, 6.7, .5]], [[.68, .65]]),
+      oy(MIA, '6', S1, [[0, -5, 5.6], [.3, -4.4, 5]], [[.12, .6]]), oy(MIA, '1', S1, [[0, -2.4, 3], [.28, -.9, 1.1], [.5, -.6, 1.6]], [[.3, .7]]),
+      oy(SAS, '9', S3, [[0, 1, 3.4], [.34, 1, 2.4], [.55, 4.2, 1.4], [.66, 5.7, .9]], [[.69, .5]]),
+      oy(SAS, '2', S1, [[0, -4, 4.6], [.3, -2.5, 2.5]]), oy(SAS, '21', S2, [[0, -.8, .8]], [[.28, .35]])],
+    ball: [[0, 1], [.1, 1], [.22, [.3, 3.2, .1], 2.2], [.3, 2, .5], [.42, 2], [.55, 0, .8], [.66, 0], [.86, [0, 3.05, 0], 2.6], [.94, [0, .3, .3]]] },
+  { id: 'kyrie16', label: "KYRIE '16", cam: [-3, 6.5, 14], sec: [[0, 63], [.62, 53]], result: 'in', paint: '#1d428a',
+    players: [oy(CAV, '2', S2, [[0, 3.2, 10], [.2, 4.6, 7.8], [.34, 3.9, 7], [.44, 4.6, 6.2], [.54, 5.3, 6.6]], [[.62, .7]]),
+      oy(WHT, '30', S3, [[0, 3, 8.6], [.2, 4, 6.8], [.34, 3.5, 6], [.44, 4, 5.4], [.6, 4.8, 6]], [[.64, .55]]),
+      oy(CAV, '23', S1, [[0, -5.5, 8]]), oy(CAV, '0', S3, [[0, -6.6, 1]]), oy(WHT, '23', S1, [[0, -3.5, 6]]), oy(WHT, '11', S3, [[0, 1, 3]])],
+    ball: [[0, 0, 0, 'd'], [.54, 0], [.62, 0], [.82, [0, 3.05, 0], 2.6], [.9, [0, .3, .3]]] },
+  { id: 'curry16', label: "CURRY '16", cam: [9, 8, 18], sec: [[0, 6], [.62, 0.6]], result: 'in', paint: '#007ac1',
+    players: [oy(BLU, '30', S3, [[0, -.6, 18.5], [.2, -1, 15.5], [.4, -1.5, 13], [.54, -1.9, 11.4]], [[.62, .55]]),
+      oy(WHT, '21', S1, [[0, -.4, 12.5], [.3, -.9, 11.2], [.54, -1.5, 9.8]], [[.64, .45]]),
+      oy(BLU, '9', S1, [[0, 2.5, 16], [.5, 4.5, 9]]), oy(BLU, '11', S3, [[0, 6, 3], [1, 6.6, 2]]), oy(WHT, '0', S2, [[0, 1.5, 13], [.5, 1.5, 7]]), oy(WHT, '35', S1, [[0, -2.5, 6], [1, -1, 3]])],
+    ball: [[0, 0, 0, 'd'], [.54, 0], [.62, 0], [.86, [0, 3.05, 0], 3.4], [.93, [0, .3, .3]]] },
+  { id: 'lebron16', label: "LEBRON BLOK '16", cam: [12, 7, 9], sec: [[0, 110]], result: 'block', paint: '#1d428a',
+    players: [oy(BLU, '9', S1, [[0, 3.6, 12.6], [.2, 3.1, 9], [.4, 2.4, 5.2], [.54, 1.6, 2.6], [.64, .9, 1.1], [.8, .2, .2]], [[.66, 1.25]]),
+      oy(CAV, '23', S1, [[0, -3.4, 16.5], [.2, -2.2, 12.6], [.4, -1, 7.8], [.54, -.1, 4.2], [.66, .55, 1.3], [.82, -.6, -.5]], [[.66, 1.75]]),
+      oy(BLU, '30', S3, [[0, -1.6, 10], [.2, -2.4, 7.2], [.4, -2.8, 4.6], [.7, -3, 3]]),
+      oy(CAV, '5', S3, [[0, .2, 6.5], [.3, .2, 4], [.54, .2, 2.2], [.64, .1, 1.6]], [[.66, .7]]),
+      oy(CAV, '2', S2, [[0, -4, 13], [1, -3, 7]]), oy(BLU, '23', S1, [[0, 4, 15], [1, 2, 9]])],
+    ball: [[0, 0, 0, 'd'], [.14, 0], [.24, 2, .5], [.28, 2, 0, 'd'], [.34, 2], [.44, 0, .5], [.46, 0, 0, 'd'], [.56, 0], [.66, [.62, 3.3, .75], .2], [.78, [3.4, 2.4, 3.2], .6], [.9, [5, .2, 5]]] }
 ];
 let courtRaf = null, courtPlayIdx = 0, courtCycleStart = 0, courtPlaySwitchAt = 0;
-const COURT_PLAY_DURATION = 7400;    // 7.4s per offense sequence
-const COURT_SWITCH_INTERVAL = 45000; // 45s long interval between historic plays
+const COURT_PLAY_DURATION = 8000, COURT_SWITCH_INTERVAL = 45000;
 
 function initCourtsideScene() {
-  const cv = document.getElementById('courtCanvas');
-  const stage = document.getElementById('courtStage');
+  const cv = document.getElementById('courtCanvas'), stage = document.getElementById('courtStage');
   if (!cv) return;
   if (courtRaf) { cancelAnimationFrame(courtRaf); courtRaf = null; }
-  const ctx = cv.getContext('2d');
-  const W = cv.width, H = cv.height; // 160 x 80 crisp 3D pixel buffer
-  const capEl = document.getElementById('courtCap');
-  const clkEl = document.getElementById('courtClk');
-
-  if (!courtCycleStart) {
-    courtCycleStart = performance.now();
-    courtPlaySwitchAt = courtCycleStart + COURT_SWITCH_INTERVAL;
-  }
-
+  const W = 320, H = 160, ctx = cv.getContext('2d');
+  cv.width = W * 2; cv.height = H * 2; cv.style.imageRendering = 'auto';
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  const capEl = document.getElementById('courtCap'), clkEl = document.getElementById('courtClk');
+  const start = now => { courtCycleStart = now; courtPlaySwitchAt = now + COURT_SWITCH_INTERVAL; };
+  if (!courtCycleStart) start(performance.now());
   if (stage && !stage.dataset.bound) {
     stage.dataset.bound = '1';
-    stage.addEventListener('click', () => {
-      courtPlayIdx = (courtPlayIdx + 1) % CLASSIC_PLAYS.length;
-      courtCycleStart = performance.now();
-      courtPlaySwitchAt = courtCycleStart + COURT_SWITCH_INTERVAL;
-    });
+    stage.addEventListener('click', () => { courtPlayIdx = (courtPlayIdx + 1) % CLASSIC_PLAYS.length; start(performance.now()); });
   }
-
-  const renderLoop = now => {
-    if (!document.getElementById('courtCanvas')) { courtRaf = null; return; }
-    if (now >= courtPlaySwitchAt) {
-      courtPlayIdx = (courtPlayIdx + 1) % CLASSIC_PLAYS.length;
-      courtCycleStart = now;
-      courtPlaySwitchAt = now + COURT_SWITCH_INTERVAL;
-    }
-    const p = CLASSIC_PLAYS[courtPlayIdx];
-    const elapsed = (now - courtCycleStart) % COURT_PLAY_DURATION;
-    const t = elapsed / COURT_PLAY_DURATION;
-
-    const releaseT = p.passStep ? 0.44 : 0.36;
-    const arriveT = p.bounces > 0 ? 0.62 : 0.68;
-    const swishT = p.bounces > 0 ? 0.80 : 0.70;
-    const scored = t >= swishT;
-    const buzzerOn = p.buzzer && t >= releaseT + 0.06 && t <= swishT + 0.14;
-
+  const ease = k => k * k * (3 - 2 * k);
+  const at = (path, t) => {
+    let i = 0; while (i < path.length - 1 && path[i + 1][0] <= t) i++;
+    const a = path[i], b = path[i + 1];
+    if (!b || t <= a[0]) return [a[1], a[2], 0];
+    const k = (t - a[0]) / (b[0] - a[0]);
+    return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, Math.hypot(b[1] - a[1], b[2] - a[2]) > .15 ? 1 : 0];
+  };
+  const jumpAt = (pl, t) => (pl.jump || []).reduce((y, [c, h]) => Math.abs(t - c) < .09 ? Math.max(y, h * Math.cos((t - c) / .09 * Math.PI / 2)) : y, 0);
+  const ballAt = (p, t) => {
+    const K = p.ball; let i = 0; while (i < K.length - 1 && K[i + 1][0] <= t) i++;
+    const spot = (ref, tt, drib) => {
+      if (Array.isArray(ref)) return ref;
+      const pl = p.players[ref], [x, z] = at(pl.path, tt), j = jumpAt(pl, tt);
+      const y = drib ? .25 + Math.abs(Math.sin(tt * 75)) * .85 : j > .05 ? 2.35 + j : 1.3;
+      return [x + .32, y, z - .15];
+    };
+    const a = K[i], b = K[i + 1];
+    if (!b) return spot(a[1], t);
+    if (a[1] === b[1]) return spot(a[1], t, a[3] === 'd');
+    const k = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))), s = spot(a[1], a[0]), e = spot(b[1], b[0]);
+    return [s[0] + (e[0] - s[0]) * k, s[1] + (e[1] - s[1]) * k + Math.sin(k * Math.PI) * (b[2] || .1), s[2] + (e[2] - s[2]) * k];
+  };
+  let view = null, lastIdx = -1;
+  const draw = now => {
+    if (!cv.isConnected) { courtRaf = null; return; }
+    if (now >= courtPlaySwitchAt) { courtPlayIdx = (courtPlayIdx + 1) % CLASSIC_PLAYS.length; start(now); }
+    const p = CLASSIC_PLAYS[courtPlayIdx], t = Math.min(1, ((now - courtCycleStart) % (COURT_PLAY_DURATION + 900)) / COURT_PLAY_DURATION);
     if (capEl && capEl.textContent !== p.label) capEl.textContent = p.label;
     if (clkEl) {
-      const rem = Math.max(0, p.clockStart * (1 - Math.min(1, t / (releaseT + 0.08))));
-      clkEl.textContent = rem.toFixed(1);
+      const s = p.sec, k = s[1] ? Math.min(1, t / s[1][0]) : 0, v = s[1] ? s[0][1] + (s[1][1] - s[0][1]) * k : s[0][1];
+      clkEl.textContent = v >= 60 ? Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0') : v.toFixed(1);
     }
-
-    // --- 3D First-Person Courtside Front-Row Camera ---
-    // Seated in Row 1 on the left-wing sideline looking across & slightly up at the hoop
-    const camX = -8.6, camY = 1.48, camZ = 9.0;
-    const lookBias = t < releaseT ? 0 : Math.min(1, (t - releaseT) / 0.25);
-    const tgtX = 0.7 - lookBias * 0.65;
-    const tgtY = 1.75 + lookBias * 0.55;
-    const tgtZ = 1.8 - lookBias * 0.45;
-
-    // Camera orthonormal basis (right, up, forward)
-    let fx = tgtX - camX, fy = tgtY - camY, fz = tgtZ - camZ;
-    const fl = Math.hypot(fx, fy, fz) || 1;
-    fx /= fl; fy /= fl; fz /= fl;
-    let rx = -fz, ry = 0, rz = fx;
-    const rl = Math.hypot(rx, rz) || 1;
-    rx /= rl; rz /= rl;
-    const ux = ry * fz - rz * fy;
-    const uy = rz * fx - rx * fz;
-    const uz = rx * fy - ry * fx;
-
-    const fov = 112;
-    const cx = W * 0.48, cy = H * 0.52;
-
-    const proj = (wx, wy, wz) => {
-      const dx = wx - camX, dy = wy - camY, dz = wz - camZ;
-      const cz = dx * fx + dy * fy + dz * fz;
-      if (cz < 0.35) return null;
-      const cxp = dx * rx + dy * ry + dz * rz;
-      const cyp = dx * ux + dy * uy + dz * uz;
-      const sc = fov / cz;
-      return { x: cx + cxp * sc, y: cy - cyp * sc, z: cz, sc };
+    const ball = ballAt(p, t), pos = p.players.map(pl => at(pl.path, t));
+    // Kamera: sahneye özel tepe köşe, topu takip eder
+    const C = p.cam, T = [ball[0] * .5, 1, ball[2] * .6 + 1];
+    let f = [T[0] - C[0], T[1] - C[1], T[2] - C[2]]; const fl = Math.hypot(...f); f = f.map(v => v / fl);
+    const rl = Math.hypot(f[2], f[0]), r = [-f[2] / rl, 0, f[0] / rl];
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    const raw = (x, y, z) => { const d = [x - C[0], y - C[1], z - C[2]], cz = Math.max(.5, d[0] * f[0] + d[1] * f[1] + d[2] * f[2]); return [(d[0] * r[0] + d[2] * r[2]) / cz, -(d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) / cz, cz]; };
+    // Kadraj: ana iki oyuncu, top ve pota her zaman ekranda
+    const pts = [raw(0, 3.6, 0), raw(0, 0, 0), raw(...ball)];
+    [0, 1].forEach(i => pts.push(raw(pos[i][0], 0, pos[i][1]), raw(pos[i][0], 2.6, pos[i][1])));
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const want = [Math.min((W - 44) / (x1 - x0), (H - 46) / (y1 - y0), 620), (x0 + x1) / 2, (y0 + y1) / 2];
+    if (!view || lastIdx !== courtPlayIdx || t < .02) view = want; else view = view.map((v, i) => v + (want[i] - v) * .07);
+    lastIdx = courtPlayIdx;
+    const pr = (x, y, z) => { const q = raw(x, y, z); return [W / 2 + (q[0] - view[1]) * view[0], H / 2 + 8 + (q[1] - view[2]) * view[0], view[0] / q[2]]; };
+    const poly = (a, fill, stroke, lw) => { ctx.beginPath(); a.forEach((v, i) => { const q = pr(...v); ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); if (fill) { ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); } };
+    const line = (a, col, lw) => poly(a, null, col, lw);
+    const arc = (cx, cz, rad, a0, a1, y = 0) => Array.from({ length: 25 }, (_, i) => { const a = a0 + (a1 - a0) * i / 24; return [cx + Math.cos(a) * rad, y, cz + Math.sin(a) * rad]; });
+    ctx.fillStyle = '#0b0e1c'; ctx.fillRect(0, 0, W, H);
+    for (let n = 0; n < 420; n++) { ctx.fillStyle = ['#2b3358', '#46304a', '#36415f', '#59506a'][(n * 7) % 4]; ctx.fillRect((n * 47) % W, (n * 29) % H, 3, 3); }
+    poly([[-8, 0, -2.4], [8, 0, -2.4], [8, 0, 20], [-8, 0, 20]], '#b9844a');
+    for (let x = -7; x < 8; x += 1) line([[x, 0, -2.4], [x, 0, 20]], '#a9743d', .6);
+    poly([[-2.45, 0, -1.57], [2.45, 0, -1.57], [2.45, 0, 4.23], [-2.45, 0, 4.23]], p.paint, '#fff');
+    line([[-7.5, 0, -1.57], [7.5, 0, -1.57], [7.5, 0, 26], [-7.5, 0, 26], [-7.5, 0, -1.57]], '#fff', 1.4);
+    line([[-6.7, 0, -1.57], ...arc(0, 0, 7.24, Math.PI - .39, .39), [6.7, 0, -1.57]], '#fff', 1.2);
+    line(arc(0, 4.23, 1.8, 0, Math.PI), '#fff'); line([[-7.5, 0, 12.75], [7.5, 0, 12.75]], '#fff'); line(arc(0, 12.75, 1.8, 0, Math.PI * 2), '#fff');
+    const hoop = () => {
+      line([[0, 0, -1.3], [0, 3.3, -1.3], [0, 3.3, -.4]], '#555d77', 3);
+      poly([[-.9, 2.9, -.38], [.9, 2.9, -.38], [.9, 3.95, -.38], [-.9, 3.95, -.38]], 'rgba(220,235,255,.22)', '#fff', 1.2);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; line([[Math.cos(a) * .3, 3.05, Math.sin(a) * .3], [Math.cos(a) * .17, 2.6, Math.sin(a) * .17]], '#e8ecf5', .7); }
+      line(arc(0, 0, .3, 0, Math.PI * 2, 3.05), '#ff6a1f', 2);
     };
-
-    const drawPoly3D = (pts, fill, stroke) => {
-      const sp = [];
-      for (let i = 0; i < pts.length; i++) {
-        const q = proj(pts[i][0], pts[i][1], pts[i][2]);
-        if (!q) return;
-        sp.push(q);
-      }
-      ctx.beginPath();
-      ctx.moveTo(sp[0].x, sp[0].y);
-      for (let i = 1; i < sp.length; i++) ctx.lineTo(sp[i].x, sp[i].y);
-      ctx.closePath();
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+    const person = (pl, i) => {
+      const [x, z, run] = pos[i], y = jumpAt(pl, t), q = pr(x, y, z), s = q[2], fl2 = pr(x, 0, z), up = y > .08 || (p.result !== 'block' && i === 0 && t > .9);
+      const X = d => q[0] + d * s, Y = h => q[1] - h * s, sw = run && !y ? Math.sin(now / 70 + i) * .18 : 0;
+      const seg = (a, b, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w * s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); };
+      const shape = (a, col) => { ctx.fillStyle = col; ctx.beginPath(); a.forEach((v, n) => ctx[n ? 'lineTo' : 'moveTo'](X(v[0]), Y(v[1]))); ctx.closePath(); ctx.fill(); };
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(fl2[0], fl2[1], .5 * fl2[2], .18 * fl2[2], 0, 0, 7); ctx.fill();
+      if (i < 2) { ctx.strokeStyle = i ? '#ff6b6b' : '#ffd24c'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(fl2[0], fl2[1], .65 * fl2[2], .25 * fl2[2], 0, 0, 7); ctx.stroke(); }
+      [-1, 1].forEach(d => { seg([d * .17, .95], [d * (.22 + sw * d), .12], .17, pl.skin); seg([d * (.22 + sw * d), .42], [d * (.22 + sw * d), .14], .18, '#fff'); seg([d * (.22 + sw * d), .07], [d * (.32 + sw * d), .07], .15, '#14161f'); });
+      shape([[-.34, 1.12], [.34, 1.12], [.38, .66], [.05, .66], [0, .88], [-.05, .66], [-.38, .66]], pl.c);
+      seg([-.34, .71], [-.09, .71], .05, pl.tr); seg([.09, .71], [.34, .71], .05, pl.tr);
+      shape([[-.3, 1.1], [.3, 1.1], [.4, 1.62], [.24, 1.78], [.1, 1.76], [0, 1.68], [-.1, 1.76], [-.24, 1.78], [-.4, 1.62]], pl.c);
+      seg([-.27, 1.14], [-.35, 1.6], .06, pl.tr); seg([.27, 1.14], [.35, 1.6], .06, pl.tr); seg([-.1, 1.76], [0, 1.68], .05, pl.tr); seg([0, 1.68], [.1, 1.76], .05, pl.tr);
+      [-1, 1].forEach(d => { const hand = up ? [d * .42, 2.42] : [d * .62, 1.05 + sw * d]; const el = up ? [d * .55, 1.95] : [d * .56, 1.38]; seg([d * .42, 1.66], el, .14, pl.skin); seg(el, hand, .12, pl.skin); });
+      ctx.fillStyle = pl.skin; ctx.beginPath(); ctx.arc(X(0), Y(2.02), .22 * s, 0, 7); ctx.fill();
+      ctx.fillStyle = '#17110e'; ctx.beginPath(); ctx.arc(X(0), Y(2.06), .23 * s, Math.PI, 0); ctx.fill();
+      if (s > 9) { ctx.fillStyle = pl.tr; ctx.font = `800 ${Math.round(.36 * s)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pl.no, X(0), Y(1.4)); }
     };
-
-    const drawLine3D = (a, b, col, lw = 1) => {
-      const pa = proj(a[0], a[1], a[2]), pb = proj(b[0], b[1], b[2]);
-      if (!pa || !pb) return;
-      ctx.strokeStyle = col;
-      ctx.lineWidth = lw;
-      ctx.beginPath();
-      ctx.moveTo(pa.x, pa.y);
-      ctx.lineTo(pb.x, pb.y);
-      ctx.stroke();
-    };
-
-    // 1. Dark arena upper bowl & rafters
-    ctx.fillStyle = '#080a15';
-    ctx.fillRect(0, 0, W, H);
-    const tick = Math.floor(now / 150);
-
-    // Volumetric spotlights from upper arena ceiling
-    [-5, 0, 5, 8.5].forEach(lx => {
-      const top = proj(lx, 9.2, -3.5);
-      const bot = proj(lx * 0.7, 0, 2.5);
-      if (top && bot) {
-        ctx.fillStyle = 'rgba(255,244,214,0.05)';
-        ctx.beginPath();
-        ctx.moveTo(top.x - 2, top.y); ctx.lineTo(top.x + 2, top.y);
-        ctx.lineTo(bot.x + 18, bot.y); ctx.lineTo(bot.x - 18, bot.y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#fff6d8';
-        ctx.fillRect(Math.round(top.x) - 1, Math.round(top.y), 3, 2);
-      }
-    });
-
-    // 2. 3D Tiered Stadium Stands (Baseline wall + Right Sideline bowl)
-    for (let tier = 5; tier >= 0; tier--) {
-      const ty = 0.65 + tier * 0.72;
-      const tz = -1.6 - tier * 1.05;
-      drawPoly3D([[-9.5, ty, tz], [9.5, ty, tz], [9.5, ty + 0.72, tz], [-9.5, ty + 0.72, tz]], tier % 2 === 0 ? '#14192e' : '#101426');
-      // Right-side lower bowl stands
-      const rxS = 8.8 + tier * 0.95;
-      drawPoly3D([[rxS, ty, -1.6], [rxS, ty, 12.5], [rxS, ty + 0.72, 12.5], [rxS, ty + 0.72, -1.6]], tier % 2 === 0 ? '#13182c' : '#0f1323');
-
-      // Animated pixel spectators seated in 3D tiers
-      for (let fx = -8.6; fx <= 8.6; fx += 0.95) {
-        const jump = scored ? (((tick + Math.round(fx * 3) + tier) % 2 === 0) ? 0.28 : 0.14) : (((tick + Math.round(fx * 5) + tier * 7) % 19 === 0) ? 0.12 : 0);
-        const q = proj(fx, ty + 0.35 + jump, tz + 0.1);
-        if (!q || q.x < -4 || q.x > W + 4) continue;
-        const pw = Math.max(2, Math.round(q.sc * 0.36));
-        const ph = Math.max(2, Math.round(q.sc * 0.42));
-        const pick = Math.abs(Math.round(fx * 3) + tier * 5) % 7;
-        ctx.fillStyle = pick === 0 ? p.defC : (pick === 1 ? p.offC : (pick % 2 === 0 ? '#4d567c' : '#2e3554'));
-        ctx.fillRect(Math.round(q.x - pw / 2), Math.round(q.y), pw, ph);
-        ctx.fillStyle = (tier + Math.round(fx)) % 2 === 0 ? '#d8a680' : '#8c5a3c';
-        ctx.fillRect(Math.round(q.x - pw / 4), Math.round(q.y) - Math.max(1, Math.round(ph * 0.45)), Math.max(1, Math.round(pw * 0.5)), Math.max(1, Math.round(ph * 0.45)));
-      }
-      for (let fz = -0.8; fz <= 10.5; fz += 1.05) {
-        const jump = scored ? (((tick + Math.round(fz * 3) + tier) % 2 === 0) ? 0.26 : 0.12) : 0;
-        const q = proj(rxS - 0.1, ty + 0.35 + jump, fz);
-        if (!q || q.x < -4 || q.x > W + 4) continue;
-        const pw = Math.max(2, Math.round(q.sc * 0.36));
-        const ph = Math.max(2, Math.round(q.sc * 0.42));
-        const pick = Math.abs(Math.round(fz * 3) + tier * 4) % 7;
-        ctx.fillStyle = pick === 0 ? p.defC : (pick === 1 ? p.offC : '#3c4366');
-        ctx.fillRect(Math.round(q.x - pw / 2), Math.round(q.y), pw, ph);
-      }
-    }
-
-    // 3D Glowing LED Courtside Ribbon Boards (baseline & far sideline)
-    drawPoly3D([[-8.8, 0.0, -1.2], [8.8, 0.0, -1.2], [8.8, 0.65, -1.2], [-8.8, 0.65, -1.2]], '#171c33');
-    for (let lx = -8.4; lx < 8.4; lx += 1.4) {
-      const col = ((Math.round(lx) + tick) % 3 === 0) ? p.defC : (scored ? '#ffd24c' : p.offC);
-      drawPoly3D([[lx, 0.14, -1.18], [lx + 1.1, 0.14, -1.18], [lx + 1.1, 0.52, -1.18], [lx, 0.52, -1.18]], col);
-    }
-    drawPoly3D([[8.6, 0.0, -1.2], [8.6, 0.0, 12.0], [8.6, 0.65, 12.0], [8.6, 0.65, -1.2]], '#171c33');
-    for (let lz = -0.8; lz < 11.2; lz += 1.5) {
-      const col = ((Math.round(lz) + tick) % 3 === 0) ? p.offC : (scored ? '#ffd24c' : p.defC);
-      drawPoly3D([[8.56, 0.14, lz], [8.56, 0.14, lz + 1.1], [8.56, 0.52, lz + 1.1], [8.56, 0.52, lz]], col);
-    }
-
-    // Camera flashes popping in the 3D stands on basket!
-    if (scored) {
-      for (let f = 0; f < 6; f++) {
-        const fx = (((tick * 29 + f * 37) % 16) - 8);
-        const fy = 1.6 + ((tick * 11 + f * 7) % 30) * 0.12;
-        const fq = proj(fx, fy, -2.8);
-        if (fq) {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(Math.round(fq.x), Math.round(fq.y), 2, 2);
-          ctx.fillStyle = 'rgba(255,255,255,0.45)';
-          ctx.fillRect(Math.round(fq.x) - 1, Math.round(fq.y), 4, 1);
-          ctx.fillRect(Math.round(fq.x), Math.round(fq.y) - 1, 1, 4);
-        }
-      }
-    }
-
-    // 3. 3D Perspective Hardwood Court + Apron
-    drawPoly3D([[-8.8, 0, -1.2], [8.8, 0, -1.2], [8.8, 0, 13.0], [-8.8, 0, 13.0]], '#1d2236'); // dark court apron
-    drawPoly3D([[-7.6, 0, 0], [7.6, 0, 0], [7.6, 0, 12.5], [-7.6, 0, 12.5]], '#cf8e4a');     // hardwood
-
-    // 3D Hardwood plank stripes converging in perspective
-    for (let px = -7.0; px <= 7.0; px += 1.0) {
-      drawLine3D([px, 0, 0], [px, 0, 12.5], px % 2 === 0 ? 'rgba(255,235,195,0.14)' : 'rgba(95,48,12,0.12)', 1);
-    }
-
-    // 3D Painted Key
-    drawPoly3D([[-2.44, 0, 0], [2.44, 0, 0], [2.44, 0, 5.8], [-2.44, 0, 5.8]], p.paintC + 'cc', '#f6ead6');
-    // Court boundary lines
-    drawLine3D([-7.6, 0, 0], [7.6, 0, 0], '#f6ead6', 1);
-    drawLine3D([7.6, 0, 0], [7.6, 0, 12.5], '#f6ead6', 1);
-    drawLine3D([-7.6, 0, 0], [-7.6, 0, 12.5], '#f6ead6', 1);
-
-    // 3D Free-throw circle & 3-point arc (sampled in true 3D coordinates!)
-    ctx.strokeStyle = '#f6ead6';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    let started = false;
-    for (let i = 0; i <= 18; i++) {
-      const ang = (i / 18) * Math.PI * 2;
-      const q = proj(Math.cos(ang) * 1.8, 0, 5.8 + Math.sin(ang) * 1.8);
-      if (!q) continue;
-      if (!started) { ctx.moveTo(q.x, q.y); started = true; } else ctx.lineTo(q.x, q.y);
-    }
-    ctx.stroke();
-
-    // 3-point line: left corner -> arc -> right corner
-    const tpPts = [[-6.7, 0, 0], [-6.7, 0, 2.95]];
-    for (let i = 0; i <= 22; i++) {
-      const ang = Math.PI - 0.24 - (i / 22) * (Math.PI - 0.48);
-      tpPts.push([Math.cos(ang) * 7.24, 0, 1.22 + Math.sin(ang) * 7.24]);
-    }
-    tpPts.push([6.7, 0, 2.95], [6.7, 0, 0]);
-    ctx.beginPath();
-    started = false;
-    for (let i = 0; i < tpPts.length; i++) {
-      const q = proj(tpPts[i][0], tpPts[i][1], tpPts[i][2]);
-      if (!q) continue;
-      if (!started) { ctx.moveTo(q.x, q.y); started = true; } else ctx.lineTo(q.x, q.y);
-    }
-    ctx.stroke();
-
-    // 4. 3D Hoop Assembly (Stanchion, Clear Glass Backboard, Shot Clock, Rim, Swish Net)
-    drawLine3D([0, 0, -0.55], [0, 3.15, -0.55], '#1e2438', 3); // padded stanchion base
-    drawLine3D([0, 3.15, -0.55], [0, 3.35, 0.95], '#2f3754', 2); // boom arm
-    // 3D Glass Backboard
-    drawPoly3D([[-0.92, 2.9, 1.0], [0.92, 2.9, 1.0], [0.92, 3.98, 1.0], [-0.92, 3.98, 1.0]], 'rgba(225,242,255,0.22)', buzzerOn ? '#ff3b30' : '#eef4ff');
-    // Inner shooter's square
-    drawPoly3D([[-0.3, 3.05, 1.02], [0.3, 3.05, 1.02], [0.3, 3.5, 1.02], [-0.3, 3.5, 1.02]], null, '#ff4d42');
-    // Mini 3D Shot Clock box on top of backboard
-    drawPoly3D([[-0.32, 4.02, 0.96], [0.32, 4.02, 0.96], [0.32, 4.38, 0.96], [-0.32, 4.38, 0.96]], '#11131e', '#3c4361');
-    const scPos = proj(0, 4.2, 0.97);
-    if (scPos) {
-      ctx.fillStyle = buzzerOn ? '#ff3b30' : '#ff8c42';
-      ctx.fillRect(Math.round(scPos.x) - 2, Math.round(scPos.y) - 1, 5, 2);
-    }
-    // 3D Orange Rim & Animated Pixel Net
-    const rimC = proj(0, 3.05, 1.38);
-    if (rimC) {
-      const rw = Math.max(4, Math.round(rimC.sc * 0.48));
-      const rh = Math.max(2, Math.round(rimC.sc * 0.16));
-      ctx.strokeStyle = '#ff6b26';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.ellipse(rimC.x, rimC.y, rw * 0.5, rh * 0.5, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      const swish = scored && t < swishT + 0.12 ? Math.round(Math.sin((t - swishT) * 52) * 2) : 0;
-      const netH = Math.max(3, Math.round(rimC.sc * 0.44));
-      ctx.fillStyle = 'rgba(244,248,255,0.88)';
-      ctx.fillRect(Math.round(rimC.x - rw * 0.34), Math.round(rimC.y + 1), 1, netH);
-      ctx.fillRect(Math.round(rimC.x), Math.round(rimC.y + 1), 1, netH + 1);
-      ctx.fillRect(Math.round(rimC.x + rw * 0.34) + swish, Math.round(rimC.y + 1), 1, netH);
-      ctx.fillRect(Math.round(rimC.x - rw * 0.25) + swish, Math.round(rimC.y + netH - 1), Math.max(3, Math.round(rw * 0.55)), 1);
-    }
-
-    // 5. Build 3D Actors (sorted back-to-front by camera depth `z`)
-    const actors = [];
-    p.mates.forEach(([mx, mz], i) => {
-      const wob = Math.sin(t * Math.PI * 2 + i) * 0.25;
-      actors.push({ wx: mx + wob, wy: 0, wz: mz, c: p.offC, tr: p.offTrim, sk: p.skinOff, up: scored, wv: false });
-    });
-    p.defs.forEach(([dx, dz], i) => {
-      const wob = Math.cos(t * Math.PI * 2 + i) * 0.2;
-      actors.push({ wx: dx + wob, wy: 0, wz: dz, c: p.defC, tr: p.defTrim, sk: p.skinDef, up: false, wv: false });
-    });
-
-    const moveP = Math.min(1, t / releaseT);
-    const sx = p.shooterStart[0] + (p.shooterMove[0] - p.shooterStart[0]) * moveP;
-    const sz = p.shooterStart[1] + (p.shooterMove[1] - p.shooterStart[1]) * moveP;
-    const jumpY = (t >= releaseT - 0.04 && t <= releaseT + 0.09) ? Math.sin(((t - (releaseT - 0.04)) / 0.13) * Math.PI) * 0.65 : 0;
-    const shooterUp = t >= releaseT - 0.04 && t <= releaseT + 0.14;
-    const shooterWave = scored && p.wave;
-    const defContest = t >= releaseT - 0.03 && t <= releaseT + 0.12;
-    const defX = p.defPos[0] + (sx - p.defPos[0]) * 0.24 * moveP;
-    const defZ = p.defPos[1] + (sz - p.defPos[1]) * 0.24 * moveP;
-
-    actors.push({ wx: sx, wy: jumpY, wz: sz, c: p.offC, tr: p.offTrim, sk: p.skinOff, up: shooterUp, wv: shooterWave });
-    actors.push({ wx: defX, wy: defContest ? 0.35 : 0, wz: defZ, c: p.defC, tr: p.defTrim, sk: p.skinDef, up: defContest, wv: false });
-
-    const drawList = [];
-    actors.forEach(a => {
-      const base = proj(a.wx, 0, a.wz);
-      const feet = proj(a.wx, a.wy, a.wz);
-      const top = proj(a.wx, a.wy + 1.98, a.wz);
-      if (!base || !feet || !top) return;
-      drawList.push({ z: base.z, base, feet, top, a });
-    });
-    drawList.sort((a, b) => b.z - a.z);
-
-    drawList.forEach(({ base, feet, top, a }) => {
-      const h = Math.max(9, Math.round(feet.y - top.y));
-      const w = Math.max(4, Math.round(h * 0.42));
-      const px = Math.round(feet.x);
-      const py = Math.round(feet.y);
-      // 3D Ground contact shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.34)';
-      ctx.fillRect(Math.round(base.x - w * 0.6), Math.round(base.y) - 1, Math.round(w * 1.2), 2);
-      // Legs & sneakers
-      const legH = Math.max(2, Math.round(h * 0.28));
-      const legW = Math.max(1, Math.round(w * 0.32));
-      ctx.fillStyle = '#181a24';
-      ctx.fillRect(px - Math.round(w * 0.36), py - legH, legW, legH);
-      ctx.fillRect(px + Math.round(w * 0.08), py - legH, legW, legH);
-      // Jersey + trim
-      const bodyH = Math.max(3, Math.round(h * 0.40));
-      const bodyY = py - legH - bodyH;
-      ctx.fillStyle = a.c;
-      ctx.fillRect(px - Math.round(w / 2), bodyY, w, bodyH);
-      ctx.fillStyle = a.tr;
-      ctx.fillRect(px - Math.round(w / 2) + 1, bodyY + 1, Math.max(1, w - 2), Math.max(1, Math.round(bodyH * 0.22)));
-      // Arms
-      const armW = Math.max(1, Math.round(w * 0.24));
-      ctx.fillStyle = a.sk;
-      if (a.up) {
-        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY - Math.round(bodyH * 0.65), armW, Math.round(bodyH * 0.9));
-        ctx.fillRect(px + Math.round(w / 2), bodyY - Math.round(bodyH * 0.65), armW, Math.round(bodyH * 0.9));
-      } else if (a.wv) {
-        ctx.fillRect(px + Math.round(w / 2), bodyY - Math.round(bodyH * 0.65), armW + 1, Math.round(bodyH * 0.8));
-        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY + 1, armW, Math.round(bodyH * 0.6));
-      } else {
-        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY + 1, armW, Math.round(bodyH * 0.65));
-        ctx.fillRect(px + Math.round(w / 2), bodyY + 1, armW, Math.round(bodyH * 0.65));
-      }
-      // Head
-      const headS = Math.max(3, Math.round(h * 0.25));
-      ctx.fillStyle = '#1b1410';
-      ctx.fillRect(px - Math.round(headS / 2), bodyY - headS, headS, headS);
-      ctx.fillStyle = a.sk;
-      ctx.fillRect(px - Math.round(headS / 2) + 1, bodyY - headS + 1, Math.max(1, headS - 2), Math.max(1, headS - 2));
-    });
-
-    // 6. True 3D Basketball Trajectory + Floor Shadow
-    let bx = sx - 0.35, by = 1.0, bz = sz - 0.2;
-    if (p.passStep && t < 0.28) {
-      const pt = Math.max(0, (t - 0.08) / 0.20);
-      bx = p.passerPos[0] + (sx - p.passerPos[0]) * pt;
-      bz = p.passerPos[1] + (sz - p.passerPos[1]) * pt;
-      by = 1.2 + Math.sin(pt * Math.PI) * 1.1;
-    } else if (t < releaseT) {
-      const db = Math.abs(Math.sin(t * 28));
-      bx = sx + (sx > 0 ? -0.35 : 0.35);
-      bz = sz - 0.25;
-      by = 0.18 + db * 0.95;
-    } else if (t < arriveT) {
-      const ft = (t - releaseT) / (arriveT - releaseT);
-      bx = sx + (0 - sx) * ft;
-      bz = sz + (1.38 - sz) * ft;
-      by = (2.35 + (3.12 - 2.35) * ft) + Math.sin(ft * Math.PI) * (p.arcH - 2.8);
-    } else if (p.bounces > 0 && t < swishT) {
-      const bt = (t - arriveT) / (swishT - arriveT);
-      const bIdx = Math.floor(bt * p.bounces);
-      const bFrac = (bt * p.bounces) - bIdx;
-      const bH = [1.05, 0.78, 0.52, 0.28][bIdx] || 0.25;
-      const bOff = [0.22, -0.20, 0.14, 0][bIdx] || 0;
-      bx = bOff;
-      bz = 1.38;
-      by = 3.12 + Math.sin(bFrac * Math.PI) * bH;
-    } else {
-      const dt = Math.min(1, (t - swishT) / 0.18);
-      bx = dt > 0.5 ? (dt - 0.5) * 0.6 : 0;
-      bz = 1.38 + dt * 0.35;
-      by = Math.max(0.16, 3.05 - dt * 2.9);
-    }
-    const bShad = proj(bx, 0.02, bz);
-    if (bShad) {
-      ctx.fillStyle = 'rgba(0,0,0,0.32)';
-      ctx.fillRect(Math.round(bShad.x) - 1, Math.round(bShad.y), 3, 1);
-    }
-    const bProj = proj(bx, by, bz);
-    if (bProj) {
-      const bs = Math.max(3, Math.round(bProj.sc * 0.26));
-      ctx.fillStyle = '#ff7b29';
-      ctx.fillRect(Math.round(bProj.x - bs / 2), Math.round(bProj.y - bs / 2), bs, bs);
-      ctx.fillStyle = '#ffd24c';
-      ctx.fillRect(Math.round(bProj.x - bs / 2), Math.round(bProj.y - bs / 2), 1, 1);
-    }
-
-    // 7. Front-Row Courtside POV Framing (Neighboring Row-1 spectators & seat shoulders)
-    const react = scored ? -2 : 0;
-    ctx.fillStyle = '#070912';
-    // Left courtside neighbor shoulder & head (Row 1 next to you)
-    ctx.fillRect(0, H - 10 + react, 18, 12);
-    ctx.fillRect(2, H - 15 + react, 9, 6);
-    ctx.fillStyle = '#111629';
-    ctx.fillRect(2, H - 9 + react, 14, 2);
-    // Right courtside neighbor shoulder & head
-    ctx.fillStyle = '#070912';
-    ctx.fillRect(W - 18, H - 10 + react, 18, 12);
-    ctx.fillRect(W - 11, H - 15 + react, 9, 6);
-    ctx.fillStyle = '#111629';
-    ctx.fillRect(W - 16, H - 9 + react, 14, 2);
-
-    courtRaf = requestAnimationFrame(renderLoop);
+    const items = p.players.map((pl, i) => ({ d: raw(pos[i][0], 1, pos[i][1])[2], go: () => person(pl, i) }));
+    items.push({ d: raw(0, 2.8, -.3)[2], go: hoop });
+    items.push({ d: raw(...ball)[2] - .3, go: () => { const q = pr(...ball), rr = Math.max(2.2, .17 * q[2]); ctx.fillStyle = '#f08a24'; ctx.strokeStyle = '#3a1c05'; ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, 7); ctx.fill(); ctx.stroke(); } });
+    items.sort((a, b) => b.d - a.d).forEach(o => o.go());
+    courtRaf = requestAnimationFrame(draw);
   };
-
-  courtRaf = requestAnimationFrame(renderLoop);
+  courtRaf = requestAnimationFrame(draw);
 }
 const _origRenderForCourt = render;
 render = () => {
