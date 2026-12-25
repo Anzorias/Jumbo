@@ -226,7 +226,7 @@ def fetch_rss(url: str, source_name: str, limit: int = 12):
     try:
         r = requests.get(url, headers=HEADERS, timeout=20, allow_redirects=True)
         r.raise_for_status()
-        text = r.text
+        text = r.text.lstrip("\ufeff \r\n\t")
         if "<item" not in text and "<entry" not in text:
             return []
         root = ET.fromstring(text)
@@ -470,7 +470,8 @@ def fetch_f1_news(fallback):
 def fetch_football_news(fallback):
     buckets = [
         fetch_rss("https://feeds.bbci.co.uk/sport/football/rss.xml", "BBC Sport", limit=5),
-        fetch_rss("https://www.theguardian.com/football/rss", "The Guardian", limit=5),
+        fetch_rss("https://www.ntvspor.net/rss/kategori/futbol", "NTV Spor", limit=5),
+        fetch_rss("https://news.google.com/rss/search?q=site:fanatik.com.tr+futbol+when:3d&hl=tr&gl=TR&ceid=TR:tr", "Fanatik", limit=5),
         fetch_rss("https://e00-marca.uecdn.es/rss/en/football.xml", "Marca", limit=5),
         fetch_rss("https://www.espn.com/espn/rss/soccer/news", "ESPN FC", limit=4),
     ]
@@ -522,35 +523,29 @@ def fetch_nba_news(known_urls):
     return out
 
 
-def summarize(items):
-    """Açılınca gösterilen metin: haberin kendi dilinde, kendi cümlelerimizle kısa özet.
-    Haberin tam metni depoya kaydedilmez."""
-    key = os.environ.get("GEMINI_API_KEY", "")
-    todo = [x for x in items if len(x) < 7]  # 7. alan: özetlendi işareti
-    done = {}
-    if key and todo:
-        prompt = (
-            "For each news item write a short summary (90-150 words) in your own words, in the SAME language "
-            "as the article. Never copy sentences from the article. Use only facts in the text. "
-            'Return a JSON array of objects {"i": number, "s": summary}.\n'
-            + json.dumps([{"i": i, "title": x[0], "text": (x[5] if len(x) > 5 else x[1])[:5000]} for i, x in enumerate(todo)], ensure_ascii=False)
-        )
-        try:
-            r = requests.post(
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
-                headers={"x-goog-api-key": key},
-                json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}},
-                timeout=120,
-            )
-            r.raise_for_status()
-            done = {int(o["i"]): o["s"] for o in json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])}
-        except Exception as exc:
-            print(f"Ozet cikarilamadi: {type(exc).__name__}")
-    for i, x in enumerate(todo):
+def shorten(items):
+    """Depoya haberin tam metni değil, yalnızca kaynağın kısa açıklaması yazılır."""
+    for x in items:
         short = x[1][:320]
-        body = "📝 Jumbo özeti\n\n" + done[i] if i in done else short
-        x[1:] = [short, x[2], x[3], x[4], body] + (["o"] if i in done else [])
-    print(f"Ozet: {len(done)}/{len(todo)}")
+        x[1:] = [short, x[2], x[3], x[4], short]
+
+
+def title_words(title):
+    return {w for w in re.findall(r"[a-z0-9]+", title.lower().replace("'s", "")) if len(w) > 2 and w not in ("the", "and", "for", "with", "nba")}
+
+
+def balance_nba(pool):
+    """Aynı NBA haberi iki kaynakta varsa biri kalır (ESPN öncelikli); kaynak başına en fazla 7."""
+    nba = sorted((p for p in pool if p[1] == "nba"), key=lambda p: (p[2][2] != "ESPN", -p[0].timestamp()))
+    kept, count = [], {}
+    for p in nba:
+        w, src = title_words(p[2][0]), p[2][2]
+        same = any(len(w & o) >= 3 and len(w & o) >= 0.5 * min(len(w), len(o)) for o in (title_words(k[2][0]) for k in kept))
+        if not same and count.get(src, 0) < 7:
+            count[src] = count.get(src, 0) + 1
+            kept.append(p)
+    out = [p for p in pool if p[1] != "nba"] + kept
+    return sorted(out, key=lambda p: p[0], reverse=True)
 
 
 def news_time(x):
@@ -585,10 +580,11 @@ def main():
             if len(x) > 4 and is_fresh(x[4]) and x[3] not in seen and x[0] not in seen:
                 seen.update((x[3], x[0]))
                 pool.append((news_time(x), key, x))
+    pool = balance_nba(pool)
     # toplam en fazla 30: en eskiler çıkar
     pool.sort(key=lambda p: p[0], reverse=True)
     pool = pool[:30]
-    summarize([x for _, _, x in pool])
+    shorten([x for _, _, x in pool])
 
     payload = {"u": int(time.time() * 1000), "when": fmt_tr_full(datetime.now(TR_TZ))}
     for key in keys:
