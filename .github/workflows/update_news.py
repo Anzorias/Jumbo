@@ -541,7 +541,7 @@ def balance_nba(pool):
     for p in nba:
         w, src = title_words(p[2][0]), p[2][2]
         same = any(len(w & o) >= 3 and len(w & o) >= 0.5 * min(len(w), len(o)) for o in (title_words(k[2][0]) for k in kept))
-        if not same and count.get(src, 0) < 7:
+        if not same and count.get(src, 0) < 8:
             count[src] = count.get(src, 0) + 1
             kept.append(p)
     out = [p for p in pool if p[1] != "nba"] + kept
@@ -583,7 +583,9 @@ def main():
     pool = balance_nba(pool)
     # toplam en fazla 30: en eskiler çıkar
     pool.sort(key=lambda p: p[0], reverse=True)
-    pool = pool[:30]
+    limits = {"nba": 24, "fb": 10, "cs2": 8, "f1": 10, "football": 10}  # her bölüm kendi içinde
+    pool = [p for key, n in limits.items() for p in [q for q in pool if q[1] == key][:n]]
+    pool.sort(key=lambda p: p[0], reverse=True)
     shorten([x for _, _, x in pool])
 
     payload = {"u": int(time.time() * 1000), "when": fmt_tr_full(datetime.now(TR_TZ))}
