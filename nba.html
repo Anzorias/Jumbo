@@ -375,6 +375,20 @@ dialog#modal .htbl .g-arr{display:none}
 .p-card-st span.cs-top1{border-color:#ffd24c;border-width:2px}
 .p-card-st span.cs-top1 b{color:#ffd24c}
 .p-card-st span.cs-top1 em{background:#ffd24c;color:#1a1138}
+
+.hd-left{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;flex:1}
+.hd-left h1{margin-right:0}
+.court-stage{flex:none;width:236px;height:118px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#090b16;box-shadow:0 8px 24px #0006;position:relative;cursor:pointer;user-select:none}
+.court-stage canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.cs-cap{position:absolute;left:7px;top:5px;font-size:9.5px;font-weight:800;letter-spacing:.35px;padding:1px 6px;border-radius:6px;background:#00000099;color:#fff;pointer-events:none;line-height:1.35}
+.cs-clk{position:absolute;right:7px;top:5px;font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums;padding:1px 5px;border-radius:6px;background:#00000099;color:#ff6b5e;pointer-events:none;line-height:1.35}
+@media(max-width:700px){
+header{flex-wrap:nowrap;align-items:center;gap:10px}
+.hd-left{gap:5px}
+.hd-left .pill{font-size:11.5px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.court-stage{width:150px;height:75px;border-radius:13px}
+.cs-cap,.cs-clk{font-size:8px;padding:1px 4px}
+}
 </style>
 </head>
 <body><a href="./" style="display:block;padding:12px 16px;color:inherit;font-weight:700;text-decoration:none">‹ Jumbo</a>
@@ -857,7 +871,7 @@ function nbaView() {
     ? newsList.map(([t, x, src, url]) => `<article class="box news"><div class="news-top"><span class="news-badge">${esc(src)}</span></div><b>${esc(t)}</b><p>${esc(x)}</p>${String(url).startsWith('https://') ? `<a href="${esc(url)}" target="_blank" rel="noopener">Haberin devamını oku (${esc(src)}) ↗</a>` : ''}</article>`).join('')
     : '<p class="box">Haber bulunamadı.</p>';
 
-  return `<header><h1>🏀 NBA</h1><span class="pill">Güncelleme: ${esc(n.when)}</span></header>`
+  return `<header><div class="hd-left"><h1>🏀 NBA</h1><span class="pill">Güncelleme: ${esc(n.when)}</span></div><div class="court-stage" id="courtStage" title="Klasik NBA anları · Sonraki sahne için dokun"><canvas id="courtCanvas" width="160" height="80"></canvas><span class="cs-cap" id="courtCap">LILLARD '19</span><span class="cs-clk" id="courtClk">0.0</span></div></header>`
     + (SLATES
       ? sectionWrap('prev', 'Son maçlar', SLATES.son.games.length + ' maç', `<div class="nb">${SLATES.son.games.map(sonCard).join('')}</div>`)
       : sectionWrap('prev', 'Son maçlar', prevList.length ? (prevList.length + ' maç') : '', `<div class="nb">${games}</div>`))
@@ -2069,6 +2083,472 @@ window.addEventListener('popstate', () => {
   }
 });
 
+
+// ---- 3D Courtside Ön Sıra Piksel Stadyum Animasyonu (Gerçek 3D Perspektif Kamera) ----
+const CLASSIC_PLAYS = [
+  {
+    id: 'lillard19', label: "LILLARD '19",
+    offC: '#E03A3E', offTrim: '#111111', defC: '#007AC1', defTrim: '#EF3B24', paintC: '#007AC1',
+    skinOff: '#b97a52', skinDef: '#8d5524',
+    clockStart: 3.4, buzzer: true, bounces: 0, passStep: false, wave: true,
+    shooterStart: [5.4, 8.6], shooterMove: [6.2, 8.9], defPos: [4.7, 7.6],
+    mates: [[-5.6, 3.2], [-2.8, 7.2], [1.4, 2.8]], defs: [[-4.4, 3.0], [-2.0, 6.2], [1.0, 2.3]],
+    arcH: 5.7
+  },
+  {
+    id: 'kawhi19', label: "KAWHI '19",
+    offC: '#CE1141', offTrim: '#111111', defC: '#006BB6', defTrim: '#ED174C', paintC: '#CE1141',
+    skinOff: '#7a4b2a', skinDef: '#5c3820',
+    clockStart: 4.2, buzzer: true, bounces: 4, passStep: false, wave: false,
+    shooterStart: [3.2, 7.2], shooterMove: [6.7, 2.0], defPos: [5.6, 2.3],
+    mates: [[-5.5, 2.8], [-1.5, 7.8], [1.5, 4.6]], defs: [[-4.2, 2.6], [-1.2, 6.6], [1.2, 3.8]],
+    arcH: 5.4
+  },
+  {
+    id: 'allen13', label: "R. ALLEN '13",
+    offC: '#F4F4F6', offTrim: '#98002E', defC: '#24262B', defTrim: '#C4CED4', paintC: '#98002E',
+    skinOff: '#c68642', skinDef: '#b87a4b',
+    clockStart: 6.8, buzzer: false, bounces: 0, passStep: true, wave: false,
+    passerPos: [1.1, 2.6], shooterStart: [5.6, 2.9], shooterMove: [6.8, 2.1], defPos: [5.5, 2.4],
+    mates: [[-4.2, 6.8], [1.1, 2.6], [-5.8, 2.4]], defs: [[-3.4, 5.8], [0.6, 2.2], [-4.5, 2.3]],
+    arcH: 5.2
+  },
+  {
+    id: 'kyrie16', label: "KYRIE '16",
+    offC: '#1B1D24', offTrim: '#860038', defC: '#F5F6FA', defTrim: '#1D428A', paintC: '#1D428A',
+    skinOff: '#9c643c', skinDef: '#e0ac69',
+    clockStart: 5.5, buzzer: false, bounces: 0, passStep: false, wave: false,
+    shooterStart: [3.8, 7.8], shooterMove: [4.8, 7.2], defPos: [3.7, 6.4],
+    mates: [[-5.6, 2.6], [-2.5, 7.6], [0.4, 3.4]], defs: [[-4.4, 2.6], [-1.8, 6.5], [0.2, 2.7]],
+    arcH: 5.3
+  },
+  {
+    id: 'curry16', label: "CURRY '16",
+    offC: '#1D428A', offTrim: '#FFC72C', defC: '#F4F6FA', defTrim: '#007AC1', paintC: '#007AC1',
+    skinOff: '#e0ac69', skinDef: '#7c4d2b',
+    clockStart: 3.8, buzzer: true, bounces: 0, passStep: false, wave: true,
+    shooterStart: [-2.4, 10.6], shooterMove: [-1.1, 9.8], defPos: [-0.4, 8.6],
+    mates: [[5.8, 2.8], [3.6, 7.0], [1.4, 3.0]], defs: [[4.7, 2.7], [2.9, 6.0], [0.9, 2.5]],
+    arcH: 6.2
+  }
+];
+let courtRaf = null, courtPlayIdx = 0, courtCycleStart = 0, courtPlaySwitchAt = 0;
+const COURT_PLAY_DURATION = 7400;    // 7.4s per offense sequence
+const COURT_SWITCH_INTERVAL = 45000; // 45s long interval between historic plays
+
+function initCourtsideScene() {
+  const cv = document.getElementById('courtCanvas');
+  const stage = document.getElementById('courtStage');
+  if (!cv) return;
+  if (courtRaf) { cancelAnimationFrame(courtRaf); courtRaf = null; }
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height; // 160 x 80 crisp 3D pixel buffer
+  const capEl = document.getElementById('courtCap');
+  const clkEl = document.getElementById('courtClk');
+
+  if (!courtCycleStart) {
+    courtCycleStart = performance.now();
+    courtPlaySwitchAt = courtCycleStart + COURT_SWITCH_INTERVAL;
+  }
+
+  if (stage && !stage.dataset.bound) {
+    stage.dataset.bound = '1';
+    stage.addEventListener('click', () => {
+      courtPlayIdx = (courtPlayIdx + 1) % CLASSIC_PLAYS.length;
+      courtCycleStart = performance.now();
+      courtPlaySwitchAt = courtCycleStart + COURT_SWITCH_INTERVAL;
+    });
+  }
+
+  const renderLoop = now => {
+    if (!document.getElementById('courtCanvas')) { courtRaf = null; return; }
+    if (now >= courtPlaySwitchAt) {
+      courtPlayIdx = (courtPlayIdx + 1) % CLASSIC_PLAYS.length;
+      courtCycleStart = now;
+      courtPlaySwitchAt = now + COURT_SWITCH_INTERVAL;
+    }
+    const p = CLASSIC_PLAYS[courtPlayIdx];
+    const elapsed = (now - courtCycleStart) % COURT_PLAY_DURATION;
+    const t = elapsed / COURT_PLAY_DURATION;
+
+    const releaseT = p.passStep ? 0.44 : 0.36;
+    const arriveT = p.bounces > 0 ? 0.62 : 0.68;
+    const swishT = p.bounces > 0 ? 0.80 : 0.70;
+    const scored = t >= swishT;
+    const buzzerOn = p.buzzer && t >= releaseT + 0.06 && t <= swishT + 0.14;
+
+    if (capEl && capEl.textContent !== p.label) capEl.textContent = p.label;
+    if (clkEl) {
+      const rem = Math.max(0, p.clockStart * (1 - Math.min(1, t / (releaseT + 0.08))));
+      clkEl.textContent = rem.toFixed(1);
+    }
+
+    // --- 3D First-Person Courtside Front-Row Camera ---
+    // Seated in Row 1 on the left-wing sideline looking across & slightly up at the hoop
+    const camX = -8.6, camY = 1.48, camZ = 9.0;
+    const lookBias = t < releaseT ? 0 : Math.min(1, (t - releaseT) / 0.25);
+    const tgtX = 0.7 - lookBias * 0.65;
+    const tgtY = 1.75 + lookBias * 0.55;
+    const tgtZ = 1.8 - lookBias * 0.45;
+
+    // Camera orthonormal basis (right, up, forward)
+    let fx = tgtX - camX, fy = tgtY - camY, fz = tgtZ - camZ;
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    fx /= fl; fy /= fl; fz /= fl;
+    let rx = -fz, ry = 0, rz = fx;
+    const rl = Math.hypot(rx, rz) || 1;
+    rx /= rl; rz /= rl;
+    const ux = ry * fz - rz * fy;
+    const uy = rz * fx - rx * fz;
+    const uz = rx * fy - ry * fx;
+
+    const fov = 112;
+    const cx = W * 0.48, cy = H * 0.52;
+
+    const proj = (wx, wy, wz) => {
+      const dx = wx - camX, dy = wy - camY, dz = wz - camZ;
+      const cz = dx * fx + dy * fy + dz * fz;
+      if (cz < 0.35) return null;
+      const cxp = dx * rx + dy * ry + dz * rz;
+      const cyp = dx * ux + dy * uy + dz * uz;
+      const sc = fov / cz;
+      return { x: cx + cxp * sc, y: cy - cyp * sc, z: cz, sc };
+    };
+
+    const drawPoly3D = (pts, fill, stroke) => {
+      const sp = [];
+      for (let i = 0; i < pts.length; i++) {
+        const q = proj(pts[i][0], pts[i][1], pts[i][2]);
+        if (!q) return;
+        sp.push(q);
+      }
+      ctx.beginPath();
+      ctx.moveTo(sp[0].x, sp[0].y);
+      for (let i = 1; i < sp.length; i++) ctx.lineTo(sp[i].x, sp[i].y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+    };
+
+    const drawLine3D = (a, b, col, lw = 1) => {
+      const pa = proj(a[0], a[1], a[2]), pb = proj(b[0], b[1], b[2]);
+      if (!pa || !pb) return;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.stroke();
+    };
+
+    // 1. Dark arena upper bowl & rafters
+    ctx.fillStyle = '#080a15';
+    ctx.fillRect(0, 0, W, H);
+    const tick = Math.floor(now / 150);
+
+    // Volumetric spotlights from upper arena ceiling
+    [-5, 0, 5, 8.5].forEach(lx => {
+      const top = proj(lx, 9.2, -3.5);
+      const bot = proj(lx * 0.7, 0, 2.5);
+      if (top && bot) {
+        ctx.fillStyle = 'rgba(255,244,214,0.05)';
+        ctx.beginPath();
+        ctx.moveTo(top.x - 2, top.y); ctx.lineTo(top.x + 2, top.y);
+        ctx.lineTo(bot.x + 18, bot.y); ctx.lineTo(bot.x - 18, bot.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fff6d8';
+        ctx.fillRect(Math.round(top.x) - 1, Math.round(top.y), 3, 2);
+      }
+    });
+
+    // 2. 3D Tiered Stadium Stands (Baseline wall + Right Sideline bowl)
+    for (let tier = 5; tier >= 0; tier--) {
+      const ty = 0.65 + tier * 0.72;
+      const tz = -1.6 - tier * 1.05;
+      drawPoly3D([[-9.5, ty, tz], [9.5, ty, tz], [9.5, ty + 0.72, tz], [-9.5, ty + 0.72, tz]], tier % 2 === 0 ? '#14192e' : '#101426');
+      // Right-side lower bowl stands
+      const rxS = 8.8 + tier * 0.95;
+      drawPoly3D([[rxS, ty, -1.6], [rxS, ty, 12.5], [rxS, ty + 0.72, 12.5], [rxS, ty + 0.72, -1.6]], tier % 2 === 0 ? '#13182c' : '#0f1323');
+
+      // Animated pixel spectators seated in 3D tiers
+      for (let fx = -8.6; fx <= 8.6; fx += 0.95) {
+        const jump = scored ? (((tick + Math.round(fx * 3) + tier) % 2 === 0) ? 0.28 : 0.14) : (((tick + Math.round(fx * 5) + tier * 7) % 19 === 0) ? 0.12 : 0);
+        const q = proj(fx, ty + 0.35 + jump, tz + 0.1);
+        if (!q || q.x < -4 || q.x > W + 4) continue;
+        const pw = Math.max(2, Math.round(q.sc * 0.36));
+        const ph = Math.max(2, Math.round(q.sc * 0.42));
+        const pick = Math.abs(Math.round(fx * 3) + tier * 5) % 7;
+        ctx.fillStyle = pick === 0 ? p.defC : (pick === 1 ? p.offC : (pick % 2 === 0 ? '#4d567c' : '#2e3554'));
+        ctx.fillRect(Math.round(q.x - pw / 2), Math.round(q.y), pw, ph);
+        ctx.fillStyle = (tier + Math.round(fx)) % 2 === 0 ? '#d8a680' : '#8c5a3c';
+        ctx.fillRect(Math.round(q.x - pw / 4), Math.round(q.y) - Math.max(1, Math.round(ph * 0.45)), Math.max(1, Math.round(pw * 0.5)), Math.max(1, Math.round(ph * 0.45)));
+      }
+      for (let fz = -0.8; fz <= 10.5; fz += 1.05) {
+        const jump = scored ? (((tick + Math.round(fz * 3) + tier) % 2 === 0) ? 0.26 : 0.12) : 0;
+        const q = proj(rxS - 0.1, ty + 0.35 + jump, fz);
+        if (!q || q.x < -4 || q.x > W + 4) continue;
+        const pw = Math.max(2, Math.round(q.sc * 0.36));
+        const ph = Math.max(2, Math.round(q.sc * 0.42));
+        const pick = Math.abs(Math.round(fz * 3) + tier * 4) % 7;
+        ctx.fillStyle = pick === 0 ? p.defC : (pick === 1 ? p.offC : '#3c4366');
+        ctx.fillRect(Math.round(q.x - pw / 2), Math.round(q.y), pw, ph);
+      }
+    }
+
+    // 3D Glowing LED Courtside Ribbon Boards (baseline & far sideline)
+    drawPoly3D([[-8.8, 0.0, -1.2], [8.8, 0.0, -1.2], [8.8, 0.65, -1.2], [-8.8, 0.65, -1.2]], '#171c33');
+    for (let lx = -8.4; lx < 8.4; lx += 1.4) {
+      const col = ((Math.round(lx) + tick) % 3 === 0) ? p.defC : (scored ? '#ffd24c' : p.offC);
+      drawPoly3D([[lx, 0.14, -1.18], [lx + 1.1, 0.14, -1.18], [lx + 1.1, 0.52, -1.18], [lx, 0.52, -1.18]], col);
+    }
+    drawPoly3D([[8.6, 0.0, -1.2], [8.6, 0.0, 12.0], [8.6, 0.65, 12.0], [8.6, 0.65, -1.2]], '#171c33');
+    for (let lz = -0.8; lz < 11.2; lz += 1.5) {
+      const col = ((Math.round(lz) + tick) % 3 === 0) ? p.offC : (scored ? '#ffd24c' : p.defC);
+      drawPoly3D([[8.56, 0.14, lz], [8.56, 0.14, lz + 1.1], [8.56, 0.52, lz + 1.1], [8.56, 0.52, lz]], col);
+    }
+
+    // Camera flashes popping in the 3D stands on basket!
+    if (scored) {
+      for (let f = 0; f < 6; f++) {
+        const fx = (((tick * 29 + f * 37) % 16) - 8);
+        const fy = 1.6 + ((tick * 11 + f * 7) % 30) * 0.12;
+        const fq = proj(fx, fy, -2.8);
+        if (fq) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(Math.round(fq.x), Math.round(fq.y), 2, 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.fillRect(Math.round(fq.x) - 1, Math.round(fq.y), 4, 1);
+          ctx.fillRect(Math.round(fq.x), Math.round(fq.y) - 1, 1, 4);
+        }
+      }
+    }
+
+    // 3. 3D Perspective Hardwood Court + Apron
+    drawPoly3D([[-8.8, 0, -1.2], [8.8, 0, -1.2], [8.8, 0, 13.0], [-8.8, 0, 13.0]], '#1d2236'); // dark court apron
+    drawPoly3D([[-7.6, 0, 0], [7.6, 0, 0], [7.6, 0, 12.5], [-7.6, 0, 12.5]], '#cf8e4a');     // hardwood
+
+    // 3D Hardwood plank stripes converging in perspective
+    for (let px = -7.0; px <= 7.0; px += 1.0) {
+      drawLine3D([px, 0, 0], [px, 0, 12.5], px % 2 === 0 ? 'rgba(255,235,195,0.14)' : 'rgba(95,48,12,0.12)', 1);
+    }
+
+    // 3D Painted Key
+    drawPoly3D([[-2.44, 0, 0], [2.44, 0, 0], [2.44, 0, 5.8], [-2.44, 0, 5.8]], p.paintC + 'cc', '#f6ead6');
+    // Court boundary lines
+    drawLine3D([-7.6, 0, 0], [7.6, 0, 0], '#f6ead6', 1);
+    drawLine3D([7.6, 0, 0], [7.6, 0, 12.5], '#f6ead6', 1);
+    drawLine3D([-7.6, 0, 0], [-7.6, 0, 12.5], '#f6ead6', 1);
+
+    // 3D Free-throw circle & 3-point arc (sampled in true 3D coordinates!)
+    ctx.strokeStyle = '#f6ead6';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= 18; i++) {
+      const ang = (i / 18) * Math.PI * 2;
+      const q = proj(Math.cos(ang) * 1.8, 0, 5.8 + Math.sin(ang) * 1.8);
+      if (!q) continue;
+      if (!started) { ctx.moveTo(q.x, q.y); started = true; } else ctx.lineTo(q.x, q.y);
+    }
+    ctx.stroke();
+
+    // 3-point line: left corner -> arc -> right corner
+    const tpPts = [[-6.7, 0, 0], [-6.7, 0, 2.95]];
+    for (let i = 0; i <= 22; i++) {
+      const ang = Math.PI - 0.24 - (i / 22) * (Math.PI - 0.48);
+      tpPts.push([Math.cos(ang) * 7.24, 0, 1.22 + Math.sin(ang) * 7.24]);
+    }
+    tpPts.push([6.7, 0, 2.95], [6.7, 0, 0]);
+    ctx.beginPath();
+    started = false;
+    for (let i = 0; i < tpPts.length; i++) {
+      const q = proj(tpPts[i][0], tpPts[i][1], tpPts[i][2]);
+      if (!q) continue;
+      if (!started) { ctx.moveTo(q.x, q.y); started = true; } else ctx.lineTo(q.x, q.y);
+    }
+    ctx.stroke();
+
+    // 4. 3D Hoop Assembly (Stanchion, Clear Glass Backboard, Shot Clock, Rim, Swish Net)
+    drawLine3D([0, 0, -0.55], [0, 3.15, -0.55], '#1e2438', 3); // padded stanchion base
+    drawLine3D([0, 3.15, -0.55], [0, 3.35, 0.95], '#2f3754', 2); // boom arm
+    // 3D Glass Backboard
+    drawPoly3D([[-0.92, 2.9, 1.0], [0.92, 2.9, 1.0], [0.92, 3.98, 1.0], [-0.92, 3.98, 1.0]], 'rgba(225,242,255,0.22)', buzzerOn ? '#ff3b30' : '#eef4ff');
+    // Inner shooter's square
+    drawPoly3D([[-0.3, 3.05, 1.02], [0.3, 3.05, 1.02], [0.3, 3.5, 1.02], [-0.3, 3.5, 1.02]], null, '#ff4d42');
+    // Mini 3D Shot Clock box on top of backboard
+    drawPoly3D([[-0.32, 4.02, 0.96], [0.32, 4.02, 0.96], [0.32, 4.38, 0.96], [-0.32, 4.38, 0.96]], '#11131e', '#3c4361');
+    const scPos = proj(0, 4.2, 0.97);
+    if (scPos) {
+      ctx.fillStyle = buzzerOn ? '#ff3b30' : '#ff8c42';
+      ctx.fillRect(Math.round(scPos.x) - 2, Math.round(scPos.y) - 1, 5, 2);
+    }
+    // 3D Orange Rim & Animated Pixel Net
+    const rimC = proj(0, 3.05, 1.38);
+    if (rimC) {
+      const rw = Math.max(4, Math.round(rimC.sc * 0.48));
+      const rh = Math.max(2, Math.round(rimC.sc * 0.16));
+      ctx.strokeStyle = '#ff6b26';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(rimC.x, rimC.y, rw * 0.5, rh * 0.5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      const swish = scored && t < swishT + 0.12 ? Math.round(Math.sin((t - swishT) * 52) * 2) : 0;
+      const netH = Math.max(3, Math.round(rimC.sc * 0.44));
+      ctx.fillStyle = 'rgba(244,248,255,0.88)';
+      ctx.fillRect(Math.round(rimC.x - rw * 0.34), Math.round(rimC.y + 1), 1, netH);
+      ctx.fillRect(Math.round(rimC.x), Math.round(rimC.y + 1), 1, netH + 1);
+      ctx.fillRect(Math.round(rimC.x + rw * 0.34) + swish, Math.round(rimC.y + 1), 1, netH);
+      ctx.fillRect(Math.round(rimC.x - rw * 0.25) + swish, Math.round(rimC.y + netH - 1), Math.max(3, Math.round(rw * 0.55)), 1);
+    }
+
+    // 5. Build 3D Actors (sorted back-to-front by camera depth `z`)
+    const actors = [];
+    p.mates.forEach(([mx, mz], i) => {
+      const wob = Math.sin(t * Math.PI * 2 + i) * 0.25;
+      actors.push({ wx: mx + wob, wy: 0, wz: mz, c: p.offC, tr: p.offTrim, sk: p.skinOff, up: scored, wv: false });
+    });
+    p.defs.forEach(([dx, dz], i) => {
+      const wob = Math.cos(t * Math.PI * 2 + i) * 0.2;
+      actors.push({ wx: dx + wob, wy: 0, wz: dz, c: p.defC, tr: p.defTrim, sk: p.skinDef, up: false, wv: false });
+    });
+
+    const moveP = Math.min(1, t / releaseT);
+    const sx = p.shooterStart[0] + (p.shooterMove[0] - p.shooterStart[0]) * moveP;
+    const sz = p.shooterStart[1] + (p.shooterMove[1] - p.shooterStart[1]) * moveP;
+    const jumpY = (t >= releaseT - 0.04 && t <= releaseT + 0.09) ? Math.sin(((t - (releaseT - 0.04)) / 0.13) * Math.PI) * 0.65 : 0;
+    const shooterUp = t >= releaseT - 0.04 && t <= releaseT + 0.14;
+    const shooterWave = scored && p.wave;
+    const defContest = t >= releaseT - 0.03 && t <= releaseT + 0.12;
+    const defX = p.defPos[0] + (sx - p.defPos[0]) * 0.24 * moveP;
+    const defZ = p.defPos[1] + (sz - p.defPos[1]) * 0.24 * moveP;
+
+    actors.push({ wx: sx, wy: jumpY, wz: sz, c: p.offC, tr: p.offTrim, sk: p.skinOff, up: shooterUp, wv: shooterWave });
+    actors.push({ wx: defX, wy: defContest ? 0.35 : 0, wz: defZ, c: p.defC, tr: p.defTrim, sk: p.skinDef, up: defContest, wv: false });
+
+    const drawList = [];
+    actors.forEach(a => {
+      const base = proj(a.wx, 0, a.wz);
+      const feet = proj(a.wx, a.wy, a.wz);
+      const top = proj(a.wx, a.wy + 1.98, a.wz);
+      if (!base || !feet || !top) return;
+      drawList.push({ z: base.z, base, feet, top, a });
+    });
+    drawList.sort((a, b) => b.z - a.z);
+
+    drawList.forEach(({ base, feet, top, a }) => {
+      const h = Math.max(9, Math.round(feet.y - top.y));
+      const w = Math.max(4, Math.round(h * 0.42));
+      const px = Math.round(feet.x);
+      const py = Math.round(feet.y);
+      // 3D Ground contact shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.34)';
+      ctx.fillRect(Math.round(base.x - w * 0.6), Math.round(base.y) - 1, Math.round(w * 1.2), 2);
+      // Legs & sneakers
+      const legH = Math.max(2, Math.round(h * 0.28));
+      const legW = Math.max(1, Math.round(w * 0.32));
+      ctx.fillStyle = '#181a24';
+      ctx.fillRect(px - Math.round(w * 0.36), py - legH, legW, legH);
+      ctx.fillRect(px + Math.round(w * 0.08), py - legH, legW, legH);
+      // Jersey + trim
+      const bodyH = Math.max(3, Math.round(h * 0.40));
+      const bodyY = py - legH - bodyH;
+      ctx.fillStyle = a.c;
+      ctx.fillRect(px - Math.round(w / 2), bodyY, w, bodyH);
+      ctx.fillStyle = a.tr;
+      ctx.fillRect(px - Math.round(w / 2) + 1, bodyY + 1, Math.max(1, w - 2), Math.max(1, Math.round(bodyH * 0.22)));
+      // Arms
+      const armW = Math.max(1, Math.round(w * 0.24));
+      ctx.fillStyle = a.sk;
+      if (a.up) {
+        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY - Math.round(bodyH * 0.65), armW, Math.round(bodyH * 0.9));
+        ctx.fillRect(px + Math.round(w / 2), bodyY - Math.round(bodyH * 0.65), armW, Math.round(bodyH * 0.9));
+      } else if (a.wv) {
+        ctx.fillRect(px + Math.round(w / 2), bodyY - Math.round(bodyH * 0.65), armW + 1, Math.round(bodyH * 0.8));
+        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY + 1, armW, Math.round(bodyH * 0.6));
+      } else {
+        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY + 1, armW, Math.round(bodyH * 0.65));
+        ctx.fillRect(px + Math.round(w / 2), bodyY + 1, armW, Math.round(bodyH * 0.65));
+      }
+      // Head
+      const headS = Math.max(3, Math.round(h * 0.25));
+      ctx.fillStyle = '#1b1410';
+      ctx.fillRect(px - Math.round(headS / 2), bodyY - headS, headS, headS);
+      ctx.fillStyle = a.sk;
+      ctx.fillRect(px - Math.round(headS / 2) + 1, bodyY - headS + 1, Math.max(1, headS - 2), Math.max(1, headS - 2));
+    });
+
+    // 6. True 3D Basketball Trajectory + Floor Shadow
+    let bx = sx - 0.35, by = 1.0, bz = sz - 0.2;
+    if (p.passStep && t < 0.28) {
+      const pt = Math.max(0, (t - 0.08) / 0.20);
+      bx = p.passerPos[0] + (sx - p.passerPos[0]) * pt;
+      bz = p.passerPos[1] + (sz - p.passerPos[1]) * pt;
+      by = 1.2 + Math.sin(pt * Math.PI) * 1.1;
+    } else if (t < releaseT) {
+      const db = Math.abs(Math.sin(t * 28));
+      bx = sx + (sx > 0 ? -0.35 : 0.35);
+      bz = sz - 0.25;
+      by = 0.18 + db * 0.95;
+    } else if (t < arriveT) {
+      const ft = (t - releaseT) / (arriveT - releaseT);
+      bx = sx + (0 - sx) * ft;
+      bz = sz + (1.38 - sz) * ft;
+      by = (2.35 + (3.12 - 2.35) * ft) + Math.sin(ft * Math.PI) * (p.arcH - 2.8);
+    } else if (p.bounces > 0 && t < swishT) {
+      const bt = (t - arriveT) / (swishT - arriveT);
+      const bIdx = Math.floor(bt * p.bounces);
+      const bFrac = (bt * p.bounces) - bIdx;
+      const bH = [1.05, 0.78, 0.52, 0.28][bIdx] || 0.25;
+      const bOff = [0.22, -0.20, 0.14, 0][bIdx] || 0;
+      bx = bOff;
+      bz = 1.38;
+      by = 3.12 + Math.sin(bFrac * Math.PI) * bH;
+    } else {
+      const dt = Math.min(1, (t - swishT) / 0.18);
+      bx = dt > 0.5 ? (dt - 0.5) * 0.6 : 0;
+      bz = 1.38 + dt * 0.35;
+      by = Math.max(0.16, 3.05 - dt * 2.9);
+    }
+    const bShad = proj(bx, 0.02, bz);
+    if (bShad) {
+      ctx.fillStyle = 'rgba(0,0,0,0.32)';
+      ctx.fillRect(Math.round(bShad.x) - 1, Math.round(bShad.y), 3, 1);
+    }
+    const bProj = proj(bx, by, bz);
+    if (bProj) {
+      const bs = Math.max(3, Math.round(bProj.sc * 0.26));
+      ctx.fillStyle = '#ff7b29';
+      ctx.fillRect(Math.round(bProj.x - bs / 2), Math.round(bProj.y - bs / 2), bs, bs);
+      ctx.fillStyle = '#ffd24c';
+      ctx.fillRect(Math.round(bProj.x - bs / 2), Math.round(bProj.y - bs / 2), 1, 1);
+    }
+
+    // 7. Front-Row Courtside POV Framing (Neighboring Row-1 spectators & seat shoulders)
+    const react = scored ? -2 : 0;
+    ctx.fillStyle = '#070912';
+    // Left courtside neighbor shoulder & head (Row 1 next to you)
+    ctx.fillRect(0, H - 10 + react, 18, 12);
+    ctx.fillRect(2, H - 15 + react, 9, 6);
+    ctx.fillStyle = '#111629';
+    ctx.fillRect(2, H - 9 + react, 14, 2);
+    // Right courtside neighbor shoulder & head
+    ctx.fillStyle = '#070912';
+    ctx.fillRect(W - 18, H - 10 + react, 18, 12);
+    ctx.fillRect(W - 11, H - 15 + react, 9, 6);
+    ctx.fillStyle = '#111629';
+    ctx.fillRect(W - 16, H - 9 + react, 14, 2);
+
+    courtRaf = requestAnimationFrame(renderLoop);
+  };
+
+  courtRaf = requestAnimationFrame(renderLoop);
+}
+const _origRenderForCourt = render;
+render = () => {
+  _origRenderForCourt();
+  initCourtsideScene();
+};
 let lastCheck = Date.now();
 let freshPromise = null;
 render();
