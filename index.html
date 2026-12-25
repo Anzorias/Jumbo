@@ -449,7 +449,7 @@ function newsCard(cat,item,idx){
   const safeU=/^https?:\/\//.test(String(u||''))?esc(u):'';
   const footLbl=isHltv?'HLTV\'de aç ↗':'Kaynağa git ↗';
   const inner=`<div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>Oku ›</span><button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'✅ Kaydedildi':'🔖 Kaydet'}</button></div>`;
-  return `<article class="c nw-c ${cCls}" data-do="rn" data-v="${idx}" role="button" tabindex="0">${inner}</article>`;
+  return `<article class="c nw-c ${cCls} ${(S.read||{})[item[3]]?'read':'unread'}" data-do="rn" data-v="${idx}" role="button" tabindex="0">${inner}</article>`;
 }
 const isSaved=it=>(S.saved||[]).some(e=>e[1][3]==it[3]);
 function openNewsModal(idx){
@@ -492,7 +492,9 @@ function newsView(){
     football:(NW.football||[]).map(x=>['football',x]),
   };
   // en fazla 3 günlük, en yeniden eskiye, toplam 30 haber
-  const fresh=Object.values(buckets).flat().filter(e=>itemTs(e)>=Date.now()-3*864e5).sort((p,q)=>itemTs(q)-itemTs(p)).slice(0,30);
+  const fresh=Object.values(buckets).flat().filter(e=>itemTs(e)>=Date.now()-3*864e5).sort((p,q)=>itemTs(q)-itemTs(p)).filter(function(e){const k=e[0];this[k]=(this[k]||0)+1;return this[k]<=({nba:24,fb:10,cs2:8,f1:10,football:10}[k]||10)},{})
+    // okunan ve kaydedilmeyen haber, bir sonraki güncellemede akıştan kalkar
+    .filter(e=>{const r=(S.read||{})[e[1][3]];return !r||r==NW.u||isSaved(e[1])});
   const list=newsFlt=='saved'?(S.saved||[]):newsFlt=='all'?fresh:fresh.filter(e=>e[0]==newsFlt);
   const when=NW.u?new Date(+NW.u).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'henüz yok';
   const info=`<div class="c"><b id="cd">${cdText()}</b><br><small>Son güncelleme: ${when}</small></div>`;
@@ -533,7 +535,7 @@ document.addEventListener('click',e=>{
   else if(a=='tadd'){addOpen=!addOpen;draw()}
   else if(a=='cf'){calFlt=v;draw()}
   else if(a=='nf'){newsFlt=v;draw()}
-  else if(a=='rn'){openNewsModal(+v)}
+  else if(a=='rn'){openNewsModal(+v);const en=NEWS_CUR[+v];if(en&&!(S.read||{})[en[1][3]]){const live=new Set(['nba','fb','cs2','f1','football'].flatMap(k=>(NW[k]||[]).map(x=>x[3])));S.read=Object.fromEntries(Object.entries(S.read||{}).filter(([u])=>live.has(u)));S.read[en[1][3]]=NW.u||1;save()}}
   else if(a=='sv'){const en=NEWS_CUR[+v];if(!en)return;const was=isSaved(en[1]);S.saved=was?S.saved.filter(x=>x[1][3]!=en[1][3]):[en,...(S.saved||[])];if($('#nmod').open)b.textContent=was?'🔖 Kaydet':'✅ Kaydedildi';save()}
   else if(a=='td'){const n=new Date();month=new Date(n.getFullYear(),n.getMonth(),1);sel=iso(n);draw()}
   else if(a=='sn'){saveNote(v,false)}
@@ -623,4 +625,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 })();
 </script>
 <style>.nw-flt{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:6px}.nw-flt button{flex:1 0 auto}</style>
+<style>
+.nw-c.unread{border:2px solid transparent;background:linear-gradient(var(--card,#182648),var(--card,#182648)) padding-box,linear-gradient(115deg,#ffd97a,#fff6d5,#ff9ecb,#9ad8ff,#ffd97a) border-box;background-size:100%,300% 100%;animation:glit 4s linear infinite;box-shadow:0 0 12px #ffd97a55}
+.nw-c.read{opacity:.6}
+@keyframes glit{to{background-position:0 0,-300% 0}}
+@media(prefers-reduced-motion:reduce){.nw-c.unread{animation:none}}
+</style>
 </body></html>
