@@ -626,9 +626,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 </script>
 <style>.nw-flt{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:6px}.nw-flt button{flex:1 0 auto}</style>
 <style>
-.nw-c.unread{border:2px solid transparent;background:linear-gradient(var(--card,#182648),var(--card,#182648)) padding-box,linear-gradient(115deg,#ffd97a,#fff6d5,#ff9ecb,#9ad8ff,#ffd97a) border-box;background-size:100%,300% 100%;animation:glit 4s linear infinite;box-shadow:0 0 12px #ffd97a55}
+.nw-c.unread{border:2px solid var(--ac,#DDBB76);box-shadow:0 0 10px color-mix(in srgb,var(--ac,#DDBB76) 45%,transparent)}
 .nw-c.read{opacity:.6}
-@keyframes glit{to{background-position:0 0,-300% 0}}
-@media(prefers-reduced-motion:reduce){.nw-c.unread{animation:none}}
 </style>
 </body></html>
