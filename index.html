@@ -227,11 +227,20 @@ function ftCard(e,rank){
   const row=(x,o)=>`<div class="ln ${done&&+x.score<+o.score?'lose':''}"><img alt="" src="${esc(x.logo)}" onerror="this.remove()"><span>${esc(x.name)}</span>${done?`<b>${esc(x.score)}</b>`:''}</div>`;
   const big=!cl&&!done&&(/Galatasaray|Besiktas|Beşiktaş|Trabzon/i.test(opp.name)||(rank[opp.id]||99)<=5);
   const when=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+(done||!e.timed?'':' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));
-  return `<div class="gm"><div class="nh"><b>${when}</b></div>${row(h,a)}${row(a,h)}<div class="tags">${cl?bdg('CL','cl'):bdg('Süper Lig','sl')}${big?bdg('🔥 İzlemeye değer','iz'):''}</div></div>`;
+  return `<div class="gm"><div class="nh"><b>${when}</b></div>${row(h,a)}${row(a,h)}<div class="tags">${cl?bdg('Şampiyonlar Ligi','cl'):bdg('Süper Lig','sl')}${big?bdg('🔥 İzlemeye değer','iz'):''}</div></div>`;
+}
+// Futbol ve basketbol başlığı için ortak kart ve puan durumu bağlantıları.
+function fbTeamHeader({name,detail,rank,logo,links,basket=false}){
+  const standings=links.map(([league,url])=>`<a class="gm fb-standing" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(league)} puan durumu (yeni sekme)"><span class="fb-standing-text"><b>${esc(league)}</b><small>Puan Durumu</small></span><span class="fb-standing-arrow" aria-hidden="true">↗</span></a>`).join('');
+  return `<div class="fb-team-group ${basket?'fb-team-basket':''}"><div class="gm fb-team-head"><div class="fb-team-logo">${logo}</div><div class="fb-team-info"><b>${esc(name)}</b><small>${esc(detail)}</small></div>${rank?`<span class="fb-team-rank">${esc(rank)}. sırada</span>`:''}</div><div class="fb-standings ${links.length===1?'fb-standings-single':''}">${standings}</div></div>`;
 }
 function footballHtml(){
   const F=E.football||{},ev=F.events||[],rank=F.ranks||{},card=e=>ftCard(e,rank);
-  const head=`<div class="gm fbt"><img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" onerror="this.remove()"><b>Fenerbahçe</b><span>${rank['436']?'Süper Lig '+rank['436']+'. sırada':''}</span></div>`;
+  const head=fbTeamHeader({
+    name:'Fenerbahçe', detail:'Süper Lig', rank:rank['436'],
+    logo:'<img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" onerror="this.remove()">',
+    links:[['Süper Lig','https://www.tff.org/default.aspx?pageID=198'],['Şampiyonlar Ligi','https://www.uefa.com/uefachampionsleague/standings/']]
+  });
   const next=ev.filter(e=>!e.done&&new Date(e.date)>Date.now()-108e5).slice(0,4),last=ev.filter(e=>e.done).slice(-1);
   if(!next.length&&!last.length)return head+'<p><small>Futbol fikstürü henüz çekilmedi.</small></p>';
   return head+`<h2>Sıradaki maçlar</h2><div class="grid2">${next.map(card).join('')}</div><h2>Son sonuç</h2><div class="grid2">${last.map(card).join('')}</div>`;
@@ -279,7 +288,11 @@ function starCard(title,p,note){
 function matches(){
   const tabs=`<div class="sub">${[['mac','🏀 NBA Maçları'],['el','💛 Fenerbahçe']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}</div>`;
   if(mSub=='el'){const last=[...(E.past||[])].sort((x,y)=>y.date.localeCompare(x.date)).slice(0,1);
-    return tabs+footballHtml()+`<div class="fbh" style="margin-top:22px"><div class="gm">${elLogo('ULK','Fenerbahçe Beko')}<div><b>Fenerbahçe Beko</b><small>${esc(E.record||'')}${(E.ranks||{}).ULK?` · ${E.ranks.ULK}. sırada`:''}</small></div></div><a class="gm" href="https://www.euroleaguebasketball.net/tr/euroleague/standings/" target="_blank" rel="noopener">📊 EuroLeague<br>Puan Durumu</a></div>`
+    return tabs+footballHtml()+fbTeamHeader({
+      name:'Fenerbahçe Beko', detail:['EuroLeague',E.record].filter(Boolean).join(' · '), rank:(E.ranks||{}).ULK,
+      logo:elLogo('ULK','Fenerbahçe Beko'), basket:true,
+      links:[['EuroLeague','https://www.euroleaguebasketball.net/tr/euroleague/standings/']]
+    })
     +`<h2>Sıradaki maçlar</h2><div class="grid2">${(E.upcoming||[]).slice(0,6).map(fbNextCard).join('')}</div><h2>Son sonuç</h2><div class="grid2">${last.map(fbPrevCard).join('')}</div>`}
   const sum=q=>(q||[]).reduce((p,c)=>p+c,0);
   const prev=(N.prev||[]).slice().sort((x,y)=>hou(y[0],y[1])-hou(x[0],x[1]));
@@ -687,12 +700,31 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 .nh{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;min-height:22px}.nh .tv-b{font-size:10px;padding:1px 6px}.ln span:not([style]){font-size:12.5px}
 </style>
 <style>
-.fbh{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.fbh .gm{display:flex;align-items:center;gap:8px}.fbh a{justify-content:center;text-align:center;font-weight:800;font-size:13px}.fbh img{width:38px!important;height:38px!important}.fbh b,.fbh small{display:block;line-height:1.25}
+/* Ortak Fenerbahçe başlık ve puan durumu kartları */
+.fb-team-group{display:grid;gap:8px;font-family:'Baloo 2',system-ui,sans-serif}
+.fb-team-basket{margin-top:22px}
+.fb-team-head{display:flex;align-items:center;gap:10px;min-height:68px;padding:9px 12px}
+.fb-team-logo{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;overflow:hidden}
+.fb-team-head .fb-team-logo img{width:40px!important;height:40px!important;object-fit:contain}
+.fb-team-basket .fb-team-head .fb-team-logo img{width:46px!important;height:46px!important}
+.fb-team-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.fb-team-info b{font-size:17px;font-weight:800;overflow-wrap:anywhere}
+.fb-team-info small{color:#C3B798;font-size:13px;font-weight:500}
+.fb-team-rank{flex:none;margin-left:auto;text-align:right;white-space:nowrap;font-size:13px;font-weight:800;color:var(--ac,#DDBB76);font-variant-numeric:tabular-nums}
+.fb-standings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fb-standings-single{grid-template-columns:minmax(0,1fr)}
+.fb-standing{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:48px;padding:7px 11px;border-radius:13px;transition:background-color .15s,border-color .15s,transform .15s}
+.fb-standing-text{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.fb-standing b{font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.fb-standing small{font-size:11.5px;font-weight:500;color:#C3B798}
+.fb-standing-arrow{color:var(--ac,#DDBB76);font-size:16px;font-weight:700;flex:none}
+.fb-standing:hover,.fb-standing:focus-visible{border-color:var(--ac,#DDBB76);outline:none}
+.fb-standing:active{transform:scale(.98)}
+@media(max-width:360px){.fb-team-head{gap:7px;padding:8px 9px}.fb-team-info b{font-size:16px}.fb-team-info small,.fb-team-rank{font-size:12px}.fb-standing{padding:7px 8px}.fb-standing b{font-size:12px}}
 </style>
 <style>
 .bg{display:inline-block;margin:4px 4px 0 0;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid}
-.bg-po{color:#fff;border-color:#fff;background:#ffffff22}.bg-ff{color:#1a1300;background:#ffd23f;border-color:#ffd23f}.bg-iz{color:#6ff0b0;border-color:#6ff0b0;background:#6ff0b01f}.bg-cl{color:#fff;background:linear-gradient(90deg,#3b4cca,#7b3fe4);border-color:transparent}.bg-sl{color:#9aa6c4;border-color:#9aa6c455}
-.fbt{display:flex;align-items:center;gap:10px}.fbt img{width:38px!important;height:38px!important}.fbt b{font-size:17px}.fbt span{margin-left:auto;font-size:13px;font-weight:800;color:var(--ac,#DDBB76)}
+.bg-po{color:#fff;border-color:#fff;background:#ffffff22}.bg-ff{color:#1a1300;background:#ffd23f;border-color:#ffd23f}.bg-iz{color:#6ff0b0;border-color:#6ff0b0;background:#6ff0b01f}.bg-cl{color:#c4b5fd;background:#7b3fe424;border-color:#a78bfa88}.bg-sl{color:#9aa6c4;border-color:#9aa6c455}
 </style>
 <style>.tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}.tags .bg,.tags .tv-b{margin:0;white-space:nowrap;font-size:9px;padding:2px 5px;letter-spacing:-.1px}</style>
 </body></html>
