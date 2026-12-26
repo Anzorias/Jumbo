@@ -1,550 +1,138 @@
 {
-  "u": 1798310456332,
-  "when": "26 Aralık 2026 Cumartesi",
+  "u": 1798320535612,
+  "when": "27 Aralık 2026 Pazar",
   "prev": [
     [
-      "SAS",
-      "NYK",
+      "POR",
+      "WAS",
       [
-        21,
-        33,
-        14,
-        25
-      ],
-      [
-        18,
-        24,
-        19,
-        30
-      ]
-    ],
-    [
-      "MIA",
-      "BOS",
-      [
-        24,
-        17,
-        18,
-        26
-      ],
-      [
-        33,
-        27,
-        33,
-        38
-      ]
-    ],
-    [
-      "PHI",
-      "LAL",
-      [
-        26,
-        37,
-        32,
-        31
-      ],
-      [
-        39,
         22,
-        27,
-        16
-      ]
-    ],
-    [
-      "OKC",
-      "MIN",
-      [
-        26,
-        26,
+        34,
         28,
-        34
-      ],
-      [
-        35,
-        21,
-        22,
         29
-      ]
-    ],
-    [
-      "DEN",
-      "GSW",
-      [
-        24,
-        31,
-        37,
-        24
       ],
       [
-        30,
-        29,
-        25,
-        24
+        36,
+        28,
+        31,
+        28
       ]
     ]
   ],
   "det": [
     {
-      "s": "Victor Wembanyama",
+      "s": "Ja Morant",
       "t": [
-        "28/83,11/40,26/33,46,20,14,8,6,24",
-        "36/85,6/29,13/17,49,20,15,8,3,48"
+        "42/107,10/39,19/24,57,23,17,14,6,56",
+        "41/84,15/36,26/31,43,31,19,15,12,44"
       ],
       "p": [
-        "Devin Vassell,37,15,7,1,1,0,0,5/16,3/8,2/2,-2,4395630,SF;Victor Wembanyama,35,41,13,0,2,2,4,10/24,2/6,19/22,+4,5104157,C;Julian Champagnie,35,7,5,2,1,1,2,2/5,2/5,1/2,-8,4592479,SG;Stephon Castle,35,4,3,7,2,1,5,1/8,1/6,1/2,-3,4845367,SG;Dylan Harper,35,4,3,9,0,0,3,2/13,0/4,0/2,-6,5037871,PG;Tobias Harris,22,8,8,1,1,2,0,3/5,1/2,1/1,+10,6440,PF;Carter Bryant,16,5,4,0,0,0,0,2/7,1/6,0/0,+10,5061568,SF;Luke Kornet,13,4,3,0,1,0,0,2/2,0/0,0/0,-2,3064560,PF;Ja'Kobi Gillespie,11,5,0,0,0,0,0,1/3,1/3,2/2,+7,5107968,PG",
-        "Jalen Brunson,38,32,7,5,0,0,3,10/23,1/5,11/13,+5,3934672,PG;Mikal Bridges,38,0,6,5,1,2,3,0/9,0/5,0/0,0,3147657,SF;OG Anunoby,36,8,6,3,1,1,2,4/12,0/5,0/0,-2,3934719,PF;Karl-Anthony Towns,35,15,11,2,2,0,1,7/12,1/2,0/0,-2,3136195,PF;Josh Hart,33,17,10,3,1,0,3,6/11,3/6,2/4,+10,3062679,SG;Jose Alvarado,24,9,3,1,3,0,0,4/9,1/5,0/0,-11,4277869,PG;Jordan Clarkson,15,4,2,0,0,0,1,2/4,0/0,0/0,0,2528426,PG;Pacome Dadiet,10,4,1,0,0,0,0,2/3,0/1,0/0,0,5211983,SG;James Wiseman,10,2,2,0,0,0,0,1/2,0/0,0/0,-6,4432808,C;Tyler Kolek,2,0,1,1,0,0,1,0/0,0/0,0/0,-4,4433225,PG"
+        "Ja Morant,36,35,8,9,0,0,6,12/26,3/8,8/9,-4,4279888,PG;Toumani Camara,35,16,7,2,2,0,1,7/17,2/9,0/1,-1,4431736,SG;Deni Avdija,34,9,6,4,2,1,3,3/11,0/3,3/5,-17,4683021,PG;Jrue Holiday,29,13,4,4,5,0,3,3/9,2/5,5/5,+2,3995,PG;Scoot Henderson,25,9,3,0,1,0,2,2/11,2/7,3/4,-12,4683678,PG;Donovan Clingan,24,22,14,1,1,4,0,11/18,0/2,0/0,-2,5105565,C;Robert Williams III,17,6,10,1,0,1,1,3/3,0/0,0/0,-4,4066211,PF;Jayson Kent,14,3,1,0,1,0,0,1/3,1/1,0/0,+6,4703889,SG;Sidy Cissoko,12,0,2,1,1,0,1,0/2,0/0,0/0,-6,5081727,SG;Gary Trent Jr.,11,0,2,0,1,0,0,0/7,0/4,0/0,-13,4277843,SG;Yang Hansen,3,0,0,1,0,0,0,0/0,0/0,0/0,+1,5217746,C",
+        "Will Riley,42,24,9,2,2,2,4,9/16,4/5,2/2,+16,5144126,SG;AJ Dybantsa,34,25,3,5,2,2,4,5/9,0/3,15/16,-1,5142718,SF;Trae Young,34,13,5,10,4,0,4,3/8,1/2,6/6,+14,4277905,PG;Alex Sarr,32,24,10,0,4,4,1,10/18,4/7,0/3,+1,5160992,C;Tre Johnson,23,13,2,2,0,0,1,5/11,3/7,0/0,+14,5238230,PG;Bub Carrington,23,9,2,5,1,0,0,3/8,3/7,0/0,-8,4845374,PG;Bilal Coulibaly,19,0,1,4,1,1,2,0/5,0/3,0/0,-5,5104155,SG;John Ukomadu,17,7,6,1,1,2,1,2/4,0/2,3/4,+10,5106708,PF;Deandre Ayton,15,8,5,2,0,1,1,4/4,0/0,0/0,+8,4278129,C;Felix Okpara,2,0,0,0,0,0,0,0/1,0/0,0/0,+1,5105841,C"
       ],
       "dnp": [
         [
           [
-            "4713010",
-            "David Jones Garcia",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "6578",
-            "Harrison Barnes",
-            "SG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "3134916",
-            "Jordan McLaughlin",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "5105809",
-            "Tarris Reed Jr.",
+            "4592435",
+            "Branden Carlson",
             "C",
             "cd",
             "Coach's Decision"
           ],
           [
-            "4066259",
-            "De'Aaron Fox",
-            "PG",
-            "inj",
-            "Sağ Arka Adale (Zorlanma)"
+            "4066399",
+            "Micah Potter",
+            "PF",
+            "cd",
+            "Coach's Decision"
           ],
           [
-            "5101845",
-            "Jayden Quaintance",
-            "PF",
+            "6606",
+            "Damian Lillard",
+            "PG",
+            "inj",
+            "Sağ Baldır (Ağrı)"
+          ],
+          [
+            "4914336",
+            "Shaedon Sharpe",
+            "PG",
             "inj",
             "Sağ Diz (Ameliyat)"
           ],
           [
-            "4395723",
-            "Keldon Johnson",
-            "SG",
+            "4578893",
+            "Vit Krejci",
+            "PG",
             "inj",
-            "Sağ Arka Adale (Zorlanma)"
-          ],
-          [
-            "5105337",
-            "Maliq Brown",
-            "PF",
-            "inj",
-            "Sol Sakatlık"
+            "Sol Ayak Bileği"
           ]
         ],
         [
           [
-            "6585",
-            "Andre Drummond",
-            "C",
+            "2581184",
+            "Anthony Gill",
+            "PF",
             "cd",
             "Coach's Decision"
           ],
           [
-            "4897943",
-            "Dalton Knecht",
-            "SG",
+            "6609",
+            "Khris Middleton",
+            "SF",
             "cd",
             "Coach's Decision"
           ],
           [
-            "4683730",
-            "Jaden Akins",
+            "4432819",
+            "Tre Mann",
             "PG",
             "cd",
             "Coach's Decision"
           ],
           [
-            "3914044",
-            "Landry Shamet",
-            "SG",
-            "inj",
-            "Sağ Baldır"
-          ],
-          [
-            "4431823",
-            "Miles McBride",
-            "PG",
-            "inj",
-            "Sol Kasık"
-          ],
-          [
-            "5289900",
-            "Mohamed Diawara",
+            "6583",
+            "Anthony Davis",
             "PF",
             "inj",
-            "Sol Baldır (Zorlanma)"
-          ]
-        ]
-      ]
-    },
-    {
-      "s": "Jayson Tatum",
-      "t": [
-        "28/82,13/44,16/22,34,19,19,8,3,20",
-        "49/94,21/47,12/17,54,29,16,9,8,40"
-      ],
-      "p": [
-        "Giannis Antetokounmpo,28,21,7,1,0,1,1,7/15,2/3,5/6,-35,3032977,PF;Andrew Wiggins,27,9,3,0,1,0,1,4/6,1/2,0/2,-15,3059319,SF;Dru Smith,24,7,4,4,2,1,3,1/5,1/3,4/4,-20,4066993,PG;Bam Adebayo,22,10,7,2,1,0,4,3/10,0/2,4/6,-31,4066261,C;Bobby Portis,20,8,2,2,1,0,0,3/10,2/7,0/0,-5,3064482,PF;Davion Mitchell,20,4,3,2,0,0,1,1/5,1/3,1/2,-25,4278053,PG;Klay Thompson,19,2,2,2,1,0,3,1/7,0/4,0/0,-27,6475,SG;Nikola Jovic,18,5,0,2,0,0,1,1/3,1/2,2/2,-13,4997528,PF;Pelle Larsson,18,4,1,0,1,1,0,2/5,0/2,0/0,-28,4601025,SG;Ryan Conwell,18,3,2,4,1,0,2,1/7,1/7,0/0,-5,5107157,PG;Tim Hardaway Jr.,10,6,0,0,0,0,0,2/5,2/5,0/0,-5,2528210,SG;Myron Gardner,8,6,1,0,0,0,2,2/3,2/3,0/0,-13,4431772,SG;Simone Fontecchio,4,0,1,0,0,0,0,0/1,0/1,0/0,-4,3899664,SG;Nick Richards,4,0,1,0,0,0,1,0/0,0/0,0/0,-4,4278076,C",
-        "Jayson Tatum,30,30,4,9,4,2,3,12/22,5/11,1/2,+33,4065648,SF;Neemias Queta,28,15,9,3,0,3,3,6/7,1/1,2/2,+31,4397424,C;Payton Pritchard,27,19,2,6,0,0,3,8/11,3/6,0/0,+11,4066354,PG;Paul George,25,6,3,2,1,0,2,2/10,2/7,0/0,+43,4251,SF;Derrick White,23,20,6,2,0,1,0,8/12,2/4,2/3,+35,3078576,PG;Jordan Walsh,19,10,7,1,1,1,0,3/7,2/5,2/4,+27,4683689,SG;Baylor Scheierman,16,13,4,1,0,0,0,4/8,3/5,2/2,+14,4593841,SG;Sam Hauser,15,3,1,0,0,0,1,1/2,1/2,0/0,-5,4065804,SF;Mitchell Robinson,14,0,6,1,1,0,0,0/2,0/0,0/0,+8,4351852,C;Hugo Gonzalez,12,3,0,0,0,1,0,1/3,1/2,0/0,+3,5175647,SG;Luka Garza,7,10,5,1,0,0,0,4/5,1/1,1/2,+7,4277951,PF;Dillon Mitchell,7,0,3,0,2,0,0,0/0,0/0,0/0,+7,5106283,SF;Mike Conley,7,0,1,2,0,0,0,0/1,0/1,0/0,+7,3195,PG;Ron Harper Jr.,7,0,1,1,0,0,0,0/2,0/1,0/0,+7,4397251,SG;Chris Cenac Jr.,5,2,2,0,0,0,0,0/2,0/1,2/2,+2,5142621,PF"
-      ],
-      "dnp": [
-        [
-          [
-            "4700818",
-            "Vladislav Goldin",
-            "C",
-            "cd",
-            "Coach's Decision"
-          ]
-        ],
-        [
-          [
-            "4433188",
-            "Devin Carter",
-            "PG",
-            "cd",
-            "Coach's Decision"
+            "Bel / Sırt (Ağrı)"
           ],
           [
-            "4702745",
-            "Amari Williams",
-            "C",
-            "inj",
-            "Sakatlık (Ameliyat)"
-          ]
-        ]
-      ]
-    },
-    {
-      "s": "LeBron James",
-      "t": [
-        "46/91,11/31,23/28,46,27,12,10,5,66",
-        "36/87,12/37,20/30,47,20,19,7,7,46"
-      ],
-      "p": [
-        "Tyrese Maxey,37,29,4,4,1,2,1,11/23,2/7,5/6,+19,4431678,PG;LeBron James,32,24,12,6,1,0,3,8/14,2/3,6/7,+8,1966,SF;VJ Edgecombe,31,21,6,4,2,1,0,8/12,1/3,4/5,-1,5124612,PG;Jaylen Brown,26,12,3,3,1,0,2,4/11,0/2,4/5,+4,3917376,SG;Dominick Barlow,23,10,4,0,1,1,1,4/7,0/1,2/2,+28,4870562,PF;Dean Wade,22,5,4,3,0,1,1,2/3,1/2,0/0,+25,3912848,SF;Anfernee Simons,18,9,1,4,0,0,0,3/5,3/5,0/0,+24,4351851,PG;Kentavious Caldwell-Pope,17,6,3,0,1,0,1,2/6,2/6,0/0,+14,2581018,PG;Adem Bona,17,4,2,1,3,0,1,2/4,0/0,0/1,-2,5105637,PF;Jabari Walker,5,0,3,1,0,0,0,0/1,0/1,0/0,-3,4432446,SF;Tacko Fall,4,6,3,0,0,0,0,2/2,0/0,2/2,-2,3904625,C;Justin Edwards,4,0,1,0,0,0,2,0/1,0/1,0/0,-2,4711297,SF;Labaron Philon Jr.,4,0,0,1,0,0,0,0/2,0/0,0/0,-2,4873090,PG",
-        "Austin Reaves,34,25,7,6,0,0,6,7/18,1/5,10/12,-6,4066457,PG;Quentin Grimes,32,18,2,5,0,0,3,6/13,3/8,3/6,-10,4397014,SG;Walker Kessler,28,7,15,1,0,4,2,3/6,0/0,1/3,-7,4433136,C;Jake LaRavia,28,5,5,1,2,0,2,1/7,1/5,2/2,-4,4592691,SG;Matisse Thybulle,27,13,2,0,2,1,1,5/8,3/6,0/0,+1,3907498,SG;Collin Sexton,20,14,4,5,1,0,2,5/11,2/4,2/3,-18,4277811,PG;Ziaire Williams,19,4,2,0,0,0,0,2/8,0/4,0/0,-24,4433137,SG;Jarred Vanderbilt,14,2,6,0,1,0,0,1/3,0/0,0/0,-4,4278077,PF;Sandro Mamukelashvili,13,7,1,0,0,0,1,3/4,1/1,0/0,-13,4278580,PF;Adou Thiero,9,0,1,0,1,2,1,0/2,0/1,0/2,-19,5060631,SF;Bronny James,6,7,1,0,0,0,0,3/3,1/1,0/0,-2,4683774,PG;Jaden Hardy,6,0,0,1,0,0,0,0/1,0/1,0/0,-2,4868423,SG;Cameron Carr,5,2,1,1,0,0,0,0/3,0/1,2/2,-2,5113969,SG"
-      ],
-      "dnp": [
-        [
-          [
-            "4433144",
-            "Caleb Love",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "5099752",
-            "Rayan Rupert",
-            "SG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4871141",
-            "Ariel Hukporti",
-            "C",
-            "inj",
-            "Sağ Aşil Tendonu (Ameliyat)"
-          ],
-          [
-            "3059318",
-            "Joel Embiid",
-            "C",
-            "inj",
-            "Sol Ayak Bileği (Burkulma)"
-          ]
-        ],
-        [
-          [
-            "3155535",
-            "Kevon Looney",
-            "C",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "3945274",
-            "Luka Doncic",
-            "PG",
-            "inj",
-            "Sağ Üst Bacak (Morarma)"
-          ]
-        ]
-      ]
-    },
-    {
-      "s": "Shai Gilgeous-Alexander",
-      "t": [
-        "42/89,11/34,19/21,42,26,15,12,5,44",
-        "39/88,15/34,14/18,44,27,18,5,6,46"
-      ],
-      "p": [
-        "Shai Gilgeous-Alexander,38,38,4,7,3,3,5,15/23,2/5,6/6,+10,4278073,PG;Jared McCain,34,31,5,1,1,0,1,11/20,5/9,4/4,+18,4683778,PG;Isaiah Hartenstein,32,8,9,2,3,1,1,3/8,2/4,0/0,+10,4222252,C;Alex Caruso,30,7,2,5,0,0,3,2/8,0/4,3/3,+15,2991350,SG;Kenrich Williams,28,2,6,3,1,0,1,1/6,0/3,0/0,-8,3133626,SF;Aday Mara,25,13,10,0,1,1,1,5/8,0/0,3/4,+3,5174983,PF;Bennett Stirtz,18,2,1,2,0,0,1,1/7,0/5,0/0,-18,5241364,PG;Micah Peavy,16,7,2,1,1,0,0,2/3,2/3,1/2,+4,4432185,SF;Nikola Topic,12,6,2,4,2,0,1,2/4,0/1,2/2,+9,5159925,PG;Nique Clifford,7,0,1,1,0,0,0,0/2,0/0,0/0,-8,4702384,SG",
-        "Jaden McDaniels,36,22,5,3,1,0,1,10/19,2/3,0/0,-9,4431671,SF;LaMelo Ball,35,21,6,4,2,0,3,7/19,3/8,4/4,-4,4432816,PG;Ayo Dosunmu,35,18,7,4,0,2,4,7/13,3/4,1/2,-12,4397002,PG;Rudy Gobert,33,10,13,5,0,0,6,3/7,0/0,4/6,-24,3032976,C;Trey Lyles,27,9,6,3,0,1,1,3/7,1/4,2/2,+5,3136196,PF;Donte DiVincenzo,24,13,0,3,1,1,1,4/10,4/9,1/2,+12,3934673,PG;Zyon Pullin,24,9,1,1,0,0,1,3/6,1/1,2/2,-11,4592979,PG;Jaylen Clark,16,3,2,2,1,0,0,1/6,1/5,0/0,-5,4432247,SG;Johni Broome,10,2,4,2,0,2,1,1/1,0/0,0/0,+13,4433569,PF"
-      ],
-      "dnp": [
-        [
-          [
-            "4684208",
-            "Brooks Barnhizer",
-            "SF",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "5105800",
-            "Josh Dix",
-            "SG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4900671",
-            "Ajay Mitchell",
-            "PG",
-            "inj",
-            "Sol Diz"
-          ],
-          [
-            "4683692",
-            "Cason Wallace",
-            "PG",
-            "inj",
-            "Sol Omuz (Ameliyat)"
-          ],
-          [
-            "4433255",
-            "Chet Holmgren",
-            "PF",
-            "inj",
-            "Sağ Diz (Yırtık)"
-          ],
-          [
-            "4593803",
-            "Jalen Williams",
-            "SF",
-            "inj",
-            "Sol Sakatlık (Kırık)"
-          ],
-          [
-            "4432823",
-            "Jaylin Williams",
-            "PF",
-            "inj",
-            "Hastalık"
-          ],
-          [
-            "5061603",
-            "Thomas Sorber",
-            "C",
-            "inj",
-            "Diz"
-          ]
-        ],
-        [
-          [
-            "4895758",
-            "Cody Williams",
-            "SG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "5061585",
-            "Isaiah Evans",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4594268",
-            "Anthony Edwards",
-            "SG",
-            "inj",
-            "Sağ Diz (Ameliyat)"
-          ],
-          [
-            "4592492",
-            "Bones Hyland",
-            "PG",
-            "inj",
-            "Sağ Ayak Bileği (Burkulma)"
-          ],
-          [
-            "5279133",
-            "Joan Beringer",
-            "C",
-            "inj",
-            "Sol Diz (Burkulma)"
-          ],
-          [
-            "4433247",
-            "Jonathan Kuminga",
-            "SF",
-            "inj",
-            "Ayak"
-          ],
-          [
-            "4432847",
-            "Terrence Shannon Jr.",
-            "PG",
-            "inj",
-            "Sol El Bileği (Morarma)"
-          ]
-        ]
-      ]
-    },
-    {
-      "s": "Nikola Jokic",
-      "t": [
-        "44/90,10/35,18/24,45,29,15,16,6,58",
-        "39/87,12/41,18/24,43,28,20,8,3,50"
-      ],
-      "p": [
-        "Jamal Murray,37,27,3,7,2,1,1,9/24,5/14,4/5,+13,3936299,PG;Nikola Jokic,36,22,14,14,3,1,5,8/13,0/3,6/9,+6,3112335,C;Derrick Jones Jr.,33,10,8,0,3,2,1,3/11,1/3,3/5,+11,3936099,PF;Cameron Johnson,32,15,5,2,2,1,1,6/11,1/5,2/2,+2,3138196,SG;Christian Braun,30,13,3,0,1,0,2,6/10,1/2,0/0,+4,4431767,SG;Kris Dunn,26,0,1,3,4,0,1,0/2,0/2,0/0,+6,2991139,PG;Julian Strawther,25,19,3,2,1,0,2,7/13,2/6,3/3,+3,4432181,SG;Marvin Bagley III,12,6,3,1,0,1,0,3/4,0/0,0/0,+2,4277848,PF;Bryce Hopkins,9,4,5,0,0,0,1,2/2,0/0,0/0,-7,4565698,SF",
-        "Yaxel Lendeborg,36,15,7,8,1,0,2,6/11,1/4,2/4,+18,5175737,SF;Brandin Podziemski,34,16,5,3,2,0,0,5/11,3/7,3/4,+7,4709138,PG;Stephen Curry,30,23,3,2,0,1,6,6/13,4/10,7/7,-23,3975,PG;Gui Santos,30,17,6,3,0,0,0,7/12,1/3,2/4,+12,4997536,SG;Al Horford,24,12,7,2,1,0,1,5/9,2/6,0/0,+10,3213,PF;Brandon Williams,20,9,4,3,1,0,0,3/8,0/1,3/4,+15,4397040,PG;Draymond Green,20,3,2,2,0,1,4,1/6,0/4,1/1,-17,6589,PF;Gary Payton II,14,4,5,1,2,0,2,2/6,0/1,0/0,-14,3134903,SG;Will Richard,14,0,2,2,1,1,0,0/2,0/0,0/0,-15,4897262,PG;Georges Niang,12,7,0,2,0,0,2,3/7,1/5,0/0,-26,2990969,SF;Charles Bassey,5,2,2,0,0,0,1,1/2,0/0,0/0,-7,4397886,C"
-      ],
-      "dnp": [
-        [
-          [
-            "4065813",
-            "Alpha Diallo",
-            "SF",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "5105592",
-            "Cam Whitmore",
-            "SF",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4433607",
-            "DaRon Holmes II",
-            "C",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4433629",
-            "Ryan Nembhard",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "3135046",
-            "Tyus Jones",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "3978",
-            "DeMar DeRozan",
-            "SG",
-            "inj",
-            "Dinlenme / Kişisel"
-          ],
-          [
-            "4066648",
-            "Rui Hachimura",
-            "PF",
-            "inj",
-            "Hastalık"
-          ],
-          [
-            "4592427",
-            "Spencer Jones",
-            "SG",
-            "inj",
-            "Sol El / Parmak (Burkulma)"
-          ],
-          [
-            "4698719",
-            "Trevon Brazile",
-            "PF",
-            "inj",
-            "Sağ El / Parmak (Burkulma)"
-          ]
-        ],
-        [
-          [
-            "4433149",
-            "LJ Cryer",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4897449",
-            "Malevy Leons",
-            "SF",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4066436",
-            "De'Anthony Melton",
-            "PG",
-            "inj",
-            "Sol Diz (Ağrı)"
-          ],
-          [
-            "6430",
-            "Jimmy Butler III",
-            "SF",
-            "inj",
-            "Sağ Diz (Ameliyat)"
-          ],
-          [
-            "3102531",
-            "Kristaps Porzingis",
-            "PF",
-            "inj",
-            "Hastalık"
-          ],
-          [
-            "4432171",
-            "Moses Moody",
+            "4606840",
+            "Jamir Watkins",
             "SG",
             "inj",
             "Sol Diz (Ameliyat)"
+          ],
+          [
+            "4432907",
+            "Justin Champagnie",
+            "SF",
+            "inj",
+            "Sağ Ayak"
+          ],
+          [
+            "5174563",
+            "Kyshawn George",
+            "SG",
+            "inj",
+            "Sağ Kasık (Ağrı)"
+          ],
+          [
+            "4997537",
+            "Tristan Vukcevic",
+            "PF",
+            "inj",
+            "Sol Kalça"
           ]
         ]
       ]
     }
   ],
-  "nextDay": "26 Aralık Cumartesi",
-  "next": "21:00 POR WAS,23:30 CHA ATL,01:00 IND UTA,02:00 NOP BKN,03:00 TOR ORL,04:00 DET CHI,04:00 PHX DAL,06:30 MEM LAC",
+  "nextDay": "27 Aralık Pazar",
+  "next": "23:30 OKC HOU,02:00 WAS CLE,02:00 CHA MIA,02:00 BKN NYK,02:00 MIL ORL,02:00 UTA SAC,03:00 POR DET,03:00 ATL SAS,04:00 IND DEN,04:30 MIN GSW,05:00 PHI LAC,05:00 MEM LAL",
   "trTv": {
-    "CHA@ATL": [
+    "OKC@HOU": [
       "S Sport"
     ]
   },
@@ -1513,6 +1101,15 @@
         "6-4"
       ],
       [
+        "WAS",
+        12,
+        20,
+        ".375",
+        "11.5",
+        "G1",
+        "5-5"
+      ],
+      [
         "BKN",
         11,
         19,
@@ -1520,15 +1117,6 @@
         "11.5",
         "M1",
         "6-4"
-      ],
-      [
-        "WAS",
-        11,
-        20,
-        ".355",
-        "12",
-        "M1",
-        "4-6"
       ],
       [
         "MIL",
@@ -1607,10 +1195,10 @@
       [
         "POR",
         17,
-        13,
-        ".567",
-        "8.5",
-        "M2",
+        14,
+        ".548",
+        "9",
+        "M3",
         "3-7"
       ],
       [
@@ -1703,17 +1291,6 @@
         "~27 Ara"
       ],
       [
-        "6442",
-        "Kyrie Irving",
-        "DAL",
-        "PG",
-        "OUT",
-        "out",
-        "Sol Diz",
-        "knee",
-        "~29 Ara"
-      ],
-      [
         "4396907",
         "Darius Garland",
         "LAC",
@@ -1723,28 +1300,6 @@
         "Sol Ayak Bileği (Burkulma)",
         "ankle",
         "~27 Ara"
-      ],
-      [
-        "4066336",
-        "Lauri Markkanen",
-        "UTA",
-        "SF",
-        "Day to Day",
-        "dtd",
-        "Sol Baldır (Morarma)",
-        "muscle",
-        "~26 Ara"
-      ],
-      [
-        "5095151",
-        "Caleb Wilson",
-        "CHI",
-        "SF",
-        "OUT",
-        "out",
-        "Sağ El / Parmak",
-        "hand",
-        "~26 Ara"
       ],
       [
         "5174563",
@@ -1764,8 +1319,30 @@
         "PG",
         "OUT",
         "out",
-        "Sol Kasık",
+        "Sol Kasık (Zorlanma)",
         "muscle",
+        "~29 Ara"
+      ],
+      [
+        "5041955",
+        "Darryn Peterson",
+        "UTA",
+        "PG",
+        "OUT",
+        "out",
+        "Sağ Kasık (Zorlanma)",
+        "muscle",
+        "~4 Oca"
+      ],
+      [
+        "4432639",
+        "Jabari Smith Jr.",
+        "HOU",
+        "SF",
+        "Day to Day",
+        "dtd",
+        "Sağ Ayak Bileği (Burkulma)",
+        "ankle",
         "~27 Ara"
       ],
       [
@@ -1778,17 +1355,6 @@
         "Ayak",
         "foot",
         "~27 Ara"
-      ],
-      [
-        "4397189",
-        "Jalen Smith",
-        "CHI",
-        "PF",
-        "OUT",
-        "out",
-        "Sol Baldır (Zorlanma)",
-        "muscle",
-        "~29 Ara"
       ],
       [
         "4066648",
@@ -1817,11 +1383,11 @@
         "Grayson Allen",
         "CHA",
         "SG",
-        "Day to Day",
-        "dtd",
+        "OUT",
+        "out",
         "Sağ Diz (İltihaplanma)",
         "knee",
-        "~26 Ara"
+        "~27 Ara"
       ],
       [
         "4432847",
@@ -1832,6 +1398,28 @@
         "dtd",
         "Sol El Bileği (Morarma)",
         "hand",
+        "~27 Ara"
+      ],
+      [
+        "4433249",
+        "Moussa Diabate",
+        "CHA",
+        "C",
+        "OUT",
+        "out",
+        "Baş / Yüz (Beyin Sarsıntısı)",
+        "head",
+        "~27 Ara"
+      ],
+      [
+        "3102530",
+        "Jusuf Nurkic",
+        "UTA",
+        "C",
+        "OUT",
+        "out",
+        "Sağ Ayak",
+        "foot",
         "~27 Ara"
       ]
     ],
@@ -1980,15 +1568,15 @@
         "~26 Şub"
       ],
       [
-        "4066336",
-        "Lauri Markkanen",
-        "UTA",
-        "SF",
-        "Day to Day",
-        "dtd",
-        "Sol Baldır (Morarma)",
+        "4066259",
+        "De'Aaron Fox",
+        "SAS",
+        "PG",
+        "OUT",
+        "out",
+        "Sağ Arka Adale (Zorlanma)",
         "muscle",
-        "~26 Ara"
+        "~6 Oca"
       ]
     ]
   },
@@ -8152,8 +7740,8 @@
         "26 Ara",
         "WAS",
         0,
-        22,
-        36,
+        113,
+        123,
         0
       ],
       [
@@ -9402,8 +8990,8 @@
         "26 Ara",
         "POR",
         1,
-        36,
-        22,
+        123,
+        113,
         1
       ],
       [
@@ -13451,6 +13039,20 @@
     ],
     "5142718": [
       [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "34",
+        "25",
+        "3",
+        "5",
+        "2",
+        "2",
+        "5/9",
+        "0/3"
+      ],
+      [
         "25 Ara",
         "vs",
         "CLE",
@@ -13508,6 +13110,20 @@
       ]
     ],
     "4277905": [
+      [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "34",
+        "13",
+        "5",
+        "10",
+        "4",
+        "0",
+        "3/8",
+        "1/2"
+      ],
       [
         "25 Ara",
         "vs",
@@ -13597,6 +13213,20 @@
     ],
     "5160992": [
       [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "32",
+        "24",
+        "10",
+        "0",
+        "4",
+        "4",
+        "10/18",
+        "4/7"
+      ],
+      [
         "25 Ara",
         "vs",
         "CLE",
@@ -13654,6 +13284,20 @@
       ]
     ],
     "5144126": [
+      [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "42",
+        "24",
+        "9",
+        "2",
+        "2",
+        "2",
+        "9/16",
+        "4/5"
+      ],
       [
         "25 Ara",
         "vs",
@@ -13713,6 +13357,20 @@
     ],
     "5104155": [
       [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "19",
+        "0",
+        "1",
+        "4",
+        "1",
+        "1",
+        "0/5",
+        "0/3"
+      ],
+      [
         "25 Ara",
         "vs",
         "CLE",
@@ -13770,6 +13428,20 @@
       ]
     ],
     "5238230": [
+      [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "23",
+        "13",
+        "2",
+        "2",
+        "0",
+        "0",
+        "5/11",
+        "3/7"
+      ],
       [
         "25 Ara",
         "vs",
@@ -13886,6 +13558,20 @@
       ]
     ],
     "4845374": [
+      [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "23",
+        "9",
+        "2",
+        "5",
+        "1",
+        "0",
+        "3/8",
+        "3/7"
+      ],
       [
         "25 Ara",
         "vs",
@@ -17757,6 +17443,20 @@
     ],
     "4278129": [
       [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "15",
+        "8",
+        "5",
+        "2",
+        "0",
+        "1",
+        "4/4",
+        "0/0"
+      ],
+      [
         "25 Ara",
         "vs",
         "CLE",
@@ -17786,6 +17486,20 @@
       ]
     ],
     "4683021": [
+      [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "34",
+        "9",
+        "6",
+        "4",
+        "2",
+        "1",
+        "3/11",
+        "0/3"
+      ],
       [
         "25 Ara",
         "@",
@@ -17817,6 +17531,20 @@
     ],
     "4431736": [
       [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "35",
+        "16",
+        "7",
+        "2",
+        "2",
+        "0",
+        "7/17",
+        "2/9"
+      ],
+      [
         "25 Ara",
         "@",
         "BOS",
@@ -17846,6 +17574,20 @@
       ]
     ],
     "4683678": [
+      [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "25",
+        "9",
+        "3",
+        "0",
+        "1",
+        "0",
+        "2/11",
+        "2/7"
+      ],
       [
         "25 Ara",
         "@",
@@ -17877,6 +17619,20 @@
     ],
     "3995": [
       [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "29",
+        "13",
+        "4",
+        "4",
+        "5",
+        "0",
+        "3/9",
+        "2/5"
+      ],
+      [
         "25 Ara",
         "@",
         "BOS",
@@ -17906,6 +17662,20 @@
       ]
     ],
     "5105565": [
+      [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "24",
+        "22",
+        "14",
+        "1",
+        "1",
+        "4",
+        "11/18",
+        "0/2"
+      ],
       [
         "25 Ara",
         "@",
@@ -17937,6 +17707,20 @@
     ],
     "5081727": [
       [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "12",
+        "0",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0/2",
+        "0/0"
+      ],
+      [
         "25 Ara",
         "@",
         "BOS",
@@ -17967,6 +17751,20 @@
     ],
     "4066211": [
       [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "17",
+        "6",
+        "10",
+        "1",
+        "0",
+        "1",
+        "3/3",
+        "0/0"
+      ],
+      [
         "25 Ara",
         "@",
         "BOS",
@@ -17996,6 +17794,20 @@
       ]
     ],
     "4703889": [
+      [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "14",
+        "3",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1/3",
+        "1/1"
+      ],
       [
         "25 Ara",
         "@",
@@ -26454,9 +26266,137 @@
         "2/2",
         "0/0"
       ]
+    ],
+    "4279888": [
+      [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "36",
+        "35",
+        "8",
+        "9",
+        "0",
+        "0",
+        "12/26",
+        "3/8"
+      ]
+    ],
+    "4277843": [
+      [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "11",
+        "0",
+        "2",
+        "0",
+        "1",
+        "0",
+        "0/7",
+        "0/4"
+      ]
+    ],
+    "5217746": [
+      [
+        "27 Ara",
+        "@",
+        "WAS",
+        "M 113-123",
+        "3",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ]
+    ],
+    "5106708": [
+      [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "17",
+        "7",
+        "6",
+        "1",
+        "1",
+        "2",
+        "2/4",
+        "0/2"
+      ]
+    ],
+    "5105841": [
+      [
+        "27 Ara",
+        "vs",
+        "POR",
+        "G 123-113",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/1",
+        "0/0"
+      ]
     ]
   },
   "news": [
+    [
+      "Trent makes Blazers debut after being released by Bucks",
+      "Gary Trent Jr. took the court for the Portland Trail Blazers against Washington on Saturday after being released by the Bucks.",
+      "ESPN",
+      "https://www.espn.com/nba/story/_/id/50885757/trent-makes-blazers-debut-being-released-bucks",
+      "",
+      "Gary Trent Jr. took the court for the Portland Trail Blazers against Washington on Saturday after being released by the Bucks."
+    ],
+    [
+      "Luka Doncic plays Santa Claus on Christmas Day, gifts Lakers fans special present",
+      "Luka Doncic wasn’t at Crypto.com Arena for the Lakers’ matchup against the Sixers on Christmas Day. The Lakers superstar was recovering from an illness while also nursing a quad contusion...",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/luka-doncic-plays-santa-claus-202404337.html",
+      "",
+      "Luka Doncic wasn’t at Crypto.com Arena for the Lakers’ matchup against the Sixers on Christmas Day. The Lakers superstar was recovering from an illness while also nursing a quad contusion..."
+    ],
+    [
+      "Portland Trail Blazers vs. Washington Wizards: Game Highlights",
+      "Portland Trail Blazers vs. Washington Wizards: Game Highlights.",
+      "ESPN",
+      "https://www.espn.com/video/clip/_/id/50886215/game-highlights",
+      "",
+      "Portland Trail Blazers vs. Washington Wizards: Game Highlights."
+    ],
+    [
+      "LeBron James’ dig at Lakers fans goes viral as 76ers dominate on Christmas",
+      "LeBron James was greeted with a mix of cheers and boos at Crypto.com Arena on Christmas Day. It was the first time James had played on the Lakers’ court since...",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/lebron-james-dig-lakers-fans-192255208.html",
+      "",
+      "LeBron James was greeted with a mix of cheers and boos at Crypto.com Arena on Christmas Day. It was the first time James had played on the Lakers’ court since..."
+    ],
+    [
+      "Dybantsa and Riley lead the Wizards to a 123-113 win over Trail Blazers despite Davis' absence",
+      "— AJ Dybantsa scored 25 points, Will Riley and Alex Sarr added 24 apiece, and the Washington Wizards beat the Portland Trail Blazers 123-113 on Saturday.",
+      "ESPN",
+      "http://www.espn.com/nba/recap?gameId=401910187",
+      "",
+      "— AJ Dybantsa scored 25 points, Will Riley and Alex Sarr added 24 apiece, and the Washington Wizards beat the Portland Trail Blazers 123-113 on Saturday."
+    ],
+    [
+      "Boston Celtics Daily Links 12/26/26",
+      "All the Celtics news you need in one convenient place.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/boston-celtics-daily-links-12-191846651.html",
+      "",
+      "All the Celtics news you need in one convenient place."
+    ],
     [
       "Fantasy basketball adds and NBA bets: Vucevic, Flemings stand out on Saturday",
       "Jim McCormick breaks down Saturday's NBA slate, highlighting the fantasy streamers to add and bets to make.",
@@ -26466,60 +26406,12 @@
       "Jim McCormick breaks down Saturday's NBA slate, highlighting the fantasy streamers to add and bets to make."
     ],
     [
-      "Gary Trent Jr. makes debut with Trail Blazers on Saturday vs. Wizards after being waived by Bucks",
-      "Trent Jr. signed with Portland for the league minimum after the NBA ruled that Milwaukee circumvented the league's salary cap with his four-year, $64 million contract.",
+      "Bulls upgrade rookie Caleb Wilson to probable for Saturday's game vs. Pistons after extended absence with hand injury",
+      "Wilson has been sidelined for more than six weeks due to hand surgery.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/article/gary-trent-jr-makes-debut-with-trail-blazers-on-saturday-vs-wizards-after-being-waived-by-bucks-183222976.html",
+      "https://sports.yahoo.com/nba/breaking-news/article/bulls-upgrade-rookie-caleb-wilson-to-probable-for-saturdays-game-vs-pistons-after-extended-absence-with-hand-injury-195528609.html",
       "",
-      "Trent Jr. signed with Portland for the league minimum after the NBA ruled that Milwaukee circumvented the league's salary cap with his four-year, $64 million contract."
-    ],
-    [
-      "Minnesota faces Golden State, looks for 4th straight road win",
-      "Minnesota Timberwolves (21-11, fourth in the Western Conference) vs. Golden State Warriors (15-16, 11th in the Western Conference).",
-      "ESPN",
-      "http://www.espn.com/nba/preview?gameId=401910204",
-      "",
-      "Minnesota Timberwolves (21-11, fourth in the Western Conference) vs. Golden State Warriors (15-16, 11th in the Western Conference)."
-    ],
-    [
-      "Milwaukee Bucks waive Gary Trent Jr., he signs with Portland",
-      "Trent was at the center of the recent punishments handed down in the Bucks' salary-cap circumvention scandal.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/milwaukee-bucks-waive-gary-trent-175821557.html",
-      "",
-      "Trent was at the center of the recent punishments handed down in the Bucks' salary-cap circumvention scandal."
-    ],
-    [
-      "Oklahoma City takes road win streak into matchup with Houston",
-      "Oklahoma City Thunder (17-14, ninth in the Western Conference) vs. Houston Rockets (22-8, third in the Western Conference).",
-      "ESPN",
-      "http://www.espn.com/nba/preview?gameId=401910195",
-      "",
-      "Oklahoma City Thunder (17-14, ninth in the Western Conference) vs. Houston Rockets (22-8, third in the Western Conference)."
-    ],
-    [
-      "Steve Kerr gets ‘honest’ about stunning Steph Curry stat that explains Warriors’ struggles",
-      "“I think the fatigue from the last couple weeks showed tonight,” Kerr said. “You could see it with Steph.”.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/steve-kerr-gets-honest-stunning-165030884.html",
-      "",
-      "“I think the fatigue from the last couple weeks showed tonight,” Kerr said. “You could see it with Steph.”."
-    ],
-    [
-      "NBA Christmas games: Reasons for hope, concern for 10 contenders",
-      "'Tis the season for hope. But these 10 contenders also have some coal in their stockings.",
-      "ESPN",
-      "https://www.espn.com/nba/story/_/id/50850095/christmas-lessons-contenders-hope-concern",
-      "",
-      "'Tis the season for hope. But these 10 contenders also have some coal in their stockings."
-    ],
-    [
-      "LeBron James defends Lakers’ bubble championship: ‘People forget how great we were’",
-      "LeBron James led the Lakers to a championship in 2020 during the COVID-19 pandemic, snapping a 10-year title drought.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/lebron-james-defends-lakers-bubble-164621950.html",
-      "",
-      "LeBron James led the Lakers to a championship in 2020 during the COVID-19 pandemic, snapping a 10-year title drought."
+      "Wilson has been sidelined for more than six weeks due to hand surgery."
     ]
   ]
 }
