@@ -231,7 +231,7 @@ function ftCard(e,rank){
 }
 // Futbol ve basketbol başlığı için ortak kart ve puan durumu bağlantıları.
 function fbTeamHeader({name,detail,rank,logo,links,basket=false}){
-  const standings=links.map(([league,url])=>`<a class="gm fb-standing" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(league)} puan durumu (yeni sekme)"><span class="fb-standing-text"><b>${esc(league)}</b><small>Puan Durumu</small></span><span class="fb-standing-arrow" aria-hidden="true">↗</span></a>`).join('');
+  const standings=links.map(([league,key])=>`<button type="button" class="gm fb-standing" data-do="fb-standing" data-v="${esc(key)}"><span class="fb-standing-text"><b>${esc(league)}</b><small>Puan Durumu</small></span><span class="fb-standing-arrow" aria-hidden="true">›</span></button>`).join('');
   return `<div class="fb-team-group ${basket?'fb-team-basket':''}"><div class="gm fb-team-head"><div class="fb-team-logo">${logo}</div><div class="fb-team-info"><b>${esc(name)}</b><small>${esc(detail)}</small></div>${rank?`<span class="fb-team-rank">${esc(rank)}. sırada</span>`:''}</div><div class="fb-standings ${links.length===1?'fb-standings-single':''}">${standings}</div></div>`;
 }
 function footballHtml(){
@@ -239,7 +239,7 @@ function footballHtml(){
   const head=fbTeamHeader({
     name:'Fenerbahçe', detail:'Süper Lig', rank:rank['436'],
     logo:'<img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" onerror="this.remove()">',
-    links:[['Süper Lig','https://www.tff.org/default.aspx?pageID=198'],['Şampiyonlar Ligi','https://www.uefa.com/uefachampionsleague/standings/']]
+    links:[['Süper Lig','tur.1'],['Şampiyonlar Ligi','uefa.champions']]
   });
   const next=ev.filter(e=>!e.done&&new Date(e.date)>Date.now()-108e5).slice(0,4),last=ev.filter(e=>e.done).slice(-1);
   if(!next.length&&!last.length)return head+'<p><small>Futbol fikstürü henüz çekilmedi.</small></p>';
@@ -249,7 +249,24 @@ const fbDate=g=>`${+g.date.slice(8,10)} ${AY[+g.date.slice(5,7)-1]}`;
 const fbRow=(code,name,sc,lose)=>`<div class="ln ${lose?'lose':''}">${elLogo(code,name)}<span>${esc(name)}</span>${sc==null?'':`<b>${sc}</b>`}</div>`;
 function fbPrevCard(g){return `<div class="gm"><div class="nh"><b>${fbDate(g)}</b>${elBadges(g,1)}</div>${fbRow(g.away,g.awayName,g.awayScore,g.awayScore<g.homeScore)}${fbRow(g.home,g.homeName,g.homeScore,g.homeScore<g.awayScore)}</div>`}
 function fbNextCard(g){return `<div class="gm"><div class="nh"><b>${fbDate(g)} · ${esc(g.time)}</b></div>${fbRow(g.away,g.awayName)}${fbRow(g.home,g.homeName)}<div class="tags">${g.tv?`<span class="tv-b tv-ss">${esc(g.tv)}</span>`:''}${elBadges(g)}</div></div>`}
-let mSub='mac';
+let mSub='mac',fbStandingView='';
+const FB_LEAGUES={'tur.1':'Süper Lig','uefa.champions':'Şampiyonlar Ligi',el:'EuroLeague'};
+const fbStat=v=>v==null||v===''?'—':esc(v);
+function fbStandingsHtml(key){
+  const basketball=key==='el', names=Object.entries(FB_LEAGUES);
+  const table=basketball?{rows:(E.standings||[]).map(r=>({rank:r[0],id:r[1],name:r[2],played:r[3],won:r[4],lost:r[5],diff:r[6],logo:(E.logos||{})[r[1]]})),updated:E.standingsUpdated,source:E.standingsSource}:((E.football||{}).tables||{})[key]||{};
+  const rows=table.rows||[];
+  const tabs=`<div class="fb-table-tabs">${names.map(([id,label])=>`<button type="button" class="${key===id?'on':''}" data-do="fb-standing" data-v="${esc(id)}">${esc(label)}</button>`).join('')}</div>`;
+  const hdr=`<div class="fb-table-top"><button type="button" class="fb-back" data-do="fb-back">‹ Maçlar</button><button type="button" class="fb-refresh" data-do="fb-refresh" aria-label="Puan durumunu yenile">↻ Yenile</button></div>${tabs}<h2>${esc(FB_LEAGUES[key])} Puan Durumu</h2>`;
+  if(!rows.length)return hdr+`<div class="c"><b>Henüz puan durumu verisi yok.</b><p><small>${fbFetchError?'Bağlantı kurulamadı. Yenile ile tekrar deneyebilirsin.':'İlk başarılı otomatik güncelleme tamamlandığında burada görünecek.'}</small></p></div>`;
+  const self=r=>basketball?['ULK','FBB','FEN'].includes(String(r.id))||/fenerbah/i.test(r.name):String(r.id)==='436';
+  const fields=basketball?['played','won','lost','diff']:['played','won','drawn','lost','diff','points'];
+  const cols=basketball?[['O','Oynanan'],['G','Galibiyet'],['M','Mağlubiyet'],['AV','Sayı farkı']]:[['O','Oynanan'],['G','Galibiyet'],['B','Beraberlik'],['M','Mağlubiyet'],['AV','Gol farkı'],['P','Puan']];
+  const trows=rows.map(r=>`<tr class="${self(r)?'fb-me':''}"><td>${fbStat(r.rank)}</td><td><div class="fb-table-team">${r.logo?`<img src="${esc(r.logo)}" alt="" onerror="this.remove()">`:''}<span title="${esc(r.name)}">${esc(r.name)}</span></div></td>${fields.map(f=>`<td class="${f==='points'?'fb-points':''}">${fbStat(r[f])}</td>`).join('')}</tr>`).join('');
+  const stamp=table.updated?new Date(table.updated).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+  const status=basketball&&table.source==='computed'?'Geçici sıralama: tamamlanan maçlar ve averaj. Eşitliklerde resmi sıralama farklı olabilir.':basketball?'Kaynak: EuroLeague':'Kaynak: ESPN';
+  return hdr+`<div class="gm fb-table-wrap"><table class="fb-table ${basketball?'fb-table-el':''}"><thead><tr><th>#</th><th>Takım</th>${cols.map(([label,full])=>`<th title="${full}">${label}</th>`).join('')}</tr></thead><tbody>${trows}</tbody></table></div><div class="fb-table-note"><small>${esc(status)}${stamp?' · Veri değişimi: '+esc(stamp):''}</small>${fbFetchError?'<small>Son yenileme başarısız; kayıtlı tablo gösteriliyor.</small>':''}</div>`;
+}
 // Satır: ad,dk,sayı,rib,ast,çalma,blok,kayıp,şut,üçlük,serbest,+/-,id,pozisyon
 function gameStars(){
   const all=[],num=x=>+x||0;
@@ -287,11 +304,12 @@ function starCard(title,p,note){
 }
 function matches(){
   const tabs=`<div class="sub">${[['mac','🏀 NBA Maçları'],['el','💛 Fenerbahçe']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}</div>`;
+  if(mSub=='el'&&fbStandingView)return tabs+fbStandingsHtml(fbStandingView);
   if(mSub=='el'){const last=[...(E.past||[])].sort((x,y)=>y.date.localeCompare(x.date)).slice(0,1);
     return tabs+footballHtml()+fbTeamHeader({
       name:'Fenerbahçe Beko', detail:['EuroLeague',E.record].filter(Boolean).join(' · '), rank:(E.ranks||{}).ULK,
       logo:elLogo('ULK','Fenerbahçe Beko'), basket:true,
-      links:[['EuroLeague','https://www.euroleaguebasketball.net/tr/euroleague/standings/']]
+      links:[['EuroLeague','el']]
     })
     +`<h2>Sıradaki maçlar</h2><div class="grid2">${(E.upcoming||[]).slice(0,6).map(fbNextCard).join('')}</div><h2>Son sonuç</h2><div class="grid2">${last.map(fbPrevCard).join('')}</div>`}
   const sum=q=>(q||[]).reduce((p,c)=>p+c,0);
@@ -587,7 +605,7 @@ document.addEventListener('focusout',e=>{if(e.target&&e.target.id=='nt')saveNote
 document.addEventListener('click',e=>{
   if(!e.target.closest('#tp')&&!e.target.closest('#th')){$('#tp').classList.remove('open');$('#th').setAttribute('aria-expanded','false')}
   const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,v=b.dataset.v,k=iso(new Date());
-  if(a=='fener'){e.preventDefault();tab=1;mSub='el';draw();scrollTo(0,0)}else if(a=='sub'){mSub=v;draw()}else if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
+  if(a=='fener'){e.preventDefault();tab=1;mSub='el';fbStandingView='';draw();loadFB();scrollTo(0,0)}else if(a=='fb-standing'&&FB_LEAGUES[v]){fbStandingView=v;draw();loadFB(true);scrollTo(0,0)}else if(a=='fb-back'){fbStandingView='';draw();scrollTo(0,0)}else if(a=='fb-refresh'){loadFB(true)}else if(a=='sub'){mSub=v;fbStandingView='';draw();if(v==='el')loadFB()}else if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
   else if(a=='go'){const go=()=>{open=v;tab=3;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
   else if(a=='tadd'){addOpen=!addOpen;draw()}
   else if(a=='cf'){calFlt=v;draw()}
@@ -635,7 +653,22 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();if
 window.addEventListener('focus',()=>draw());
 draw();
 loadNBA();
-fetch('fenerbahce-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{E=d;if(tab==1||tab==4)draw()}).catch(()=>{});
+let lastFbSync=0,fbBusy=false,fbFetchError=false;
+function loadFB(force=false){
+  if(fbBusy||(!force&&Date.now()-lastFbSync<90000))return;
+  lastFbSync=Date.now();fbBusy=true;
+  const refresh=$('.fb-refresh');if(force&&refresh){refresh.disabled=true;refresh.textContent='Yenileniyor…'}
+  fetch('fenerbahce-data.json?t='+lastFbSync,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+    const changed=d.u!==E.u||fbFetchError;E=d;fbFetchError=false;
+    if(changed&&(tab===1||tab===4))draw();
+  }).catch(()=>{fbFetchError=true;if(tab===1&&mSub==='el'&&fbStandingView)draw()}).finally(()=>{
+    fbBusy=false;const b=$('.fb-refresh');if(force&&b){b.disabled=false;b.textContent=fbFetchError?'↻ Tekrar dene':'✓ Yenilendi';if(!fbFetchError)setTimeout(()=>{if(b.isConnected)b.textContent='↻ Yenile'},1500)}
+  });
+}
+loadFB();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadFB()});
+window.addEventListener('focus',()=>loadFB());
+setInterval(()=>{if(!document.hidden&&tab===1&&mSub==='el')loadFB()},120000);
 fetch('news-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{NW=d;if(tab==0)draw()}).catch(()=>{});
 </script><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style id="smooth">
@@ -727,4 +760,27 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 .bg-po{color:#fff;border-color:#fff;background:#ffffff22}.bg-ff{color:#1a1300;background:#ffd23f;border-color:#ffd23f}.bg-iz{color:#6ff0b0;border-color:#6ff0b0;background:#6ff0b01f}.bg-cl{color:#c4b5fd;background:#7b3fe424;border-color:#a78bfa88}.bg-sl{color:#9aa6c4;border-color:#9aa6c455}
 </style>
 <style>.tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}.tags .bg,.tags .tv-b{margin:0;white-space:nowrap;font-size:9px;padding:2px 5px;letter-spacing:-.1px}</style>
+<style id="fb-standings-view">
+.fb-standing{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:48px}
+.fb-table-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.fb-table-top button{min-height:36px;font-size:13px;font-weight:700;padding:4px 12px}
+.fb-table-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
+.fb-table-tabs button{font-size:12px;font-weight:800;line-height:1.15;padding:5px 3px;min-width:0;overflow-wrap:anywhere}
+.fb-table-wrap{overflow-x:auto;padding:0;border-radius:15px;scrollbar-width:thin}
+.fb-table{width:100%;min-width:310px;border-collapse:collapse;table-layout:fixed;font-size:12px;font-variant-numeric:tabular-nums;text-align:center}
+.fb-table th{padding:9px 2px;color:#C3B798;font-weight:700;border-bottom:1px solid #ffffff26}
+.fb-table td{padding:7px 2px;border-bottom:1px solid #ffffff0f;vertical-align:middle}
+.fb-table th:first-child,.fb-table td:first-child{width:25px}
+.fb-table th:nth-child(2),.fb-table td:nth-child(2){width:37%;text-align:left;padding-left:3px}
+.fb-table-el th:nth-child(2),.fb-table-el td:nth-child(2){width:48%}
+.fb-table-team{display:flex;align-items:center;gap:5px;min-width:0;font-weight:700;line-height:1.2}
+.fb-table-team img{width:19px!important;height:19px!important;object-fit:contain}
+.fb-table-team span{min-width:0;overflow-wrap:anywhere}
+.fb-table .fb-me{background:color-mix(in srgb,var(--ac,#DDBB76) 13%,var(--card,#182648));color:var(--ac,#DDBB76);font-weight:800}
+.fb-table .fb-me td:first-child{box-shadow:inset 3px 0 var(--ac,#DDBB76)}
+.fb-table .fb-points{font-weight:800;color:var(--ac,#DDBB76)}
+.fb-table tbody tr:last-child td{border-bottom:0}
+.fb-table-note{display:flex;flex-direction:column;gap:3px;margin:9px 2px;line-height:1.35}
+@media(max-width:360px){.fb-table{font-size:11px}.fb-table-team img{width:16px!important;height:16px!important}.fb-table th:first-child,.fb-table td:first-child{width:21px}}
+</style>
 </body></html>
