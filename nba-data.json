@@ -1,5 +1,5 @@
 {
-  "u": 1798298911394,
+  "u": 1798305303454,
   "when": "26 Aralık 2026 Cumartesi",
   "prev": [
     [
@@ -291,7 +291,7 @@
             "Luka Doncic",
             "PG",
             "inj",
-            "Sağ Üst Bacak"
+            "Sağ Üst Bacak (Morarma)"
           ]
         ]
       ]
@@ -558,6 +558,20 @@
     ],
     [
       "2026-12-07",
+      "23:30",
+      "OKC",
+      "HOU",
+      "S Sport 2"
+    ],
+    [
+      "2026-12-08",
+      "06:30",
+      "HOU",
+      "LAL",
+      "S Sport 2"
+    ],
+    [
+      "2026-12-08",
       "23:30",
       "OKC",
       "HOU",
@@ -1667,26 +1681,26 @@
   "injuries": {
     "daily": [
       [
+        "3945274",
+        "Luka Doncic",
+        "LAL",
+        "PG",
+        "Day to Day",
+        "dtd",
+        "Sağ Üst Bacak (Morarma)",
+        "muscle",
+        "~27 Ara"
+      ],
+      [
         "6583",
         "Anthony Davis",
         "WAS",
         "PF",
-        "Day to Day",
-        "dtd",
+        "OUT",
+        "out",
         "Bel / Sırt (Ağrı)",
         "back",
         "~26 Ara"
-      ],
-      [
-        "3059318",
-        "Joel Embiid",
-        "PHI",
-        "C",
-        "OUT",
-        "out",
-        "Sol Ayak Bileği (Burkulma)",
-        "ankle",
-        "~29 Ara"
       ],
       [
         "6442",
@@ -1737,11 +1751,11 @@
         "Kyshawn George",
         "WAS",
         "SG",
-        "Day to Day",
-        "dtd",
+        "OUT",
+        "out",
         "Sağ Kasık (Ağrı)",
         "muscle",
-        "~26 Ara"
+        "~27 Ara"
       ],
       [
         "4395651",
@@ -1781,8 +1795,8 @@
         "Rui Hachimura",
         "DEN",
         "PF",
-        "OUT",
-        "out",
+        "Day to Day",
+        "dtd",
         "Hastalık",
         "illness",
         "~27 Ara"
@@ -1827,9 +1841,9 @@
         "Luka Doncic",
         "LAL",
         "PG",
-        "OUT",
-        "out",
-        "Sağ Üst Bacak",
+        "Day to Day",
+        "dtd",
+        "Sağ Üst Bacak (Morarma)",
         "muscle",
         "~27 Ara"
       ],
@@ -1893,8 +1907,8 @@
         "Anthony Davis",
         "WAS",
         "PF",
-        "Day to Day",
-        "dtd",
+        "OUT",
+        "out",
         "Bel / Sırt (Ağrı)",
         "back",
         "~26 Ara"
@@ -26428,6 +26442,22 @@
   },
   "news": [
     [
+      "Fantasy basketball adds and NBA bets: Vucevic, Flemings stand out on Saturday",
+      "Jim McCormick breaks down Saturday's NBA slate, highlighting the fantasy streamers to add and bets to make.",
+      "ESPN",
+      "https://www.espn.com/fantasy/basketball/story/_/id/50884610/fantasy-basketball-tips-nba-betting-picks-today",
+      "",
+      "Jim McCormick breaks down Saturday's NBA slate, highlighting the fantasy streamers to add and bets to make."
+    ],
+    [
+      "LeBron James defends Lakers’ bubble championship: ‘People forget how great we were’",
+      "LeBron James led the Lakers to a championship in 2020 during the COVID-19 pandemic, snapping a 10-year title drought.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/lebron-james-defends-lakers-bubble-164621950.html",
+      "",
+      "LeBron James led the Lakers to a championship in 2020 during the COVID-19 pandemic, snapping a 10-year title drought."
+    ],
+    [
       "NBA Christmas games: Reasons for hope, concern for 10 contenders",
       "'Tis the season for hope. But these 10 contenders also have some coal in their stockings.",
       "ESPN",
@@ -26436,12 +26466,12 @@
       "'Tis the season for hope. But these 10 contenders also have some coal in their stockings."
     ],
     [
-      "Nikola Jokić notches 7th triple-double of the season, Jamal Murray scores 27 in Nuggets' Christmas Day win over Warriors",
-      "With his seven triple-doubles so far this season, Jokić has three more than the Rockets' Alperin Şengün.",
+      "Bucks Reacts Survey Results: Gary Trent Jr. Punishment Deemed Fair",
+      "Most have reached acceptance, some are still stuck in anger.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/article/nikola-jokic-notches-7th-triple-double-of-the-season-jamal-murray-scores-27-in-nuggets-christmas-day-win-over-warriors-145108004.html",
+      "https://sports.yahoo.com/nba/articles/bucks-reacts-survey-results-gary-150000049.html",
       "",
-      "Jokić tallied 22 points, 14 rebounds and 14 assists, and also added 3 steals to his line score. That was his seventh triple-double of the season, which leads the NBA. Jamal Murray led all scorers with 27 points, shooting 5-for-14 on 3-pointers, in addition to 7 assists.\n\nDenver trailed 59-55 at halftime after Jokić hit a short jumper before the second-quarter buzzer. But the Nuggets took the lead early in the third with a 7-0 spurt triggered by a Murray 3-pointer.\n\nThe Warriors went back ahead 66-65 on a Draymond Green 3-point play at the nine-minute mark of the quarter. From there, Denver took control with a 10-0 run including 4 points each from Murray and Cameron Johnson.\n\nThe Nuggets took a 92-84 lead into the fourth quarter after outscoring Golden State 37-24 in the third. Julian Strawther scored 7 points in the frame, finishing with 19 overall, while Jokić added 7.\n\nDenver went ahead by 17 points early in the fourth on consecutive baskets by Marvin Bagley III, but the Warriors cut the deficit to 110-104 with just under three minutes remaining in the game on a Stephen Curry 3-pointer. However, Murray answered with a stepback jumper from the free-throw line and the Nuggets maintained a comfortable margin from there.\n\nCurry finished with 23 points, knocking down 4-of-10 3-pointers. Gui Santos followed with 17 points and 6 boards. Brandin Podziemski added 16 points, while Yaxel Lendeborg contributed 15 points, 7 rebounds and 8 assists.\n\nWith the defeat, Golden State dropped under .500 at 15-16, currently leaving them a half-game out of the play-in field at 11th in the Western Conference. The Warriors host the Minnesota Timberwolves (21-11) on Sunday.\n\nThe Nuggets improve to 17-12 with the win and have won three consecutive games. They're one game behind the Dallas Mavericks (18-11) for the sixth spot in the West, which would lift them out of the play-in mix. Denver hosts the Indiana Packers (13-17) on Sunday."
+      "Most have reached acceptance, some are still stuck in anger."
     ],
     [
       "Denver Nuggets vs. Golden State Warriors: Game Highlights",
@@ -26452,12 +26482,12 @@
       "Denver Nuggets vs. Golden State Warriors: Game Highlights"
     ],
     [
-      "Jared McCain Erupts For OKC On Christmas Day",
-      "Christmas Day was a great day for Jared McCain",
+      "Nikola Jokić notches 7th triple-double of the season, Jamal Murray scores 27 in Nuggets' Christmas Day win over Warriors",
+      "With his seven triple-doubles so far this season, Jokić has three more than the Rockets' Alperin Şengün.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/jared-mccain-erupts-okc-christmas-132800045.html",
+      "https://sports.yahoo.com/nba/article/nikola-jokic-notches-7th-triple-double-of-the-season-jamal-murray-scores-27-in-nuggets-christmas-day-win-over-warriors-145108004.html",
       "",
-      "Christmas Day was a great day for Jared McCain"
+      "Jokić tallied 22 points, 14 rebounds and 14 assists, and also added 3 steals. That was his seventh triple-double of the season, which leads the NBA. Jamal Murray led all scorers with 27 points, shooting 5 for 14 on 3-pointers, in addition to his 7 assists.\n\nDenver trailed 59-55 at halftime after Jokić hit a short jumper before the second-quarter buzzer. But the Nuggets took the lead early in the third with a 7-0 spurt triggered by a Murray 3-pointer.\n\nThe Warriors went back ahead 66-65 on a Draymond Green 3-point play at the nine-minute mark of the quarter. From there, Denver took control with a 10-0 run including four points each from Murray and Cameron Johnson.\n\nThe Nuggets took a 92-84 lead into the fourth quarter after outscoring Golden State 37-24 in the third. Julian Strawther scored seven points in the frame, finishing with 19 overall, while Jokić added seven.\n\nDenver went ahead by 17 points early in the fourth on consecutive baskets by Marvin Bagley III, but the Warriors cut the deficit to 110-104 with just under three minutes remaining in the game on a Stephen Curry 3-pointer. However, Murray answered with a stepback jumper from the free-throw line and the Nuggets maintained a comfortable margin from there.\n\nCurry finished with 23 points, knocking down 4-of-10 3-pointers. Gui Santos followed with 17 points and six boards. Brandin Podziemski added 16 points, while Yaxel Lendeborg contributed 15 points, 7 rebounds and 8 assists.\n\nWith the defeat, Golden State dropped under .500 at 15-16, currently leaving them a half-game out of the play-in field in 11th place in the Western Conference. The Warriors host the Minnesota Timberwolves (21-11) on Sunday.\n\nThe Nuggets improve to 17-12 with the win and have won three consecutive games. They're one game behind the Dallas Mavericks (18-11) for the sixth spot in the West, which would lift them out of the play-in mix. Denver hosts the Indiana Pacers (13-17) on Sunday."
     ],
     [
       "Which NBA players have the most triple-doubles of all time?",
@@ -26468,28 +26498,12 @@
       "Russell Westbrook holds the NBA record for most triple-doubles in a career. See who else joins him on the list."
     ],
     [
-      "Rockets still sitting pretty in Xmas NBA Power Rankings",
-      "The Xmas Power Rankings already updates after some losses yesterday.",
+      "Karl-Anthony Towns’ extension is a godsend for Knicks’ future cap outlook",
+      "The Big Bodega seems to be retiring a Knick, but what does his deal mean for a team strapped with cash?",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/rockets-still-sitting-pretty-xmas-130320116.html",
+      "https://sports.yahoo.com/nba/articles/karl-anthony-towns-extension-godsend-144708958.html",
       "",
-      "The Xmas Power Rankings already updates after some losses yesterday."
-    ],
-    [
-      "LeBron James gets mixed reception but reflects fondly on time in L.A.",
-      "LeBron James reflected fondly on his time in L.A. after his first game against the Lakers since departing to Philadelphia in free agency.",
-      "ESPN",
-      "https://www.espn.com/nba/story/_/id/50881903/lebron-gets-mixed-reception-reflects-fondly-la",
-      "",
-      "LeBron James reflected fondly on his time in L.A. after his first game against the Lakers since departing to Philadelphia in free agency."
-    ],
-    [
-      "The Celtics turned Giannis into a halfcourt player",
-      "A minute into Miami and Boston’s Christmas afternoon clash that paired the two top teams of the Eastern Conference together for the first time, Giannis Antetokounmpo did something familiar. After an early Paul George miss from deep, the Miami Heat ran, swinging the ball to Giannis past midcourt as he charged forward for a fast-break […]",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/celtics-turned-giannis-halfcourt-player-130000991.html",
-      "",
-      "A minute into Miami and Boston's Christmas afternoon clash that paired the two top teams of the Eastern Conference together for the first time, Giannis Antetokounmpo did something familiar.\n\nAfter an early Paul George miss from deep, the Miami Heat ran, swinging the ball to Giannis past midcourt as he charged forward for a fast-break opportunity.\n\nThe ball was cleanly stripped by Jayson Tatum, falling out of bounds. Miami possession, no big deal right? Surely Giannis will find another opportunity to get out and run off another Boston miss.\n\nLed by their new franchise centerpiece, the Heat boast the top-ranked scoring offense in the league, leading the NBA in transition frequency while being second in assists and 12th in 3-point makes. It's no surprise that at the center of it all, Giannis leads the league in transition scoring (206 points) and frequency (189 possessions).\n\nPick any game over his 14-year career, and chances are you'd have little difficulty finding Giannis running the floor with sports car speed and truck-like strength. He's the run and dunk guy, an often unstoppable force with a head of steam.\n\nBut against the Celtics on Friday, those opportunities rarely came.\n\nThe Heat managed just 7 fast break points in their historic 46-point loss. None of those came with Giannis on the floor.\n\nThe most straightforward solution to deter that brand of basketball is to make shots. The Celtics did that, alright, making over half of their attempts (52%). But beyond that, what forced Miami into so many halfcourt possessions was Boston's strength on the offensive glass and a limit on live-ball turnovers.\n\n\"We were able to keep them out of transition with our offensive rebounding and our ball security,\" Mazzulla said. \"We were able to keep them in the halfcourt, which they're obviously at their best when they can get out and run in transition and free throws and open threes.\"\n\nMazzulla and Derrick White also highlighted their connectivity on defense, ability to help, and closeouts on shooters as key to their stronghold over Miami's league-leading offense.\n\n\"We were really connected,\" said Derrick White. \"Forced a lot of turnovers, made it difficult for them.\"\n\nThe threat of Giannis hasn't been a particularly pressing issue for Boston since they met in a classic 7-game series in 2022. The Bucks were a first-round exit three straight years after that, while Giannis was barely on the floor for a lowly final season in Milwaukee. And in that time, the Celtics had a blueprint for guarding the Finals MVP: put Al Horford (and sometimes Grant Williams) right under his grill and let the off-ball rim protection of Robert Williams III and later Kristaps Porzingis serve as the final blockade to defending the restricted area.\n\nBut Boston has a completely different frontcourt now, and it's fair to wonder exactly how they planned to defend him with Bam Adebayo sharing the floor.\n\nWhen Neemias Queta was in the game, the Celtics got creative. A combination of Queta, George, Tatum, and Jordan Walsh shared on-ball defensive duties in the halfcourt, and when Giannis understandably took them into his back-to-the-basket post game, they aggressively helped on the ball, pulled more defenders into the paint to clog passing lanes, and dared him to muscle his way to the basket.\n\nI want you to watch these two post traps played back-to-back and focus on where the off-ball defenders are stationed and exactly how they contest Giannis' shot attempts.\n\nIn the first clip, by the time Giannis gets his head out from under the baseline trap, his options are to just go up with it, which he ultimately does, or risk one of White, Tatum or Walsh jumping in front of the three small passing lanes they're daring him to take. Giannis makes the smart choice and goes up with it, and very well could have made it, but it's off, and the Celtics grab the board.\n\nIn the second clip, Queta completely abandons Adebayo out on the slot. He doesn't miss much. Bam sets a halfhearted screen that George easily maneuvers around, while Queta makes a great decision getting into the restricted area. Boston has three guys touching the paint and White just outside of it. Giannis has even less passing options to work with, his best being a cutting Adebayo, who, if Giannis passed him the ball, would end up dealing with the same level of paint traffic that he is currently facing. Giannis goes up with it again, and Queta is all over the miss.\n\nOn both plays, notice how only one of the two trapping defenders is going up to contest the shot. The other stays down and waits for a rebound or a loose ball.\n\nWhen Queta was replaced by Mitchell Robinson, the Celtics opted for a more traditional route. Just like we saw in the NBA Cup Finals with Victor Wembanyama, the goal with Robinson guarding top-level bigs is to let him defend on an island with no free space on the floor for the offense to exploit.\n\nTo his credit, Giannis played well against Robinson, converting on three of his five shot attempts, including an acrobatic and-one that was Miami's first second-half field goal late in the third quarter, but Robinson did what he was supposed to. He didn't get bullied, he forced an interior threat into midrange pull-ups, and allowed the rest of the defense to guard their assignments straight up.\n\nGiannis, to his credit, was not completely stifled when he created for himself. He shot a respectable 7-of-15 from the field, including 2-of-3 from three and 5-of-6 from the line. Whether he was on the floor or not, Miami never remotely came close to generating good offense against the league's No. 1 defense.\n\nBut that's just the thing: Even in the possessions that he put points on the board, Giannis was only ever creating for himself. He had just one assist, he settled for seven shots outside the paint, and the offense around him as he set up shop in the post was completely lifeless. Without the threat of their transition offense, the Heat never caught fire, and scored less than 100 points for the first time this season.\n\nBy the start of the fourth quarter, Giannis was sitting and watching, just like the rest of us. There's hardly anything freakish about that."
+      "The Big Bodega seems to be retiring a Knick, but what does his deal mean for a team strapped with cash?"
     ]
   ]
 }
