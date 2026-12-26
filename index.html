@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="standings-cleanup-v3"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -11,23 +11,10 @@ nav button{flex:1;padding:2px;font-size:11px;font-weight:700}
 .danger:active{background:#a51d1d}
 .c{background:var(--card,#182648);border-radius:16px;padding:12px;margin:8px 0;border:1px solid #ffffff18}
 .hi{border:2px solid var(--ac,#DDBB76)}
-.fb-hi{border:2px solid #facc15!important;box-shadow:0 0 0 1px #facc1533}
 .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r>*{flex:1}
 img{width:34px;height:34px;flex:none!important;object-fit:contain}
 a{color:var(--ac,#DDBB76)}small{color:#C3B798}h2{font-size:19px;color:var(--ac,#DDBB76)}
-.m{display:block;text-decoration:none;color:#F0E6D0!important}.m.hi{border:2px solid var(--ac,#DDBB76)}
 .t{display:flex;align-items:center;gap:10px;padding:3px 0}.t span{flex:1}.t b{font-size:20px;font-variant-numeric:tabular-nums}.lose{opacity:.6}
-.nx{display:flex;flex-direction:column;gap:8px;padding:12px 14px;text-decoration:none;color:#F0E6D0!important}
-.nx-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.nx-time{font-size:16px;font-weight:800;color:var(--ac,#DDBB76);font-variant-numeric:tabular-nums}
-.nx-teams{display:flex;flex-direction:column;gap:6px}
-.nx-row{display:flex;align-items:center;gap:8px;min-height:34px}
-.nx-at{width:16px;text-align:center;color:#C3B798;font-size:13px;font-weight:700;flex:none}
-.nx-row img{width:28px;height:28px}
-.nx-name{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wl-pill{font-size:12px;font-weight:700;color:#C3B798;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff1a;flex:none}
-.fb-tag{font-size:11px;font-weight:800;color:#fde047;background:#facc1520;border:1px solid #facc1555;padding:2px 8px;border-radius:99px}
-.tv-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid #ffffff18}
 .tv-b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;letter-spacing:.2px;line-height:1.3}
 .tv-b svg{width:12px;height:12px;flex:none}
 .tv-ss{background:#e5393528;color:#ff8481;border:1px solid #e5393566}
@@ -185,36 +172,7 @@ paint();
 const TN={ATL:'Hawks',BOS:'Celtics',BKN:'Nets',CHA:'Hornets',CHI:'Bulls',CLE:'Cavaliers',DAL:'Mavericks',DEN:'Nuggets',DET:'Pistons',GSW:'Warriors',HOU:'Rockets',IND:'Pacers',LAC:'Clippers',LAL:'Lakers',MEM:'Grizzlies',MIA:'Heat',MIL:'Bucks',MIN:'Timberwolves',NOP:'Pelicans',NYK:'Knicks',OKC:'Thunder',ORL:'Magic',PHI:'76ers',PHX:'Suns',POR:'Trail Blazers',SAC:'Kings',SAS:'Spurs',TOR:'Raptors',UTA:'Jazz',WAS:'Wizards'};
 const sum=q=>(q||[]).reduce((p,c)=>p+c,0),hou=(a,h)=>a=='HOU'||h=='HOU';
 const row=(t,pts,lose)=>`<div class="t ${lose?'lose':''}">${logo(t)}<span>${esc(TN[t]||t)}</span><b>${pts}</b></div>`;
-function wlOf(code){
-  const st=N.standings;if(!st)return'';
-  for(const k of ['east','west']){
-    const r=(st[k]||[]).find(x=>x[0]==code);
-    if(r)return r[1]+'-'+r[2];
-  }
-  return'';
-}
 const TV_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></svg>';
-function tvHtml(a,h){
-  const map=N.trTv;if(!map)return'';
-  const raw=map[a+'@'+h]||map[h+'@'+a];if(!raw||!raw.length)return'';
-  const list=raw.filter(ch=>/s\s*sport/i.test(ch));if(!list.length)return'';
-  return `<div class="tv-row">${list.map(ch=>`<span class="tv-b tv-ss">${TV_SVG}${esc(ch)}</span>`).join('')}</div>`;
-}
-function nextCard([t,a,h]){
-  const wla=wlOf(a),wlh=wlOf(h),tv=tvHtml(a,h);
-  return `<div class="c nx ${hou(a,h)?'hi':''}">`
-    +`<div class="nx-top"><span class="nx-time">${esc(t)}</span>${hou(a,h)?'<small>🚀 Rockets</small>':''}</div>`
-    +`<div class="nx-teams">`
-    +`<div class="nx-row"><span class="nx-at"></span>${logo(a)}<span class="nx-name">${esc(TN[a]||a)}</span>${wla?`<span class="wl-pill">${esc(wla)}</span>`:''}</div>`
-    +`<div class="nx-row"><span class="nx-at">@</span>${logo(h)}<span class="nx-name">${esc(TN[h]||h)}</span>${wlh?`<span class="wl-pill">${esc(wlh)}</span>`:''}</div>`
-    +`</div>${tv}</div>`;
-}
-function dayDiff(dStr){
-  const [y,m,d]=String(dStr||'').split('-').map(Number);
-  if(!y||!m||!d)return 999;
-  const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=new Date(y,m-1,d);
-  return Math.round((b-a)/864e5);
-}
 const bdg=(t,k)=>`<span class="bg bg-${k}">${t}</span>`;
 function elBadges(g,done){
   const ph=String(g.phase||'').toUpperCase(),r=(E.ranks||{})[g.home=='ULK'?g.away:g.home];
@@ -520,9 +478,6 @@ let NEWS_CUR=[];
 function newsCard(cat,item,idx){
   const [t,s,k,u,dt]=item;
   const [lbl,bCls,cCls]=NW_META[cat]||['📰 Haber','nb-nba','nw-nba'];
-  const isHltv=/hltv\.org/i.test(String(u||''));
-  const safeU=/^https?:\/\//.test(String(u||''))?esc(u):'';
-  const footLbl=isHltv?'HLTV\'de aç ↗':'Kaynağa git ↗';
   const inner=`<div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>Oku ›</span><button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'✅ Kaydedildi':'🔖 Kaydet'}</button></div>`;
   return `<article class="c nw-c ${cCls} ${(S.read||{})[item[3]]?'read':'unread'}" data-do="rn" data-v="${idx}" role="button" tabindex="0">${inner}</article>`;
 }
@@ -691,7 +646,7 @@ main.in>:nth-child(2){animation-delay:.03s}main.in>:nth-child(3){animation-delay
 (()=>{const m=document.querySelector('main'),n=document.querySelector('nav');let last,timer,x,y;
 new MutationObserver(()=>{const b=n.querySelector('.on'),v=b&&b.dataset.v;if(v===last)return;last=v;m.classList.add('in');clearTimeout(timer);timer=setTimeout(()=>m.classList.remove('in'),600)}).observe(m,{childList:true});
 // sağa-sola kaydırınca sekme değiştir
-m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,select,textarea,.nw-flt,.sub,.tbl'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,select,textarea,.nw-flt,.sub,.fb-table-wrap,.fb-table-tabs,.fb-standings'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
 m.addEventListener('touchend',e=>{if(x==null||n.hidden)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)/2)return;const t=n.querySelector('.on');const next=t&&(dx<0?t.nextElementSibling:t.previousElementSibling);if(next)next.click()},{passive:true});
 })();
 </script>
@@ -724,9 +679,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 .stars,.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .st,.gm{display:block;background:var(--card,#182648);border-radius:16px;padding:8px 10px;color:inherit!important;text-decoration:none;border:1px solid #ffffff14}
 .st{display:flex;flex-direction:column;text-align:center;border-top:3px solid var(--ac,#DDBB76)}.st small{font-size:11px;line-height:1.25}.st img{width:100%;height:76px;object-fit:contain;margin:2px 0}.st b{font-size:16px;line-height:1.2}.stl{font-size:12px;font-weight:800;color:var(--ac,#DDBB76)}
-.gm.hi{border:2px solid var(--ac,#DDBB76)}.ln{display:flex;align-items:center;gap:6px;line-height:1.3}.ln img,.gm img,.tbl img{width:22px!important;height:22px!important}.ln span:not([style]){flex:1;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ln b{font-size:17px}
-.gm.nx{display:flex;align-items:center;gap:5px;font-size:12px}.gm.nx b{margin-right:auto}
-.tbl{padding:6px}.tbl table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}.tbl td,.tbl th{padding:4px 2px}.tbl td:nth-child(2){text-align:left;white-space:nowrap}.tbl tr.me{color:var(--ac,#DDBB76);font-weight:800}.tbl tr.cut td{border-bottom:2px dashed #ffffff40}
+.gm.hi{border:2px solid var(--ac,#DDBB76)}.ln{display:flex;align-items:center;gap:6px;line-height:1.3}.ln img,.gm img{width:22px!important;height:22px!important}.ln span:not([style]){flex:1;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ln b{font-size:17px}
 </style>
 <style>
 .sub a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:16px;border:1px solid #2C3D66;background:var(--card,#182648);color:inherit;text-decoration:none;font-size:13px;font-weight:800;padding:4px}

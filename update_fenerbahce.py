@@ -84,9 +84,6 @@ def fetch_clubs(season_code: str, existing_logos: dict):
     return logos
 
 
-RANKS = {}
-
-
 def field(value, key):
     """API bazı alanları sözlük, bazılarını düz sayı/metin olarak veriyor; ikisini de kabul et."""
     return value.get(key) if isinstance(value, dict) else value
@@ -378,7 +375,7 @@ def fetch_football(old):
                     continue
                 status = (comp.get("status") or e.get("status") or {}).get("type") or {}
                 league_events[e.get("id")] = {"lg":league,"date":e.get("date"),"done":bool(status.get("completed")),"timed":e.get("timeValid",True),**teams}
-        events.extend(league_events.values() or [])
+        events.extend(league_events.values())
         if not league_events:
             events.extend(e for e in old.get("events",[]) if e.get("lg")==league)
         raw = get(f"https://site.api.espn.com/apis/v2/sports/soccer/{league}/standings")

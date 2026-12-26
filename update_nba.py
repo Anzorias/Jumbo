@@ -4,10 +4,8 @@ import os
 import re
 import time
 import unicodedata
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urlparse
 
 import requests
 
@@ -31,11 +29,6 @@ HTML_HEADERS = {
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-RSS_HEADERS = {
-    "User-Agent": HEADERS["User-Agent"],
-    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-}
 
 AY = [
     "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
@@ -118,7 +111,6 @@ KNOWN_STARS = {
 }
 
 VALID_5POS = {"PG", "SG", "SF", "PF", "C"}
-ALL_TEAMS = sorted(DEFAULT_ESPN_TIDS.keys())
 
 
 def norm_abbr(abbr: str) -> str:
@@ -1488,393 +1480,52 @@ def update_player_history(existing_phist, prev_games, det_list, now_tr: datetime
     return phist
 
 
-def source_label(url: str, byline: str, default: str = "ESPN") -> str:
-    host = (urlparse(url).netloc or "").lower()
-    if "yahoo." in host:
-        return "Yahoo Sports"
-    if "espn." in host:
-        return "ESPN"
-    if "nba.com" in host:
-        return "NBA.com"
-    if "apnews.com" in host:
-        return "AP"
-    if byline:
-        return byline.split(",")[0][:24].strip() or default
-    return default
-
-
-def extract_snippet_from_html(page_html: str, headline: str = "") -> str:
-    if not page_html:
-        return ""
-    head_norm = re.sub(r"[^a-z0-9]+", "", headline.lower())[:40]
-    meta_patterns = [
-        r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']',
-        r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']description["\']',
-        r'<meta[^>]+name=["\']twitter:description["\'][^>]+content=["\']([^"\']+)["\']',
-    ]
-    for pat in meta_patterns:
-        m = re.search(pat, page_html, flags=re.I)
-        if m:
-            cand = strip_html(m.group(1))
-            cand_norm = re.sub(r"[^a-z0-9]+", "", cand.lower())[:40]
-            if len(cand) >= 45 and cand_norm != head_norm and "cookie" not in cand.lower():
-                return cand
-    for pm in re.finditer(r"<p[^>]*>(.*?)</p>", page_html, flags=re.I | re.S):
-        cand = strip_html(pm.group(1))
-        if len(cand) >= 65 and not any(
-            bad in cand.lower() for bad in ("cookie", "subscribe", "sign up", "terms of", "privacy policy")
-        ):
-            return cand[:260]
-    return ""
-
-
-NBA_BAD_PARA = (
-    "cookie", "subscribe", "sign up", "privacy policy", "terms of", "all rights reserved",
-    "newsletter", "advertisement", "download the app", "follow us on", "click here",
-)
-
-
-def extract_jsonld_body_nba(page_html: str) -> str:
-    if not page_html:
-        return ""
-    best = ""
-    for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page_html, flags=re.I | re.S):
-        blob = m.group(1).strip()
-        if not blob:
-            continue
-        try:
-            data = json.loads(blob)
-        except Exception:
-            continue
-        stack = data if isinstance(data, list) else [data]
-        while stack:
-            node = stack.pop()
-            if isinstance(node, list):
-                stack.extend(node)
-            elif isinstance(node, dict):
-                ab = node.get("articleBody")
-                if isinstance(ab, str) and len(ab.strip()) > len(best):
-                    best = ab.strip()
-                if "@graph" in node and isinstance(node["@graph"], list):
-                    stack.extend(node["@graph"])
-    if not best:
-        return ""
-    best = html.unescape(best)
-    if "\n\n" in best:
-        paras = [re.sub(r"\s+", " ", p).strip() for p in best.split("\n\n") if len(p.strip()) >= 25]
-        return "\n\n".join(paras)[:12000]
-    if "\n" in best:
-        paras = [re.sub(r"\s+", " ", p).strip() for p in best.split("\n") if len(p.strip()) >= 25]
-        return "\n\n".join(paras)[:12000]
-    sents = re.split(r"(?<=[.!?])\s+(?=[A-Z'])", re.sub(r"\s+", " ", best).strip())
-    chunks = [" ".join(sents[i:i + 3]) for i in range(0, len(sents), 3)]
-    return "\n\n".join(chunks)[:12000]
-
-
-def extract_article_body_html(page_html: str, max_chars: int = 12000, max_paras: int = 35) -> str:
-    if not page_html:
-        return ""
-    ld_body = extract_jsonld_body_nba(page_html)
-    cleaned = re.sub(
-        r"<(?:script|style|nav|header|footer|aside|form|noscript|iframe|svg)[^>]*>.*?</(?:script|style|nav|header|footer|aside|form|noscript|iframe|svg)>",
-        " ",
-        str(page_html),
-        flags=re.I | re.S,
-    )
-    scope = cleaned
-    for tag in ("article", "main"):
-        m = re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", cleaned, flags=re.I | re.S)
-        if m and len(strip_html(m.group(1))) >= 240:
-            scope = m.group(1)
-            break
-    paras = []
-    seen = set()
-    total = 0
-    for pm in re.finditer(r"<(?:p|blockquote|h2|h3)[^>]*>(.*?)</(?:p|blockquote|h2|h3)>", scope, flags=re.I | re.S):
-        p = strip_html(pm.group(1))
-        if len(p) < 28:
-            continue
-        low = p.lower()
-        if any(b in low for b in NBA_BAD_PARA):
-            continue
-        k = re.sub(r"[^a-z0-9]+", "", low)[:48]
-        if not k or k in seen:
-            continue
-        seen.add(k)
-        paras.append(p)
-        total += len(p)
-        if len(paras) >= max_paras or total >= max_chars:
-            break
-    html_body = "\n\n".join(paras)
-    return ld_body if len(ld_body) > len(html_body) + 150 else html_body
-
-
-def fetch_article_snippet(url: str, headline: str = "") -> str:
-    try:
-        r = requests.get(url, headers=HTML_HEADERS, timeout=12, allow_redirects=True)
-        if r.status_code == 200 and r.text:
-            return extract_snippet_from_html(r.text, headline)
-    except Exception as exc:
-        print(f"Snippet fetch skipped ({url[:45]}): {exc}")
-    return ""
-
-
-def fetch_article_body(url: str) -> str:
-    try:
-        r = requests.get(url, headers=HTML_HEADERS, timeout=12, allow_redirects=True)
-        if r.status_code == 200 and r.text:
-            return extract_article_body_html(r.text)
-    except Exception as exc:
-        print(f"NBA body fetch skipped ({url[:45]}): {exc}")
-    return ""
-
-
-def fetch_espn_news(limit: int = 4):
-    url = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news"
-    items = []
-    try:
-        data = fetch_json(url, params={"limit": 12})
-        for art in data.get("articles") or []:
-            headline = strip_html(art.get("headline") or "")
-            desc = strip_html(art.get("description") or "")
-            link = (((art.get("links") or {}).get("web") or {}).get("href") or "").strip()
-            if not headline or not link.startswith("https://"):
-                continue
-            if len(desc) < 45:
-                extra = fetch_article_snippet(link, headline)
-                if extra:
-                    desc = extra
-            items.append({
-                "title": headline,
-                "summary": desc,
-                "src": source_label(link, art.get("byline", ""), "ESPN"),
-                "url": link,
-            })
-            if len(items) >= limit:
-                break
-    except Exception as exc:
-        print(f"ESPN news error: {exc}")
-    return items
-
-
-def fetch_yahoo_news(limit: int = 4):
-    urls = [
-        "https://sports.yahoo.com/nba/rss.xml",
-        "https://sports.yahoo.com/nba/rss/",
-    ]
-    xml_text = ""
-    for u in urls:
-        try:
-            r = requests.get(u, headers=RSS_HEADERS, timeout=20)
-            r.raise_for_status()
-            if "<item>" in r.text:
-                xml_text = r.text
-                break
-        except Exception as exc:
-            print(f"Yahoo RSS error ({u}): {exc}")
-
-    if not xml_text:
-        return []
-
-    items = []
-    try:
-        root = ET.fromstring(xml_text)
-        for item in root.findall(".//item"):
-            headline = strip_html(item.findtext("title") or "")
-            desc = strip_html(item.findtext("description") or "")
-            link = (item.findtext("link") or "").strip()
-            if not headline or not link.startswith("https://"):
-                continue
-            if desc.lower().startswith(headline.lower()):
-                desc = desc[len(headline):].lstrip(" .:-–—")
-            if len(desc) < 45:
-                extra = fetch_article_snippet(link, headline)
-                if extra:
-                    desc = extra
-            items.append({
-                "title": headline,
-                "summary": desc,
-                "src": "Yahoo Sports",
-                "url": link,
-            })
-            if len(items) >= limit:
-                break
-    except Exception as exc:
-        print(f"Yahoo RSS parse error: {exc}")
-    return items
-
-
-def interleave_news(espn_items, yahoo_items, total_limit: int = 8):
-    merged = []
-    seen_urls = set()
-    seen_titles = set()
-    max_len = max(len(espn_items), len(yahoo_items))
-    for i in range(max_len):
-        for bucket in (espn_items, yahoo_items):
-            if i < len(bucket):
-                it = bucket[i]
-                norm_t = re.sub(r"[^a-z0-9]+", "", it["title"].lower())[:36]
-                if it["url"] in seen_urls or (norm_t and norm_t in seen_titles):
-                    continue
-                seen_urls.add(it["url"])
-                seen_titles.add(norm_t)
-                merged.append(it)
-                if len(merged) >= total_limit:
-                    return merged
-    return merged
-
-
-def make_teaser_tr(summary_tr: str, title_tr: str) -> str:
-    s = re.sub(r"\s+", " ", (summary_tr or "").strip())
-    if not s:
-        return "Gelişmenin tüm ayrıntıları ve perde arkası haberin devamında."
-    if len(s) > 220:
-        cut = s[:215].rsplit(" ", 1)[0].rstrip(" ,;:-")
-        if not cut.endswith((".", "!", "?")):
-            cut += "…"
-        return cut
-    if not s.endswith((".", "!", "?", "…")):
-        s += "."
-    return s
-
-
-def translate_text_tr(text: str):
-    text = (text or "").strip()
-    if not text:
-        return "", "empty"
-    try:
-        r = requests.get(
-            "https://translate.googleapis.com/translate_a/single",
-            params={"client": "gtx", "sl": "en", "tl": "tr", "dt": "t", "q": text},
-            headers={"User-Agent": HEADERS["User-Agent"]},
-            timeout=15,
-        )
-        r.raise_for_status()
-        arr = r.json()
-        if isinstance(arr, list) and arr and isinstance(arr[0], list):
-            joined = "".join(seg[0] for seg in arr[0] if isinstance(seg, list) and seg and seg[0])
-            if joined.strip():
-                return joined.strip(), "gtx"
-    except Exception as exc:
-        print(f"GTX translate failed: {exc}")
-
-    try:
-        from deep_translator import GoogleTranslator
-        out = GoogleTranslator(source="en", target="tr").translate(text)
-        if out and out.strip():
-            return out.strip(), "deep_google"
-    except Exception as exc:
-        print(f"deep_translator Google failed: {exc}")
-
-    try:
-        from deep_translator import MyMemoryTranslator
-        out = MyMemoryTranslator(source="en-US", target="tr-TR").translate(text[:480])
-        if out and out.strip():
-            return out.strip(), "mymemory"
-    except Exception as exc:
-        print(f"MyMemory translate failed: {exc}")
-
-    return text, "none"
-
-
-def translate_with_gemini(items, api_key: str):
-    out = []
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    for start in range(0, len(items), 4):
-        chunk = items[start:start + 4]
-        prompt = (
-            "Aşağıdaki NBA haberlerini Türk basketbol takipçileri için akıcı ve doğal Türkçeye çevir.\n"
-            "- title: kısa, net Türkçe başlık.\n"
-            "- summary: 1-2 cümlelik kısa özet.\n"
-            "- body: haberin tam metnini paragraflar halinde (paragraflar arası \\n\\n ile) akıcı Türkçeye çevir.\n"
-            "- Oyuncu, takım ve NBA terimlerini doğal kullan.\n"
-            "Sadece JSON dizisi döndür: [{\"title\": \"...\", \"summary\": \"...\", \"body\": \"...\"}].\n\n"
-            + json.dumps(
-                [
-                    {
-                        "title": it["title"],
-                        "summary": it["summary"],
-                        "body": (it.get("body") or it["summary"])[:2400],
-                        "source": it["src"],
-                    }
-                    for it in chunk
-                ],
-                ensure_ascii=False,
-            )
-        )
-        resp = requests.post(
-            url,
-            json={
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.35},
-            },
-            timeout=50,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(text)
-        if len(parsed) != len(chunk):
-            raise ValueError("Gemini output length mismatch")
-        for i, it in enumerate(chunk):
-            t_tr = parsed[i]["title"].strip()
-            s_tr = parsed[i]["summary"].strip()
-            b_tr = (parsed[i].get("body") or s_tr).strip()
-            out.append([t_tr, s_tr, it["src"], it["url"], "", b_tr])
-    print(f"News translated via Gemini ({len(out)} items)")
-    return out
-
-
-def translate_news_fallback(items):
-    out = []
-    methods = set()
-    for it in items:
-        title_tr, m1 = translate_text_tr(it["title"])
-        methods.add(m1)
-        time.sleep(0.15)
-        summary_tr, m2 = translate_text_tr(it["summary"]) if it["summary"] else ("", "empty")
-        methods.add(m2)
-        time.sleep(0.15)
-        teaser_tr = make_teaser_tr(summary_tr, title_tr)
-        raw_body = it.get("body") or ""
-        if len(raw_body) > len(it["summary"]) + 40:
-            paras = [p.strip() for p in raw_body.split("\n\n") if p.strip()][:10]
-            tr_paras = []
-            for p in paras:
-                tp, _ = translate_text_tr(p[:1400])
-                if tp:
-                    tr_paras.append(tp)
-                time.sleep(0.15)
-            body_tr = "\n\n".join(tr_paras) or teaser_tr
-        else:
-            body_tr = teaser_tr
-        out.append([title_tr, teaser_tr, it["src"], it["url"], "", body_tr])
-    print(f"News translated via fallback methods: {sorted(methods)}")
-    return out
-
-
 def fetch_news(fallback_news):
+    """Reuse the canonical NBA feed from update_news.py; keep the NBA page's 6-field schema."""
     try:
-        espn_items = fetch_espn_news(limit=4)
-        yahoo_items = fetch_yahoo_news(limit=4)
-        print(f"News fetched: {len(espn_items)} ESPN, {len(yahoo_items)} Yahoo Sports")
-        raw_items = interleave_news(espn_items, yahoo_items, total_limit=8)
-        if not raw_items:
-            return fallback_news
-        out = []
-        for it in raw_items:
-            b = fetch_article_body(it["url"])
-            body = b if len(b) > len(it["summary"]) else it["summary"]
-            summary = it["summary"] or (body.split("\n\n")[0][:260] if body else "")
-            out.append([it["title"], summary, it["src"], it["url"], "", body])
-        print(f"NBA news saved in original English ({len(out)} full articles)")
-        return out
-    except Exception as exc:
-        print(f"News fetch failed, preserving previous news: {exc}")
+        with open("news-data.json", "r", encoding="utf-8") as f:
+            feed = json.load(f).get("nba", [])
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f"Shared NBA news unavailable, preserving previous news: {exc}")
         return fallback_news
 
+    def bucket(source):
+        return [x for x in feed if isinstance(x, list) and len(x) >= 6 and x[2] == source and x[0] and x[3]]
+
+    buckets = [bucket("ESPN"), bucket("Yahoo Sports")]
+    result, urls, titles, counts = [], set(), set(), [0, 0]
+    for i in range(max(map(len, buckets), default=0)):
+        for k, items in enumerate(buckets):
+            if i >= len(items) or counts[k] >= 4:
+                continue
+            title, summary, source, url, _date, body = items[i][:6]
+            normalized = re.sub(r"[^a-z0-9]+", "", str(title).lower())[:36]
+            if url in urls or (normalized and normalized in titles):
+                continue
+            urls.add(url)
+            if normalized:
+                titles.add(normalized)
+            result.append([title, summary, source, url, "", body or summary])
+            counts[k] += 1
+    if result:
+        # If upstream temporarily has fewer items, retain distinct older entries
+        # of the corresponding source rather than discarding the old cache.
+        for x in fallback_news or []:
+            if not isinstance(x, list) or len(x) < 6 or x[2] not in ("ESPN", "Yahoo Sports"):
+                continue
+            k = 0 if x[2] == "ESPN" else 1
+            title, url = str(x[0]), x[3]
+            normalized = re.sub(r"[^a-z0-9]+", "", title.lower())[:36]
+            if counts[k] >= 4 or not url or url in urls or (normalized and normalized in titles):
+                continue
+            urls.add(url)
+            if normalized:
+                titles.add(normalized)
+            result.append(x[:6])
+            counts[k] += 1
+        print(f"NBA news reused from news-data.json ({len(result)} articles)")
+        return result
+    return fallback_news
 
 
 TR_MONTH_NAME_TO_NUM = {
