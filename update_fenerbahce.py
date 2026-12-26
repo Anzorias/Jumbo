@@ -1,6 +1,7 @@
 import json
 import os
 import time
+import traceback
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -86,11 +87,21 @@ def fetch_clubs(season_code: str, existing_logos: dict):
 RANKS = {}
 
 
+def field(value, key):
+    """API bazı alanları sözlük, bazılarını düz sayı/metin olarak veriyor; ikisini de kabul et."""
+    return value.get(key) if isinstance(value, dict) else value
+
+
+def round_no(g):
+    value = field(g.get("round"), "round") or g.get("roundNumber") or 0
+    return int(value) if str(value).isdigit() else 0
+
+
 def compute_ranks(games):
     """Oynanan normal sezon maçlarından sıralama (galibiyet oranı, sonra sayı farkı)."""
     table = {}
     for g in games:
-        rnd = int((g.get("round") or {}).get("round") or g.get("roundNumber") or 0)
+        rnd = round_no(g)
         if not g.get("played") or rnd > 38:
             continue
         home, road = g.get("local") or {}, g.get("road") or {}
@@ -150,8 +161,8 @@ def fetch_fb_games(season_code: str, logos: dict):
 
         d_iso = dt_tr.strftime("%Y-%m-%d")
         hhmm = dt_tr.strftime("%H:%M")
-        rnd = (g.get("round") or {}).get("round") or g.get("roundNumber") or ""
-        venue = ((g.get("venue") or {}).get("name") or "").strip()
+        rnd = round_no(g) or ""
+        venue = str(field(g.get("venue"), "name") or "").strip()
         played = bool(g.get("played"))
         h_score = loc.get("score")
         a_score = road.get("score")
@@ -161,7 +172,7 @@ def fetch_fb_games(season_code: str, logos: dict):
                 "date": d_iso,
                 "time": hhmm,
                 "round": rnd,
-                "phase": str((g.get("phaseType") or {}).get("code") or ""),
+                "phase": str(field(g.get("phaseType"), "code") or ""),
                 "away": a_code,
                 "awayName": a_name,
                 "home": h_code,
@@ -175,7 +186,7 @@ def fetch_fb_games(season_code: str, logos: dict):
                 "date": d_iso,
                 "time": hhmm,
                 "round": rnd,
-                "phase": str((g.get("phaseType") or {}).get("code") or ""),
+                "phase": str(field(g.get("phaseType"), "code") or ""),
                 "away": a_code,
                 "awayName": a_name,
                 "home": h_code,
@@ -295,16 +306,22 @@ def main():
     season_code = current_season_code(now_tr)
     logos = fetch_clubs(season_code, existing.get("logos"))
 
+    def save_football_only():
+        existing["football"] = fetch_football(existing.get("football"))
+        with open("fenerbahce-data.json", "w", encoding="utf-8") as f:
+            json.dump(existing, f, ensure_ascii=False, indent=2)
+
     try:
         past, upcoming = fetch_fb_games(season_code, logos)
     except Exception as exc:
         print(f"EuroLeague games fetch failed, preserving existing data: {exc}")
-        if existing:
-            return
-        raise
+        traceback.print_exc()  # hangi satırda patladığı kayıtta görünsün
+        save_football_only()
+        return
 
     if not past and not upcoming:
         print("No EuroLeague games returned, preserving existing fenerbahce-data.json.")
+        save_football_only()
         return
 
     latest_round = max([int(g["round"]) for g in past if str(g.get("round", "")).isdigit()] or [0])
