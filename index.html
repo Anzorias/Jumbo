@@ -221,40 +221,25 @@ function elBadges(g,done){
   const stage=ph=='FF'?bdg('Final Four','ff'):(ph=='PO'||ph=='PI'||+g.round>38)?bdg('Playoff','po'):'';
   return stage+(!done&&r&&r<=6?bdg('🔥 İzlemeye değer','iz'):'');
 }
-// Fenerbahçe futbol: ESPN (takım 436)
-let FT=null,ftBusy=false;
-function footballLoad(){
-  if(ftBusy||(FT&&Date.now()-FT.at<6e5))return;ftBusy=true;
-  const base='https://site.api.espn.com/apis/site/v2/sports/soccer/',j=u=>fetch(u).then(r=>r.json());
-  Promise.all(['tur.1','uefa.champions'].flatMap(l=>['','?fixture=true'].map(q=>j(base+l+'/teams/436/schedule'+q).then(d=>(d.events||[]).map(e=>({...e,lg:l}))).catch(()=>null)))
-    .concat(j('https://site.api.espn.com/apis/v2/sports/soccer/tur.1/standings').catch(()=>null)))
-  .then(res=>{const st=res.pop(),rank={};
-    ((((st||{}).children||[])[0]||{}).standings||{entries:[]}).entries.forEach(e=>{const v=(e.stats||[]).find(x=>x.name=='rank');if(v)rank[e.team.id]=+v.value});
-    FT={at:Date.now(),rank,ok:res.some(Boolean),ev:[...new Map(res.filter(Boolean).flat().map(e=>[e.id,e])).values()]};ftBusy=false;if(tab==1&&mSub=='el')draw()});
-}
-function ftCard(e){
-  const c=(e.competitions||[])[0]||{},T=c.competitors||[],h=T.find(x=>x.homeAway=='home'),a=T.find(x=>x.homeAway=='away');if(!h||!a)return '';
-  const done=((c.status||e.status||{}).type||{}).completed,d=new Date(e.date),sc=x=>done?(x.score&&x.score.displayValue!=null?x.score.displayValue:x.score):null;
-  const row=(x,o)=>`<div class="ln ${done&&+sc(x)<+sc(o)?'lose':''}"><img alt="" src="${esc(((x.team.logos||[])[0]||{}).href||`https://a.espncdn.com/i/teamlogos/soccer/500/${x.team.id}.png`)}" onerror="this.remove()"><span>${esc(x.team.shortDisplayName||x.team.displayName)}</span>${done?`<b>${esc(sc(x))}</b>`:''}</div>`;
-  const opp=String(h.team.id)=='436'?a.team:h.team,cl=e.lg=='uefa.champions';
-  const big=!cl&&(/Galatasaray|Besiktas|Beşiktaş|Trabzon/i.test(opp.displayName)||(FT.rank[opp.id]||99)<=5);
-  const when=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+(done||e.timeValid===false?'':' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));
-  return `<div class="gm"><div class="nh"><b>${when}</b></div>${row(h,a)}${row(a,h)}${cl?bdg('CL','cl'):bdg('Süper Lig','sl')}${big&&!done?bdg('🔥 İzlemeye değer','iz'):''}</div>`;
+// Fenerbahçe futbol: GitHub görevi ESPN'den alıp fenerbahce-data.json'a yazar
+function ftCard(e,rank){
+  const h=e.home,a=e.away,done=e.done,d=new Date(e.date),cl=e.lg=='uefa.champions',opp=h.id=='436'?a:h;
+  const row=(x,o)=>`<div class="ln ${done&&+x.score<+o.score?'lose':''}"><img alt="" src="${esc(x.logo)}" onerror="this.remove()"><span>${esc(x.name)}</span>${done?`<b>${esc(x.score)}</b>`:''}</div>`;
+  const big=!cl&&!done&&(/Galatasaray|Besiktas|Beşiktaş|Trabzon/i.test(opp.name)||(rank[opp.id]||99)<=5);
+  const when=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+(done||!e.timed?'':' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));
+  return `<div class="gm"><div class="nh"><b>${when}</b></div>${row(h,a)}${row(a,h)}<div class="tags">${cl?bdg('CL','cl'):bdg('Süper Lig','sl')}${big?bdg('🔥 İzlemeye değer','iz'):''}</div></div>`;
 }
 function footballHtml(){
-  footballLoad();
-  const rk=FT&&FT.rank['436'];
-  const head=`<div class="gm fbt"><img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" onerror="this.remove()"><b>Fenerbahçe</b><span>${rk?'Süper Lig '+rk+'. sırada':''}</span></div>`;
-  if(!FT)return head+'<p><small>Futbol maçları yükleniyor…</small></p>';
-  const done=e=>(((e.competitions||[])[0]||{}).status||e.status||{type:{}}).type.completed;
-  const next=FT.ev.filter(e=>!done(e)&&new Date(e.date)>Date.now()-108e5).sort((x,y)=>x.date.localeCompare(y.date)).slice(0,4),last=FT.ev.filter(done).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,1);
-  if(!next.length&&!last.length)return head+'<p><small>Futbol fikstürü şu an alınamadı.</small></p>';
-  return head+`<h2>Sıradaki maçlar</h2><div class="grid2">${next.map(ftCard).join('')}</div><h2>Son sonuç</h2><div class="grid2">${last.map(ftCard).join('')}</div>`;
+  const F=E.football||{},ev=F.events||[],rank=F.ranks||{},card=e=>ftCard(e,rank);
+  const head=`<div class="gm fbt"><img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" onerror="this.remove()"><b>Fenerbahçe</b><span>${rank['436']?'Süper Lig '+rank['436']+'. sırada':''}</span></div>`;
+  const next=ev.filter(e=>!e.done&&new Date(e.date)>Date.now()-108e5).slice(0,4),last=ev.filter(e=>e.done).slice(-1);
+  if(!next.length&&!last.length)return head+'<p><small>Futbol fikstürü henüz çekilmedi.</small></p>';
+  return head+`<h2>Sıradaki maçlar</h2><div class="grid2">${next.map(card).join('')}</div><h2>Son sonuç</h2><div class="grid2">${last.map(card).join('')}</div>`;
 }
 const fbDate=g=>`${+g.date.slice(8,10)} ${AY[+g.date.slice(5,7)-1]}`;
 const fbRow=(code,name,sc,lose)=>`<div class="ln ${lose?'lose':''}">${elLogo(code,name)}<span>${esc(name)}</span>${sc==null?'':`<b>${sc}</b>`}</div>`;
 function fbPrevCard(g){return `<div class="gm"><div class="nh"><b>${fbDate(g)}</b>${elBadges(g,1)}</div>${fbRow(g.away,g.awayName,g.awayScore,g.awayScore<g.homeScore)}${fbRow(g.home,g.homeName,g.homeScore,g.homeScore<g.awayScore)}</div>`}
-function fbNextCard(g){return `<div class="gm"><div class="nh"><b>${fbDate(g)} · ${esc(g.time)}</b></div>${fbRow(g.away,g.awayName)}${fbRow(g.home,g.homeName)}${g.tv?`<span class="tv-b tv-ss">${esc(g.tv)}</span>`:''}${elBadges(g)}</div>`}
+function fbNextCard(g){return `<div class="gm"><div class="nh"><b>${fbDate(g)} · ${esc(g.time)}</b></div>${fbRow(g.away,g.awayName)}${fbRow(g.home,g.homeName)}<div class="tags">${g.tv?`<span class="tv-b tv-ss">${esc(g.tv)}</span>`:''}${elBadges(g)}</div></div>`}
 let mSub='mac';
 // Satır: ad,dk,sayı,rib,ast,çalma,blok,kayıp,şut,üçlük,serbest,+/-,id,pozisyon
 function gameStars(){
@@ -637,7 +622,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();if
 window.addEventListener('focus',()=>draw());
 draw();
 loadNBA();
-fetch('euroleague-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{E=d;if(tab==1||tab==4)draw()}).catch(()=>{});
+fetch('fenerbahce-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{E=d;if(tab==1||tab==4)draw()}).catch(()=>{});
 fetch('news-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{NW=d;if(tab==0)draw()}).catch(()=>{});
 </script><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style id="smooth">
@@ -709,4 +694,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 .bg-po{color:#fff;border-color:#fff;background:#ffffff22}.bg-ff{color:#1a1300;background:#ffd23f;border-color:#ffd23f}.bg-iz{color:#6ff0b0;border-color:#6ff0b0;background:#6ff0b01f}.bg-cl{color:#fff;background:linear-gradient(90deg,#3b4cca,#7b3fe4);border-color:transparent}.bg-sl{color:#9aa6c4;border-color:#9aa6c455}
 .fbt{display:flex;align-items:center;gap:10px}.fbt img{width:38px!important;height:38px!important}.fbt b{font-size:17px}.fbt span{margin-left:auto;font-size:13px;font-weight:800;color:var(--ac,#DDBB76)}
 </style>
+<style>.tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}.tags .bg,.tags .tv-b{margin:0;white-space:nowrap;font-size:9px;padding:2px 5px;letter-spacing:-.1px}</style>
 </body></html>
