@@ -426,6 +426,7 @@ function calendarView(){
   if(calFlt=='all'||calFlt=='f1'){
     getF1Cal().filter(x=>x[0].startsWith(ym)).forEach(x=>monthItems.push({d:x[0],t:x[1],type:'f1',kind:x[2],gp:x[3],flag:x[5]||'🏁'}));
   }
+  monthItems.splice(0,monthItems.length,...monthItems.filter(x=>x.d>=iso(new Date()))); // geçmiş günler listede görünmez
   monthItems.sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t));
   const mListHtml=monthItems.length?`<div class="m-list"><h2>${AY[m]} Ayında İzlenebilecekler</h2>${monthItems.map(it=>{
     const dayNum=Number(it.d.slice(8,10));
