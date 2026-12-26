@@ -378,8 +378,8 @@ dialog#modal .htbl .g-arr{display:none}
 
 .hd-left{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;flex:1}
 .hd-left h1{margin-right:0}
-.court-stage{flex:none;width:236px;height:118px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#090b16;box-shadow:0 8px 24px #0006;position:relative;cursor:pointer;user-select:none}
-.court-stage canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.court-stage{flex:none;width:288px;height:144px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#090b16;box-shadow:0 8px 24px #0006;position:relative;cursor:pointer;user-select:none}
+.court-stage canvas{width:100%;height:100%;display:block;image-rendering:auto}
 .cs-cap{position:absolute;left:7px;top:5px;font-size:9.5px;font-weight:800;letter-spacing:.35px;padding:1px 6px;border-radius:6px;background:#00000099;color:#fff;pointer-events:none;line-height:1.35}
 .cs-clk{position:absolute;right:7px;top:5px;font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums;padding:1px 5px;border-radius:6px;background:#00000099;color:#ff6b5e;pointer-events:none;line-height:1.35}
 @media(max-width:700px){
@@ -1020,7 +1020,7 @@ function nbaView() {
     ? newsList.map(([t, x, src, url]) => `<article class="box news"><div class="news-top"><span class="news-badge">${esc(src)}</span></div><b>${esc(t)}</b><p>${esc(x)}</p>${String(url).startsWith('https://') ? `<a href="${esc(url)}" target="_blank" rel="noopener">Haberin devamını oku (${esc(src)}) ↗</a>` : ''}</article>`).join('')
     : '<p class="box">Haber bulunamadı.</p>';
 
-  return `<header><div class="hd-left"><h1>🏀 NBA</h1><span class="pill">Güncelleme: ${esc(n.when)}</span></div><div class="court-stage" id="courtStage" title="Klasik NBA anları · Sonraki sahne için dokun"><canvas id="courtCanvas" width="160" height="80"></canvas><span class="cs-cap" id="courtCap">LILLARD '19</span><span class="cs-clk" id="courtClk">0.0</span></div></header>`
+  return `<header><div class="hd-left"><h1>🏀 NBA</h1><span class="pill">Güncelleme: ${esc(n.when)}</span></div><div class="court-stage" id="courtStage" title="Klasik NBA anları · Sonraki sahne için dokun"><canvas id="courtCanvas" width="720" height="360"></canvas><span class="cs-cap" id="courtCap">LILLARD '19</span><span class="cs-clk" id="courtClk">0.0</span></div></header>`
     + (SLATES
       ? sectionWrap('prev', 'Son maçlar', (() => { const lc = SLATES.son.games.filter(x => x.st.state === 'in').length; return SLATES.son.games.length + ' maç' + (lc ? ' · ' + lc + ' canlı' : ''); })(), `${liveFetchFailed && SLATES.son.games.some(x => x.st.state === 'in' || (x.st.state === 'pre' && Date.now() >= x.tip.getTime())) ? '<p class="sub">Canlı skor bağlantısı şu an engelleniyor — tarayıcı kalkanını/reklam engelleyiciyi kapatıp sayfayı yenileyebilirsin.</p>' : ''}<div class="nb">${SLATES.son.games.map(sonCard).join('')}</div>`)
       : sectionWrap('prev', 'Son maçlar', prevList.length ? (prevList.length + ' maç') : '', `<div class="nb">${games}</div>`))
@@ -2699,7 +2699,7 @@ window.addEventListener('popstate', () => {
 });
 
 
-// ---- 3D Courtside Ön Sıra Piksel Stadyum Animasyonu (Gerçek 3D Perspektif Kamera) ----
+// ---- Low-poly TV Stadyum Animasyonu (Gerçek 3D Perspektif Kamera) ----
 const CLASSIC_PLAYS = [
   {
     id: 'lillard19', label: "LILLARD '19",
@@ -2749,7 +2749,7 @@ const CLASSIC_PLAYS = [
 ];
 let courtRaf = null, courtPlayIdx = 0, courtCycleStart = 0, courtPlaySwitchAt = 0;
 const COURT_PLAY_DURATION = 7400;    // 7.4s per offense sequence
-const COURT_SWITCH_INTERVAL = 45000; // 45s long interval between historic plays
+const COURT_SWITCH_INTERVAL = COURT_PLAY_DURATION;
 
 function initCourtsideScene() {
   const cv = document.getElementById('courtCanvas');
@@ -2757,7 +2757,7 @@ function initCourtsideScene() {
   if (!cv) return;
   if (courtRaf) { cancelAnimationFrame(courtRaf); courtRaf = null; }
   const ctx = cv.getContext('2d');
-  const W = cv.width, H = cv.height; // 160 x 80 crisp 3D pixel buffer
+  const W = cv.width, H = cv.height;
   const capEl = document.getElementById('courtCap');
   const clkEl = document.getElementById('courtClk');
 
@@ -2775,8 +2775,13 @@ function initCourtsideScene() {
     });
   }
 
+  let lastFrame=-Infinity;
   const renderLoop = now => {
-    if (!document.getElementById('courtCanvas')) { courtRaf = null; return; }
+    if (cv.isConnected && (now-lastFrame<30 || stage.getBoundingClientRect().bottom<0)) {
+      courtRaf=requestAnimationFrame(renderLoop); return;
+    }
+    lastFrame=now;
+    if (!cv.isConnected) { courtRaf = null; return; }
     if (now >= courtPlaySwitchAt) {
       courtPlayIdx = (courtPlayIdx + 1) % CLASSIC_PLAYS.length;
       courtCycleStart = now;
@@ -2784,28 +2789,62 @@ function initCourtsideScene() {
     }
     const p = CLASSIC_PLAYS[courtPlayIdx];
     const elapsed = (now - courtCycleStart) % COURT_PLAY_DURATION;
-    const t = elapsed / COURT_PLAY_DURATION;
 
-    const releaseT = p.passStep ? 0.44 : 0.36;
-    const arriveT = p.bounces > 0 ? 0.62 : 0.68;
-    const swishT = p.bounces > 0 ? 0.80 : 0.70;
-    const scored = t >= swishT;
-    const buzzerOn = p.buzzer && t >= releaseT + 0.06 && t <= swishT + 0.14;
 
-    if (capEl && capEl.textContent !== p.label) capEl.textContent = p.label;
-    if (clkEl) {
-      const rem = Math.max(0, p.clockStart * (1 - Math.min(1, t / (releaseT + 0.08))));
-      clkEl.textContent = rem.toFixed(1);
+    const clamp=x=>Math.min(1,Math.max(0,x));
+    const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+    const mix=(a,b,u)=>a+(b-a)*u;
+    const lerp=(a,b,u)=>a.map((v,i)=>mix(v,b[i],u));
+    // Simulation seconds. Stretch flight and rim contact for the replay.
+    const s=elapsed/1000, release=p.passStep?2.3:2;
+    const sec=(s-release)*(s<release?1:p.bounces?.62:.49);
+    const move=smooth(s/(release-.30));
+    const [sx,sz]=lerp(p.shooterStart,p.shooterMove,move);
+    const range=Math.hypot(sx,sz-1.38), dx=-sx/range,dz=(1.38-sz)/range;
+    const jump=u=>Math.max(0,4.905*u*(.64-u));
+    const lift=jump(sec+.29), gather=smooth((sec+.48)/.48);
+    const hand=[sx+.42*dx,2.22+lift,sz+.42*dz];
+    const rim=[0,3.05,1.38], g=9.81;
+    const peak=p.arcH, flight=Math.sqrt(2*(peak-2.718)/g)+Math.sqrt(2*(peak-3.05)/g);
+    function arc(a,b,u,d){
+      const v=lerp(a,b,u);
+      v[1]+=g*d*d*u*(1-u)/2;
+      return v;
     }
-
-    // --- 3D First-Person Courtside Front-Row Camera ---
-    // Seated in Row 1 on the left-wing sideline looking across & slightly up at the hoop
-    const camX = -8.6, camY = 1.48, camZ = 9.0;
-    const lookBias = t < releaseT ? 0 : Math.min(1, (t - releaseT) / 0.25);
-    const tgtX = 0.7 - lookBias * 0.65;
-    const tgtY = 1.75 + lookBias * 0.55;
-    const tgtZ = 1.8 - lookBias * 0.45;
-
+    const contacts=[[.21,3.16,1.38],[-.21,3.16,1.38],[-.17,3.16,1.48],[-.13,3.16,1.52],rim];
+    const times=[.53,.38,.26,.17];
+    const after=sec-flight-(p.bounces?times.reduce((a,b)=>a+b):0);
+    const scored=after>=0, buzzerOn=p.buzzer&&sec>.12;
+    capEl.textContent=p.label;
+    clkEl.textContent=Math.max(0,p.buzzer?p.clockStart*(1-s/(release+.23)):p.clockStart-release-sec).toFixed(1);
+    let ball;
+    if(sec<0){
+      const bounce=((s+.48-release)/.51%1+1)%1;
+      const dribble=[sx+.32*dz,1.07-(sec<-.48?3.76*bounce*(1-bounce):0),sz-.32*dx];
+      ball=lerp(dribble,hand,gather);
+      if(p.passStep){
+        const u=clamp((s-.37)/1.02);
+        ball=lerp(arc([p.passerPos[0],1.62,p.passerPos[1]],[sx,1.36,sz],u,.58),hand,gather);
+      }
+    }else if(sec<flight){
+      ball=arc(hand,p.bounces?contacts[0]:rim,sec/flight,flight);
+    }else if(!scored){
+      let d=sec-flight,i=0;
+      while(i<3&&d>times[i]) d-=times[i++];
+      ball=arc(contacts[i],contacts[i+1],d/times[i],times[i]);
+    }else{
+      const v=p.bounces?1.5:Math.sqrt(2*g*(peak-3.05));
+      const hit=(Math.sqrt(v*v+2*g*2.93)-v)/g;
+      const d=Math.max(0,after-hit);
+      ball=[-.45*d,after<hit?3.05-v*after-g*after**2/2:.12+Math.max(0,d*(4.2-g*d/2)),1.38+.68*after];
+    }
+    // Each play has a distinct opening camera. Follow the ball into a tighter rim view.
+    const [yaw,height,pan]=[[-1.15,4.7,.31],[-.3,3.7,.48],[.33,6,-.28],[-.89,2.5,.38],[-1.35,7,.23]][courtPlayIdx];
+    const follow=smooth(sec/flight), close=smooth((sec/flight-.52)/.53);
+    const angle=yaw+pan*smooth(s/5);
+    const tgtX=mix(sx*.76,0,follow),tgtZ=mix(sz*.76+.33,1.38,follow);
+    const tgtY=mix(1.62,3.12,follow)+Math.sin(Math.PI*clamp(sec/flight))*(peak-3.24)-smooth(after/.44)*1.58;
+    const camX=tgtX+22*Math.sin(angle),camZ=tgtZ+22*Math.cos(angle),camY=height+close*(p.bounces?3:1);
     // Camera orthonormal basis (right, up, forward)
     let fx = tgtX - camX, fy = tgtY - camY, fz = tgtZ - camZ;
     const fl = Math.hypot(fx, fy, fz) || 1;
@@ -2817,9 +2856,8 @@ function initCourtsideScene() {
     const uy = rz * fx - rx * fz;
     const uz = rx * fy - ry * fx;
 
-    const fov = 112;
-    const cx = W * 0.48, cy = H * 0.52;
-
+    const fov = 22*H/mix(5.35+Math.sin(Math.PI*clamp(sec/flight))*1.9,p.bounces?3.35+smooth(after/.45)*1.5:5.35,close);
+    const cx=W*.5,cy=H*.53;
     const proj = (wx, wy, wz) => {
       const dx = wx - camX, dy = wy - camY, dz = wz - camZ;
       const cz = dx * fx + dy * fy + dz * fz;
@@ -2878,7 +2916,7 @@ function initCourtsideScene() {
     });
 
     // 2. 3D Tiered Stadium Stands (Baseline wall + Right Sideline bowl)
-    for (let tier = 5; tier >= 0; tier--) {
+    for (let tier = 9; tier >= 0; tier--) {
       const ty = 0.65 + tier * 0.72;
       const tz = -1.6 - tier * 1.05;
       drawPoly3D([[-9.5, ty, tz], [9.5, ty, tz], [9.5, ty + 0.72, tz], [-9.5, ty + 0.72, tz]], tier % 2 === 0 ? '#14192e' : '#101426');
@@ -2887,7 +2925,7 @@ function initCourtsideScene() {
       drawPoly3D([[rxS, ty, -1.6], [rxS, ty, 12.5], [rxS, ty + 0.72, 12.5], [rxS, ty + 0.72, -1.6]], tier % 2 === 0 ? '#13182c' : '#0f1323');
 
       // Animated pixel spectators seated in 3D tiers
-      for (let fx = -8.6; fx <= 8.6; fx += 0.95) {
+      for (let fx = -8.6; fx <= 8.6; fx += 0.57) {
         const jump = scored ? (((tick + Math.round(fx * 3) + tier) % 2 === 0) ? 0.28 : 0.14) : (((tick + Math.round(fx * 5) + tier * 7) % 19 === 0) ? 0.12 : 0);
         const q = proj(fx, ty + 0.35 + jump, tz + 0.1);
         if (!q || q.x < -4 || q.x > W + 4) continue;
@@ -2899,7 +2937,7 @@ function initCourtsideScene() {
         ctx.fillStyle = (tier + Math.round(fx)) % 2 === 0 ? '#d8a680' : '#8c5a3c';
         ctx.fillRect(Math.round(q.x - pw / 4), Math.round(q.y) - Math.max(1, Math.round(ph * 0.45)), Math.max(1, Math.round(pw * 0.5)), Math.max(1, Math.round(ph * 0.45)));
       }
-      for (let fz = -0.8; fz <= 10.5; fz += 1.05) {
+      for (let fz = -0.8; fz <= 10.5; fz += 0.56) {
         const jump = scored ? (((tick + Math.round(fz * 3) + tier) % 2 === 0) ? 0.26 : 0.12) : 0;
         const q = proj(rxS - 0.1, ty + 0.35 + jump, fz);
         if (!q || q.x < -4 || q.x > W + 4) continue;
@@ -2908,9 +2946,13 @@ function initCourtsideScene() {
         const pick = Math.abs(Math.round(fz * 3) + tier * 4) % 7;
         ctx.fillStyle = pick === 0 ? p.defC : (pick === 1 ? p.offC : '#3c4366');
         ctx.fillRect(Math.round(q.x - pw / 2), Math.round(q.y), pw, ph);
+        ctx.fillStyle = pick%2 ? '#c39376' : '#835443';
+        ctx.fillRect(q.x-pw*.24,q.y-ph*.44,pw*.48,ph*.45);
       }
     }
 
+    ctx.fillStyle='#090d2370';
+    ctx.fillRect(0,0,W,H);
     // 3D Glowing LED Courtside Ribbon Boards (baseline & far sideline)
     drawPoly3D([[-8.8, 0.0, -1.2], [8.8, 0.0, -1.2], [8.8, 0.65, -1.2], [-8.8, 0.65, -1.2]], '#171c33');
     for (let lx = -8.4; lx < 8.4; lx += 1.4) {
@@ -3004,156 +3046,96 @@ function initCourtsideScene() {
       const rw = Math.max(4, Math.round(rimC.sc * 0.48));
       const rh = Math.max(2, Math.round(rimC.sc * 0.16));
       ctx.strokeStyle = '#ff6b26';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.ellipse(rimC.x, rimC.y, rw * 0.5, rh * 0.5, 0, 0, Math.PI * 2);
       ctx.stroke();
-      const swish = scored && t < swishT + 0.12 ? Math.round(Math.sin((t - swishT) * 52) * 2) : 0;
-      const netH = Math.max(3, Math.round(rimC.sc * 0.44));
-      ctx.fillStyle = 'rgba(244,248,255,0.88)';
-      ctx.fillRect(Math.round(rimC.x - rw * 0.34), Math.round(rimC.y + 1), 1, netH);
-      ctx.fillRect(Math.round(rimC.x), Math.round(rimC.y + 1), 1, netH + 1);
-      ctx.fillRect(Math.round(rimC.x + rw * 0.34) + swish, Math.round(rimC.y + 1), 1, netH);
-      ctx.fillRect(Math.round(rimC.x - rw * 0.25) + swish, Math.round(rimC.y + netH - 1), Math.max(3, Math.round(rw * 0.55)), 1);
-    }
-
-    // 5. Build 3D Actors (sorted back-to-front by camera depth `z`)
-    const actors = [];
-    p.mates.forEach(([mx, mz], i) => {
-      const wob = Math.sin(t * Math.PI * 2 + i) * 0.25;
-      actors.push({ wx: mx + wob, wy: 0, wz: mz, c: p.offC, tr: p.offTrim, sk: p.skinOff, up: scored, wv: false });
-    });
-    p.defs.forEach(([dx, dz], i) => {
-      const wob = Math.cos(t * Math.PI * 2 + i) * 0.2;
-      actors.push({ wx: dx + wob, wy: 0, wz: dz, c: p.defC, tr: p.defTrim, sk: p.skinDef, up: false, wv: false });
-    });
-
-    const moveP = Math.min(1, t / releaseT);
-    const sx = p.shooterStart[0] + (p.shooterMove[0] - p.shooterStart[0]) * moveP;
-    const sz = p.shooterStart[1] + (p.shooterMove[1] - p.shooterStart[1]) * moveP;
-    const jumpY = (t >= releaseT - 0.04 && t <= releaseT + 0.09) ? Math.sin(((t - (releaseT - 0.04)) / 0.13) * Math.PI) * 0.65 : 0;
-    const shooterUp = t >= releaseT - 0.04 && t <= releaseT + 0.14;
-    const shooterWave = scored && p.wave;
-    const defContest = t >= releaseT - 0.03 && t <= releaseT + 0.12;
-    const defX = p.defPos[0] + (sx - p.defPos[0]) * 0.24 * moveP;
-    const defZ = p.defPos[1] + (sz - p.defPos[1]) * 0.24 * moveP;
-
-    actors.push({ wx: sx, wy: jumpY, wz: sz, c: p.offC, tr: p.offTrim, sk: p.skinOff, up: shooterUp, wv: shooterWave });
-    actors.push({ wx: defX, wy: defContest ? 0.35 : 0, wz: defZ, c: p.defC, tr: p.defTrim, sk: p.skinDef, up: defContest, wv: false });
-
-    const drawList = [];
-    actors.forEach(a => {
-      const base = proj(a.wx, 0, a.wz);
-      const feet = proj(a.wx, a.wy, a.wz);
-      const top = proj(a.wx, a.wy + 1.98, a.wz);
-      if (!base || !feet || !top) return;
-      drawList.push({ z: base.z, base, feet, top, a });
-    });
-    drawList.sort((a, b) => b.z - a.z);
-
-    drawList.forEach(({ base, feet, top, a }) => {
-      const h = Math.max(9, Math.round(feet.y - top.y));
-      const w = Math.max(4, Math.round(h * 0.42));
-      const px = Math.round(feet.x);
-      const py = Math.round(feet.y);
-      // 3D Ground contact shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.34)';
-      ctx.fillRect(Math.round(base.x - w * 0.6), Math.round(base.y) - 1, Math.round(w * 1.2), 2);
-      // Legs & sneakers
-      const legH = Math.max(2, Math.round(h * 0.28));
-      const legW = Math.max(1, Math.round(w * 0.32));
-      ctx.fillStyle = '#181a24';
-      ctx.fillRect(px - Math.round(w * 0.36), py - legH, legW, legH);
-      ctx.fillRect(px + Math.round(w * 0.08), py - legH, legW, legH);
-      // Jersey + trim
-      const bodyH = Math.max(3, Math.round(h * 0.40));
-      const bodyY = py - legH - bodyH;
-      ctx.fillStyle = a.c;
-      ctx.fillRect(px - Math.round(w / 2), bodyY, w, bodyH);
-      ctx.fillStyle = a.tr;
-      ctx.fillRect(px - Math.round(w / 2) + 1, bodyY + 1, Math.max(1, w - 2), Math.max(1, Math.round(bodyH * 0.22)));
-      // Arms
-      const armW = Math.max(1, Math.round(w * 0.24));
-      ctx.fillStyle = a.sk;
-      if (a.up) {
-        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY - Math.round(bodyH * 0.65), armW, Math.round(bodyH * 0.9));
-        ctx.fillRect(px + Math.round(w / 2), bodyY - Math.round(bodyH * 0.65), armW, Math.round(bodyH * 0.9));
-      } else if (a.wv) {
-        ctx.fillRect(px + Math.round(w / 2), bodyY - Math.round(bodyH * 0.65), armW + 1, Math.round(bodyH * 0.8));
-        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY + 1, armW, Math.round(bodyH * 0.6));
-      } else {
-        ctx.fillRect(px - Math.round(w / 2) - armW, bodyY + 1, armW, Math.round(bodyH * 0.65));
-        ctx.fillRect(px + Math.round(w / 2), bodyY + 1, armW, Math.round(bodyH * 0.65));
+      const swing=scored?Math.sin(after*18)*Math.exp(-after*5):0;
+      for(let i=0;i<10;i++){
+        const a=i*Math.PI/5;
+        for(const k of [-1,1])drawLine3D([.23*Math.cos(a),3.05,1.38+.23*Math.sin(a)],
+          [.14*Math.cos(a+k)+.13*swing,2.61-.18*swing,1.38+.14*Math.sin(a+k)],'#ffffffab',1.35);
       }
-      // Head
-      const headS = Math.max(3, Math.round(h * 0.25));
-      ctx.fillStyle = '#1b1410';
-      ctx.fillRect(px - Math.round(headS / 2), bodyY - headS, headS, headS);
-      ctx.fillStyle = a.sk;
-      ctx.fillRect(px - Math.round(headS / 2) + 1, bodyY - headS + 1, Math.max(1, headS - 2), Math.max(1, headS - 2));
-    });
-
-    // 6. True 3D Basketball Trajectory + Floor Shadow
-    let bx = sx - 0.35, by = 1.0, bz = sz - 0.2;
-    if (p.passStep && t < 0.28) {
-      const pt = Math.max(0, (t - 0.08) / 0.20);
-      bx = p.passerPos[0] + (sx - p.passerPos[0]) * pt;
-      bz = p.passerPos[1] + (sz - p.passerPos[1]) * pt;
-      by = 1.2 + Math.sin(pt * Math.PI) * 1.1;
-    } else if (t < releaseT) {
-      const db = Math.abs(Math.sin(t * 28));
-      bx = sx + (sx > 0 ? -0.35 : 0.35);
-      bz = sz - 0.25;
-      by = 0.18 + db * 0.95;
-    } else if (t < arriveT) {
-      const ft = (t - releaseT) / (arriveT - releaseT);
-      bx = sx + (0 - sx) * ft;
-      bz = sz + (1.38 - sz) * ft;
-      by = (2.35 + (3.12 - 2.35) * ft) + Math.sin(ft * Math.PI) * (p.arcH - 2.8);
-    } else if (p.bounces > 0 && t < swishT) {
-      const bt = (t - arriveT) / (swishT - arriveT);
-      const bIdx = Math.floor(bt * p.bounces);
-      const bFrac = (bt * p.bounces) - bIdx;
-      const bH = [1.05, 0.78, 0.52, 0.28][bIdx] || 0.25;
-      const bOff = [0.22, -0.20, 0.14, 0][bIdx] || 0;
-      bx = bOff;
-      bz = 1.38;
-      by = 3.12 + Math.sin(bFrac * Math.PI) * bH;
-    } else {
-      const dt = Math.min(1, (t - swishT) / 0.18);
-      bx = dt > 0.5 ? (dt - 0.5) * 0.6 : 0;
-      bz = 1.38 + dt * 0.35;
-      by = Math.max(0.16, 3.05 - dt * 2.9);
     }
-    const bShad = proj(bx, 0.02, bz);
-    if (bShad) {
-      ctx.fillStyle = 'rgba(0,0,0,0.32)';
-      ctx.fillRect(Math.round(bShad.x) - 1, Math.round(bShad.y), 3, 1);
+    const players=[];
+    function add(x,z,attack,role=''){
+      const base=proj(x,0,z);
+      if(base)players.push({x,z,attack,role,base});
     }
-    const bProj = proj(bx, by, bz);
-    if (bProj) {
-      const bs = Math.max(3, Math.round(bProj.sc * 0.26));
-      ctx.fillStyle = '#ff7b29';
-      ctx.fillRect(Math.round(bProj.x - bs / 2), Math.round(bProj.y - bs / 2), bs, bs);
-      ctx.fillStyle = '#ffd24c';
-      ctx.fillRect(Math.round(bProj.x - bs / 2), Math.round(bProj.y - bs / 2), 1, 1);
+    p.mates.forEach(([x,z],i)=>add(x,z,true,p.passStep&&i===1?'pass':''));
+    p.defs.forEach(([x,z])=>add(x,z,false));
+    add(sx,sz,true,'shot');
+    const rush=smooth(s/release);
+    add(mix(p.defPos[0],sx+dx*.98,rush),mix(p.defPos[1],sz+dz*.98,rush),false,'guard');
+    function oval(q,w,h,color){
+      ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(q.x,q.y,w,h,0,0,Math.PI*2);ctx.fill();
     }
-
-    // 7. Front-Row Courtside POV Framing (Neighboring Row-1 spectators & seat shoulders)
-    const react = scored ? -2 : 0;
-    ctx.fillStyle = '#070912';
-    // Left courtside neighbor shoulder & head (Row 1 next to you)
-    ctx.fillRect(0, H - 10 + react, 18, 12);
-    ctx.fillRect(2, H - 15 + react, 9, 6);
-    ctx.fillStyle = '#111629';
-    ctx.fillRect(2, H - 9 + react, 14, 2);
-    // Right courtside neighbor shoulder & head
-    ctx.fillStyle = '#070912';
-    ctx.fillRect(W - 18, H - 10 + react, 18, 12);
-    ctx.fillRect(W - 11, H - 15 + react, 9, 6);
-    ctx.fillStyle = '#111629';
-    ctx.fillRect(W - 16, H - 9 + react, 14, 2);
-
+    for(const {x,z,attack,role,base} of players.sort((a,b)=>b.base.z-a.base.z)){
+      const shot=role==='shot',guard=role==='guard';
+      const kit=attack?p.offC:p.defC,trim=attack?p.offTrim:p.defTrim,skin=attack?p.skinOff:p.skinDef;
+      const up=shot?lift:guard?jump(sec+.19):0;
+      const run=shot?Math.sin(move*Math.PI):0;
+      const stride=run*Math.sin(s*13);
+      const bend=shot||guard?.23*Math.exp(-((sec+.32)**2)/.016)+.16*Math.exp(-((sec-.4)**2)/.012):.06;
+      const hip=1+up-bend-.08*Math.abs(stride);
+      const a=attack?Math.atan2(-x,1.38-z):Math.atan2(sx-x,sz-z);
+      const f=Math.sin(a),l=Math.cos(a);
+      const at=(side,y,front=0)=>[x+l*side+f*front,y,z-f*side+l*front];
+      function limb(A,B,w,v,c){
+        const q=proj(...A),r=proj(...B);
+        if(!q||!r)return;
+        const u=Math.atan2(r.y-q.y,r.x-q.x),nx=Math.sin(u),ny=-Math.cos(u);
+        function face(i,j,color){
+          ctx.fillStyle=color;ctx.beginPath();
+          for(const [pt,k] of [[q,i*w],[r,i*v],[r,j*v],[q,j*w]])ctx.lineTo(pt.x+nx*k*pt.sc,pt.y+ny*k*pt.sc);
+          ctx.closePath();ctx.fill();
+        }
+        face(-1,1,c);face(-1,-.32,'#14163466');face(.62,1,'#fff3');
+      }
+      oval(base,base.sc*.46,base.sc*.095,'#29193555');
+      for(const k of [-1,1]){
+        const step=k*stride;
+        const foot=at(k*.21,.09+up+.23*Math.max(0,step),step*.44-.22*up);
+        const knee=at(k*.18,hip-.43,.12+bend+step*.27);
+        limb(knee,foot,.089,.055,skin);
+        limb(at(k*.12,hip),knee,.146,.113,kit);
+        limb(lerp(knee,foot,.72),foot,.065,.07,'#fff');
+        limb(foot,[foot[0]+f*.23,foot[1]-.025,foot[2]+l*.23],.09,.067,trim);
+      }
+      const lean=.08+run*.16+bend*.32;
+      limb(at(0,hip-.06),at(0,hip+.59,lean),.2,.27,kit);
+      limb(at(0,hip),at(0,hip+.055),.209,.21,trim);
+      limb(at(0,hip+.55,lean),at(0,hip+.62,lean),.267,.21,trim);
+      limb(at(0,hip+.6,lean),at(0,hip+.91,lean),.105,.14,skin);
+      limb(at(0,hip+.84,lean),at(0,hip+.98,lean),.15,.123,'#231c2a');
+      for(const k of [-1,1]){
+        const shoulder=at(k*.22,hip+.53,lean);
+        const raise=shot?gather*(1-smooth((sec-.45)/.46)):guard?smooth((sec+.34)/.25)*(1-smooth((sec-.25)/.3)):attack?smooth(after/.34):0;
+        let wrist=at(k*.34,hip+.01,.22-k*stride*.29);
+        if(shot&&sec<0&&(k===1||gather>.01||p.passStep)){
+          if(!p.passStep && sec<-.48) wrist=at(k*.32,.96+.18*(ball[1]-.5),.17);
+          else wrist=lerp(wrist,[ball[0]+l*k*.09,ball[1]-.06,ball[2]-f*k*.09],k===1||p.passStep?1:gather);
+        }else if(role==='pass'&&s<1){
+          wrist=at(k*.1,1.6,.51);
+        }else{
+          wrist=lerp(wrist,at(k*.17,hip+1.17,.46),raise);
+          if(shot&&p.wave&&k===1)wrist=lerp(wrist,at(.43+.18*Math.sin(16*after),hip+.99),smooth(after/.35));
+        }
+        const elbow=lerp(shoulder,wrist,.5);
+        elbow[1]-=.12*(1-raise);elbow[0]+=f*.12;elbow[2]+=l*.12;
+        limb(shoulder,elbow,.091,.066,skin);limb(elbow,wrist,.073,.05,skin);
+        oval(proj(...wrist),base.sc*.06,base.sc*.072,skin);
+      }
+    }
+    const q=proj(...ball),r=q.sc*.124;
+    oval(proj(ball[0],0,ball[2]),r,r*.32,'#2a16284d');
+    oval(q,r+1,r+1,'#492538');oval(q,r,r,'#ff802d');
+    ctx.save();ctx.translate(q.x,q.y);ctx.rotate(sec*9);
+    ctx.strokeStyle='#642c24';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(r,0);
+    ctx.moveTo(0,-r);ctx.quadraticCurveTo(r*.8,0,0,r);ctx.stroke();ctx.restore();
+    const shade=ctx.createLinearGradient(0,0,0,H);
+    shade.addColorStop(0,'#050919bb');shade.addColorStop(.23,'#05091900');shade.addColorStop(.86,'#05091900');shade.addColorStop(1,'#05091988');
+    ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
     courtRaf = requestAnimationFrame(renderLoop);
   };
 
