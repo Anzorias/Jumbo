@@ -1,0 +1,45 @@
+name: Jumbo guncelle
+
+on:
+  schedule:
+    - cron: '53 3,9,12,14,17 * * *'  # haber saatleri (TSİ 07, 13, 16, 18, 21 öncesi)
+    - cron: '20 6 * * *'
+    - cron: '5 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: guncelle
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt requests
+      - name: Haberler
+        if: always()
+        run: python update_news.py
+      - name: Fenerbahce
+        if: always()
+        run: python update_fenerbahce.py
+      - name: NBA
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python update_nba.py
+      - name: Kaydet ve yayinla
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news-data.json fenerbahce-data.json nba-data.json
+          git diff --staged --quiet || (git commit -m "Jumbo guncelleme" && git pull --rebase -X theirs && git push)
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
