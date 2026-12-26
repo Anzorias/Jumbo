@@ -83,6 +83,26 @@ def fetch_clubs(season_code: str, existing_logos: dict):
     return logos
 
 
+RANKS = {}
+
+
+def compute_ranks(games):
+    """Oynanan normal sezon maçlarından sıralama (galibiyet oranı, sonra sayı farkı)."""
+    table = {}
+    for g in games:
+        rnd = int((g.get("round") or {}).get("round") or g.get("roundNumber") or 0)
+        if not g.get("played") or rnd > 38:
+            continue
+        home, road = g.get("local") or {}, g.get("road") or {}
+        for me, other in ((home, road), (road, home)):
+            code = str((me.get("club") or {}).get("code") or "").upper().strip()
+            diff = int(me.get("score") or 0) - int(other.get("score") or 0)
+            w, n, d = table.get(code, (0, 0, 0))
+            table[code] = (w + (diff > 0), n + 1, d + diff)
+    order = sorted(table, key=lambda c: (-table[c][0] / table[c][1], -table[c][2]))
+    return {code: i + 1 for i, code in enumerate(order)}
+
+
 def fetch_fb_games(season_code: str, logos: dict):
     all_games = []
     offset = 0
@@ -98,6 +118,8 @@ def fetch_fb_games(season_code: str, logos: dict):
         if offset >= total or len(batch) < limit:
             break
 
+    RANKS.clear()
+    RANKS.update(compute_ranks(all_games))
     past = []
     upcoming = []
     for g in all_games:
@@ -139,6 +161,7 @@ def fetch_fb_games(season_code: str, logos: dict):
                 "date": d_iso,
                 "time": hhmm,
                 "round": rnd,
+                "phase": str((g.get("phaseType") or {}).get("code") or ""),
                 "away": a_code,
                 "awayName": a_name,
                 "home": h_code,
@@ -152,6 +175,7 @@ def fetch_fb_games(season_code: str, logos: dict):
                 "date": d_iso,
                 "time": hhmm,
                 "round": rnd,
+                "phase": str((g.get("phaseType") or {}).get("code") or ""),
                 "away": a_code,
                 "awayName": a_name,
                 "home": h_code,
@@ -253,6 +277,7 @@ def main():
         "past": past,
         "upcoming": upcoming,
         "standings": standings,
+        "ranks": RANKS,
         "logos": logos,
     }
 
