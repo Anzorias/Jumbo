@@ -62,14 +62,14 @@ def patch_upstream_html(raw_html: str) -> str:
             flags=re.I,
         )
 
-    # 4) Ensure ?g=<index> deep-link from Jumbo's Matches tab still opens the selected game directly
-    if "URLSearchParams(location.search).get('g')" not in html_out:
-        html_out = re.sub(
-            r"\blet\s+gm\s*=\s*null\s*;",
-            "let gm = new URLSearchParams(location.search).get('g'); gm = gm === null ? null : Number(gm);",
-            html_out,
-            count=1,
-        )
+    # 4) Jumbo'dan gelen ?m=SAS-NYK bağlantısı: maçı sıra numarasıyla değil takımlarla bul
+    if "JUMBO_M" not in html_out:
+        html_out = re.sub(r"\blet\s+gm\s*=[^\n]*",
+                          "let gm = null; let JUMBO_M = new URLSearchParams(location.search).get('m');", html_out, count=1)
+        html_out = re.sub(r"([ \t]*)(const g = \(gm !== null && n\.prev\))",
+                          lambda m: m[1] + "if (JUMBO_M && n.prev) { const i = n.prev.findIndex(p => p[0] + '-' + p[1] === JUMBO_M); gm = i < 0 ? null : i; }\n" + m[1] + m[2],
+                          html_out, count=1)
+        html_out = re.sub(r"([ \t]*)(const nextGm = t\.dataset\.gm)", lambda m: m[1] + "JUMBO_M = null;\n" + m[1] + m[2], html_out, count=1)
 
     # 5) Point nba.html data fetch directly to friend's live nba-data.json so updates appear instantly
     html_out = html_out.replace("'./nba-data.json?t='", "'https://djuliann.github.io/Gunluk-NBA-Guncelleme/nba-data.json?t='")

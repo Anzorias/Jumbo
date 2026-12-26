@@ -244,7 +244,7 @@ function matches(){
 
   return `<h2>Son maçlar</h2><small>İstatistikler için maça dokun.</small>`
     +fbPastTop
-    +prev.map(([[a,h,x,y],i])=>{const p=sum(x),q=sum(y),star=N.det&&N.det[i]&&N.det[i].s;return `<a class="c m ${hou(a,h)?'hi':''}" href="nba.html?g=${i}">${row(a,p,p<q)}${row(h,q,q<p)}${star?`<small>⭐ ${esc(star)}</small>`:''}</a>`}).join('')
+    +prev.map(([[a,h,x,y],i])=>{const p=sum(x),q=sum(y),star=N.det&&N.det[i]&&N.det[i].s;return `<a class="c m ${hou(a,h)?'hi':''}" href="nba.html?m=${a}-${h}">${row(a,p,p<q)}${row(h,q,q<p)}${star?`<small>⭐ ${esc(star)}</small>`:''}</a>`}).join('')
     +`<h2>${esc(N.nextDay||'Sıradaki maçlar')}</h2><small>Saatler TSİ · @ ev sahibi takım</small>`
     +fbNextTop
     +(nxt.length?nxt.map(nextCard).join(''):(!fbNextTop?'<p class="c">Yaklaşan maç bulunamadı.</p>':''))
@@ -369,7 +369,7 @@ function renderEventCard(ev){
   const sc=ev.type=='nba'&&nbaScore(sel,ev.a,ev.h);
   if(sc){
     const i=(N.prev||[]).findIndex(p=>p[0]==ev.a&&p[1]==ev.h);
-    return `<a class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}" href="nba.html${i<0?'':'?g='+i}" style="display:block;text-decoration:none;color:inherit"><small>✅ Maç bitti${i<0?'':' · istatistikler ›'}</small>${row(ev.a,sc[0],sc[0]<sc[1])}${row(ev.h,sc[1],sc[1]<sc[0])}</a>`;
+    return `<a class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}" href="nba.html?m=${ev.a}-${ev.h}" style="display:block;text-decoration:none;color:inherit"><small>✅ Maç bitti${i<0?'':' · istatistikler ›'}</small>${row(ev.a,sc[0],sc[0]<sc[1])}${row(ev.h,sc[1],sc[1]<sc[0])}</a>`;
   }
   if(ev.type=='nba'){
     return `<div class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}">`

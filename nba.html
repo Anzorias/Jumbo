@@ -697,7 +697,7 @@ function lbsToKg(val, disp) {
 }
 
 let DATA = { u: 0, when: 'Yükleniyor…', prev: [], det: [], nextDay: '', next: '', news: [] };
-let gm = new URLSearchParams(location.search).get('g'); gm = gm === null ? null : Number(gm);
+let gm = null; let JUMBO_M = new URLSearchParams(location.search).get('m');
 try {
   const cached = JSON.parse(localStorage.nba_cache || 'null');
   if (cached && typeof cached === 'object' && Array.isArray(cached.prev) && cached.prev.length && cached.u > DATA.u) {
@@ -885,6 +885,7 @@ function nbaView() {
     return `<table>${qHeader(cols)}${row(a, x || [], sum(x || []) > sum(y || []), cols)}${row(h, y || [], sum(y || []) > sum(x || []), cols)}</table>`;
   };
   const star = '<i class="star">★</i>';
+  if (JUMBO_M && n.prev) { const i = n.prev.findIndex(p => p[0] + '-' + p[1] === JUMBO_M); gm = i < 0 ? null : i; }
   const g = (gm !== null && n.prev) ? n.prev[gm] : null;
   const d = (g && n.det) ? n.det[gm] : null;
 
@@ -2322,6 +2323,7 @@ main.addEventListener('click', e => {
   }
   const t = e.target.closest('[data-gm]');
   if (t) {
+    JUMBO_M = null;
     const nextGm = t.dataset.gm === '' ? null : Number(t.dataset.gm);
     if (gm === null && nextGm !== null) {
       gm = nextGm;
