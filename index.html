@@ -215,24 +215,10 @@ function dayDiff(dStr){
   const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=new Date(y,m-1,d);
   return Math.round((b-a)/864e5);
 }
-function fbPrevCard(g){
-  return `<a class="c m fb-hi" href="euroleague.html">`
-    +`<div class="nx-top" style="margin-bottom:4px"><span class="fb-tag">💛💙 EuroLeague · Hafta ${esc(g.round)}</span><small>${esc(g.date.slice(8,10))} ${AY[Number(g.date.slice(5,7))-1]}</small></div>`
-    +`<div class="t ${g.awayScore<g.homeScore?'lose':''}">${elLogo(g.away)}<span>${esc(g.awayName)}</span><b>${g.awayScore}</b></div>`
-    +`<div class="t ${g.homeScore<g.awayScore?'lose':''}">${elLogo(g.home)}<span>@ ${esc(g.homeName)}</span><b>${g.homeScore}</b></div>`
-    +(E.record?`<small>🏆 Sezon: ${esc(E.record)} · Seri: ${esc(E.streak||'-')}</small>`:'')
-    +`</a>`;
-}
-function fbNextCard(g){
-  const isFbA=['ULK','FBB','FEN'].includes(g.away),isFbH=['ULK','FBB','FEN'].includes(g.home);
-  const rec=E.record||'';
-  return `<a class="c nx fb-hi" href="euroleague.html">`
-    +`<div class="nx-top"><span class="nx-time">${esc(g.time)}</span><span class="fb-tag">💛💙 EuroLeague</span></div>`
-    +`<div class="nx-teams">`
-    +`<div class="nx-row"><span class="nx-at"></span>${elLogo(g.away)}<span class="nx-name">${esc(g.awayName)}</span>${isFbA&&rec?`<span class="wl-pill">${esc(rec)}</span>`:''}</div>`
-    +`<div class="nx-row"><span class="nx-at">@</span>${elLogo(g.home)}<span class="nx-name">${esc(g.homeName)}</span>${isFbH&&rec?`<span class="wl-pill">${esc(rec)}</span>`:''}</div>`
-    +`</div><div class="tv-row"><span class="tv-b tv-ss">${TV_SVG}${esc(g.tv||'S Sport')}</span>${g.venue?`<small style="margin-left:auto">🏟️ ${esc(g.venue)}</small>`:''}</div></a>`;
-}
+const fbDate=g=>`${+g.date.slice(8,10)} ${AY[+g.date.slice(5,7)-1]}`;
+const fbRow=(code,name,sc,lose)=>`<div class="ln ${lose?'lose':''}">${elLogo(code,name)}<span>${esc(name)}</span>${sc==null?'':`<b>${sc}</b>`}</div>`;
+function fbPrevCard(g){return `<div class="gm"><div class="nh"><b>${fbDate(g)}</b></div>${fbRow(g.away,g.awayName,g.awayScore,g.awayScore<g.homeScore)}${fbRow(g.home,g.homeName,g.homeScore,g.homeScore<g.awayScore)}</div>`}
+function fbNextCard(g){return `<div class="gm"><div class="nh"><b>${fbDate(g)} · ${esc(g.time)}</b></div>${fbRow(g.away,g.awayName)}${fbRow(g.home,g.homeName)}${g.tv?`<span class="tv-b tv-ss">${esc(g.tv)}</span>`:''}</div>`}
 let mSub='mac';
 // Satır: ad,dk,sayı,rib,ast,çalma,blok,kayıp,şut,üçlük,serbest,+/-,id,pozisyon
 function gameStars(){
@@ -270,16 +256,17 @@ function starCard(title,p,note){
   return `<a class="st" href="nba.html?m=${g[0]}-${g[1]}"><small>${title}</small><img alt="" src="https://a.espncdn.com/i/headshots/nba/players/full/${esc(p.id)}.png" onerror="this.remove()"><b>${esc(p.name)}</b><span class="stl">${p.pts} SAY · ${p.reb} RİB · ${p.ast} AST</span><small>${esc(TN[p.team]||p.team)} · ${note}</small></a>`;
 }
 function matches(){
-  const tabs=`<div class="sub">${[['mac','🏀 Maçlar'],['el','💛 EuroLeague']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}<a href="nba.html?s=puan">📊 NBA Puan Durumu</a></div>`;
-  if(mSub=='el')return tabs+`<div class="c"><b>Fenerbahçe Beko</b> · ${esc(E.record||'')}</div><h2>Sıradaki maçlar</h2>`+(E.upcoming||[]).slice(0,6).map(fbNextCard).join('')+`<h2>Son sonuçlar</h2>`+[...(E.past||[])].sort((x,y)=>y.date.localeCompare(x.date)).slice(0,6).map(fbPrevCard).join('')+`<p><a href="euroleague.html">Tüm fikstür ve ayrıntılar ›</a></p>`;
+  const tabs=`<div class="sub">${[['mac','🏀 NBA Maçları'],['el','💛 Fenerbahçe']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}<a href="nba.html?s=puan">📊 NBA Standings</a></div>`;
+  if(mSub=='el'){const last=[...(E.past||[])].sort((x,y)=>y.date.localeCompare(x.date)).slice(0,1);
+    return tabs+`<div class="fbh"><div class="gm">${elLogo('ULK','Fenerbahçe Beko')}<div><b>Fenerbahçe Beko</b><small>${esc(E.record||'')} (G-M)</small></div></div><a class="gm" href="https://www.euroleaguebasketball.net/tr/euroleague/standings/" target="_blank" rel="noopener">📊 EuroLeague<br>Puan Durumu</a></div>`
+    +`<h2>Sıradaki maçlar</h2><div class="grid2">${(E.upcoming||[]).slice(0,6).map(fbNextCard).join('')}</div><h2>Son sonuç</h2><div class="grid2">${last.map(fbPrevCard).join('')}</div>`}
   const sum=q=>(q||[]).reduce((p,c)=>p+c,0);
   const prev=(N.prev||[]).slice().sort((x,y)=>hou(y[0],y[1])-hou(x[0],x[1]));
   const line=(t,v,l)=>`<div class="ln ${l?'lose':''}">${logo(t)}<span>${esc(TN[t]||t)}</span><b>${v}</b></div>`;
   const {best,odd}=gameStars();
-  const fbNow=(E.past||[]).filter(g=>{const d=dayDiff(g.date);return d>=-2&&d<=0}).map(fbPrevCard).join('')+(E.upcoming||[]).filter(g=>{const d=dayDiff(g.date);return d>=0&&d<=1}).map(fbNextCard).join('');
   return tabs
    +`<div class="stars">${starCard('⭐ Günün Oyuncusu',best,best?'şut '+esc(best.fg):'')}${starCard('🎲 Günün Tahmin Edilemez Performansı',odd,odd?`sezon ort. +${Math.round(odd.jump)} (sayı+rib+ast)`:'')}</div>`
-   +fbNow+`<h2>Son maçlar</h2><div class="grid2">${prev.map(([a,h,x,y])=>{const p=sum(x),q=sum(y);return `<a class="gm ${hou(a,h)?'hi':''}" href="nba.html?m=${a}-${h}">${line(a,p,p<q)}${line(h,q,q<p)}</a>`}).join('')}</div>`
+   +`<h2>Son maçlar</h2><div class="grid2">${prev.map(([a,h,x,y])=>{const p=sum(x),q=sum(y);return `<a class="gm ${hou(a,h)?'hi':''}" href="nba.html?m=${a}-${h}">${line(a,p,p<q)}${line(h,q,q<p)}</a>`}).join('')}</div>`
    +`<h2>${esc(N.nextDay||'Sıradaki maçlar')}</h2><div class="grid2">${next().sort((x,y)=>x[0].localeCompare(y[0])).map(([t,a,h])=>{
       const tv=getSSportCal().find(x=>x[2]==a&&x[3]==h&&(x[0]==nextDate()||x[1]==t));
       return `<div class="gm ${hou(a,h)?'hi':''}"><div class="nh"><b>🕒 ${esc(t)}</b>${tv?'<span class="tv-b tv-ss">S Sport</span>':''}</div>${[a,h].map(c=>`<div class="ln">${logo(c)}<span>${esc(TN[c]||c)}</span></div>`).join('')}</div>`}).join('')}</div>`;
@@ -413,7 +400,7 @@ function renderEventCard(ev){
   }
   if(ev.type=='fb'){
     const g=ev.g,done=g.homeScore!=null,fbHome=['ULK','FBB','FEN'].includes(g.home);
-    return `<a class="c ev-card ev-fb" href="euroleague.html" style="text-decoration:none;color:inherit">`
+    return `<a class="c ev-card ev-fb" href="#" data-do="fener" style="text-decoration:none;color:inherit">`
       +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><div style="display:flex;gap:5px"><span class="tv-b el-b">${fbHome?'🏠 Ev':'✈️ Dep'}</span><span class="tv-b tv-ss">${TV_SVG}${esc(g.tv||'S Sport')}</span></div></div>`
       +`<div class="ev-fb-em">${elLogo(g.away,g.awayName)}${done?`<b class="ev-fb-sc">${g.awayScore}</b>`:''}<span class="fb-sep-pill">—</span>${done?`<b class="ev-fb-sc">${g.homeScore}</b>`:''}${elLogo(g.home,g.homeName)}</div>`
       +(g.venue?`<small>🏟️ ${esc(g.venue)}</small>`:'')
@@ -565,7 +552,7 @@ document.addEventListener('focusout',e=>{if(e.target&&e.target.id=='nt')saveNote
 document.addEventListener('click',e=>{
   if(!e.target.closest('#tp')&&!e.target.closest('#th')){$('#tp').classList.remove('open');$('#th').setAttribute('aria-expanded','false')}
   const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,v=b.dataset.v,k=iso(new Date());
-  if(a=='sub'){mSub=v;draw()}else if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
+  if(a=='fener'){e.preventDefault();tab=1;mSub='el';draw();scrollTo(0,0)}else if(a=='sub'){mSub=v;draw()}else if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
   else if(a=='go'){const go=()=>{open=v;tab=3;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
   else if(a=='tadd'){addOpen=!addOpen;draw()}
   else if(a=='cf'){calFlt=v;draw()}
@@ -676,5 +663,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 <style>
 .sub a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:16px;border:1px solid #2C3D66;background:var(--card,#182648);color:inherit;text-decoration:none;font-size:13px;font-weight:800;padding:4px}
 .nh{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;min-height:22px}.nh .tv-b{font-size:10px;padding:1px 6px}.ln span:not([style]){font-size:12.5px}
+</style>
+<style>
+.fbh{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.fbh .gm{display:flex;align-items:center;gap:8px}.fbh a{justify-content:center;text-align:center;font-weight:800;font-size:13px}.fbh img{width:38px!important;height:38px!important}.fbh b,.fbh small{display:block;line-height:1.25}
 </style>
 </body></html>
