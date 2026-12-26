@@ -20,6 +20,12 @@
   page = page.split("'./nba-data.json?t='").join("'" + SITE + "nba-data.json?t='");
   // senin depondaki veri daha yeniyse onu kullan
   sub('const fresh = await r.json();', () => "let fresh = await r.json();\n try { const l = await (await fetch('./nba-data.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (l.prev && (+l.u || 0) > (+fresh.u || 0)) fresh = Object.assign({}, fresh, l); } catch (e) {}");
+  // ?s=puan: onun puan durumu bölümünü açıp oraya kaydır
+  if (new URLSearchParams(location.search).get('s') === 'puan') {
+    const js = "let n=0,done=0;const t=setInterval(()=>{const e=document.querySelector('[data-sec=standings]');if(e&&e.offsetHeight){if(e.classList.contains('closed'))e.querySelector('[data-toggle]').click();if(done++<8)e.scrollIntoView()}if(++n>40||done>=8)clearInterval(t)},250);addEventListener('touchstart',()=>clearInterval(t),{once:true})";
+    const i = page.lastIndexOf('</body>');
+    page = page.slice(0, i) + '<script>' + js + '<\/script>' + page.slice(i);
+  }
   document.open(); document.write(page); document.close();
 })();
 </script></body></html>

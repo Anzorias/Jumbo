@@ -270,8 +270,7 @@ function starCard(title,p,note){
   return `<a class="st" href="nba.html?m=${g[0]}-${g[1]}"><small>${title}</small><img alt="" src="https://a.espncdn.com/i/headshots/nba/players/full/${esc(p.id)}.png" onerror="this.remove()"><b>${esc(p.name)}</b><span class="stl">${p.pts} SAY · ${p.reb} RİB · ${p.ast} AST</span><small>${esc(TN[p.team]||p.team)} · ${note}</small></a>`;
 }
 function matches(){
-  const tabs=`<div class="sub">${[['mac','🏀 Maçlar'],['el','💛 EuroLeague'],['pd','📊 Puan Durumu']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}</div>`;
-  if(mSub=='pd'){const st=N.standings||{};return tabs+[['east','Doğu'],['west','Batı']].map(([k,t])=>`<h2>${t}</h2><div class="c tbl"><table><tr><th></th><th>Takım</th><th>G</th><th>M</th><th>Fark</th><th>Son 10</th></tr>${(st[k]||[]).map((r,i)=>`<tr class="${r[0]=='HOU'?'me':''} ${i==5||i==9?'cut':''}"><td>${i+1}</td><td>${logo(r[0])} ${esc(TN[r[0]]||r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${esc(r[4])}</td><td>${esc(r[6])}</td></tr>`).join('')}</table></div>`).join('')}
+  const tabs=`<div class="sub">${[['mac','🏀 Maçlar'],['el','💛 EuroLeague']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}<a href="nba.html?s=puan">📊 NBA Puan Durumu</a></div>`;
   if(mSub=='el')return tabs+`<div class="c"><b>Fenerbahçe Beko</b> · ${esc(E.record||'')}</div><h2>Sıradaki maçlar</h2>`+(E.upcoming||[]).slice(0,6).map(fbNextCard).join('')+`<h2>Son sonuçlar</h2>`+[...(E.past||[])].sort((x,y)=>y.date.localeCompare(x.date)).slice(0,6).map(fbPrevCard).join('')+`<p><a href="euroleague.html">Tüm fikstür ve ayrıntılar ›</a></p>`;
   const sum=q=>(q||[]).reduce((p,c)=>p+c,0);
   const prev=(N.prev||[]).slice().sort((x,y)=>hou(y[0],y[1])-hou(x[0],x[1]));
@@ -281,7 +280,9 @@ function matches(){
   return tabs
    +`<div class="stars">${starCard('⭐ Günün Oyuncusu',best,best?'şut '+esc(best.fg):'')}${starCard('🎲 Günün Tahmin Edilemez Performansı',odd,odd?`sezon ort. +${Math.round(odd.jump)} (sayı+rib+ast)`:'')}</div>`
    +fbNow+`<h2>Son maçlar</h2><div class="grid2">${prev.map(([a,h,x,y])=>{const p=sum(x),q=sum(y);return `<a class="gm ${hou(a,h)?'hi':''}" href="nba.html?m=${a}-${h}">${line(a,p,p<q)}${line(h,q,q<p)}</a>`}).join('')}</div>`
-   +`<h2>${esc(N.nextDay||'Sıradaki maçlar')}</h2><div class="grid2">${next().sort((x,y)=>x[0].localeCompare(y[0])).map(([t,a,h])=>`<div class="gm nx ${hou(a,h)?'hi':''}"><b>${esc(t)}</b>${logo(a)}<span>${esc(a)} - ${esc(h)}</span>${logo(h)}</div>`).join('')}</div>`;
+   +`<h2>${esc(N.nextDay||'Sıradaki maçlar')}</h2><div class="grid2">${next().sort((x,y)=>x[0].localeCompare(y[0])).map(([t,a,h])=>{
+      const tv=getSSportCal().find(x=>x[2]==a&&x[3]==h&&(x[0]==nextDate()||x[1]==t));
+      return `<div class="gm ${hou(a,h)?'hi':''}"><div class="nh"><b>🕒 ${esc(t)}</b>${tv?'<span class="tv-b tv-ss">S Sport</span>':''}</div>${[a,h].map(c=>`<div class="ln">${logo(c)}<span>${esc(TN[c]||c)}</span></div>`).join('')}</div>`}).join('')}</div>`;
 }
 const PAL=['#c2dca7','#f2bfc6','#f5da88','#b6ccf2','#d4c1f0','#f7c9a6','#a9dfd8','#e6c5a3'];
 const toMin=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return(h||0)*60+(m||0)};
@@ -671,5 +672,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 .gm.hi{border:2px solid var(--ac,#DDBB76)}.ln{display:flex;align-items:center;gap:6px;line-height:1.3}.ln img,.gm img,.tbl img{width:22px!important;height:22px!important}.ln span:not([style]){flex:1;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ln b{font-size:17px}
 .gm.nx{display:flex;align-items:center;gap:5px;font-size:12px}.gm.nx b{margin-right:auto}
 .tbl{padding:6px}.tbl table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}.tbl td,.tbl th{padding:4px 2px}.tbl td:nth-child(2){text-align:left;white-space:nowrap}.tbl tr.me{color:var(--ac,#DDBB76);font-weight:800}.tbl tr.cut td{border-bottom:2px dashed #ffffff40}
+</style>
+<style>
+.sub a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:16px;border:1px solid #2C3D66;background:var(--card,#182648);color:inherit;text-decoration:none;font-size:13px;font-weight:800;padding:4px}
+.nh{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;min-height:22px}.nh .tv-b{font-size:10px;padding:1px 6px}.ln span:not([style]){font-size:12.5px}
 </style>
 </body></html>
