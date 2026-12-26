@@ -5,6 +5,7 @@ on:
     - cron: '53 3,9,12,14,17 * * *'  # haber saatleri (TSİ 07, 13, 16, 18, 21 öncesi)
     - cron: '20 6 * * *'
     - cron: '5 21 * * *'
+    - cron: '17,47 * * * *'  # sadece Fenerbahçe: yaklaşık 30 dakikada bir
   workflow_dispatch:
 
 permissions:
@@ -23,13 +24,13 @@ jobs:
           python-version: '3.13'
       - run: pip install -r requirements.txt requests
       - name: Haberler
-        if: always()
+        if: ${{ always() && github.event.schedule != '17,47 * * * *' }}
         run: python update_news.py
       - name: Fenerbahce
         if: always()
         run: python update_fenerbahce.py
       - name: NBA
-        if: always()
+        if: ${{ always() && github.event.schedule != '17,47 * * * *' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python update_nba.py
@@ -41,5 +42,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add news-data.json fenerbahce-data.json nba-data.json
-          git diff --staged --quiet || (git commit -m "Jumbo guncelleme" && git pull --rebase -X theirs && git push)
-          gh api -X POST "repos/${{ github.repository }}/pages/builds"
+          if ! git diff --staged --quiet; then
+            git commit -m "Jumbo guncelleme"
+            git pull --rebase -X theirs
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds"
+          fi
