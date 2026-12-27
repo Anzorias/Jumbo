@@ -1,70 +1,134 @@
 {
-  "u": 1798346335538,
+  "u": 1798356332396,
   "when": "27 Aralık 2026 Pazar",
   "nba": [
     [
-      "Pistons' John Collins exits with ankle injury, adding to team's injury woes",
-      "Already without Cade Cunningham and Jalen Duren, the Pistons lost forward John Collins to a left ankle injury in the opening minute against the Bulls on Saturday.",
+      "Brooklyn takes road win streak into matchup with New York",
+      "Brooklyn Nets (12-19, 13th in the Eastern Conference) vs. New York Knicks (15-16, seventh in the Eastern Conference).",
       "ESPN",
-      "https://www.espn.com/nba/story/_/id/50888189/pistons-john-collins-exits-adding-team-injury-woes",
+      "http://www.espn.com/nba/preview?gameId=401910198",
+      "27 Ara 10:04",
+      "Brooklyn Nets (12-19, 13th in the Eastern Conference) vs. New York Knicks (15-16, seventh in the Eastern Conference)."
+    ],
+    [
+      "Kings face the Jazz on 3-game skid",
+      "Utah Jazz (8-24, 12th in the Western Conference) vs. Sacramento Kings (4-25, 15th in the Western Conference).",
+      "ESPN",
+      "http://www.espn.com/nba/preview?gameId=401910200",
+      "27 Ara 10:04",
+      "Utah Jazz (8-24, 12th in the Western Conference) vs. Sacramento Kings (4-25, 15th in the Western Conference)."
+    ],
+    [
+      "Wembanyama leads San Antonio against Atlanta after 41-point showing",
+      "Atlanta Hawks (18-12, fourth in the Eastern Conference) vs. San Antonio Spurs (27-6, first in the Western Conference).",
+      "ESPN",
+      "http://www.espn.com/nba/preview?gameId=401910202",
+      "27 Ara 10:04",
+      "Atlanta Hawks (18-12, fourth in the Eastern Conference) vs. San Antonio Spurs (27-6, first in the Western Conference)."
+    ],
+    [
+      "Cleveland takes on Washington, seeks 4th straight victory",
+      "Washington Wizards (12-20, 14th in the Eastern Conference) vs. Cleveland Cavaliers (14-17, eighth in the Eastern Conference).",
+      "ESPN",
+      "http://www.espn.com/nba/preview?gameId=401910196",
+      "27 Ara 10:04",
+      "Washington Wizards (12-20, 14th in the Eastern Conference) vs. Cleveland Cavaliers (14-17, eighth in the Eastern Conference)."
+    ],
+    [
+      "Hornets face the Heat, look for 4th straight victory",
+      "Charlotte Hornets (12-18, 11th in the Eastern Conference) vs. Miami Heat (20-11, third in the Eastern Conference).",
+      "ESPN",
+      "http://www.espn.com/nba/preview?gameId=401910197",
+      "27 Ara 10:04",
+      "Charlotte Hornets (12-18, 11th in the Eastern Conference) vs. Miami Heat (20-11, third in the Eastern Conference)."
+    ],
+    [
+      "New Orleans takes on Toronto on 7-game skid",
+      "New Orleans Pelicans (8-25, 13th in the Western Conference) vs. Toronto Raptors (12-19, 12th in the Eastern Conference).",
+      "ESPN",
+      "http://www.espn.com/nba/preview?gameId=401910207",
+      "27 Ara 10:04",
+      "New Orleans Pelicans (8-25, 13th in the Western Conference) vs. Toronto Raptors (12-19, 12th in the Eastern Conference)."
+    ],
+    [
+      "Milwaukee faces Orlando on 6-game road slide",
+      "Milwaukee Bucks (5-27, 15th in the Eastern Conference) vs. Orlando Magic (16-14, sixth in the Eastern Conference).",
+      "ESPN",
+      "http://www.espn.com/nba/preview?gameId=401910199",
+      "27 Ara 10:03",
+      "Milwaukee Bucks (5-27, 15th in the Eastern Conference) vs. Orlando Magic (16-14, sixth in the Eastern Conference)."
+    ],
+    [
+      "Denver faces Indiana, aims for 4th straight win",
+      "Indiana Pacers (14-17, ninth in the Eastern Conference) vs. Denver Nuggets (17-12, seventh in the Western Conference).",
+      "ESPN",
+      "http://www.espn.com/nba/preview?gameId=401910203",
+      "27 Ara 10:03",
+      "Indiana Pacers (14-17, ninth in the Eastern Conference) vs. Denver Nuggets (17-12, seventh in the Western Conference)."
+    ],
+    [
+      "Nets’ Trey Murphy III has big night as chemistry with Julius Randle grows",
+      "Trey Murphy III had 27 points on 8-of-12 shooting to not only outduel Michael Porter Jr., but help the Nets beat his former team.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/nets-trey-murphy-iii-big-061356527.html",
+      "27 Ara 09:13",
+      "Trey Murphy III had 27 points on 8-of-12 shooting to not only outduel Michael Porter Jr., but help the Nets beat his former team."
+    ],
+    [
+      "Player Grades: Mavericks continue their winning ways in 117-109 win against Suns",
+      "Flagg’s December to remember continues in big win over the streaking Suns.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/player-grades-mavericks-continue-winning-050000993.html",
+      "27 Ara 08:00",
+      "Flagg’s December to remember continues in big win over the streaking Suns."
+    ],
+    [
+      "Houston Rockets vs. Oklahoma City Thunder game preview",
+      "This afternoon, the Houston Rockets can wrap up the season series with the Oklahoma City Thunder. The Rockets won the first matchup, and the teams only play one more time this season, on January 13. Yes, I know that the Thunder are banged up and at the…",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/houston-rockets-vs-oklahoma-city-050000453.html",
+      "27 Ara 08:00",
+      "This afternoon, the Houston Rockets can wrap up the season series with the Oklahoma City Thunder. The Rockets won the first matchup, and the teams only play one more time this season, on January 13. Yes, I know that the Thunder are banged up and at the…"
+    ],
+    [
+      "Pistons vs. Bulls final score: Isaiah Joe leads Detroit to win",
+      "Isaiah Joe pops off, John Collins goes down to injury.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/pistons-vs-bulls-final-score-044448752.html",
+      "27 Ara 07:44",
+      "Isaiah Joe pops off, John Collins goes down to injury."
+    ],
+    [
+      "Cooper Flagg adds another line to his legacy in win over Suns",
+      "Cooper Flagg adds another line to his legacy in win over Suns NBA.com.",
+      "NBA.com",
+      "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcm5Kd2xtVHdWaDhRVVJNWkw2c3dwa05QSkdKSUtGbkxMQkVPZlRXT2ZDMWxRd24ybHFtU21tS0llVlg1Yzk1MGhrcVlIS2YzOXh3dk5GS1JyYldmR1EyOFpVZWR1eEdLckE?oc=5",
       "27 Ara 07:31",
-      "Already without Cade Cunningham and Jalen Duren, the Pistons lost forward John Collins to a left ankle injury in the opening minute against the Bulls on Saturday."
+      "Cooper Flagg adds another line to his legacy in win over Suns NBA.com."
     ],
     [
-      "Dyson Daniels stars with 22 points, 14 rebounds in Hawks' loss",
-      "Dyson Daniels finishes with an impressive double-double in the Atlanta Hawks' loss to the Charlotte Hornets.",
-      "ESPN",
-      "https://www.espn.com/video/clip/_/id/50889043/dyson-daniels-stars-22-points-14-rebounds-hawks-loss",
-      "27 Ara 07:30",
-      "Dyson Daniels finishes with an impressive double-double in the Atlanta Hawks' loss to the Charlotte Hornets."
+      "Cooper Flagg becomes youngest player in NBA history with at least 40 points, 15 assists in a game to lead Mavericks past Suns",
+      "Cooper Flagg just became the youngest player in NBA history to have at least 40 points and 15 assists in a game.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/breaking-news/article/cooper-flagg-becomes-youngest-player-in-nba-history-with-at-least-40-points-15-assists-in-a-game-to-lead-mavericks-past-suns-041344266.html",
+      "27 Ara 07:07",
+      "Cooper Flagg just became the youngest player in NBA history to have at least 40 points and 15 assists in a game."
     ],
     [
-      "Cooper Flagg has 41 points, 15 assists as Mavericks rally past Suns 117-109",
-      "— Cooper Flagg had 41 points and 15 assists as the Dallas Mavericks rallied from a 14-point deficit late in the third quarter to beat the Phoenix Suns 117-109 on Saturday night.",
-      "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910193",
-      "27 Ara 07:15",
-      "— Cooper Flagg had 41 points and 15 assists as the Dallas Mavericks rallied from a 14-point deficit late in the third quarter to beat the Phoenix Suns 117-109 on Saturday night."
+      "Mavericks vs. Suns Recap: Dallas delivers in the clutch, beats Phoenix 117-109",
+      "Cooper Claus delivered a 40-burger as the Mavericks pull off another clutch win.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/mavericks-vs-suns-recap-dallas-035509738.html",
+      "27 Ara 06:55",
+      "Cooper Claus delivered a 40-burger as the Mavericks pull off another clutch win."
     ],
     [
-      "Joe hits key 3-pointer, finishes with season-best 28 points as Pistons top Bulls 115-106",
-      "— Isaiah Joe hit a key 3-pointer and scored a season-best 28 points as the Detroit Pistons held off the Chicago Bulls for a 115-106 victory Saturday night.",
-      "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910192",
-      "27 Ara 06:52",
-      "— Isaiah Joe hit a key 3-pointer and scored a season-best 28 points as the Detroit Pistons held off the Chicago Bulls for a 115-106 victory Saturday night."
-    ],
-    [
-      "Phoenix Suns vs. Dallas Mavericks: Game Highlights",
-      "Phoenix Suns vs. Dallas Mavericks: Game Highlights.",
-      "ESPN",
-      "https://www.espn.com/video/clip/_/id/50888775/game-highlights",
-      "27 Ara 06:52",
-      "Phoenix Suns vs. Dallas Mavericks: Game Highlights."
-    ],
-    [
-      "Detroit Pistons vs. Chicago Bulls: Game Highlights",
-      "Detroit Pistons vs. Chicago Bulls: Game Highlights.",
-      "ESPN",
-      "https://www.espn.com/video/clip/_/id/50888773/game-highlights",
-      "27 Ara 06:45",
-      "Detroit Pistons vs. Chicago Bulls: Game Highlights."
-    ],
-    [
-      "Desmond Bane scores 29, Anthony Black has 18 to lead Orlando to 94-84 comeback win over Toronto",
-      "— Desmond Bane had 29 points, and Anthony Black had 18 points with seven rebounds to spark Orlando to a 94-84 comeback win over Toronto on Saturday night.",
-      "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910191",
-      "27 Ara 05:55",
-      "— Desmond Bane had 29 points, and Anthony Black had 18 points with seven rebounds to spark Orlando to a 94-84 comeback win over Toronto on Saturday night."
-    ],
-    [
-      "Toronto Raptors vs. Orlando Magic: Game Highlights",
-      "Toronto Raptors vs. Orlando Magic: Game Highlights.",
-      "ESPN",
-      "https://www.espn.com/video/clip/_/id/50888339/game-highlights",
-      "27 Ara 05:37",
-      "Toronto Raptors vs. Orlando Magic: Game Highlights."
+      "Game Recap: Suns blow 14-point lead, lose to Mavs 117-109",
+      "Phoenix blows second-half lead to the Mavs for the second time in less than a month.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/game-recap-suns-blow-14-034341782.html",
+      "27 Ara 06:43",
+      "Phoenix blows second-half lead to the Mavs for the second time in less than a month."
     ],
     [
       "Nets hold off Pelicans for win in first showdown since blockbuster trade",
@@ -75,68 +139,12 @@
       "The Nets — 113-110 victors over the Pelicans — have leaned into their youth movement."
     ],
     [
-      "Nets beat Pelicans and returning Michael Porter Jr. in gutsy 113-110 win",
-      "It’s hard to know who won the trade between the Nets and Pelicans a few weeks ago — but we know the Nets won this game.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/nets-beat-pelicans-returning-michael-015446659.html",
-      "27 Ara 04:54",
-      "It’s hard to know who won the trade between the Nets and Pelicans a few weeks ago — but we know the Nets won this game."
-    ],
-    [
-      "LeBron James’ influencer friend shuts down affair rumors after post goes viral",
-      "LeBron James has a large social circle as a basketball superstar, businessman and celebrity. But one of his longtime friends caught a ton of heat for supporting the 41-year-old’s Christmas...",
-      "Yahoo Sports",
-      "https://www.yahoo.com/entertainment/celebrity/articles/lebron-james-influencer-friend-shuts-013401217.html",
-      "27 Ara 04:34",
-      "LeBron James has a large social circle as a basketball superstar, businessman and celebrity. But one of his longtime friends caught a ton of heat for supporting the 41-year-old’s Christmas..."
-    ],
-    [
-      "NBA Game Preview #33: Wolves at Warriors",
-      "The Wolves look to snap a four-game skid, as they travel to take on the Golden State Warriors on Sunday night.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/nba-game-preview-33-wolves-013000715.html",
-      "27 Ara 04:30",
-      "The Wolves look to snap a four-game skid, as they travel to take on the Golden State Warriors on Sunday night."
-    ],
-    [
-      "Michael Porter Jr.'s biggest adjustment since Pelicans trade? Finding food in New Orleans",
-      "Finding unfried food has apparently been a challenge for the Pelicans' newest player.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/breaking-news/article/michael-porter-jrs-biggest-adjustment-since-pelicans-trade-finding-food-in-new-orleans-012658129.html",
-      "27 Ara 04:26",
-      "Finding unfried food has apparently been a challenge for the Pelicans' newest player."
-    ],
-    [
-      "Cade Cunningham injury update: Pistons share status of leading scorer",
-      "Cade Cunningham is recovering from a tendon injury in his right knee. The Detroit Pistons gave an update on their leading scorer.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/cade-cunningham-injury-pistons-share-011644050.html",
-      "27 Ara 04:16",
-      "Cade Cunningham is recovering from a tendon injury in his right knee. The Detroit Pistons gave an update on their leading scorer."
-    ],
-    [
-      "Draymond Green drops truth bomb after Warriors loss to Nuggets on Christmas",
-      "The Warriors sit below .500 after a loss on Christmas to the Nuggets. Golden State’s season has been quite the roller coaster with Steph Curry dealing with a slew of...",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/draymond-green-drops-truth-bomb-010648347.html",
-      "27 Ara 04:06",
-      "The Warriors sit below .500 after a loss on Christmas to the Nuggets. Golden State’s season has been quite the roller coaster with Steph Curry dealing with a slew of..."
-    ],
-    [
       "Caleb Wilson set to return after missing 20 games due to right hand fracture",
       "Caleb Wilson set to return after missing 20 games due to right hand fracture NBA.com.",
       "NBA.com",
       "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9EUUFoQVdDeTV1dEZkZjMzbG5kOTZfQ2x4WVdYWHQ5by1RQ29uY3huREdSOHZmYXlTVEcyaXZySG1RS2pSeklmZlJNRUt6N0dFVHJlbUFDSGVEVjdKVDI4eWd0MFQ3QQ?oc=5",
       "27 Ara 03:12",
       "Caleb Wilson set to return after missing 20 games due to right hand fracture NBA.com."
-    ],
-    [
-      "Luka Doncic plays Santa Claus on Christmas Day, gifts Lakers fans special present",
-      "Luka Doncic wasn’t at Crypto.com Arena for the Lakers’ matchup against the Sixers on Christmas Day. The Lakers superstar was recovering from an illness while also nursing a quad contusion...",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/luka-doncic-plays-santa-claus-202404337.html",
-      "26 Ara 23:24",
-      "Luka Doncic wasn’t at Crypto.com Arena for the Lakers’ matchup against the Sixers on Christmas Day. The Lakers superstar was recovering from an illness while also nursing a quad contusion..."
     ],
     [
       "Starting 5: Wemby shines, father-son history",
@@ -185,14 +193,6 @@
       "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaE1lWk9keFdtazc3dTNoVmkwN2RsLTBDNm1LVHIza2V4b1VwWEZsNlZtV0taTGYyZmgtRElkTGs0czJ2VGZEMjJUSHkzUEJxSHlRc3Nwd2t5S2gyM3NaNmRKMVRlUnM5WEI5YktrMzJ4TjRFVFdJb0RfSFQzZ0RWdQ?oc=5",
       "25 Ara 03:20",
       "Timberwolves' Donte DiVincenzo listed as questionable ahead of potential Christmas Day return NBA.com."
-    ],
-    [
-      "10 numbers to know for NBA on Christmas Day 2026",
-      "10 numbers to know for NBA on Christmas Day 2026 NBA.com.",
-      "NBA.com",
-      "https://news.google.com/rss/articles/CBMifkFVX3lxTE1KYUFGWFpGTE1WNV95TFFIaEQ5OUIwU083M0xSN01mQ01sSm5UUVNZUEdLcndrd1BaUHNidFJFMjhvY3VPSVRNOXRObVBQYWJsTG1KVzIwUzFQQUJ1T0NlemRYZ0FKMXB4akJNc0FJSHY2LTZLRXlDdGdvYVVqdw?oc=5",
-      "24 Ara 19:09",
-      "10 numbers to know for NBA on Christmas Day 2026 NBA.com."
     ]
   ],
   "fb": [
@@ -313,6 +313,14 @@
   ],
   "f1": [
     [
+      "Ferrari'nin 20 yıllık şampiyonluk hasretinin çözümü geçmişte mi saklı?",
+      "Jean Todt, Michael Schumacher'in 2000-2004 yılları arasında üst üste beş dünya şampiyonluğu kazanmasıyla birlikte Ferrari tarihinin en başarılı takım patronu oldu. Ancak Todt ve ekibi için Maranello'da başarıya ulaşmak kolay olmadı. Todt göreve…",
+      "Motorsport Türkiye",
+      "https://tr.motorsport.com/f1/news/ferrarinin-20-yillik-sampiyonluk-hasretinin-cozumu-gecmiste-mi-sakli/10885084/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=tr",
+      "27 Ara 10:00",
+      "Jean Todt, Michael Schumacher'in 2000-2004 yılları arasında üst üste beş dünya şampiyonluğu kazanmasıyla birlikte Ferrari tarihinin en başarılı takım patronu oldu. Ancak Todt ve ekibi için Maranello'da başarıya ulaşmak kolay olmadı. Todt göreve…"
+    ],
+    [
       "Şampiyonluk favoriliğinden hayal kırıklığına: 2026’da Russell’ın başına neler geldi?",
       "George Russell, 2026 Formula 1 sezonunu takım arkadaşı ve şampiyon Kimi Antonelli’nin 148, ikinci sıradaki Max Verstappen’in ise 47 puan gerisinde üçüncü olarak tamamladı. Sezon boyunca üç galibiyet ve bir pole pozisyonu elde eden Russell, takım…",
       "Motorsport Türkiye",
@@ -383,17 +391,33 @@
       "https://tr.motorsport.com/f1/news/chandhok-ferrariye-gelen-takim-patronuna-sans-taninmasi-gerekiyor/10884986/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=tr",
       "26 Ara 15:40",
       "Uzun yıllardır şampiyonluk hasreti çeken Ferrari ekibi, 2027 sezonu öncesinde yönetim koltuğu için Christian Horner ve Massimo Rivola gibi isimlerle anılıyor. Ancak Chandhok, göreve kim gelirse gelsin sürecin zaman alacağını belirtti: “Unutmamamız…"
-    ],
-    [
-      "Formula 1, yeni Harry Potter dizisine nasıl ilham verdi?",
-      "J.K. Rowling'in kaleme aldığı ünlü film serisiyle geniş bir hayran kitlesine ulaşan efsanevi Harry Potter serisi, cuma günü dizi uyarlamasını yayınladı. HBO, 'Harry Potter ve Felsefe Taşı'na odaklanan ilk sezonun 'Sağ Kalan Çocuk' ve 'Seçmen Şapka'…",
-      "Motorsport Türkiye",
-      "https://tr.motorsport.com/f1/news/formula-1-yeni-harry-potter-dizisine-nasil-ilham-verdi/10884985/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=tr",
-      "26 Ara 15:00",
-      "J.K. Rowling'in kaleme aldığı ünlü film serisiyle geniş bir hayran kitlesine ulaşan efsanevi Harry Potter serisi, cuma günü dizi uyarlamasını yayınladı. HBO, 'Harry Potter ve Felsefe Taşı'na odaklanan ilk sezonun 'Sağ Kalan Çocuk' ve 'Seçmen Şapka'…"
     ]
   ],
   "football": [
+    [
+      "Ve Arda Okan Kurtulan formasını giymek istediği takımı seçti! 3 Süper Lig devi peşinde koşuyordu",
+      "Arda Okan Kurtulan Beşiktaş, Fenerbahçe ve Trabzonspor’un radarında. Genç sağ bek oynamak istediği takımla ilgili kararını verirken Göztepe’nin bonservis talebi belli oldu.",
+      "NTV Spor",
+      "https://www.ntvspor.net/futbol/galeri-ve-arda-okan-kurtulan-formasini-giymek-istedigi-takimi-secti-3-super-lig-devi-pesinde-kosuyordu-435434",
+      "27 Ara 10:19",
+      "Arda Okan Kurtulan Beşiktaş, Fenerbahçe ve Trabzonspor’un radarında. Genç sağ bek oynamak istediği takımla ilgili kararını verirken Göztepe’nin bonservis talebi belli oldu."
+    ],
+    [
+      "Napoli bu teklifi asla kabul etmeyecek! Noa Lang transferinde tek yol belli",
+      "Napoli'de tartışma konusu olan Noa Lang'ın ara transfer döneminde takımdan ayrılabileceği öne sürüldü. Galatasaray'ın da ilgilendiği Hollandalı futbolcu için Ajax'ın devreye girdiği belirtildi.",
+      "NTV Spor",
+      "https://www.ntvspor.net/futbol/galeri-napoli-bu-teklifi-asla-kabul-etmeyecek-noa-lang-transferinde-tek-yol-belli-435435",
+      "27 Ara 10:18",
+      "Napoli'de tartışma konusu olan Noa Lang'ın ara transfer döneminde takımdan ayrılabileceği öne sürüldü. Galatasaray'ın da ilgilendiği Hollandalı futbolcu için Ajax'ın devreye girdiği belirtildi."
+    ],
+    [
+      "Kenan Yıldız'ın transferi Avrupa'yı ayağa kaldıracak: Türk futbol tarihinde böylesi görülmedi",
+      "Juventus'ta forma giyen milli futbolcu Kenan Yıldız, Paris Saint-Germain'in listesinin ilk sırasına yerleşti. İtalyan ekibinin PSG'nin hazırladığı tekliften daha yüksek beklentisi olduğu aktarıldı.",
+      "NTV Spor",
+      "https://www.ntvspor.net/futbol/galeri-kenan-yildizin-transferi-avrupayi-ayaga-kaldiracak-turk-futbol-tarihinde-boylesi-gorulmedi-435433",
+      "27 Ara 09:57",
+      "Juventus'ta forma giyen milli futbolcu Kenan Yıldız, Paris Saint-Germain'in listesinin ilk sırasına yerleşti. İtalyan ekibinin PSG'nin hazırladığı tekliften daha yüksek beklentisi olduğu aktarıldı."
+    ],
     [
       "Bursasporlu Lincoln Henrique'den özel açıklamalar! 'Tarih yazacağız' - Fanatik",
       "Bursasporlu Lincoln Henrique'den özel açıklamalar! 'Tarih yazacağız' Fanatik.",
@@ -449,30 +473,6 @@
       "https://www.ntvspor.net/futbol/galeri-andoni-iraola-mac-sonu-cilgina-dondu-hakem-kararlarina-sert-tepki-gosterdi-435426",
       "27 Ara 00:16",
       "Liverpool Teknik Direktörü Andoni Iraola, 1-1'lik Hull City maçının ardından hakem kararlarına tepki gösterdi."
-    ],
-    [
-      "Sergej Jakirovic maçın ortasında kulübeyi terk etti! Doktorlar hemen yanına koştu",
-      "Hull City Teknik Direktörü Sergej Jakirovic, Liverpool maçının ilk yarısı oynanırken bir anda saha kenarından ayrıldı. Kulüp doktorları anında müdahale etti. İşte detaylar...",
-      "NTV Spor",
-      "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425",
-      "26 Ara 23:29",
-      "Hull City Teknik Direktörü Sergej Jakirovic, Liverpool maçının ilk yarısı oynanırken bir anda saha kenarından ayrıldı. Kulüp doktorları anında müdahale etti. İşte detaylar..."
-    ],
-    [
-      "Kayserispor'da Ömer Erdoğan dönemi! Resmen açıklandı - Fanatik",
-      "Kayserispor'da Ömer Erdoğan dönemi! Resmen açıklandı Fanatik.",
-      "Fanatik",
-      "https://news.google.com/rss/articles/CBMilwFBVV95cUxNM1ZNOFJ2MElHVXN1cG0wNlljZXdldDg1bG9rSDlXZ2lMSzhiZ1lsU3Fvb2U1dlZMdnZvaXE3MnNWdnJ0M21YdGxTT0k0NGI3YTZQX1l3aGxnUVBPc1FPSWhwMTl2SkxDRkJoN3A0OVJJbklZZzlEU3lySk01NHpKMzc0amxjYWtYMnM5dmV1YTdKTVdicnhr?oc=5",
-      "26 Ara 23:01",
-      "Kayserispor'da Ömer Erdoğan dönemi! Resmen açıklandı Fanatik."
-    ],
-    [
-      "Boxing Day'de kazanan çıkmadı: Hull City ile Liverpool puanları paylaştı",
-      "İngiltere Premier Lig'in 17. haftasında Hull City ile Liverpool 1-1 berabere kaldı.",
-      "NTV Spor",
-      "https://www.ntvspor.net/futbol/galeri-boxing-dayde-kazanan-cikmadi-hull-city-ile-liverpool-puanlari-paylasti-435423",
-      "26 Ara 22:28",
-      "İngiltere Premier Lig'in 17. haftasında Hull City ile Liverpool 1-1 berabere kaldı."
     ]
   ]
 }

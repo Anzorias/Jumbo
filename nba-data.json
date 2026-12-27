@@ -1,5 +1,5 @@
 {
-  "u": 1798346349126,
+  "u": 1798356348326,
   "when": "27 Aralık 2026 Pazar",
   "prev": [
     [
@@ -112,6 +112,22 @@
         23,
         32,
         33
+      ]
+    ],
+    [
+      "MEM",
+      "LAC",
+      [
+        32,
+        36,
+        31,
+        23
+      ],
+      [
+        19,
+        28,
+        31,
+        22
       ]
     ]
   ],
@@ -784,6 +800,100 @@
             "SF",
             "inj",
             "Sağ Ayak Bileği"
+          ]
+        ]
+      ]
+    },
+    {
+      "s": "Cam Spencer",
+      "t": [
+        "45/90,9/35,23/29,42,31,10,10,5,66",
+        "31/80,7/30,31/41,48,20,18,6,8,42"
+      ],
+      "p": [
+        "Cam Spencer,31,20,4,11,3,0,0,7/14,3/7,3/3,+16,4433083,PG;Cedric Coward,28,15,6,6,0,0,2,5/14,2/8,3/3,+14,4903027,SG;Jaylen Wells,25,4,5,2,0,0,0,2/5,0/2,0/0,+6,5112087,SF;Kris Murray,24,4,3,3,1,0,2,2/5,0/3,0/0,+25,4594326,SF;Scotty Pippen Jr.,23,18,3,1,2,0,0,8/14,2/4,0/0,+8,4431785,PG;Cameron Boozer,20,11,6,1,0,0,2,3/9,1/4,4/5,+2,5041935,PF;Taylor Hendricks,19,23,4,1,0,0,0,10/15,0/2,3/4,+11,4684806,SF;Jerami Grant,19,7,4,2,2,2,1,1/1,0/0,5/7,+12,2991070,SF;Javon Small,19,5,2,4,1,0,0,2/4,1/3,0/0,+5,4781746,PG;Zach Edey,17,9,4,0,0,3,1,3/5,0/0,3/5,+15,4600663,C;Isaiah Stewart,12,4,1,0,1,0,1,2/3,0/1,0/0,-4,4432810,PF;Olivier-Maxence Prosper,4,2,0,0,0,0,0,0/1,0/1,2/2,0,4595400,SF",
+        "Baba Miller,30,10,10,0,0,1,3,4/8,1/2,1/2,-13,5075626,PF;Brandon Ingram,29,19,1,0,0,0,3,5/12,2/3,7/8,-17,3913176,SG;Jalen Pickett,25,7,3,7,2,1,1,2/5,2/4,1/2,-6,4398390,PG;Brook Lopez,22,14,2,0,2,2,0,3/10,1/6,7/8,-2,3448,C;Aaron Gordon,22,10,6,3,0,0,2,4/10,0/1,2/2,-5,3064290,PF;Gradey Dick,20,7,6,2,0,1,1,3/7,0/2,1/1,-13,5106258,SG;Max Strus,20,5,3,2,1,0,3,1/5,0/4,3/3,-16,4065778,SG;Kobe Sanders,18,4,2,2,0,0,2,1/4,1/2,1/2,-13,4702352,SG;Keaton Wagler,17,7,4,1,0,1,1,1/4,0/2,5/6,-8,5254165,PG;Yanic Konan Niederhauser,14,7,5,2,0,0,1,2/3,0/0,3/6,-18,5108024,C;Cam Christie,9,2,1,1,1,0,0,1/4,0/2,0/0,+3,4845363,SG;Nick Martinelli,7,6,2,0,0,1,0,3/5,0/1,0/1,-1,5105832,SF;Zeke Nnaji,7,2,3,0,0,1,0,1/3,0/1,0/0,-1,4431690,C"
+      ],
+      "dnp": [
+        [
+          [
+            "4683934",
+            "Jahmai Mashack",
+            "PG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "5105550",
+            "GG Jackson",
+            "SF",
+            "inj",
+            "Sol Ayak (Ameliyat)"
+          ],
+          [
+            "5231919",
+            "Karim Lopez",
+            "SF",
+            "inj",
+            "Sağ Arka Adale (Zorlanma)"
+          ],
+          [
+            "4596528",
+            "Lawson Lovering",
+            "C",
+            "inj",
+            "Sağ Ayak (Burkulma)"
+          ],
+          [
+            "4593016",
+            "Quinten Post",
+            "C",
+            "inj",
+            "Sol Ayak Bileği (Burkulma)"
+          ],
+          [
+            "5105462",
+            "Richie Saunders",
+            "SG",
+            "inj",
+            "Sağ Diz (Ameliyat)"
+          ],
+          [
+            "4065733",
+            "Ty Jerome",
+            "PG",
+            "inj",
+            "Sağ Arka Adale (Zorlanma)"
+          ]
+        ],
+        [
+          [
+            "6580",
+            "Bradley Beal",
+            "PG",
+            "inj",
+            "Sağ Diz (İltihaplanma)"
+          ],
+          [
+            "4396907",
+            "Darius Garland",
+            "PG",
+            "inj",
+            "Sol Ayak Bileği (Burkulma)"
+          ],
+          [
+            "4432170",
+            "Isaiah Jackson",
+            "C",
+            "inj",
+            "Hastalık"
+          ],
+          [
+            "4396818",
+            "Jordan Miller",
+            "PG",
+            "inj",
+            "Sol Omuz (Ameliyat)"
           ]
         ]
       ]
@@ -1817,6 +1927,15 @@
         "7-3"
       ],
       [
+        "MEM",
+        22,
+        11,
+        ".667",
+        "5",
+        "G3",
+        "7-3"
+      ],
+      [
         "MIN",
         21,
         11,
@@ -1824,15 +1943,6 @@
         "5.5",
         "M1",
         "5-5"
-      ],
-      [
-        "MEM",
-        21,
-        11,
-        ".656",
-        "5.5",
-        "G2",
-        "6-4"
       ],
       [
         "DAL",
@@ -1909,11 +2019,11 @@
       [
         "LAC",
         6,
-        23,
-        ".207",
-        "19",
-        "G1",
-        "2-8"
+        24,
+        ".200",
+        "19.5",
+        "M1",
+        "1-9"
       ],
       [
         "SAC",
@@ -2006,6 +2116,17 @@
         "~29 Ara"
       ],
       [
+        "4396907",
+        "Darius Garland",
+        "LAC",
+        "PG",
+        "Day to Day",
+        "dtd",
+        "Sol Ayak Bileği (Burkulma)",
+        "ankle",
+        "~27 Ara"
+      ],
+      [
         "5174563",
         "Kyshawn George",
         "WAS",
@@ -2069,17 +2190,6 @@
         "dtd",
         "Ayak",
         "foot",
-        "~27 Ara"
-      ],
-      [
-        "4066648",
-        "Rui Hachimura",
-        "DEN",
-        "PF",
-        "Day to Day",
-        "dtd",
-        "Hastalık",
-        "illness",
         "~27 Ara"
       ]
     ],
@@ -5461,6 +5571,14 @@
     ],
     "LAC": [
       [
+        "27 Ara",
+        "MEM",
+        1,
+        100,
+        122,
+        0
+      ],
+      [
         "24 Ara",
         "GSW",
         1,
@@ -5944,6 +6062,14 @@
       ]
     ],
     "MEM": [
+      [
+        "27 Ara",
+        "LAC",
+        0,
+        122,
+        100,
+        1
+      ],
       [
         "24 Ara",
         "TOR",
@@ -23915,6 +24041,20 @@
     ],
     "4433083": [
       [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "31",
+        "20",
+        "4",
+        "11",
+        "3",
+        "0",
+        "7/14",
+        "3/7"
+      ],
+      [
         "25 Ara",
         "vs",
         "TOR",
@@ -23944,6 +24084,20 @@
       ]
     ],
     "5112087": [
+      [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "25",
+        "4",
+        "5",
+        "2",
+        "0",
+        "0",
+        "2/5",
+        "0/2"
+      ],
       [
         "25 Ara",
         "vs",
@@ -23975,6 +24129,20 @@
     ],
     "4903027": [
       [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "28",
+        "15",
+        "6",
+        "6",
+        "0",
+        "0",
+        "5/14",
+        "2/8"
+      ],
+      [
         "25 Ara",
         "vs",
         "TOR",
@@ -24004,6 +24172,20 @@
       ]
     ],
     "4431785": [
+      [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "23",
+        "18",
+        "3",
+        "1",
+        "2",
+        "0",
+        "8/14",
+        "2/4"
+      ],
       [
         "25 Ara",
         "vs",
@@ -24035,6 +24217,20 @@
     ],
     "4600663": [
       [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "17",
+        "9",
+        "4",
+        "0",
+        "0",
+        "3",
+        "3/5",
+        "0/0"
+      ],
+      [
         "25 Ara",
         "vs",
         "TOR",
@@ -24064,6 +24260,20 @@
       ]
     ],
     "4594326": [
+      [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "24",
+        "4",
+        "3",
+        "3",
+        "1",
+        "0",
+        "2/5",
+        "0/3"
+      ],
       [
         "25 Ara",
         "vs",
@@ -24095,6 +24305,20 @@
     ],
     "5041935": [
       [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "20",
+        "11",
+        "6",
+        "1",
+        "0",
+        "0",
+        "3/9",
+        "1/4"
+      ],
+      [
         "25 Ara",
         "vs",
         "TOR",
@@ -24124,6 +24348,20 @@
       ]
     ],
     "2991070": [
+      [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "19",
+        "7",
+        "4",
+        "2",
+        "2",
+        "2",
+        "1/1",
+        "0/0"
+      ],
       [
         "25 Ara",
         "vs",
@@ -24155,6 +24393,20 @@
     ],
     "4781746": [
       [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "19",
+        "5",
+        "2",
+        "4",
+        "1",
+        "0",
+        "2/4",
+        "1/3"
+      ],
+      [
         "25 Ara",
         "vs",
         "TOR",
@@ -24184,6 +24436,20 @@
       ]
     ],
     "4684806": [
+      [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "19",
+        "23",
+        "4",
+        "1",
+        "0",
+        "0",
+        "10/15",
+        "0/2"
+      ],
       [
         "25 Ara",
         "vs",
@@ -24215,6 +24481,20 @@
     ],
     "4432810": [
       [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "12",
+        "4",
+        "1",
+        "0",
+        "1",
+        "0",
+        "2/3",
+        "0/1"
+      ],
+      [
         "25 Ara",
         "vs",
         "TOR",
@@ -24244,6 +24524,20 @@
       ]
     ],
     "4595400": [
+      [
+        "27 Ara",
+        "@",
+        "LAC",
+        "G 122-100",
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/1",
+        "0/1"
+      ],
       [
         "25 Ara",
         "vs",
@@ -28157,6 +28451,20 @@
     ],
     "4065778": [
       [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "20",
+        "5",
+        "3",
+        "2",
+        "1",
+        "0",
+        "1/5",
+        "0/4"
+      ],
+      [
         "25 Ara",
         "vs",
         "GSW",
@@ -28186,6 +28494,20 @@
       ]
     ],
     "3913176": [
+      [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "29",
+        "19",
+        "1",
+        "0",
+        "0",
+        "0",
+        "5/12",
+        "2/3"
+      ],
       [
         "25 Ara",
         "vs",
@@ -28217,6 +28539,20 @@
     ],
     "3064290": [
       [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "22",
+        "10",
+        "6",
+        "3",
+        "0",
+        "0",
+        "4/10",
+        "0/1"
+      ],
+      [
         "25 Ara",
         "vs",
         "GSW",
@@ -28246,6 +28582,20 @@
       ]
     ],
     "5075626": [
+      [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "30",
+        "10",
+        "10",
+        "0",
+        "0",
+        "1",
+        "4/8",
+        "1/2"
+      ],
       [
         "25 Ara",
         "vs",
@@ -28277,6 +28627,20 @@
     ],
     "4702352": [
       [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "18",
+        "4",
+        "2",
+        "2",
+        "0",
+        "0",
+        "1/4",
+        "1/2"
+      ],
+      [
         "25 Ara",
         "vs",
         "GSW",
@@ -28306,6 +28670,20 @@
       ]
     ],
     "3448": [
+      [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "22",
+        "14",
+        "2",
+        "0",
+        "2",
+        "2",
+        "3/10",
+        "1/6"
+      ],
       [
         "25 Ara",
         "vs",
@@ -28337,6 +28715,20 @@
     ],
     "4398390": [
       [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "25",
+        "7",
+        "3",
+        "7",
+        "2",
+        "1",
+        "2/5",
+        "2/4"
+      ],
+      [
         "25 Ara",
         "vs",
         "GSW",
@@ -28367,6 +28759,20 @@
     ],
     "5108024": [
       [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "14",
+        "7",
+        "5",
+        "2",
+        "0",
+        "0",
+        "2/3",
+        "0/0"
+      ],
+      [
         "25 Ara",
         "vs",
         "GSW",
@@ -28396,6 +28802,20 @@
       ]
     ],
     "5106258": [
+      [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "20",
+        "7",
+        "6",
+        "2",
+        "0",
+        "1",
+        "3/7",
+        "0/2"
+      ],
       [
         "25 Ara",
         "vs",
@@ -28456,6 +28876,20 @@
       ]
     ],
     "4845363": [
+      [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "9",
+        "2",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1/4",
+        "0/2"
+      ],
       [
         "25 Ara",
         "vs",
@@ -28868,72 +29302,120 @@
         "5/12",
         "4/10"
       ]
+    ],
+    "5254165": [
+      [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "17",
+        "7",
+        "4",
+        "1",
+        "0",
+        "1",
+        "1/4",
+        "0/2"
+      ]
+    ],
+    "5105832": [
+      [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "7",
+        "6",
+        "2",
+        "0",
+        "0",
+        "1",
+        "3/5",
+        "0/1"
+      ]
+    ],
+    "4431690": [
+      [
+        "27 Ara",
+        "vs",
+        "MEM",
+        "M 100-122",
+        "7",
+        "2",
+        "3",
+        "0",
+        "0",
+        "1",
+        "1/3",
+        "0/1"
+      ]
     ]
   },
   "news": [
     [
-      "Pistons' John Collins exits with ankle injury, adding to team's injury woes",
-      "Already without Cade Cunningham and Jalen Duren, the Pistons lost forward John Collins to a left ankle injury in the opening minute against the Bulls on Saturday.",
+      "Brooklyn takes road win streak into matchup with New York",
+      "Brooklyn Nets (12-19, 13th in the Eastern Conference) vs. New York Knicks (15-16, seventh in the Eastern Conference).",
       "ESPN",
-      "https://www.espn.com/nba/story/_/id/50888189/pistons-john-collins-exits-adding-team-injury-woes",
+      "http://www.espn.com/nba/preview?gameId=401910198",
       "",
-      "Already without Cade Cunningham and Jalen Duren, the Pistons lost forward John Collins to a left ankle injury in the opening minute against the Bulls on Saturday."
+      "Brooklyn Nets (12-19, 13th in the Eastern Conference) vs. New York Knicks (15-16, seventh in the Eastern Conference)."
     ],
     [
-      "Nets hold off Pelicans for win in first showdown since blockbuster trade",
-      "The Nets — 113-110 victors over the Pelicans — have leaned into their youth movement.",
+      "Nets’ Trey Murphy III has big night as chemistry with Julius Randle grows",
+      "Trey Murphy III had 27 points on 8-of-12 shooting to not only outduel Michael Porter Jr., but help the Nets beat his former team.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/nets-hold-off-pelicans-win-022217480.html",
+      "https://sports.yahoo.com/nba/articles/nets-trey-murphy-iii-big-061356527.html",
       "",
-      "The Nets — 113-110 victors over the Pelicans — have leaned into their youth movement."
+      "Trey Murphy III had 27 points on 8-of-12 shooting to not only outduel Michael Porter Jr., but help the Nets beat his former team."
     ],
     [
-      "Dyson Daniels stars with 22 points, 14 rebounds in Hawks' loss",
-      "Dyson Daniels finishes with an impressive double-double in the Atlanta Hawks' loss to the Charlotte Hornets.",
+      "Kings face the Jazz on 3-game skid",
+      "Utah Jazz (8-24, 12th in the Western Conference) vs. Sacramento Kings (4-25, 15th in the Western Conference).",
       "ESPN",
-      "https://www.espn.com/video/clip/_/id/50889043/dyson-daniels-stars-22-points-14-rebounds-hawks-loss",
+      "http://www.espn.com/nba/preview?gameId=401910200",
       "",
-      "Dyson Daniels finishes with an impressive double-double in the Atlanta Hawks' loss to the Charlotte Hornets."
+      "Utah Jazz (8-24, 12th in the Western Conference) vs. Sacramento Kings (4-25, 15th in the Western Conference)."
     ],
     [
-      "Nets beat Pelicans and returning Michael Porter Jr. in gutsy 113-110 win",
-      "It’s hard to know who won the trade between the Nets and Pelicans a few weeks ago — but we know the Nets won this game.",
+      "Player Grades: Mavericks continue their winning ways in 117-109 win against Suns",
+      "Flagg’s December to remember continues in big win over the streaking Suns.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/nets-beat-pelicans-returning-michael-015446659.html",
+      "https://sports.yahoo.com/nba/articles/player-grades-mavericks-continue-winning-050000993.html",
       "",
-      "It’s hard to know who won the trade between the Nets and Pelicans a few weeks ago — but we know the Nets won this game."
+      "Flagg’s December to remember continues in big win over the streaking Suns."
     ],
     [
-      "Cooper Flagg has 41 points, 15 assists as Mavericks rally past Suns 117-109",
-      "— Cooper Flagg had 41 points and 15 assists as the Dallas Mavericks rallied from a 14-point deficit late in the third quarter to beat the Phoenix Suns 117-109 on Saturday night.",
+      "Wembanyama leads San Antonio against Atlanta after 41-point showing",
+      "Atlanta Hawks (18-12, fourth in the Eastern Conference) vs. San Antonio Spurs (27-6, first in the Western Conference).",
       "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910193",
+      "http://www.espn.com/nba/preview?gameId=401910202",
       "",
-      "— Cooper Flagg had 41 points and 15 assists as the Dallas Mavericks rallied from a 14-point deficit late in the third quarter to beat the Phoenix Suns 117-109 on Saturday night."
+      "Atlanta Hawks (18-12, fourth in the Eastern Conference) vs. San Antonio Spurs (27-6, first in the Western Conference)."
     ],
     [
-      "LeBron James’ influencer friend shuts down affair rumors after post goes viral",
-      "LeBron James has a large social circle as a basketball superstar, businessman and celebrity. But one of his longtime friends caught a ton of heat for supporting the 41-year-old’s Christmas...",
+      "Houston Rockets vs. Oklahoma City Thunder game preview",
+      "This afternoon, the Houston Rockets can wrap up the season series with the Oklahoma City Thunder. The Rockets won the first matchup, and the teams only play one more time this season, on January 13. Yes, I know that the Thunder are banged up and at the…",
       "Yahoo Sports",
-      "https://www.yahoo.com/entertainment/celebrity/articles/lebron-james-influencer-friend-shuts-013401217.html",
+      "https://sports.yahoo.com/nba/articles/houston-rockets-vs-oklahoma-city-050000453.html",
       "",
-      "LeBron James has a large social circle as a basketball superstar, businessman and celebrity. But one of his longtime friends caught a ton of heat for supporting the 41-year-old’s Christmas..."
+      "This afternoon, the Houston Rockets can wrap up the season series with the Oklahoma City Thunder. The Rockets won the first matchup, and the teams only play one more time this season, on January 13. Yes, I know that the Thunder are banged up and at the…"
     ],
     [
-      "Joe hits key 3-pointer, finishes with season-best 28 points as Pistons top Bulls 115-106",
-      "— Isaiah Joe hit a key 3-pointer and scored a season-best 28 points as the Detroit Pistons held off the Chicago Bulls for a 115-106 victory Saturday night.",
+      "Cleveland takes on Washington, seeks 4th straight victory",
+      "Washington Wizards (12-20, 14th in the Eastern Conference) vs. Cleveland Cavaliers (14-17, eighth in the Eastern Conference).",
       "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910192",
+      "http://www.espn.com/nba/preview?gameId=401910196",
       "",
-      "— Isaiah Joe hit a key 3-pointer and scored a season-best 28 points as the Detroit Pistons held off the Chicago Bulls for a 115-106 victory Saturday night."
+      "Washington Wizards (12-20, 14th in the Eastern Conference) vs. Cleveland Cavaliers (14-17, eighth in the Eastern Conference)."
     ],
     [
-      "NBA Game Preview #33: Wolves at Warriors",
-      "The Wolves look to snap a four-game skid, as they travel to take on the Golden State Warriors on Sunday night.",
+      "Pistons vs. Bulls final score: Isaiah Joe leads Detroit to win",
+      "Isaiah Joe pops off, John Collins goes down to injury.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/nba-game-preview-33-wolves-013000715.html",
+      "https://sports.yahoo.com/nba/articles/pistons-vs-bulls-final-score-044448752.html",
       "",
-      "The Wolves look to snap a four-game skid, as they travel to take on the Golden State Warriors on Sunday night."
+      "Isaiah Joe pops off, John Collins goes down to injury."
     ]
   ]
 }
