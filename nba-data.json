@@ -1,5 +1,5 @@
 {
-  "u": 1798356348326,
+  "u": 1798367041450,
   "when": "27 Aralık 2026 Pazar",
   "prev": [
     [
@@ -135,7 +135,7 @@
     {
       "s": "Ja Morant",
       "t": [
-        "42/107,10/39,19/24,57,23,17,14,6,56",
+        "42/107,10/40,19/24,57,23,17,14,6,56",
         "41/84,15/36,26/31,43,31,19,15,12,44"
       ],
       "p": [
@@ -1003,6 +1003,13 @@
       "21:00",
       "SAS",
       "CHA",
+      "S Sport / S Sport Plus"
+    ],
+    [
+      "2027-01-02",
+      "04:30",
+      "DAL",
+      "HOU",
       "S Sport / S Sport Plus"
     ]
   ],
@@ -29354,6 +29361,22 @@
   },
   "news": [
     [
+      "Lopez and Los Angeles take on the 76ers in non-conference play",
+      "Philadelphia 76ers (20-11, second in the Eastern Conference) vs. Los Angeles Clippers (6-24, 14th in the Western Conference).",
+      "ESPN",
+      "http://www.espn.com/nba/preview?gameId=401910205",
+      "",
+      "Philadelphia 76ers (20-11, second in the Eastern Conference) vs. Los Angeles Clippers (6-24, 14th in the Western Conference)."
+    ],
+    [
+      "Game Preview: San Antonio Spurs vs Atlanta Hawks",
+      "The Spurs look to take down another Eastern foe.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/game-preview-san-antonio-spurs-081500042.html",
+      "",
+      "The Spurs look to take down another Eastern foe."
+    ],
+    [
       "Brooklyn takes road win streak into matchup with New York",
       "Brooklyn Nets (12-19, 13th in the Eastern Conference) vs. New York Knicks (15-16, seventh in the Eastern Conference).",
       "ESPN",
@@ -29378,12 +29401,12 @@
       "Utah Jazz (8-24, 12th in the Western Conference) vs. Sacramento Kings (4-25, 15th in the Western Conference)."
     ],
     [
-      "Player Grades: Mavericks continue their winning ways in 117-109 win against Suns",
-      "Flagg’s December to remember continues in big win over the streaking Suns.",
+      "Lakers vs. Grizzlies Preview: Shaking off the bad juju",
+      "The Lakers look to get back on the winning column against the Grizzlies on Sunday.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/player-grades-mavericks-continue-winning-050000993.html",
+      "https://sports.yahoo.com/nba/articles/lakers-vs-grizzlies-preview-shaking-055740708.html",
       "",
-      "Flagg’s December to remember continues in big win over the streaking Suns."
+      "The Lakers look to get back on the winning column against the Grizzlies on Sunday."
     ],
     [
       "Wembanyama leads San Antonio against Atlanta after 41-point showing",
@@ -29394,28 +29417,12 @@
       "Atlanta Hawks (18-12, fourth in the Eastern Conference) vs. San Antonio Spurs (27-6, first in the Western Conference)."
     ],
     [
-      "Houston Rockets vs. Oklahoma City Thunder game preview",
-      "This afternoon, the Houston Rockets can wrap up the season series with the Oklahoma City Thunder. The Rockets won the first matchup, and the teams only play one more time this season, on January 13. Yes, I know that the Thunder are banged up and at the…",
+      "Player Grades: Mavericks continue their winning ways in 117-109 win against Suns",
+      "Flagg’s December to remember continues in big win over the streaking Suns.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/houston-rockets-vs-oklahoma-city-050000453.html",
+      "https://sports.yahoo.com/nba/articles/player-grades-mavericks-continue-winning-050000993.html",
       "",
-      "This afternoon, the Houston Rockets can wrap up the season series with the Oklahoma City Thunder. The Rockets won the first matchup, and the teams only play one more time this season, on January 13. Yes, I know that the Thunder are banged up and at the…"
-    ],
-    [
-      "Cleveland takes on Washington, seeks 4th straight victory",
-      "Washington Wizards (12-20, 14th in the Eastern Conference) vs. Cleveland Cavaliers (14-17, eighth in the Eastern Conference).",
-      "ESPN",
-      "http://www.espn.com/nba/preview?gameId=401910196",
-      "",
-      "Washington Wizards (12-20, 14th in the Eastern Conference) vs. Cleveland Cavaliers (14-17, eighth in the Eastern Conference)."
-    ],
-    [
-      "Pistons vs. Bulls final score: Isaiah Joe leads Detroit to win",
-      "Isaiah Joe pops off, John Collins goes down to injury.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/pistons-vs-bulls-final-score-044448752.html",
-      "",
-      "Isaiah Joe pops off, John Collins goes down to injury."
+      "Flagg’s December to remember continues in big win over the streaking Suns."
     ]
   ]
 }
