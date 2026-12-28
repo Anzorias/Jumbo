@@ -1,5 +1,5 @@
 {
-  "u": 1798433546319,
+  "u": 1798444448491,
   "when": "28 Aralık 2026 Pazartesi",
   "prev": [
     [
@@ -1458,6 +1458,13 @@
       "DAL",
       "HOU",
       "S Sport / S Sport Plus"
+    ],
+    [
+      "2027-01-02",
+      "21:00",
+      "CLE",
+      "CHA",
+      "S Sport / S Sport Plus"
     ]
   ],
   "f1Cal": [
@@ -2493,6 +2500,39 @@
   "injuries": {
     "daily": [
       [
+        "3945274",
+        "Luka Doncic",
+        "LAL",
+        "PG",
+        "OUT",
+        "out",
+        "Sağ Üst Bacak (Morarma)",
+        "muscle",
+        "~29 Ara"
+      ],
+      [
+        "5104157",
+        "Victor Wembanyama",
+        "SAS",
+        "C",
+        "OUT",
+        "out",
+        "Sol Ayak Bileği (Burkulma)",
+        "ankle",
+        "~29 Ara"
+      ],
+      [
+        "4278073",
+        "Shai Gilgeous-Alexander",
+        "OKC",
+        "PG",
+        "Day to Day",
+        "dtd",
+        "Sağ Ayak Bileği (Burkulma)",
+        "ankle",
+        "~29 Ara"
+      ],
+      [
         "4433134",
         "Scottie Barnes",
         "TOR",
@@ -2523,6 +2563,17 @@
         "out",
         "Dinlenme / Kişisel",
         "rest",
+        "~29 Ara"
+      ],
+      [
+        "1966",
+        "LeBron James",
+        "PHI",
+        "SF",
+        "OUT",
+        "out",
+        "Bel / Sırt",
+        "back",
         "~29 Ara"
       ],
       [
@@ -2599,50 +2650,6 @@
         "Day to Day",
         "dtd",
         "Sağ Ayak Bileği",
-        "ankle",
-        "~29 Ara"
-      ],
-      [
-        "4066648",
-        "Rui Hachimura",
-        "DEN",
-        "PF",
-        "OUT",
-        "out",
-        "Hastalık",
-        "illness",
-        "~28 Ara"
-      ],
-      [
-        "4433621",
-        "Jalen Duren",
-        "DET",
-        "C",
-        "OUT",
-        "out",
-        "Sağ Arka Adale",
-        "muscle",
-        "~30 Ara"
-      ],
-      [
-        "4433249",
-        "Moussa Diabate",
-        "CHA",
-        "C",
-        "OUT",
-        "out",
-        "Baş / Yüz (Beyin Sarsıntısı)",
-        "head",
-        "~29 Ara"
-      ],
-      [
-        "4396909",
-        "Aaron Nesmith",
-        "IND",
-        "SG",
-        "OUT",
-        "out",
-        "Sağ Ayak Bileği (Ağrı)",
         "ankle",
         "~29 Ara"
       ]
@@ -36142,68 +36149,68 @@
   },
   "news": [
     [
-      "Memphis Grizzlies vs. Los Angeles Lakers: Game Highlights",
-      "Memphis Grizzlies vs. Los Angeles Lakers: Game Highlights.",
+      "Tyrese Maxey nets season-high 39 with 7 3s in 76ers' win: 'He's back to himself'",
+      "Tyrese Maxey, in a slump for most of December, scored a season-high 39 points and was 7-of-14 from 3-point range Sunday night against the Clippers, prompting Joel Embiid to say, \"He's back to himself.\".",
       "ESPN",
-      "https://www.espn.com/video/clip/_/id/50897911/game-highlights",
+      "https://www.espn.com/nba/story/_/id/50898632/tyrese-maxey-scores-season-high-39-points-76ers-win-vs-clippers",
       "",
-      "Memphis Grizzlies vs. Los Angeles Lakers: Game Highlights."
+      "Tyrese Maxey, in a slump for most of December, scored a season-high 39 points and was 7-of-14 from 3-point range Sunday night against the Clippers, prompting Joel Embiid to say, \"He's back to himself.\"."
     ],
     [
-      "Stephen Curry hyperextends knee vs. Timberwolves, plays through wild Warriors rally sparked by Yaxel Lendeborg",
-      "Sunday night was a roller coaster in San Francisco.",
+      "Austin Reaves drops 40 reminiscent of Michael Jordan’s finest moment",
+      "Austin Reaves was so sick over the last 48 hours that he hardly got out of bed. He woke up soaked in sweat as though he had just played an...",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/breaking-news/article/stephen-curry-hyperextends-knee-vs-timberwolves-plays-through-wild-warriors-rally-sparked-by-yaxel-lendeborg-044853526.html",
+      "https://sports.yahoo.com/nba/articles/austin-reaves-drops-40-reminiscent-065529016.html",
       "",
-      "Sunday night was a roller coaster in San Francisco."
+      "Austin Reaves was so sick over the last 48 hours that he hardly got out of bed. He woke up soaked in sweat as though he had just played an..."
     ],
     [
-      "Philadelphia 76ers vs. LA Clippers: Game Highlights",
-      "Philadelphia 76ers vs. LA Clippers: Game Highlights.",
+      "Sacramento plays Philadelphia on home skid",
+      "Philadelphia 76ers (21-11, second in the Eastern Conference) vs. Sacramento Kings (4-26, 15th in the Western Conference).",
       "ESPN",
-      "https://www.espn.com/video/clip/_/id/50897904/game-highlights",
+      "http://www.espn.com/nba/preview?gameId=401910218",
       "",
-      "Philadelphia 76ers vs. LA Clippers: Game Highlights."
+      "Philadelphia 76ers (21-11, second in the Eastern Conference) vs. Sacramento Kings (4-26, 15th in the Western Conference)."
     ],
     [
-      "Cavs react to Jarrett Allen playing in Chucks: “Never do that again”",
-      "The Cavs weren’t happy about Allen’s shoe selection tonight.",
+      "LA Clippers rookie Keaton Wagler shows growth as an NBA starter",
+      "Los Angeles Clippers rookie Keaton Wagler reached a new milestone during the week of Christmas, logging his first three career starts.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/cavs-react-jarrett-allen-playing-043104154.html",
+      "https://sports.yahoo.com/nba/articles/la-clippers-rookie-keaton-wagler-065516622.html",
       "",
-      "The Cavs weren’t happy about Allen’s shoe selection tonight."
+      "Los Angeles Clippers rookie Keaton Wagler reached a new milestone during the week of Christmas, logging his first three career starts."
     ],
     [
-      "Austin Reaves scores 40 points while playing through illness, leading Lakers past Grizzlies 110-98",
-      "— Austin Reaves had 40 points and nine assists despite feeling seriously ill before the game, and the Los Angeles Lakers overcame Luka Doncic's latest absence for a 110-98 victory over the Memphis Grizzlies on Sunday night.",
+      "Milwaukee takes on Oklahoma City, looks to break 10-game slide",
+      "Milwaukee Bucks (5-28, 15th in the Eastern Conference) vs. Oklahoma City Thunder (18-14, eighth in the Western Conference).",
       "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910206",
+      "http://www.espn.com/nba/preview?gameId=401910216",
       "",
-      "— Austin Reaves had 40 points and nine assists despite feeling seriously ill before the game, and the Los Angeles Lakers overcame Luka Doncic's latest absence for a 110-98 victory over the Memphis Grizzlies on Sunday night."
+      "Milwaukee Bucks (5-28, 15th in the Eastern Conference) vs. Oklahoma City Thunder (18-14, eighth in the Western Conference)."
     ],
     [
-      "Knicks get huge boost with Landry Shamet return in win over Nets",
-      "Shamet missed the previous four games with a calf strain, and the Knicks went winless, including defeats to the bottom-dwelling Wizards and Jazz.",
+      "Another slow start costs Sacramento Kings in loss to Utah Jazz as Acuff scores 37",
+      "The Sacramento Kings struggled from the start against the Utah Jazz on Sunday, Dec. 27, suffering their 26th loss of the season.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/knicks-huge-boost-landry-shamet-041202751.html",
+      "https://sports.yahoo.com/nba/articles/another-slow-start-costs-sacramento-064336368.html",
       "",
-      "Shamet missed the previous four games with a calf strain, and the Knicks went winless, including defeats to the bottom-dwelling Wizards and Jazz."
+      "The Sacramento Kings struggled from the start against the Utah Jazz on Sunday, Dec. 27, suffering their 26th loss of the season."
     ],
     [
-      "Maxey erupts for 39 points as the 76ers edge the scrappy Clippers 119-117",
-      "— Tyrese Maxey scored a season-high 39 points, hitting a season-best seven 3-pointers, and the Philadelphia 76ers without LeBron James beat the short-handed yet scrappy Los Angeles Clippers 119-117 on Sunday night.",
+      "Charlotte takes on Orlando, looks for 5th straight victory",
+      "Orlando Magic (17-14, sixth in the Eastern Conference) vs. Charlotte Hornets (13-18, 11th in the Eastern Conference).",
       "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910205",
+      "http://www.espn.com/nba/preview?gameId=401910212",
       "",
-      "— Tyrese Maxey scored a season-high 39 points, hitting a season-best seven 3-pointers, and the Philadelphia 76ers without LeBron James beat the short-handed yet scrappy Los Angeles Clippers 119-117 on Sunday night."
+      "Orlando Magic (17-14, sixth in the Eastern Conference) vs. Charlotte Hornets (13-18, 11th in the Eastern Conference)."
     ],
     [
-      "Nets melt down against Knicks as rivalry embarrassment continues",
-      "While a couple of calls didn’t go their way and the reigning champs were certainly allowed to rough them up, the Nets (12-20) lost their composure.",
+      "Austin Reaves powers through illness for 40-point night to lead Luka Doncic-less Lakers to win",
+      "Despite his illness, Austin Reaves had one of the gutsiest performances by a Laker this season.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/nets-melt-down-against-knicks-032638357.html",
+      "https://sports.yahoo.com/nba/articles/austin-reaves-powers-illness-40-062508261.html",
       "",
-      "While a couple of calls didn’t go their way and the reigning champs were certainly allowed to rough them up, the Nets (12-20) lost their composure."
+      "Despite his illness, Austin Reaves had one of the gutsiest performances by a Laker this season."
     ]
   ]
 }
