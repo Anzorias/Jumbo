@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-standings-v17"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-daily-v18"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -130,6 +130,30 @@ dialog#nmod[open]{animation:pop .2s ease}
 #tp i{width:18px;height:18px;border-radius:50%;border:1px solid #ffffff66;flex:none;display:inline-block}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
+</style><style id="jd-style">
+
+.jd-launch{border:1px solid #d9bb7644;background:#1a2744;color:#e3c17f;border-radius:12px;padding:7px 12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;margin:6px 8px;white-space:nowrap}
+.jd-overlay[hidden]{display:none!important}
+.jd-overlay{position:fixed;inset:0;z-index:99998;background:#10182f;color:#f2f2ed;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-family:inherit;line-height:1.4;padding:calc(14px + env(safe-area-inset-top)) 14px calc(25px + env(safe-area-inset-bottom));box-sizing:border-box}
+.jd-overlay *{box-sizing:border-box}.jd-inner{max-width:560px;margin:0 auto}
+.jd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:6px 0 14px}.jd-title{font-size:26px;font-weight:800;color:#e6c586;letter-spacing:-.5px;line-height:1.15}.jd-date{font-size:14px;color:#9daac0;margin-top:4px}
+.jd-close{border:1px solid #d5bb7433;color:#d9bd82;background:#1b2947;width:38px;height:38px;border-radius:12px;font-size:23px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.jd-card{background:#1a2847;border:1px solid #d7e4ff16;border-radius:17px;padding:14px;overflow:hidden}.jd-section{font-size:19px;font-weight:750;color:#e6c586;margin:20px 0 9px;letter-spacing:-.25px}
+.jd-weather{position:relative;padding:15px 17px;background:#27384f;border-radius:19px;border:1px solid #e0e8ff19;overflow:hidden}.jd-weather.jd-sun{background:linear-gradient(135deg,#39382d,#272e43)}.jd-weather.jd-night{background:linear-gradient(135deg,#252840,#1b2943)}.jd-weather.jd-rain{background:linear-gradient(135deg,#263d56,#222e47)}.jd-weather.jd-storm{background:linear-gradient(135deg,#332d4c,#252c46)}.jd-weather.jd-snow{background:linear-gradient(135deg,#34465c,#222f48)}.jd-weather.jd-night.jd-rain{background:linear-gradient(135deg,#242c45,#1d304c)}.jd-weather.jd-night.jd-storm{background:linear-gradient(135deg,#302b43,#202942)}
+.jd-wtop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:120px}.jd-wcopy{flex:1;min-width:0}.jd-location{font-size:13px;color:#c4cede;display:flex;align-items:center;gap:6px}.jd-temp{font-size:43px;font-weight:790;color:#f0d39b;line-height:1.09;letter-spacing:-1.6px;margin:3px 0}.jd-cond{font-size:17px;font-weight:680;color:#f5f5f0;line-height:1.26}.jd-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 1px}.jd-metric{font-size:14px;color:#c5d6ea;white-space:nowrap;display:flex;align-items:center;gap:5px}.jd-art{flex:0 0 132px;width:132px;max-width:42%;overflow:visible}
+.jd-tip{border-top:1px solid #ffffff20;padding-top:10px;margin-top:5px;color:#e6c583;font-size:15px;font-weight:650;display:flex;align-items:flex-start;gap:8px;line-height:1.35}.jd-tip svg,.jd-metric svg{flex:0 0 auto}.jd-src{color:#a7b4c8;font-size:11px;margin-top:7px;display:flex;justify-content:space-between;gap:8px}
+.jd-textbtn{background:none;border:none;color:#e4c17e;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}.jd-location-form{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.jd-input{min-width:110px;flex:1;background:#111c35;color:#eee;border:1px solid #7a89a65c;border-radius:10px;padding:10px;font:inherit}.jd-smallbtn{border:1px solid #d9bb7644;color:#e9cc93;background:#253651;padding:9px 11px;border-radius:10px;font:inherit;cursor:pointer}.jd-search-result{display:block;width:100%;text-align:left;margin-top:6px}.jd-error{font-size:13px;color:#eacccc;margin:7px 0}
+.jd-exams{margin:12px 0}.jd-exam{display:flex;gap:10px;align-items:center;background:#352333;border:1px solid #ce67714d;border-radius:13px;padding:11px 13px;margin-bottom:6px}.jd-exam.tomorrow{background:#302c30;border-color:#d7b57146}.jd-exam-icon{font-size:22px}.jd-exam strong{font-size:15px;color:#f3a8a9;display:block}.jd-exam.tomorrow strong{color:#edca8b}.jd-exam small{color:#d5c9ce;font-size:13px;display:block}
+.jd-playergrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jd-player{border-top:2px solid #d7b978;text-align:center;padding:10px 7px}.jd-player-label{font-size:11px;color:#dfbf80;font-weight:650;min-height:29px}.jd-player-photo{display:block;width:100%;height:88px;object-fit:contain;margin:0 auto 5px}.jd-player-name{font-size:14px;font-weight:800;line-height:1.2}.jd-player-stats{font-size:12px;color:#e5c584;font-weight:700;margin-top:3px}.jd-player-note{font-size:11px;color:#b3bed0;margin-top:3px}
+.jd-match{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.jd-side{text-align:center;min-width:0}.jd-side-logo{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 6px}.jd-side-name{font-weight:650;font-size:13px;overflow-wrap:anywhere}.jd-score{font-size:26px;font-weight:800;color:#a6aebe;font-variant-numeric:tabular-nums}.jd-score.win{color:#96ddb7}
+.jd-fixture{display:grid;grid-template-columns:1fr auto;gap:6px;margin-bottom:8px;padding:11px 13px}.jd-fixture-meta{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;color:#e2c38a;font-size:12px;font-weight:650}.jd-team{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14px;min-width:0}.jd-team img{width:22px;height:22px;object-fit:contain;flex-shrink:0}.jd-league{font-size:11px;color:#aabbd2;margin-top:4px;grid-column:span 2}.jd-live{color:#ffadac;font-size:11px}.jd-empty{font-size:13px;color:#a9b7cb;padding:10px 2px}
+.jd-go{width:100%;background:#e0be7b;color:#132038;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:800;padding:14px;margin-top:18px;cursor:pointer}.jd-overlay :focus-visible,.jd-launch:focus-visible{outline:2px solid #e4c17e;outline-offset:3px}
+.jd-cloud{animation:jd-drift 6s ease-in-out infinite alternate}.jd-sunart{transform-origin:80px 40px;animation:jd-glow 5s ease-in-out infinite}.jd-rainart{animation:jd-rain 1.3s linear infinite}.jd-rainart.heavy{animation-duration:.75s}.jd-windart{animation:jd-wind 3s ease-in-out infinite}.jd-windart.fast{animation-duration:1.8s}.jd-snowart{animation:jd-snow 4s linear infinite}.jd-star{animation:jd-glow 5s ease-in-out infinite}.jd-lightning{animation:jd-flash 8s ease-in-out infinite}.jd-overlay[hidden] *{animation-play-state:paused!important}
+@keyframes jd-drift{to{transform:translateX(5px)}}@keyframes jd-glow{50%{opacity:.65}}@keyframes jd-rain{0%{transform:translateY(-4px);opacity:.35}40%{opacity:1}100%{transform:translateY(9px);opacity:0}}@keyframes jd-wind{0%,100%{transform:translateX(-3px);opacity:.4}50%{transform:translateX(6px);opacity:.85}}@keyframes jd-snow{0%{transform:translate(-2px,-7px);opacity:0}25%{opacity:1}100%{transform:translate(8px,13px);opacity:0}}@keyframes jd-flash{0%,75%,100%{opacity:.6}82%{opacity:1}86%{opacity:.7}}
+@media(max-width:340px){.jd-overlay{padding-left:9px;padding-right:9px}.jd-wtop{gap:4px}.jd-temp{font-size:37px}.jd-cond{font-size:16px}.jd-art{flex-basis:95px}.jd-player-name{font-size:12px}}@media(prefers-reduced-motion:reduce){.jd-overlay *{animation:none!important}}
+.jd-overlay [hidden]{display:none!important}
+.jd-launch{display:block;margin:8px 0 7px auto}.jd-tv{display:inline-block;padding:2px 8px;border-radius:999px;background:#582d39;border:1px solid #d4656c60;color:#ffb2ae;font-size:11px;line-height:1.15}.jd-overlay h2.jd-section{color:#e6c586;font-size:19px;margin:20px 0 9px}.jd-overlay .jd-go{color:#132038;background:#e0be7b}.jd-overlay .jd-card{color:#f2f2ed}.jd-overlay .jd-city-form{margin:0}
+
 </style></head><body><nav></nav><main></main><dialog id="nmod"></dialog><button id="th" aria-label="Tema seç" aria-expanded="false">🎨</button><div id="tp" role="menu"></div><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S={lessons:[],exams:[],abs:{},days:{},notes:{},saved:[]};
@@ -261,6 +285,7 @@ function acceptScores(d){
   const changed=!quickScores||+d.u!==+quickScores.u||locked!==oldLocked||complete!==oldComplete;
   quickScores=d;try{localStorage[SCORE_CACHE]=JSON.stringify(d)}catch(_){}
   if(changed&&tab===1&&mSub==='mac')draw();
+  if(changed)window.JumboDaily?.refresh?.();
 }
 function applyNightDirect(raw,now=Date.now()){
   const current=new Date(now),cycle=nbaCycleDay(current),target=nbaNightSlate(current);
@@ -327,6 +352,7 @@ function mergeLive(list){
   }
   if(changed){try{localStorage[LIVE_STORE]=JSON.stringify([...liveGames.values()].filter(g=>nearLive(g.date)))}catch(_){}}
   patchLivePanel();
+  if(changed)window.JumboDaily?.refresh?.();
 }
 function liveTargets(kind,now=Date.now()){
   const targets=new Map();
@@ -466,10 +492,11 @@ function patchLivePanel(){
 const LIVE_ACTIVE_INTERVAL=5000,LIVE_PREGAME_INTERVAL=15000;
 function livePollInterval(items,now){return items.some(c=>liveGames.get(c.key)?.state==='in'||Date.parse(c.date)<=now)?LIVE_ACTIVE_INTERVAL:LIVE_PREGAME_INTERVAL;}
 function liveTick(){
-  if(tab!==1||document.hidden||fbStandingView)return;
+  const daily=window.JumboDaily?.isOpen?.()===true;
+  if(document.hidden||(!daily&&(tab!==1||fbStandingView)))return;
   patchLivePanel();
   if(typeof navigator!=='undefined'&&navigator.onLine===false)return;
-  const targets=liveTargets(mSub==='el'?'fb':'nba'),now=Date.now();
+  const targets=daily?[...liveTargets('nba'),...liveTargets('fb')]:liveTargets(mSub==='el'?'fb':'nba'),now=Date.now();
   if(!liveStaticBusy&&(!liveInit||targets.length&&now-liveStaticLast>=20000)){
     liveInit=true;liveStaticBusy=true;liveStaticLast=now;
     jsonTimed('live-data.json?t='+now,6500).then(d=>mergeLive(d.games)).catch(()=>{}).finally(()=>{liveStaticBusy=false});
@@ -962,7 +989,7 @@ function loadNBA(force=false,resume=false){
     nbaSources[key]=d;
     const fresh=mergeNBA(nbaSources.local,nbaSources.upstream);
     if(+fresh.u<+N.u)return;
-    N=fresh;if(tab!==2&&tab!==3)draw();
+    N=fresh;if(tab!==2&&tab!==3)draw();window.JumboDaily?.refresh?.();
   };
   const jobs=[jsonTimed('nba-data.json'+q).then(d=>apply('local',d))];
   if(!finalized)jobs.push(jsonTimed(UP_NBA+q).then(d=>apply('upstream',d)));
@@ -989,7 +1016,7 @@ function loadFB(force=false){
   const refresh=$('.fb-refresh');if(force&&refresh){refresh.disabled=true;refresh.textContent='Yenileniyor…'}
   fetch('fenerbahce-data.json?t='+lastFbSync,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
     const changed=d.u!==E.u||fbFetchError;E=d;fbFetchError=false;window.jumboWarmKnown?.();
-    if(changed&&(tab===1||tab===4))draw();
+    if(changed&&(tab===1||tab===4))draw();if(changed)window.JumboDaily?.refresh?.();
   }).catch(()=>{fbFetchError=true;if(tab===1&&mSub==='el'&&fbStandingView)draw()}).finally(()=>{
     fbBusy=false;const b=$('.fb-refresh');if(force&&b){b.disabled=false;b.textContent=fbFetchError?'↻ Tekrar dene':'✓ Yenilendi';if(!fbFetchError)setTimeout(()=>{if(b.isConnected)b.textContent='↻ Yenile'},1500)}
   });
@@ -1187,3 +1214,301 @@ if(typeof navigator!=='undefined'&&'serviceWorker' in navigator){
 .nba-fresh{display:flex;align-items:center;margin:7px 0 8px}
 .nba-fresh small{font-size:11px;min-width:0}.nba-upcoming-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.nba-heading-date{margin-left:auto;min-width:0;text-align:right;position:relative;top:3px;font-size:.72em;font-weight:500;color:var(--ac,#DDBB76);opacity:.88;font-variant-numeric:tabular-nums;letter-spacing:0}
 </style>
+<script id="jumbo-daily-v18">
+/* Jumbo Günün Özeti — V18. No account, paid API or NBA recommendation badges. */
+(function(root){
+'use strict';
+const VERSION='v18', STORE='jumbo-daily-v18', WEATHER='jumbo-weather-v18', GEO='jumbo-location-v18';
+const DAY=86400000, WEATHER_TTL=30*60000, MAX_STALE=24*3600000;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>Number.isFinite(v)?v.toLocaleString('tr-TR',{maximumFractionDigits:1}):'—';
+const num=v=>v===null||v===undefined||v===''?NaN:Number(v);
+const finite=v=>Number.isFinite(num(v));
+function localDay(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function dayOffset(d,n){const z=new Date(d);z.setDate(z.getDate()+n);return z}
+function slot(d=new Date()){const h=d.getHours();return h>=5&&h<12?'morning':h>=16?'evening':null}
+function read(key,def={}){try{return JSON.parse(root.localStorage.getItem(key)||'null')??def}catch{return def}}
+function save(key,val){try{root.localStorage.setItem(key,JSON.stringify(val))}catch{}}
+function canOpen(d,seen){const s=slot(d);return !!s&&!seen[localDay(d)+'/'+s]}
+function markOpen(d){const s=slot(d);if(!s)return;const seen=read(STORE);const fresh=Object.fromEntries(Object.entries(seen).filter(([k])=>k.startsWith(localDay(d))));fresh[localDay(d)+'/'+s]=true;save(STORE,fresh)}
+function rainLabel(mm){return mm>8?'Çok yoğun yağış':mm>3?'Çok yağmurlu':mm>1?'Yağmurlu':'Hafif yağmurlu'}
+function windLabel(v){return v>=60?'Şiddetli rüzgâr':v>=40?'Çok rüzgârlı':v>=20?'Rüzgârlı':''}
+function wxClass(code){const c=num(code);if(c>=95)return 'storm';if([71,73,75,77,85,86].includes(c))return 'snow';if(c>=51&&c<=67||c>=80&&c<=82)return 'rain';if(c===45||c===48)return 'fog';if(c===0)return 'sun';if(c===1||c===2)return 'partly';return finite(c)?'cloud':'unknown'}
+function weatherModel(raw,mode='morning'){
+ const c=raw?.current||{},h=raw?.hourly||{},ts=String(c.time||'');
+ if(!finite(c.temperature_2m)||!finite(c.weather_code)||!ts)return null;
+ const times=Array.isArray(h.time)?h.time:[],prefix=ts.slice(0,13);
+ let idx=times.findIndex(t=>String(t).slice(0,13)===prefix);
+ if(idx<0)idx=times.findIndex(t=>t>=ts);
+ const f=(k,i)=>num(h[k]?.[i]);
+ const hourRain=i=>[f('rain',i),f('showers',i)].filter(Number.isFinite).reduce((a,b)=>a+b,0);
+ const kind=wxClass(c.weather_code),wet=kind==='rain'||kind==='storm';
+ const currentRain=[num(c.rain),num(c.showers)].filter(Number.isFinite).reduce((a,b)=>a+b,0);
+ const hasHourlyRain=idx>=0&&(finite(h.rain?.[idx])||finite(h.showers?.[idx]));
+ // Forecast rain for the current hour, not daily total or falsely precise instantaneous measurement.
+ const hourIdx=idx>=0&&idx+1<times.length?idx+1:idx; const hourlyCurrent=hourIdx>=0&&(finite(h.rain?.[hourIdx])||finite(h.showers?.[hourIdx]));
+ const mm=wet?(currentRain>0?currentRain*(3600/(num(c.interval)||900)):hourlyCurrent?hourRain(hourIdx):0):0;
+ const wind=num(c.wind_speed_10m),gust=num(c.wind_gusts_10m),feels=finite(c.apparent_temperature)?num(c.apparent_temperature):num(c.temperature_2m),humidity=num(c.relative_humidity_2m);
+ const night=num(c.is_day)===0;
+ let base=kind==='storm'?'Gök gürültülü yağış':kind==='rain'?rainLabel(mm):kind==='snow'?'Karlı':kind==='fog'?'Sisli':kind==='sun'?(night?'Açık gece':'Güneşli'):kind==='partly'?(night?'Parçalı bulutlu gece':'Parçalı bulutlu'):kind==='cloud'?'Bulutlu':'Hava durumu';
+ if(kind==='storm'&&mm>8)base='Gök gürültülü, çok yoğun yağış';
+ const wl=windLabel(wind);
+ if(wl)base+=' ve '+wl.toLocaleLowerCase('tr-TR');
+ else if(feels>=25&&humidity>=65&&!wet)base+=' ve nemli';
+ const hours=hourIdx>=0?Array.from({length:Math.min(mode==='evening'?6:24,times.length-hourIdx)},(_,j)=>hourIdx+j).filter(i=>mode==='evening'||String(times[i]).slice(0,10)===ts.slice(0,10)):[];
+ const forecast=hours.some(i=>hourRain(i)>=.7||(hourRain(i)>=.2&&f('precipitation_probability',i)>=50)||wxClass(f('weather_code',i))==='storm');
+ const peak=hours.length?Math.max(...hours.map(hourRain)):0;
+ const peakWind=Math.max(wind||0,gust||0,...hours.map(i=>f('wind_gusts_10m',i)).filter(Number.isFinite));
+ const apparent=hours.map(i=>f('apparent_temperature',i)).filter(Number.isFinite);
+ const minFeel=apparent.length?Math.min(...apparent):feels;
+ const needsRain=wet||currentRain>0||forecast;
+ let advice=[];
+ if(needsRain&&peakWind>=40)advice.push('Şemsiye yerine yağmurluk tercih et.');
+ else if(needsRain)advice.push(wet?'Şemsiyeni yanına al.':'Bugün yağış bekleniyor, şemsiyeni al.');
+ else if(kind==='snow')advice.push('Sıkı giyin, zemine dikkat.');
+ else if(hours.length)advice.push('Şimdilik şemsiyeye gerek görünmüyor.');
+ if(kind==='storm'||peak>8)advice.push('Çok yoğun yağışa dikkat.');
+ else if(feels<=8)advice.push(kind==='sun'?'Güneşe aldanma, sıkı giyin.':'Bugün sıkı giyin.');
+ else if(feels>=26&&humidity>=65)advice.push('Hava bunaltıcı, hafif giyin.');
+ else if(feels>=29)advice.push('Hafif giyin, su almayı unutma.');
+ else if(minFeel<=10&&feels-minFeel>=6)advice.push('Akşam için yanına mont al.');
+ else if(peakWind>=40&&!needsRain)advice.push('Kuvvetli rüzgâra dikkat.');
+ // Never show an unneeded umbrella line ahead of a more useful short tip.
+ if(!needsRain&&advice.length>1&&advice[0].startsWith('Şimdilik'))advice.shift();
+ return {temp:num(c.temperature_2m),feels,humidity,kind,wet,mm,wind,night,base,advice:advice.slice(0,2),ts,hasHourlyRain};
+}
+function eventTime(d,t=''){if(!d)return NaN;if(/^\d{4}-\d\d-\d\d$/.test(d)){if(!t)return NaN;return Date.parse(d+'T'+String(t).slice(0,5)+':00+03:00')}return Date.parse(d)}
+function examRows(exams,now){const today=localDay(now),tomorrow=localDay(dayOffset(now,1));return (Array.isArray(exams)?exams:[]).filter(e=>e&&[today,tomorrow].includes(e.d)&&(!e.done&&!e.completed)).filter(e=>e.d!==today||!e.t||!finite(Date.parse(e.d+'T'+e.t))||Date.parse(e.d+'T'+e.t)>=+now).sort((a,b)=>String(a.d+' '+(a.t||'23:59')).localeCompare(b.d+' '+(b.t||'23:59')))}
+function finalChoice(games){const good=games.filter(g=>Number.isFinite(g.as)&&Number.isFinite(g.hs)&&g.as!==g.hs);return good.sort((a,b)=>Math.abs(a.as-a.hs)-Math.abs(b.as-b.hs)||String(a.id).localeCompare(String(b.id)))[0]||null}
+
+
+const ICONS={umbrella:'<path d="M2 12a10 10 0 0 1 20 0H2m10 0v7a3 3 0 0 0 6 0"/>',wind:'<path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M3 16h8a3 3 0 1 1-3 3"/>',rain:'<path d="M12 2C9 6 5 11 5 15a7 7 0 0 0 14 0c0-4-4-9-7-13Z"/>',shirt:'<path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z"/>'};
+function ico(k){return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||ICONS.shirt)+'</svg>'}
+function weatherArt(w){
+ const {night,kind,mm,wind}=w;let html='<svg class="jd-art" aria-hidden="true" viewBox="0 0 150 110">';
+ if(night){html+='<g class="jd-star" fill="#d9dbec"><circle cx="22" cy="16" r="1.8"/><circle cx="59" cy="9" r="1.4"/><circle cx="135" cy="12" r="1.7"/></g><path d="M103 5a25 25 0 1 0 28 32 24 24 0 0 1-28-32" fill="#e8ce98"/>'}
+ else if(kind==='sun'||kind==='partly'){html+='<g class="jd-sunart" fill="#f2cd86" stroke="#f2cd86" stroke-width="2.4" stroke-linecap="round"><circle cx="80" cy="40" r="30" opacity=".08"/><circle cx="80" cy="40" r="19" stroke="none"/>'+Array.from({length:8},(_,i)=>'<path d="M80 14V7" transform="rotate('+i*45+' 80 40)"/>').join('')+'</g>'}
+ if(!['sun','unknown'].includes(kind)){html+='<g class="jd-cloud" fill="'+(kind==='storm'?'#8280a3':night?'#8494b2':'#99b4cc')+'"><rect x="22" y="39" width="108" height="25" rx="12"/><circle cx="46" cy="36" r="19"/><circle cx="73" cy="27" r="24"/><circle cx="101" cy="38" r="17"/></g>'}
+ if(kind==='rain'||kind==='storm'){const n=mm>8?9:mm>3?7:5;for(let i=0;i<n;i++){const x=27+i*96/(n-1);html+='<path class="jd-rainart '+(mm>3?'heavy':'')+'" style="animation-delay:-'+(i*.19)+'s" d="M'+x+' '+(71+i%2*4)+'l-'+(wind>=20?8:3)+' '+(mm>3?19:14)+'" stroke="#95c8ed" stroke-width="2.5" stroke-linecap="round"/>'}}
+ if(kind==='snow'){for(let i=0;i<7;i++)html+='<circle class="jd-snowart" style="animation-delay:-'+(i*.58)+'s" cx="'+(25+i*16)+'" cy="'+(73+i%2*7)+'" r="2.4" fill="#f1f6ff"/>'}
+ if(kind==='fog'){html+='<g stroke="#c1c9d8" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M18 75h105M33 85h103M8 94h94"/></g>'}
+ if(wind>=20){html+='<g class="jd-windart '+(wind>=40?'fast':'')+'" stroke="#d0dbe5" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 21h24q8 0 8-6M103 91h41M5 103h65"/></g>'}
+ if(kind==='storm')html+='<path class="jd-lightning" d="M76 54 61 76h12l-8 24 25-31H77l8-15Z" fill="#f3d48b"/>';
+ return html+'</svg>';
+}
+let lastSportsHTML='',overlay=null,mode='morning',lastFocus=null,previousOverflow='',sportsTimer=null,currentWeather=null,weatherRequest=0,locationPanel=false,weatherErr='',cityResults=[],cityBusy=false;
+const q=sel=>overlay?.querySelector(sel);
+const cityApi='https://geocoding-api.open-meteo.com/v1/search';
+const forecastApi='https://api.open-meteo.com/v1/forecast';
+function coord(p){return {lat:Math.round(Number(p.lat)*100)/100,lon:Math.round(Number(p.lon)*100)/100,name:String(p.name||'Bulunduğun konum'),kind:p.kind==='gps'?'gps':'city'}}
+function validCoord(p){return p&&finite(p.lat)&&finite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180}
+function samePlace(a,b){return a&&b&&Math.abs(a.lat-b.lat)<.025&&Math.abs(a.lon-b.lon)<.025}
+async function jsonFetch(url,ms=10000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
+function position(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(Error('Konum bu cihazda desteklenmiyor.'));navigator.geolocation.getCurrentPosition(p=>resolve(coord({lat:p.coords.latitude,lon:p.coords.longitude,kind:'gps'})),reject,{enableHighAccuracy:false,maximumAge:300000,timeout:9000})})}
+function cacheFor(p){const x=read(WEATHER,null);return x&&samePlace(p,x.place)&&Date.now()-x.at<MAX_STALE?x:null}
+async function getWeather(place,force=false){
+ if(!validCoord(place))return;
+ const token=++weatherRequest;let old=cacheFor(place);
+ if(old){currentWeather=old;renderWeather()}
+ if(old&&!force&&old.slot===localDay()+'/'+mode&&Date.now()-old.at<WEATHER_TTL)return;
+ const params=new URLSearchParams({latitude:String(place.lat),longitude:String(place.lon),timezone:'auto',forecast_days:'2',models:'best_match',
+ current:'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,wind_speed_10m,wind_gusts_10m',
+ hourly:'temperature_2m,apparent_temperature,precipitation_probability,rain,showers,snowfall,weather_code,wind_speed_10m,wind_gusts_10m',
+ wind_speed_unit:'kmh'});
+ try{const raw=await jsonFetch(forecastApi+'?'+params);if(!weatherModel(raw,mode))throw Error('Eksik hava verisi');if(token!==weatherRequest)return;currentWeather={raw,place,at:Date.now(),slot:localDay()+'/'+mode};save(WEATHER,currentWeather);weatherErr=''}
+ catch(e){if(token!==weatherRequest)return;weatherErr=old?'Son kayıtlı tahmin gösteriliyor.':'Hava durumuna bağlanılamadı.';if(!old)currentWeather=null}
+ renderWeather();
+}
+async function requestGPS(){
+ weatherErr='Konum alınıyor…';renderWeather();
+ try{const p=await position();save(GEO,p);locationPanel=false;weatherErr='';if(!samePlace(p,currentWeather?.place))currentWeather=null;await getWeather(p,true)}
+ catch(e){weatherErr='Konum alınamadı. Şehir seçerek devam edebilirsin.';locationPanel=true;renderWeather()}
+}
+async function findCity(query){
+ if(query.trim().length<2){weatherErr='En az iki harf yaz.';renderWeather();return}
+ cityBusy=true;weatherErr='';cityResults=[];renderWeather();
+ try{const p=new URLSearchParams({name:query.trim(),count:'5',language:'tr',format:'json'});const raw=await jsonFetch(cityApi+'?'+p);cityResults=(raw.results||[]).map(x=>({lat:x.latitude,lon:x.longitude,name:[x.name,x.admin1!==x.name?x.admin1:null,x.country].filter(Boolean).join(', '),kind:'city'})).filter(validCoord);if(!cityResults.length)weatherErr='Şehir bulunamadı.'}
+ catch(e){weatherErr='Şehir araması yapılamadı.'}finally{cityBusy=false;renderWeather(query)}
+}
+async function initialWeather(){
+ weatherErr='';locationPanel=false;cityResults=[];
+ const p=read(GEO,null),old=validCoord(p)?cacheFor(p):null;currentWeather=old;
+ renderWeather();
+ if(validCoord(p)){
+   if(p.kind==='gps'){
+     try{const permission=await navigator.permissions?.query({name:'geolocation'});if(permission?.state==='denied'){try{localStorage.removeItem(GEO);localStorage.removeItem(WEATHER)}catch{}currentWeather=null;locationPanel=true;weatherErr='Konum izni kapalı. Şehir seçebilirsin.';renderWeather();return}if(permission?.state==='granted'){const next=await position();save(GEO,next);if(!samePlace(next,p))currentWeather=null;await getWeather(next);return}}catch{}
+   }
+   await getWeather(p);return;
+ }
+ // Permission is requested only in response to the user's own press.
+ locationPanel=true;renderWeather();
+}
+
+function renderWeather(cityQuery=''){
+ const area=q('#jd-weather');if(!area)return;const p=read(GEO,null),w=currentWeather&&weatherModel(currentWeather.raw,mode);
+ const age=currentWeather?Date.now()-currentWeather.at:Infinity,stale=age>WEATHER_TTL;
+ let html='';
+ if(w&&age<MAX_STALE){
+    area.className='jd-weather jd-'+w.kind+(w.night?' jd-night':'');
+    html='<div class="jd-wtop"><div class="jd-wcopy"><div class="jd-location">'+esc(currentWeather.place.name)+'</div><div class="jd-temp">'+Math.round(w.temp)+'°C</div><div class="jd-cond">'+esc(w.base)+'</div><div class="jd-metrics">'+(w.wet&&w.mm>0?'<span class="jd-metric">'+ico('rain')+esc(fmt(w.mm))+' mm/sa</span>':'')+(Number.isFinite(w.wind)?'<span class="jd-metric">'+ico('wind')+esc(fmt(w.wind))+' km/sa</span>':'')+'</div></div>'+weatherArt(w)+'</div>';
+    if(!stale&&w.advice.length)html+='<div class="jd-tip">'+ico(w.wet||w.advice.some(x=>/şemsiye|Şemsiye|yağmurluk/.test(x))?'umbrella':'shirt')+'<span>'+w.advice.map(esc).join(' ')+'</span></div>';
+    if(stale)html+='<div class="jd-error">Son kayıtlı tahmin · '+new Date(currentWeather.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' — güncel olmayabilir.</div>';
+ }else{area.className='jd-weather';html='<div class="jd-cond">Hava durumu</div><div class="jd-empty">'+(validCoord(p)?'Konumuna göre tahmin hazırlanıyor.':'Konumunu seç ve kısa hava tavsiyeni gör.')+'</div>'}
+ if(locationPanel||!validCoord(p)){
+    html+='<div class="jd-location-form"><button class="jd-smallbtn" type="button" data-jd="gps">Konumumu kullan</button><form class="jd-location-form" id="jd-city-form"><input class="jd-input" id="jd-city" autocomplete="off" aria-label="Şehir veya ilçe" placeholder="Şehir veya ilçe" value="'+esc(cityQuery)+'"><button type="submit" class="jd-smallbtn"'+(cityBusy?' disabled':'')+'>Ara</button></form></div>';
+    for(let i=0;i<cityResults.length;i++)html+='<button class="jd-smallbtn jd-search-result" data-jd="city" data-i="'+i+'" type="button">'+esc(cityResults[i].name)+'</button>';
+    if(validCoord(p))html+='<button class="jd-textbtn" type="button" data-jd="forget">Kayıtlı konumu sil</button>';
+ }
+ if(weatherErr)html+='<div class="jd-error" role="status">'+esc(weatherErr)+'</div>';
+ html+='<div class="jd-src"><span>Open-Meteo</span><button class="jd-textbtn" data-jd="location" type="button">'+(locationPanel?'Konumu kapat':'Konumu değiştir')+'</button></div>';
+ area.innerHTML=html;
+}
+const NBA_IDS={ATL:1610612737,BOS:1610612738,BKN:1610612751,CHA:1610612766,CHI:1610612741,CLE:1610612739,DAL:1610612742,DEN:1610612743,DET:1610612765,GSW:1610612744,HOU:1610612745,IND:1610612754,LAC:1610612746,LAL:1610612747,MEM:1610612763,MIA:1610612748,MIL:1610612749,MIN:1610612750,NOP:1610612740,NYK:1610612752,OKC:1610612760,ORL:1610612753,PHI:1610612755,PHX:1610612756,POR:1610612757,SAC:1610612758,SAS:1610612759,TOR:1610612761,UTA:1610612762,WAS:1610612764};
+const NBA_NAMES={ATL:'Hawks',BOS:'Celtics',BKN:'Nets',CHA:'Hornets',CHI:'Bulls',CLE:'Cavaliers',DAL:'Mavericks',DEN:'Nuggets',DET:'Pistons',GSW:'Warriors',HOU:'Rockets',IND:'Pacers',LAC:'Clippers',LAL:'Lakers',MEM:'Grizzlies',MIA:'Heat',MIL:'Bucks',MIN:'Timberwolves',NOP:'Pelicans',NYK:'Knicks',OKC:'Thunder',ORL:'Magic',PHI:'76ers',PHX:'Suns',POR:'Trail Blazers',SAC:'Kings',SAS:'Spurs',TOR:'Raptors',UTA:'Jazz',WAS:'Wizards'};
+function nbaCode(s){const c=String(s||'').toUpperCase();return ({GS:'GSW',NO:'NOP',NY:'NYK',PHO:'PHX',SA:'SAS',UTAH:'UTA',WSH:'WAS',BKN:'BKN',BRK:'BKN'})[c]||c}
+function nbaTeam(s){const code=nbaCode(typeof s==='object'?s?.abbreviation||s?.code||s?.id:s);return {name:NBA_NAMES[code]||code||'NBA',logo:NBA_IDS[code]?'https://a.espncdn.com/i/teamlogos/nba/500/'+({GSW:'gs',NYK:'ny',SAS:'sa',NOP:'no',UTA:'utah',WAS:'wsh'}[code]||code.toLowerCase())+'.png':'',code}}
+function safeImg(url){if(!url)return '';try{const u=new URL(url,location.href);if(u.protocol==='https:'||u.origin===location.origin)return esc(u.href)}catch{}return ''}
+function nbaGame(g,final=false){
+ if(!g)return null;
+ const a=nbaTeam(Array.isArray(g)?g[0]:g.a??g.away),h=nbaTeam(Array.isArray(g)?g[1]:g.h??g.home);
+ if(!NBA_IDS[a.code]||!NBA_IDS[h.code])return null;
+ const sum=v=>Array.isArray(v)&&v.length&&v.every(finite)?v.reduce((s,x)=>s+num(x),0):num(v);let as=sum(Array.isArray(g)?g[2]:g.scores?.[0]??g.as??g.awayScore??g.aScore??g.sa??g.away?.score),hs=sum(Array.isArray(g)?g[3]:g.scores?.[1]??g.hs??g.homeScore??g.hScore??g.sh??g.home?.score);
+ let raw=Array.isArray(g)?g.slice(2).find(x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT/.test(x)):g.date??g.dt??g.start??g.tip??g.startTime??g.time;
+ let at=typeof raw==='number'?raw:eventTime(raw);
+ if(!Number.isFinite(at)&&!Array.isArray(g)&&g.day)at=eventTime(g.day,g.time);
+ const state=String(g.state??g.status?.type?.state??g.status??'');
+ const live=state==='in'||state==='live'||g.live===true;
+ return {id:String(g.id??a.code+'-'+h.code+'-'+at),a,h,as,hs,at,league:'NBA',live,final:final||state==='post'||g.done===true,priority:g.watch||g.recommended||g.tv?1:0};
+}
+function footballGame(g){
+ if(!g?.home||!g?.away||g.done)return null;
+ const a={name:g.away.name||'—',logo:g.away.logo,code:String(g.away.id)},h={name:g.home.name||'—',logo:g.home.logo,code:String(g.home.id)};
+ return {id:String(g.id),a,h,as:num(g.away.score),hs:num(g.home.score),at:eventTime(g.date),league:g.lg==='uefa.champions'?'Şampiyonlar Ligi':'Süper Lig',live:g.live===true,priority:3};
+}
+function elGame(g,logos){
+ if(!g)return null;return {id:String(g.gameCode??g.date+'-'+g.home+'-'+g.away),a:{name:g.awayName||g.away,logo:logos?.[g.away],code:String(g.away)},h:{name:g.homeName||g.home,logo:logos?.[g.home],code:String(g.home)},as:num(g.awayScore),hs:num(g.homeScore),at:eventTime(g.date,g.time),league:'EuroLeague',live:g.live===true,priority:3,tv:g.tv};
+}
+
+function gameKey(g){return g.league+'|'+(g.a.code||g.a.name)+'|'+(g.h.code||g.h.name)+'|'+Math.round(g.at/60000)}
+function mergeLive(fixtures,live){
+ const all=new Map(fixtures.map(g=>[gameKey(g),g]));
+ for(const raw of live||[]){
+   let g=null;
+   if(raw.kind==='nba')g=nbaGame(raw);
+   else if(raw.kind==='football'||raw.kind==='euro'){
+     const league=raw.kind==='euro'?'EuroLeague':raw.league==='uefa.champions'?'Şampiyonlar Ligi':'Süper Lig';
+     g={id:raw.id||raw.key,a:{name:raw.aName||raw.a,code:String(raw.a),logo:raw.aLogo},h:{name:raw.hName||raw.h,code:String(raw.h),logo:raw.hLogo},as:num(raw.scores?.[0]),hs:num(raw.scores?.[1]),at:eventTime(raw.date),league,live:raw.state==='in',final:raw.state==='post',priority:3};
+   }
+   if(!g||!Number.isFinite(g.at))continue;const key=gameKey(g),original=all.get(key);
+   if(g.final){all.delete(key);continue}
+   if(g.live&&Date.now()-num(raw.updated)<=15*60000){all.set(key,{...original,...g,a:original?.a||g.a,h:original?.h||g.h,tv:original?.tv||g.tv,liveStale:Date.now()-num(raw.updated)>90000||navigator.onLine===false})}
+ }
+ return Array.from(all.values());
+}
+
+let memoStars={key:'',result:null};
+// Use the same score totals, player source and existing NBA recommendation priority
+// as the V17 matches screen. Never display players from an older score slate.
+function currentStars(n,slate){
+ if(mode!=='morning'||typeof gameStars!=='function'||!Array.isArray(n.det)||!n.det.length)return null;
+ const current=p=>{
+   if(!p)return null;const row=n.prev?.[p.i];
+   return row&&(!slate||slate.results.some(r=>r.a===row[0]&&r.h===row[1]&&r.scores?.[0]===sum(row[2])&&r.scores?.[1]===sum(row[3])))?p:null;
+ };
+ if(slate&&!slate.results.some(r=>(n.prev||[]).some(row=>r.a===row[0]&&r.h===row[1]&&r.scores?.[0]===sum(row[2])&&r.scores?.[1]===sum(row[3]))))return null;
+ const key=String(n.u||'')+'|'+JSON.stringify(n.prev||[]);
+ if(memoStars.key!==key){memoStars={key,result:gameStars()}}
+ const best=current(memoStars.result?.best);
+ // Existing oddOne fills oddVal asynchronously; do not relaunch failed player requests from the overlay.
+ const odd=current(typeof oddVal!=='undefined'?oddVal:memoStars.result?.odd);
+ return {best,odd};
+}
+function getSports(){
+ const nba=typeof N!=='undefined'?N||{}:{},fb=typeof E!=='undefined'?E||{}:{},school=typeof S!=='undefined'?S||{}:{};
+ const slate=typeof quickSchedule==='function'?quickSchedule():null;
+ const finals=(slate?slate.results:Array.isArray(nba.prev)?nba.prev:[]).map(g=>nbaGame(g,true)).filter(Boolean);
+ const upcoming=(slate?slate.next:typeof next==='function'&&typeof nextDate==='function'?next().map(([t,a,h])=>({a,h,date:nextDate()+'T'+t+':00+03:00',state:'pre'})):[]).map(g=>nbaGame(g)).filter(Boolean);
+ const tvList=typeof getSSportCal==='function'?getSSportCal():[];
+ for(const g of upcoming){
+   const dt=new Date(g.at),day=typeof tzDay==='function'?tzDay(dt):localDay(dt),time=typeof trTime==='function'?trTime(dt):dt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+   const tv=tvList.find(x=>x[2]===g.a.code&&x[3]===g.h.code&&(x[0]===day||x[1]===time));
+   if(tv)g.tv=tv[4]||'S Sport';
+   g.priority=(typeof hou==='function'&&hou(g.a.code,g.h.code)?2:0)+(g.tv?1:0);
+ }
+ const fixtures=[...upcoming,...(fb.football?.events||[]).filter(g=>g.timed!==false).map(footballGame).filter(Boolean),...(fb.upcoming||[]).map(g=>elGame(g,fb.logos)).filter(Boolean)];
+ const live=typeof liveGames!=='undefined'&&liveGames instanceof Map?[...liveGames.values()]:[];
+ return {exams:school.exams||[],stars:currentStars(nba,slate),finals,fixtures:mergeLive(fixtures,live)};
+}
+function photo(p){const id=String(p?.id||'');return /^\d+$/.test(id)?'https://a.espncdn.com/i/headshots/nba/players/full/'+id+'.png':''}
+function img(url,cls){const u=safeImg(url);return u?'<img class="'+cls+'" src="'+u+'" alt="" loading="lazy" decoding="async">':''}
+function player(p,title,odd=false){if(!p)return '';return '<div class="jd-card jd-player"><div class="jd-player-label">'+esc(title)+'</div>'+img(photo(p),'jd-player-photo')+'<div class="jd-player-name">'+esc(p.name)+'</div><div class="jd-player-stats">'+esc(fmt(num(p.pts)))+' SAY · '+esc(fmt(num(p.reb)))+' RİB · '+esc(fmt(num(p.ast)))+' AST</div><div class="jd-player-note">'+esc(nbaTeam(p.team).name)+(odd&&finite(p.jump)?' · Ort. +'+fmt(num(p.jump)):p.fg?' · Şut '+esc(p.fg):'')+'</div></div>'}
+function side(team,score,win){return '<div class="jd-side">'+img(team.logo,'jd-side-logo')+'<div class="jd-side-name">'+esc(team.name)+'</div><div class="jd-score'+(win?' win':'')+'">'+esc(fmt(score))+'</div></div>'}
+function fixture(g){const at=new Date(g.at),time=Number.isFinite(g.at)?at.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+(localDay(at)!==localDay()?' · '+at.toLocaleDateString('tr-TR',{day:'numeric',month:'numeric'}):''):'';return '<div class="jd-card jd-fixture"><div class="jd-fixture-meta"><span>'+esc(time)+'</span>'+(g.live?'<span class="jd-live">● '+(g.liveStale?'Son skor':'CANLI')+'</span>':g.tv?'<span class="jd-tv">'+esc(g.tv)+'</span>':'')+'</div><div class="jd-team">'+img(g.a.logo,'')+esc(g.a.name)+'</div><span>'+(g.live&&finite(g.as)?esc(fmt(g.as)):'')+'</span><div class="jd-team">'+img(g.h.logo,'')+esc(g.h.name)+'</div><span>'+(g.live&&finite(g.hs)?esc(fmt(g.hs)):'')+'</span><div class="jd-league">'+esc(g.league)+'</div></div>'}
+function selectedFixtures(fixtures,now){const until=dayOffset(now,1);until.setHours(10,0,0,0);const midnight=dayOffset(now,1);midnight.setHours(0,0,0,0);const seen=new Set(),valid=fixtures.filter(g=>g&&!g.final&&Number.isFinite(g.at)&&(g.live||g.at>=+now)&&g.at<(g.league==='NBA'?+until:+midnight)).filter(g=>{const key=g.league+'|'+g.a.name+'|'+g.h.name+'|'+g.at;if(seen.has(key))return false;seen.add(key);return true});const other=valid.filter(g=>g.league!=='NBA'),ordered=valid.filter(g=>g.league==='NBA').sort((a,b)=>(Number(b.live)-Number(a.live))||(b.priority-a.priority)||a.at-b.at),marked=ordered.filter(g=>g.live||g.priority>0),nba=(marked.length?marked:ordered).slice(0,3);return [...other,...nba].sort((a,b)=>(Number(b.live)-Number(a.live))||a.at-b.at)}
+function renderSports(){
+ const area=q('#jd-sports');if(!area)return;
+ let d;try{d=getSports()}catch(e){console.warn('Jumbo günlük özet:',e);if(!lastSportsHTML)area.innerHTML='<div class="jd-empty">Maç verileri hazırlanıyor.</div>';return}
+ const now=new Date(),exams=examRows(d.exams,now),stars=d.stars||{},chosen=finalChoice((d.finals||[]).slice()),fixtures=selectedFixtures(d.fixtures||[],now);
+ let html='';
+ if(exams.length){html+='<div class="jd-exams">'+exams.map(e=>{const today=e.d===localDay(now),kind=String(e.k||'sınav').toLocaleLowerCase('tr-TR');return '<div class="jd-exam'+(today?'':' tomorrow')+'"><span class="jd-exam-icon">📚</span><div><strong>'+(today?'Unutma, bugün ':'Yarın ')+esc(kind)+' var!</strong><small>'+esc(e.n||'Ders')+(e.t?' · '+esc(e.t):'')+'</small></div></div>'}).join('')+'</div>'}
+ if(mode==='morning'){
+   html+='<h2 class="jd-section">NBA gecesinden</h2>';
+   if(stars.best||stars.odd)html+='<div class="jd-playergrid">'+player(stars.best,'⭐ Günün Oyuncusu')+player(stars.odd,'🔥 Beklenmeyen Performans',true)+'</div>';else html+='<div class="jd-empty">Gecenin oyuncu verileri hazır olduğunda burada görünecek.</div>';
+ }
+ html+='<h2 class="jd-section">Maç özetini sakın kaçırma</h2>';
+ if(chosen)html+='<div class="jd-card jd-match">'+side(chosen.a,chosen.as,chosen.as>chosen.hs)+side(chosen.h,chosen.hs,chosen.hs>chosen.as)+'</div>';
+ else html+='<div class="jd-empty">Tamamlanan NBA maçları geldiğinde öneri hazır olacak.</div>';
+ html+='<h2 class="jd-section">'+(mode==='evening'?'Bu maçları kaçırma':'Bugün izlenebilecekler')+'</h2>';
+ html+=fixtures.length?fixtures.map(fixture).join(''):'<div class="jd-empty">Kalan maçlar veriler geldikçe burada görünecek.</div>';
+ if(lastSportsHTML!==html){area.innerHTML=html;lastSportsHTML=html;}
+}
+
+function dedupLaunch(){
+ if(document.querySelector('#jd-launch'))return;
+ const button=document.createElement('button');button.id='jd-launch';button.type='button';button.className='jd-launch';button.textContent='☀ Günün Özeti';button.addEventListener('click',()=>show(false));
+ const header=document.querySelector('nav')||document.querySelector('header')||document.body;
+ if(header===document.body)header.prepend(button);else header.insertAdjacentElement('afterend',button);
+}
+function create(){
+ if(overlay)return;
+ overlay=document.createElement('section');overlay.className='jd-overlay';overlay.hidden=true;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','jd-title');
+ overlay.innerHTML='<div class="jd-inner"><div class="jd-head"><div><div class="jd-title" id="jd-title"></div><div class="jd-date" id="jd-date"></div></div><button class="jd-close" data-jd="close" type="button" aria-label="Günün özetini kapat">×</button></div><div class="jd-weather" id="jd-weather"></div><div id="jd-sports"></div><button class="jd-go" data-jd="close" type="button">Jumbo’ya devam et →</button></div>';
+ document.body.append(overlay);
+ overlay.addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(!b)return;const k=b.dataset.jd;
+   if(k==='close')hide();
+   else if(k==='location'){locationPanel=!locationPanel;weatherErr='';renderWeather()}
+   else if(k==='gps')requestGPS();
+   else if(k==='city'){const item=cityResults[Number(b.dataset.i)];if(!validCoord(item))return;const p=coord(item);save(GEO,p);locationPanel=false;cityResults=[];weatherErr='';if(!samePlace(p,currentWeather?.place))currentWeather=null;getWeather(p,true)}
+   else if(k==='forget'){++weatherRequest;try{localStorage.removeItem(GEO);localStorage.removeItem(WEATHER)}catch{}currentWeather=null;locationPanel=true;weatherErr='';cityResults=[];renderWeather()}
+ });
+ overlay.addEventListener('submit',e=>{if(e.target.id==='jd-city-form'){e.preventDefault();findCity(q('#jd-city')?.value||'')}});
+ overlay.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true},true);
+ overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hide()}else if(e.key==='Tab'){const els=[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')].filter(x=>x.offsetParent!==null);if(!els.length)return;if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus()}}});
+}
+function chooseMode(now){return slot(now)|| (now.getHours()>=12?'evening':'morning')}
+function show(auto=true){
+ const now=new Date();if(auto&&!canOpen(now,read(STORE)))return false;
+ create();if(!overlay.hidden)return false;
+ mode=chooseMode(now);markOpen(now);lastFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+ q('#jd-title').textContent=mode==='morning'?'Günaydın!':'İyi akşamlar!';
+ q('#jd-date').textContent=now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
+ overlay.hidden=false;overlay.scrollTop=0;q('.jd-close').focus();
+ renderSports();initialWeather();if(typeof liveTick==='function')liveTick();
+ clearInterval(sportsTimer);sportsTimer=setInterval(()=>{if(!overlay.hidden&&!document.hidden){renderSports()}},12000);return true;
+}
+function hide(){if(!overlay||overlay.hidden)return;overlay.hidden=true;clearInterval(sportsTimer);sportsTimer=null;document.body.style.overflow=previousOverflow;try{lastFocus?.focus()}catch{}}
+let startTimer=null,lastVisible=Date.now();
+function maybe(){if(document.hidden||!canOpen(new Date(),read(STORE)))return;clearTimeout(startTimer);startTimer=setTimeout(()=>{if(!document.hidden)show(true)},500)}
+function init(){
+ dedupLaunch();maybe();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastVisible=Date.now();if(overlay&&!overlay.hidden){renderSports()}else maybe()}});
+ root.addEventListener('pageshow',()=>{lastVisible=Date.now();maybe()});
+ root.addEventListener('online',()=>{if(overlay&&!overlay.hidden){const p=read(GEO,null);if(validCoord(p))getWeather(p,true);if(typeof liveTick==='function')liveTick()}});
+ // No timers for automatic reopening while the app remains foregrounded.
+}
+root.JumboDaily={open:()=>show(false),close:hide,isOpen:()=>!!overlay&&!overlay.hidden,refresh:()=>{if(overlay&&!overlay.hidden)renderSports()}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})(typeof window==='undefined'?globalThis:window);
+
+</script>
+</body></html>
