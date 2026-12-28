@@ -1,5 +1,5 @@
 {
-  "u": 1798482585005,
+  "u": 1798489831760,
   "when": "28 Aralık 2026 Pazartesi",
   "prev": [
     [
@@ -198,6 +198,7 @@
   "det": [
     {
       "s": "Alperen Sengun",
+      "gameDate": "2026-12-27T20:30Z",
       "t": [
         "43/88,18/36,15/22,40,22,12,6,3,46",
         "33/81,5/26,31/38,47,19,12,10,5,48"
@@ -285,6 +286,7 @@
     },
     {
       "s": "Donovan Mitchell",
+      "gameDate": "2026-12-27T23:00Z",
       "t": [
         "39/90,18/43,8/9,42,28,21,8,4,32",
         "47/88,12/34,17/22,45,28,12,11,3,58"
@@ -372,6 +374,7 @@
     },
     {
       "s": "Bam Adebayo",
+      "gameDate": "2026-12-27T23:00Z",
       "t": [
         "41/80,19/41,28/32,38,23,6,3,2,36",
         "42/85,16/41,23/30,38,31,5,2,2,42"
@@ -480,6 +483,7 @@
     },
     {
       "s": "Karl-Anthony Towns",
+      "gameDate": "2026-12-27T23:00Z",
       "t": [
         "38/91,18/47,12/21,44,26,14,5,4,32",
         "42/85,13/40,18/20,42,28,9,7,4,46"
@@ -553,6 +557,7 @@
     },
     {
       "s": "Kevin Porter Jr.",
+      "gameDate": "2026-12-27T23:00Z",
       "t": [
         "31/80,10/36,20/26,37,23,16,8,1,36",
         "40/81,14/42,19/21,41,28,15,9,6,50"
@@ -654,6 +659,7 @@
     },
     {
       "s": "Domantas Sabonis",
+      "gameDate": "2026-12-27T23:00Z",
       "t": [
         "46/91,14/39,16/19,36,34,10,6,7,48",
         "40/85,11/29,26/29,43,28,11,9,2,48"
@@ -727,6 +733,7 @@
     },
     {
       "s": "Kevin Huerter",
+      "gameDate": "2026-12-28T00:00Z",
       "t": [
         "32/78,13/43,20/29,47,23,24,7,9,38",
         "36/89,12/35,20/26,48,29,15,15,7,44"
@@ -821,6 +828,7 @@
     },
     {
       "s": "Dylan Harper",
+      "gameDate": "2026-12-28T00:00Z",
       "t": [
         "32/93,9/40,23/27,50,20,9,5,2,38",
         "47/92,22/52,16/24,55,34,8,8,6,42"
@@ -929,6 +937,7 @@
     },
     {
       "s": "Jamal Murray",
+      "gameDate": "2026-12-28T01:00Z",
       "t": [
         "39/79,13/32,11/18,43,29,21,3,3,46",
         "45/93,10/32,25/27,47,28,9,12,3,52"
@@ -984,13 +993,6 @@
         ],
         [
           [
-            "3978",
-            "DeMar DeRozan",
-            "SG",
-            "inj",
-            "Dinlenme / Kişisel"
-          ],
-          [
             "4066648",
             "Rui Hachimura",
             "PF",
@@ -1016,6 +1018,7 @@
     },
     {
       "s": "Yaxel Lendeborg",
+      "gameDate": "2026-12-28T01:30Z",
       "t": [
         "41/87,10/32,12/19,52,27,20,7,6,54",
         "35/96,17/49,18/20,50,27,13,14,9,34"
@@ -1026,6 +1029,13 @@
       ],
       "dnp": [
         [
+          [
+            "3934673",
+            "Donte DiVincenzo",
+            "PG",
+            "cd",
+            "Coach's Decision"
+          ],
           [
             "5157587",
             "Rocco Zikarsky",
@@ -1046,13 +1056,6 @@
             "PG",
             "inj",
             "Sağ Ayak Bileği (Burkulma)"
-          ],
-          [
-            "3934673",
-            "Donte DiVincenzo",
-            "PG",
-            "inj",
-            "Sağ Aşil Tendonu"
           ],
           [
             "4432247",
@@ -1124,6 +1127,7 @@
     },
     {
       "s": "Tyrese Maxey",
+      "gameDate": "2026-12-28T02:00Z",
       "t": [
         "43/86,19/41,14/15,45,20,15,9,6,38",
         "40/91,20/46,17/24,43,25,11,8,2,38"
@@ -1232,6 +1236,7 @@
     },
     {
       "s": "Austin Reaves",
+      "gameDate": "2026-12-28T02:00Z",
       "t": [
         "33/80,9/35,23/28,40,18,16,7,6,42",
         "39/83,13/36,19/24,39,28,14,11,6,50"
@@ -2546,9 +2551,20 @@
         "PG",
         "OUT",
         "out",
-        "Sağ Diz",
+        "Sağ Diz (Zorlanma)",
         "knee",
-        "~30 Ara"
+        "~5 Oca"
+      ],
+      [
+        "4432573",
+        "Paolo Banchero",
+        "ORL",
+        "PF",
+        "OUT",
+        "out",
+        "Sağ Ayak Bileği (Burkulma)",
+        "ankle",
+        "~5 Oca"
       ],
       [
         "3975",
@@ -2643,22 +2659,11 @@
         "Jonathan Kuminga",
         "MIN",
         "SF",
-        "Day to Day",
-        "dtd",
-        "Sağ Omuz",
-        "shoulder",
-        "~28 Ara"
-      ],
-      [
-        "2490149",
-        "CJ McCollum",
-        "ATL",
-        "PG",
         "OUT",
         "out",
-        "Sol Baldır (Zorlanma)",
-        "muscle",
-        "~29 Ara"
+        "Sağ Omuz (Burkulma)",
+        "shoulder",
+        "~31 Ara"
       ]
     ],
     "stars": [
@@ -2713,9 +2718,9 @@
         "PG",
         "OUT",
         "out",
-        "Sağ Diz",
+        "Sağ Diz (Zorlanma)",
         "knee",
-        "~30 Ara"
+        "~5 Oca"
       ],
       [
         "4566434",
@@ -2726,7 +2731,7 @@
         "out",
         "Sol Ayak Bileği (Burkulma)",
         "ankle",
-        "~29 Ara"
+        "~31 Ara"
       ],
       [
         "4432573",
@@ -2737,7 +2742,7 @@
         "out",
         "Sağ Ayak Bileği (Burkulma)",
         "ankle",
-        "~29 Ara"
+        "~5 Oca"
       ],
       [
         "3975",
@@ -16765,6 +16770,20 @@
     ],
     "4683778": [
       [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "31",
+        "29",
+        "5",
+        "5",
+        "0",
+        "0",
+        "10/16",
+        "5/9"
+      ],
+      [
         "28 Ara",
         "@",
         "HOU",
@@ -16850,6 +16869,20 @@
       ]
     ],
     "5174983": [
+      [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "29",
+        "13",
+        "6",
+        "2",
+        "0",
+        "3",
+        "6/13",
+        "1/3"
+      ],
       [
         "28 Ara",
         "@",
@@ -16937,6 +16970,20 @@
     ],
     "3133626": [
       [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "24",
+        "10",
+        "3",
+        "2",
+        "2",
+        "0",
+        "4/8",
+        "1/4"
+      ],
+      [
         "28 Ara",
         "@",
         "HOU",
@@ -17022,6 +17069,20 @@
       ]
     ],
     "5241364": [
+      [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "36",
+        "19",
+        "5",
+        "8",
+        "0",
+        "0",
+        "6/13",
+        "3/8"
+      ],
       [
         "28 Ara",
         "@",
@@ -17109,6 +17170,20 @@
     ],
     "4702384": [
       [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "18",
+        "2",
+        "4",
+        "0",
+        "1",
+        "0",
+        "1/6",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "@",
         "HOU",
@@ -17194,6 +17269,20 @@
       ]
     ],
     "5159925": [
+      [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "22",
+        "20",
+        "3",
+        "1",
+        "1",
+        "0",
+        "7/11",
+        "5/5"
+      ],
       [
         "28 Ara",
         "@",
@@ -17281,6 +17370,20 @@
     ],
     "5105800": [
       [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "26",
+        "8",
+        "6",
+        "1",
+        "1",
+        "0",
+        "3/6",
+        "2/3"
+      ],
+      [
         "28 Ara",
         "@",
         "HOU",
@@ -17352,6 +17455,20 @@
       ]
     ],
     "4684208": [
+      [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "23",
+        "10",
+        "1",
+        "1",
+        "1",
+        "0",
+        "2/7",
+        "1/2"
+      ],
       [
         "28 Ara",
         "@",
@@ -26911,6 +27028,20 @@
     ],
     "4871144": [
       [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "40",
+        "36",
+        "18",
+        "4",
+        "2",
+        "2",
+        "13/27",
+        "1/5"
+      ],
+      [
         "28 Ara",
         "vs",
         "OKC",
@@ -26954,6 +27085,20 @@
       ]
     ],
     "3202": [
+      [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "36",
+        "18",
+        "4",
+        "3",
+        "0",
+        "1",
+        "6/14",
+        "0/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -26999,6 +27144,20 @@
     ],
     "4684740": [
       [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "32",
+        "11",
+        "10",
+        "2",
+        "1",
+        "0",
+        "3/6",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "vs",
         "OKC",
@@ -27042,6 +27201,20 @@
       ]
     ],
     "2990992": [
+      [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "16",
+        "0",
+        "1",
+        "2",
+        "1",
+        "0",
+        "0/5",
+        "0/4"
+      ],
       [
         "28 Ara",
         "vs",
@@ -27087,6 +27260,20 @@
     ],
     "4433192": [
       [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "25",
+        "11",
+        "7",
+        "1",
+        "3",
+        "0",
+        "4/5",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "vs",
         "OKC",
@@ -27130,6 +27317,20 @@
       ]
     ],
     "2991230": [
+      [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "31",
+        "8",
+        "0",
+        "5",
+        "1",
+        "0",
+        "3/9",
+        "2/5"
+      ],
       [
         "28 Ara",
         "vs",
@@ -27175,6 +27376,20 @@
     ],
     "4711272": [
       [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "16",
+        "4",
+        "1",
+        "0",
+        "2",
+        "0",
+        "1/8",
+        "0/4"
+      ],
+      [
         "28 Ara",
         "vs",
         "OKC",
@@ -27218,6 +27433,20 @@
       ]
     ],
     "3037789": [
+      [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "5",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -27263,6 +27492,20 @@
     ],
     "2991235": [
       [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "6",
+        "1",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0/0",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "vs",
         "OKC",
@@ -27306,6 +27549,20 @@
       ]
     ],
     "3136777": [
+      [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -27410,6 +27667,20 @@
       ]
     ],
     "4592857": [
+      [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -29914,6 +30185,20 @@
       ]
     ],
     "4432185": [
+      [
+        "27 Ara",
+        "@",
+        "HOU",
+        "G 119-102",
+        "31",
+        "8",
+        "7",
+        "2",
+        "0",
+        "0",
+        "4/8",
+        "0/1"
+      ],
       [
         "28 Ara",
         "@",
@@ -35739,6 +36024,20 @@
     ],
     "4432639": [
       [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "29",
+        "13",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3/7",
+        "2/5"
+      ],
+      [
         "28 Ara",
         "vs",
         "OKC",
@@ -35754,6 +36053,20 @@
       ]
     ],
     "4432827": [
+      [
+        "27 Ara",
+        "vs",
+        "OKC",
+        "M 102-119",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -36156,6 +36469,38 @@
   },
   "news": [
     [
+      "Sources: Nuggets granting veteran DeMar DeRozan his release",
+      "The Nuggets are granting veteran wing DeMar DeRozan his release, league sources told ESPN's Shams Charania, ending the partnership less than halfway through DeRozan's lone season in Denver.",
+      "ESPN",
+      "https://www.espn.com/nba/story/_/id/50902680/sources-nuggets-granting-veteran-demar-derozan-release",
+      "",
+      "The Nuggets are granting veteran wing DeMar DeRozan his release, league sources told ESPN's Shams Charania, ending the partnership less than halfway through DeRozan's lone season in Denver."
+    ],
+    [
+      "Nuggets, DeMar DeRozan reportedly agree to part ways, he will be a free agent",
+      "DeRozan removed himself from a game last week, his role had been shrinking even before the Aaron Gordon trade.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/nuggets-demar-derozan-reportedly-agree-200756942.html",
+      "",
+      "DeRozan removed himself from a game last week, his role had been shrinking even before the Aaron Gordon trade."
+    ],
+    [
+      "Risers and fallers: Nikola Vucevic back on radar, Amen Thompson taking step back",
+      "Steve Alexander looks at three players on the rise and three who are slumping and how fantasy managers should react.",
+      "ESPN",
+      "https://www.espn.com/fantasy/basketball/story/_/id/50902209/fantasy-basketball-risers-fallers-keep-cut-add-today",
+      "",
+      "Steve Alexander looks at three players on the rise and three who are slumping and how fantasy managers should react."
+    ],
+    [
+      "Fantasy Basketball Top 200 Rankings: Is it Collin Murray-Boyles time in Toronto?",
+      "The latest Top 200 fantasy baseball rankings as Week 10 of the 2026-27 NBA season gets underway.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/articles/fantasy-basketball-top-200-rankings-190631266.html",
+      "",
+      "The latest Top 200 fantasy baseball rankings as Week 10 of the 2026-27 NBA season gets underway."
+    ],
+    [
       "Fantasy adds, NBA bets to make for Monday: Big night ahead for Yaxel Lendeborg?",
       "Andre Snellings breaks down Monday's NBA slate, highlighting the fantasy streamers to add and bets to make.",
       "ESPN",
@@ -36164,12 +36509,12 @@
       "Andre Snellings breaks down Monday's NBA slate, highlighting the fantasy streamers to add and bets to make."
     ],
     [
-      "NBA Stock Up, Stock Down Dec. 28: Cooper Flagg has Mavericks flying",
-      "Denver also is playing well and jumped into the top 10 of the NBA Power Rankings.",
+      "Austin Reaves has six-word response to MVP chants after 40-point masterpiece",
+      "Austin Reaves has been turning heads this season. So much so that he received MVP chants as he erupted for a 40-point, nine-assist performance in the Lakers’ 110-98 win over...",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/nba-stock-stock-down-dec-173519131.html",
+      "https://sports.yahoo.com/nba/articles/austin-reaves-six-word-response-192311216.html",
       "",
-      "Denver also is playing well and jumped into the top 10 of the NBA Power Rankings."
+      "Austin Reaves has been turning heads this season. So much so that he received MVP chants as he erupted for a 40-point, nine-assist performance in the Lakers’ 110-98 win over..."
     ],
     [
       "NBA buzz: Latest on trades, news, roster moves and intel for the 2026-27 season",
@@ -36180,44 +36525,13 @@
       "We have the latest NBA trade news, rumblings and analysis from ESPN's insiders, with daily updates until the Feb. 11 deadline."
     ],
     [
-      "Flagg’s MVP leap, Brown is a bust, OKC’s not dead & more ‘Slightly Biased’ or ‘Fully Delusional’ takes",
-      "Kevin O’Connor asks Slightly Biased if his NBA takes are “slightly biased” or “fully delusional?”.",
+      "Warriors call out Timberwolves’ bizarre defensive tactic: ‘What is this?’",
+      "The Warriors got the victory over the Timberwolves Sunday, but Minnesota might have won the most viral moment from the matchup. LaMelo Ball and Jaden McDaniels were seen holding hands...",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/article/flaggs-mvp-leap-brown-is-a-bust-okcs-not-dead--more-slightly-biased-or-fully-delusional-takes-172206271.html",
+      "https://sports.yahoo.com/nba/articles/warriors-call-timberwolves-bizarre-defensive-191446583.html",
       "",
-      "Kevin O’Connor asks Slightly Biased if his NBA takes are “slightly biased” or “fully delusional?”."
-    ],
-    [
-      "Anthony Davis trade guide: 76ers, Warriors, Hawks, Blazers, Raptors proposals",
-      "An Anthony Davis deal seems like a matter of when, not if. We have every angle covered, including five blockbusters the Wizards could consider.",
-      "ESPN",
-      "https://www.espn.com/nba/story/_/id/50860930/anthony-davis-trades-76ers-warriors-hawks",
-      "",
-      "An Anthony Davis deal seems like a matter of when, not if. We have every angle covered, including five blockbusters the Wizards could consider."
-    ],
-    [
-      "How to watch Minnesota Timberwolves vs Denver Nuggets: TV/live stream info for tonight's game",
-      "Coverage begins at 10:30 PM ET on NBC and Peacock.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/watch-minnesota-timberwolves-vs-denver-172145316.html",
-      "",
-      "Coverage begins at 10:30 PM ET on NBC and Peacock."
-    ],
-    [
-      "Orlando Magic's Desmond Bane says Nigerian influence on NBA deserves more recognition",
-      "Orlando Magic guard Desmond Bane says the influence of Nigerians on the NBA deserves as much recognition as that of the league's European and Canadian players.",
-      "ESPN",
-      "https://www.espn.com/espn/story/_/id/50898970/orlando-magic-desmond-bane-nigerian-influence-nba-recognition",
-      "",
-      "Orlando Magic guard Desmond Bane says the influence of Nigerians on the NBA deserves as much recognition as that of the league's European and Canadian players."
-    ],
-    [
-      "Warriors rookie ruthlessly mocks Jonathan Kuminga in his return to Golden State",
-      "Yaxel Lendeborg is not a typical NBA rookie. At 24, the No. 11 overall pick in the 2026 NBA Draft was already something of an unconventional rookie. But Lendeborg has...",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/warriors-rookie-ruthlessly-mocks-jonathan-171239021.html",
-      "",
-      "Yaxel Lendeborg is not a typical NBA rookie. At 24, the No. 11 overall pick in the 2026 NBA Draft was already something of an unconventional rookie. But Lendeborg has..."
+      "The Warriors got the victory over the Timberwolves Sunday, but Minnesota might have won the most viral moment from the matchup. LaMelo Ball and Jaden McDaniels were seen holding hands..."
     ]
-  ]
+  ],
+  "finalizedDay": "2026-12-28"
 }

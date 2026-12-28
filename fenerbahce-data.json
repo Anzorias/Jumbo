@@ -1,6 +1,6 @@
 {
-  "u": 1798310446649,
-  "when": "26 Aralık 2026 Cumartesi",
+  "u": 1798489818055,
+  "when": "28 Aralık 2026 Pazartesi",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
   "record": "14-5",
@@ -10,6 +10,8 @@
       "date": "2026-12-22",
       "time": "20:00",
       "round": 19,
+      "gameCode": 181,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -23,6 +25,8 @@
       "date": "2026-12-17",
       "time": "22:00",
       "round": 18,
+      "gameCode": 173,
+      "season": "E2026",
       "phase": "RS",
       "away": "TEL",
       "awayName": "Maccabi Rapyd Tel Aviv",
@@ -36,6 +40,8 @@
       "date": "2026-12-15",
       "time": "22:15",
       "round": 17,
+      "gameCode": 164,
+      "season": "E2026",
       "phase": "RS",
       "away": "HTA",
       "awayName": "Hapoel IBI Tel Aviv",
@@ -49,6 +55,8 @@
       "date": "2026-12-10",
       "time": "20:45",
       "round": 16,
+      "gameCode": 155,
+      "season": "E2026",
       "phase": "RS",
       "away": "IST",
       "awayName": "Anadolu Efes Istanbul",
@@ -62,6 +70,8 @@
       "date": "2026-12-03",
       "time": "20:45",
       "round": 15,
+      "gameCode": 144,
+      "season": "E2026",
       "phase": "RS",
       "away": "RED",
       "awayName": "Crvena Zvezda Meridianbet Belgrade",
@@ -75,6 +85,8 @@
       "date": "2026-11-24",
       "time": "23:00",
       "round": 14,
+      "gameCode": 133,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -88,6 +100,8 @@
       "date": "2026-11-19",
       "time": "22:30",
       "round": 13,
+      "gameCode": 123,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -101,6 +115,8 @@
       "date": "2026-11-17",
       "time": "21:00",
       "round": 12,
+      "gameCode": 117,
+      "season": "E2026",
       "phase": "RS",
       "away": "ASV",
       "awayName": "LDLC ASVEL Villeurbanne",
@@ -114,6 +130,8 @@
       "date": "2026-11-11",
       "time": "22:45",
       "round": 11,
+      "gameCode": 101,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -127,6 +145,8 @@
       "date": "2026-11-05",
       "time": "21:00",
       "round": 10,
+      "gameCode": 92,
+      "season": "E2026",
       "phase": "RS",
       "away": "BAS",
       "awayName": "Kosner Baskonia Vitoria-Gasteiz",
@@ -140,6 +160,8 @@
       "date": "2026-10-29",
       "time": "22:45",
       "round": 9,
+      "gameCode": 83,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -153,6 +175,8 @@
       "date": "2026-10-27",
       "time": "22:30",
       "round": 8,
+      "gameCode": 75,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -166,6 +190,8 @@
       "date": "2026-10-23",
       "time": "21:15",
       "round": 7,
+      "gameCode": 70,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -179,6 +205,8 @@
       "date": "2026-10-15",
       "time": "20:45",
       "round": 6,
+      "gameCode": 54,
+      "season": "E2026",
       "phase": "RS",
       "away": "PAR",
       "awayName": "Partizan Mozzart Bet Belgrade",
@@ -192,6 +220,8 @@
       "date": "2026-10-13",
       "time": "20:45",
       "round": 5,
+      "gameCode": 46,
+      "season": "E2026",
       "phase": "RS",
       "away": "ZAL",
       "awayName": "Zalgiris Kaunas",
@@ -205,6 +235,8 @@
       "date": "2026-10-08",
       "time": "21:15",
       "round": 4,
+      "gameCode": 36,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -218,6 +250,8 @@
       "date": "2026-10-02",
       "time": "20:45",
       "round": 3,
+      "gameCode": 29,
+      "season": "E2026",
       "phase": "RS",
       "away": "DUB",
       "awayName": "Dubai Basketball",
@@ -231,6 +265,8 @@
       "date": "2026-09-29",
       "time": "20:45",
       "round": 2,
+      "gameCode": 17,
+      "season": "E2026",
       "phase": "RS",
       "away": "MUN",
       "awayName": "FC Bayern Munich",
@@ -244,6 +280,8 @@
       "date": "2026-09-25",
       "time": "20:45",
       "round": 1,
+      "gameCode": 9,
+      "season": "E2026",
       "phase": "RS",
       "away": "VIR",
       "awayName": "Virtus Bologna",
@@ -259,6 +297,8 @@
       "date": "2026-12-29",
       "time": "20:45",
       "round": 20,
+      "gameCode": 193,
+      "season": "E2026",
       "phase": "RS",
       "away": "PAN",
       "awayName": "Panathinaikos AKTOR Athens",
@@ -271,6 +311,8 @@
       "date": "2027-01-07",
       "time": "20:30",
       "round": 21,
+      "gameCode": 204,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -283,6 +325,8 @@
       "date": "2027-01-12",
       "time": "19:00",
       "round": 22,
+      "gameCode": 217,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -295,6 +339,8 @@
       "date": "2027-01-15",
       "time": "22:45",
       "round": 23,
+      "gameCode": 229,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -307,6 +353,8 @@
       "date": "2027-01-21",
       "time": "20:45",
       "round": 24,
+      "gameCode": 233,
+      "season": "E2026",
       "phase": "RS",
       "away": "BES",
       "awayName": "Besiktas Fuzul Istanbul",
@@ -319,6 +367,8 @@
       "date": "2027-01-29",
       "time": "20:45",
       "round": 25,
+      "gameCode": 249,
+      "season": "E2026",
       "phase": "RS",
       "away": "MAD",
       "awayName": "Real Madrid",
@@ -331,6 +381,8 @@
       "date": "2027-02-02",
       "time": "22:30",
       "round": 26,
+      "gameCode": 253,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -343,6 +395,8 @@
       "date": "2027-02-05",
       "time": "22:00",
       "round": 27,
+      "gameCode": 265,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -355,6 +409,8 @@
       "date": "2027-02-12",
       "time": "20:45",
       "round": 28,
+      "gameCode": 279,
+      "season": "E2026",
       "phase": "RS",
       "away": "MIL",
       "awayName": "Armani Olimpia Milan",
@@ -367,6 +423,8 @@
       "date": "2027-03-05",
       "time": "22:00",
       "round": 29,
+      "gameCode": 286,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -379,6 +437,8 @@
       "date": "2027-03-09",
       "time": "22:30",
       "round": 30,
+      "gameCode": 296,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -391,6 +451,8 @@
       "date": "2027-03-12",
       "time": "20:45",
       "round": 31,
+      "gameCode": 309,
+      "season": "E2026",
       "phase": "RS",
       "away": "PAM",
       "awayName": "Valencia Basket",
@@ -403,6 +465,8 @@
       "date": "2027-03-18",
       "time": "20:45",
       "round": 32,
+      "gameCode": 313,
+      "season": "E2026",
       "phase": "RS",
       "away": "PRS",
       "awayName": "Paris Basketball",
@@ -415,6 +479,8 @@
       "date": "2027-03-23",
       "time": "21:45",
       "round": 33,
+      "gameCode": 322,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -427,6 +493,8 @@
       "date": "2027-03-26",
       "time": "20:45",
       "round": 34,
+      "gameCode": 338,
+      "season": "E2026",
       "phase": "RS",
       "away": "BAR",
       "awayName": "FC Barcelona",
@@ -439,6 +507,8 @@
       "date": "2027-04-01",
       "time": "21:05",
       "round": 35,
+      "gameCode": 344,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -451,6 +521,8 @@
       "date": "2027-04-06",
       "time": "20:30",
       "round": 36,
+      "gameCode": 356,
+      "season": "E2026",
       "phase": "RS",
       "away": "OLY",
       "awayName": "Olympiacos Piraeus",
@@ -463,6 +535,8 @@
       "date": "2027-04-08",
       "time": "21:00",
       "round": 37,
+      "gameCode": 364,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -475,6 +549,8 @@
       "date": "2027-04-15",
       "time": "20:00",
       "round": 38,
+      "gameCode": 371,
+      "season": "E2026",
       "phase": "RS",
       "away": "ULK",
       "awayName": "Fenerbahçe Beko",
@@ -711,6 +787,7 @@
     },
     "events": [
       {
+        "id": "401888323",
         "lg": "tur.1",
         "date": "2026-08-15T18:30Z",
         "done": true,
@@ -729,6 +806,7 @@
         }
       },
       {
+        "id": "401888314",
         "lg": "tur.1",
         "date": "2026-08-22T18:30Z",
         "done": true,
@@ -747,6 +825,7 @@
         }
       },
       {
+        "id": "401888306",
         "lg": "tur.1",
         "date": "2026-08-30T18:30Z",
         "done": true,
@@ -765,6 +844,7 @@
         }
       },
       {
+        "id": "401888301",
         "lg": "tur.1",
         "date": "2026-09-05T17:00Z",
         "done": true,
@@ -783,6 +863,7 @@
         }
       },
       {
+        "id": "401915444",
         "lg": "uefa.champions",
         "date": "2026-09-10T16:45Z",
         "done": true,
@@ -801,6 +882,7 @@
         }
       },
       {
+        "id": "401888298",
         "lg": "tur.1",
         "date": "2026-09-14T17:00Z",
         "done": true,
@@ -819,6 +901,7 @@
         }
       },
       {
+        "id": "401888287",
         "lg": "tur.1",
         "date": "2026-09-20T14:00Z",
         "done": true,
@@ -837,6 +920,7 @@
         }
       },
       {
+        "id": "401888282",
         "lg": "tur.1",
         "date": "2026-10-10T16:00Z",
         "done": true,
@@ -855,6 +939,7 @@
         }
       },
       {
+        "id": "401915409",
         "lg": "uefa.champions",
         "date": "2026-10-14T19:00Z",
         "done": true,
@@ -873,6 +958,7 @@
         }
       },
       {
+        "id": "401888273",
         "lg": "tur.1",
         "date": "2026-10-17T16:00Z",
         "done": true,
@@ -891,6 +977,7 @@
         }
       },
       {
+        "id": "401915403",
         "lg": "uefa.champions",
         "date": "2026-10-20T16:45Z",
         "done": true,
@@ -909,6 +996,7 @@
         }
       },
       {
+        "id": "401888265",
         "lg": "tur.1",
         "date": "2026-10-26T18:30Z",
         "done": true,
@@ -927,6 +1015,7 @@
         }
       },
       {
+        "id": "401888258",
         "lg": "tur.1",
         "date": "2026-10-31T16:00Z",
         "done": true,
@@ -945,6 +1034,7 @@
         }
       },
       {
+        "id": "401915382",
         "lg": "uefa.champions",
         "date": "2026-11-04T17:45Z",
         "done": true,
@@ -963,6 +1053,7 @@
         }
       },
       {
+        "id": "401888372",
         "lg": "tur.1",
         "date": "2026-11-08T13:00Z",
         "done": true,
@@ -981,6 +1072,7 @@
         }
       },
       {
+        "id": "401888244",
         "lg": "tur.1",
         "date": "2026-11-21T16:00Z",
         "done": true,
@@ -999,6 +1091,7 @@
         }
       },
       {
+        "id": "401915375",
         "lg": "uefa.champions",
         "date": "2026-11-25T20:00Z",
         "done": true,
@@ -1017,6 +1110,7 @@
         }
       },
       {
+        "id": "401888238",
         "lg": "tur.1",
         "date": "2026-11-29T16:00Z",
         "done": true,
@@ -1035,6 +1129,7 @@
         }
       },
       {
+        "id": "401888234",
         "lg": "tur.1",
         "date": "2026-12-05T16:00Z",
         "done": true,
@@ -1053,6 +1148,7 @@
         }
       },
       {
+        "id": "401915281",
         "lg": "uefa.champions",
         "date": "2026-12-09T20:00Z",
         "done": true,
@@ -1071,6 +1167,7 @@
         }
       },
       {
+        "id": "401888223",
         "lg": "tur.1",
         "date": "2026-12-13T16:00Z",
         "done": true,
@@ -1089,6 +1186,7 @@
         }
       },
       {
+        "id": "401888219",
         "lg": "tur.1",
         "date": "2026-12-18T17:00Z",
         "done": true,
@@ -1107,6 +1205,7 @@
         }
       },
       {
+        "id": "401888360",
         "lg": "tur.1",
         "date": "2027-01-16T16:00Z",
         "done": false,
@@ -1125,6 +1224,7 @@
         }
       },
       {
+        "id": "401915277",
         "lg": "uefa.champions",
         "date": "2027-01-20T17:45Z",
         "done": false,
@@ -1143,6 +1243,7 @@
         }
       },
       {
+        "id": "401888204",
         "lg": "tur.1",
         "date": "2027-01-23T16:00Z",
         "done": false,
@@ -1161,6 +1262,7 @@
         }
       },
       {
+        "id": "401915347",
         "lg": "uefa.champions",
         "date": "2027-01-27T20:00Z",
         "done": false,
@@ -1179,6 +1281,7 @@
         }
       },
       {
+        "id": "401888195",
         "lg": "tur.1",
         "date": "2027-01-31T13:00Z",
         "done": false,
@@ -1197,6 +1300,7 @@
         }
       },
       {
+        "id": "401888188",
         "lg": "tur.1",
         "date": "2027-02-07T20:00Z",
         "done": false,
@@ -1215,6 +1319,7 @@
         }
       },
       {
+        "id": "401888183",
         "lg": "tur.1",
         "date": "2027-02-14T20:00Z",
         "done": false,
@@ -1233,6 +1338,7 @@
         }
       },
       {
+        "id": "401888182",
         "lg": "tur.1",
         "date": "2027-02-21T20:00Z",
         "done": false,
@@ -1251,6 +1357,7 @@
         }
       },
       {
+        "id": "401888175",
         "lg": "tur.1",
         "date": "2027-02-28T20:00Z",
         "done": false,
@@ -1269,6 +1376,7 @@
         }
       },
       {
+        "id": "401888171",
         "lg": "tur.1",
         "date": "2027-03-07T20:00Z",
         "done": false,
@@ -1287,6 +1395,7 @@
         }
       },
       {
+        "id": "401888167",
         "lg": "tur.1",
         "date": "2027-03-14T18:00Z",
         "done": false,
@@ -1305,6 +1414,7 @@
         }
       },
       {
+        "id": "401888162",
         "lg": "tur.1",
         "date": "2027-03-21T18:00Z",
         "done": false,
@@ -1323,6 +1433,7 @@
         }
       },
       {
+        "id": "401888157",
         "lg": "tur.1",
         "date": "2027-04-04T18:00Z",
         "done": false,
@@ -1341,6 +1452,7 @@
         }
       },
       {
+        "id": "401888339",
         "lg": "tur.1",
         "date": "2027-04-11T18:00Z",
         "done": false,
@@ -1359,6 +1471,7 @@
         }
       },
       {
+        "id": "401888152",
         "lg": "tur.1",
         "date": "2027-04-18T18:00Z",
         "done": false,
@@ -1377,6 +1490,7 @@
         }
       },
       {
+        "id": "401888151",
         "lg": "tur.1",
         "date": "2027-04-25T18:00Z",
         "done": false,
@@ -1395,6 +1509,7 @@
         }
       },
       {
+        "id": "401888150",
         "lg": "tur.1",
         "date": "2027-05-02T18:00Z",
         "done": false,
@@ -1413,6 +1528,7 @@
         }
       },
       {
+        "id": "401888097",
         "lg": "tur.1",
         "date": "2027-05-09T18:00Z",
         "done": false,
@@ -1431,6 +1547,7 @@
         }
       },
       {
+        "id": "401888147",
         "lg": "tur.1",
         "date": "2027-05-16T18:00Z",
         "done": false,
@@ -1449,6 +1566,7 @@
         }
       },
       {
+        "id": "401888327",
         "lg": "tur.1",
         "date": "2027-05-23T18:00Z",
         "done": false,
