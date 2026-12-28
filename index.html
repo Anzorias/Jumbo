@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-consolidated-v12"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-date-align-v15"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -280,9 +280,9 @@ function applyNightDirect(raw,now=Date.now()){
   const events=[...new Map(combined.map(e=>[e.id,e])).values()].sort((a,b)=>a.date.localeCompare(b.date));
   acceptScores({u:now,source:'ESPN',cycleDay:cycle,nightSlate:target,events});
 }
-function loadScores(force=false){
+function loadScores(force=false,resume=false){
   const now=new Date(),day=nbaCycleDay(now),inWindow=nbaWindow(now),locked=nightLocked(quickScores,now);
-  if(scoreBusy||!force&&(locked||Date.now()-lastScoreSync<(inWindow?120000:900000)))return;
+  if(scoreBusy||!force&&(locked&&!resume&&lastScoreSync>0||lastScoreSync>0&&Date.now()-lastScoreSync<(inWindow&&!locked?120000:900000)))return;
   scoreBusy=true;lastScoreSync=Date.now();
   // A cold/open-after-10 check reads the published data once, not the sports provider.
   const staticLoad=jsonTimed('nba-scores.json?t='+lastScoreSync).then(acceptScores).catch(()=>{});
@@ -429,7 +429,7 @@ function liveCard(g){
   const f=liveFields(g),cols=liveColumns(g),tag=g.kind==='nba'&&g.state==='in'?'a':'div';
   const league=g.kind==='nba'?'NBA':g.kind==='euro'?'EuroLeague':g.league==='uefa.champions'?'Şampiyonlar Ligi':'Süper Lig';
   const order=g.kind==='football'?['h','a']:['a','h'];
-  const team=(side,i)=>'<div class="live-hero-team '+(i===0?'live-left':'live-right')+'"><div class="live-hero-line"><span class="live-hero-logo">'+liveTeamLogo(g,side)+'</span><b class="live-total'+(liveLeader(g,side)?' live-leading':'')+'" data-lf="'+side+'Score">'+esc(f[side+'Score'])+'</b></div><span class="live-hero-name">'+esc(liveSideName(g,side))+'</span></div>';
+  const team=(side,i)=>'<div class="live-hero-team '+(i===0?'live-left':'live-right')+'"><div class="live-hero-line"><span class="live-hero-logo">'+liveTeamLogo(g,side)+'</span><b class="live-total'+(liveLeader(g,side)?' live-leading':g.scores[0]===g.scores[1]?' live-tied':'')+'" data-lf="'+side+'Score">'+esc(f[side+'Score'])+'</b></div><span class="live-hero-name">'+esc(liveSideName(g,side))+'</span></div>';
   const qhead=Array.from({length:cols},(_,i)=>'<th scope="col" data-live-period="'+(i+1)+'"'+(g.state==='in'&&g.period===i+1?' class="live-current-period"':'')+'>'+(i<4?'P'+(i+1):'U'+(i-3))+'</th>').join('');
   const row=side=>'<tr><th scope="row"><div class="live-team"><span class="live-logo">'+liveTeamLogo(g,side)+'</span><span>'+esc(g[side])+'</span></div></th>'+Array.from({length:cols},(_,i)=>'<td data-live-period="'+(i+1)+'" class="'+(g.state==='in'&&g.period===i+1?'live-current-period':'')+'" data-lf="'+side+i+'">'+esc(f[side+i])+'</td>').join('')+'</tr>';
   return '<'+tag+' class="gm live-game live-kind-'+g.kind+(liveBadge(g)==='CANLI'?' live-fresh':'')+'" data-live-card="'+esc(g.key)+'" data-live-cols="'+cols+'"'+(tag==='a'?' href="'+FRIEND_NBA+'" target="_blank" rel="noopener noreferrer" aria-label="NBA Canlı: '+esc(liveSideName(g,'a')+' – '+liveSideName(g,'h'))+'"':'')+'><div class="live-top"><span class="live-badge" data-lf="badge">'+esc(f.badge)+'</span><span class="live-league">'+esc(league)+'</span><b class="live-clock" data-lf="clock">'+esc(f.clock)+'</b></div><div class="live-hero">'+order.map(team).join('')+'<span class="live-separator" aria-hidden="true">:</span></div>'+(cols?'<div class="live-period-wrap"><table class="live-score-table" aria-label="Periyot skorları"><thead><tr><th scope="col">PERİYOT</th>'+qhead+'</tr></thead><tbody>'+row('a')+row('h')+'</tbody></table></div>':'')+(tag==='a'?'<span class="live-detail">NBA Canlı <span aria-hidden="true">↗</span></span>':'')+'</'+tag+'>';
@@ -456,7 +456,7 @@ function patchLivePanel(){
     for(const p of card.querySelectorAll('[data-live-period]'))p.classList.toggle('live-current-period',g.state==='in'&&+p.dataset.livePeriod===g.period);
     for(const cell of card.querySelectorAll('[data-lf]')){
       const value=String(fields[cell.dataset.lf]??'');
-      if(cell.dataset.lf.endsWith('Score'))cell.classList.toggle('live-leading',liveLeader(g,cell.dataset.lf[0]));
+      if(cell.dataset.lf.endsWith('Score')){cell.classList.toggle('live-leading',liveLeader(g,cell.dataset.lf[0]));cell.classList.toggle('live-tied',g.scores[0]===g.scores[1])}
       if(cell.textContent!==value){cell.textContent=value;if(cell.dataset.lf.endsWith('Score')){cell.classList.remove('live-flash');void cell.offsetWidth;cell.classList.add('live-flash')}}
     }
   }
@@ -515,11 +515,15 @@ function elBadges(g,done){
   const stage=ph=='FF'?bdg('Final Four','ff'):(ph=='PO'||ph=='PI'||+g.round>38)?bdg('Playoff','po'):'';
   return stage+(!done&&r&&r<=6?bdg('🔥 İzlemeye değer','iz'):'');
 }
-const matchRow=({image,name,score,lose=false,beko=false})=>`<div class="ln ${lose?'lose':''}"><div class="match-logo${beko?' match-logo-beko':''}">${image}</div><span>${esc(name)}</span>${score==null?'':`<b class="match-score">${esc(score)}</b>`}</div>`;
+function scoreTone(score,other){
+  if(score==null||other==null||String(score).trim()===''||String(other).trim()===''||!Number.isFinite(+score)||!Number.isFinite(+other))return 'neutral';
+  return +score===+other?'draw':+score>+other?'win':'loss';
+}
+const matchRow=({image,name,score,other,lose=false,beko=false})=>`<div class="ln ${lose?'lose':''}"><div class="match-logo${beko?' match-logo-beko':''}">${image}</div><span>${esc(name)}</span>${score==null?'':`<b class="match-score score-${scoreTone(score,other)}">${esc(score)}</b>`}</div>`;
  // Fenerbahçe futbol: GitHub görevi ESPN'den alıp fenerbahce-data.json'a yazar
 function ftCard(e,rank){
   const h=e.home,a=e.away,done=e.done,d=new Date(e.date),cl=e.lg=='uefa.champions',opp=h.id=='436'?a:h;
-  const row=(x,o)=>matchRow({image:`<img alt="" src="${esc(x.logo)}" onerror="this.remove()">`,name:x.name,score:done?x.score:null,lose:done&&+x.score<+o.score});
+  const row=(x,o)=>matchRow({image:`<img alt="" src="${esc(x.logo)}" onerror="this.remove()">`,name:x.name,score:done?x.score:null,other:done?o.score:null,lose:done&&scoreTone(x.score,o.score)==='loss'});
   const big=!cl&&!done&&(/Galatasaray|Besiktas|Beşiktaş|Trabzon/i.test(opp.name)||(rank[opp.id]||99)<=5);
   const when=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+(done||!e.timed?'':' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));
   return `<div class="gm match-card"${liveHideAttr('football',a.id,h.id,e.date)}><div class="nh"><b>${when}</b></div>${row(h,a)}${row(a,h)}<div class="tags">${cl?bdg('Şampiyonlar Ligi','cl'):bdg('Süper Lig','sl')}${big?bdg('🔥 İzlemeye değer','iz'):''}</div></div>`;
@@ -541,8 +545,8 @@ function footballHtml(){
   return head+`<h2>Sıradaki maçlar</h2><div class="grid2 match-grid">${next.map(card).join('')}</div><h2>Son sonuç</h2><div class="grid2 match-grid">${last.map(card).join('')}</div>`;
 }
 const fbDate=g=>`${+g.date.slice(8,10)} ${AY[+g.date.slice(5,7)-1]}`;
-const fbRow=(code,name,sc,lose)=>matchRow({image:elLogo(code,name),name,score:sc,lose,beko:code==='ULK'});
-function fbPrevCard(g){return `<div class="gm match-card"${liveHideAttr('euro',g.away,g.home,g.date+'T'+g.time+':00+03:00')}><div class="nh"><b>${fbDate(g)}</b>${elBadges(g,1)}</div>${fbRow(g.away,g.awayName,g.awayScore,g.awayScore<g.homeScore)}${fbRow(g.home,g.homeName,g.homeScore,g.homeScore<g.awayScore)}</div>`}
+const fbRow=(code,name,sc,other)=>matchRow({image:elLogo(code,name),name,score:sc,other,lose:scoreTone(sc,other)==='loss',beko:code==='ULK'});
+function fbPrevCard(g){return `<div class="gm match-card"${liveHideAttr('euro',g.away,g.home,g.date+'T'+g.time+':00+03:00')}><div class="nh"><b>${fbDate(g)}</b>${elBadges(g,1)}</div>${fbRow(g.away,g.awayName,g.awayScore,g.homeScore)}${fbRow(g.home,g.homeName,g.homeScore,g.awayScore)}</div>`}
 function fbNextCard(g){return `<div class="gm match-card"${liveHideAttr('euro',g.away,g.home,g.date+'T'+g.time+':00+03:00')}><div class="nh"><b>${fbDate(g)} · ${esc(g.time)}</b></div>${fbRow(g.away,g.awayName)}${fbRow(g.home,g.homeName)}<div class="tags">${g.tv?`<span class="tv-b tv-ss">${esc(g.tv)}</span>`:''}${elBadges(g)}</div></div>`}
 let mSub='mac',fbStandingView='';
 const FB_LEAGUES={'tur.1':'Süper Lig','uefa.champions':'Şampiyonlar Ligi',el:'EuroLeague'};
@@ -612,30 +616,29 @@ function matches(){
   prev.sort((x,y)=>hou(y[0],y[1])-hou(x[0],x[1]));
   const games=slate?slate.next.map(e=>({a:e.a,h:e.h,t:trTime(new Date(e.date)),date:tzDay(new Date(e.date)),state:e.state,scores:e.scores})):next().map(([t,a,h])=>({t,a,h,date:nextDate(),state:'pre'}));
   const line=t=>matchRow({image:logo(t),name:TN[t]||t});
-  const resultLine=(t,v,l)=>`<div class="ln ${l?'lose':''}">${logo(t)}<span>${esc(TN[t]||t)}</span><b class="match-score">${v}</b></div>`;
+  const resultLine=(t,v,other)=>`<div class="ln ${scoreTone(v,other)==='loss'?'lose':''}">${logo(t)}<span>${esc(TN[t]||t)}</span><b class="match-score score-${scoreTone(v,other)}">${v}</b></div>`;
   const hasDetail=(a,h,p,q)=>!slate||(N.prev||[]).some(g=>g[0]===a&&g[1]===h&&sum(g[2])===p&&sum(g[3])===q);
   const {best,odd}=gameStars();
   const starIsCurrent=p=>{if(!p)return false;const g=(N.prev||[])[p.i];return g&&(!slate||prev.some(r=>r[0]===g[0]&&r[1]===g[1]&&sum(r[2])===sum(g[2])&&sum(r[3])===sum(g[3])))};
   const stars=starCard('⭐ Günün Oyuncusu',starIsCurrent(best)?best:null,best?'şut '+esc(best.fg):'')+starCard('🔥 Günün Tahmin Edilemez Performansı',starIsCurrent(odd)?odd:null,odd?`sezon ort. +${Math.round(odd.jump)} (sayı+rib+ast)`:'');
   const resultCards=prev.map(([a,h,x,y,e])=>{
-    const p=sum(x),q=sum(y),cls=`gm nba-result ${hou(a,h)?'hi':''}`,body=resultLine(a,p,p<q)+resultLine(h,q,q<p);
+    const p=sum(x),q=sum(y),cls=`gm nba-result ${hou(a,h)?'hi':''}`,body=resultLine(a,p,q)+resultLine(h,q,p);
     return hasDetail(a,h,p,q)?`<a class="${cls}"${liveHideAttr('nba',a,h,e?.date)} href="nba.html?m=${a}-${h}">${body}</a>`:`<div class="${cls}"${liveHideAttr('nba',a,h,e?.date)}>${body}</div>`;
   }).join('');
   const nextCards=games.map(g=>{
     const {t,a,h}=g,tv=getSSportCal().find(x=>x[2]==a&&x[3]==h&&(x[0]==g.date||x[1]==t));
     const live=g.state==='in',lbl=live?(Date.now()-slate.u>3600000?'Son bilinen':'Canlı'):'🕒 '+esc(t);
-    return `<div class="gm match-card ${hou(a,h)?'hi':''}"${liveHideAttr('nba',a,h,g.date+'T'+t+':00+03:00')}><div class="nh"><b>${lbl}${slate&&games.some(x=>x.date!==g.date)?' · '+esc(fmtDot(g.date).slice(0,5)):''}</b>${tv?'<span class="tv-b tv-ss">S Sport</span>':''}</div>${live&&g.scores?matchRow({image:logo(a),name:TN[a]||a,score:g.scores[0]})+matchRow({image:logo(h),name:TN[h]||h,score:g.scores[1]}):[a,h].map(line).join('')}</div>`;
+    return `<div class="gm match-card ${hou(a,h)?'hi':''}"${liveHideAttr('nba',a,h,g.date+'T'+t+':00+03:00')}><div class="nh"><b>${lbl}${slate&&games.some(x=>x.date!==g.date)?' · '+esc(fmtDot(g.date).slice(0,5)):''}</b>${tv?'<span class="tv-b tv-ss">S Sport</span>':''}</div>${live&&g.scores?matchRow({image:logo(a),name:TN[a]||a,score:g.scores[0],other:g.scores[1]})+matchRow({image:logo(h),name:TN[h]||h,score:g.scores[1],other:g.scores[0]}):[a,h].map(line).join('')}</div>`;
   }).join('');
-  const previousTitle=slate&&slate.results.length?' · '+scoreDateLabel(slate.results):'';
-  const upcomingTitle=slate?(slate.next.length?'Sıradaki maçlar · '+scoreDateLabel(slate.next):'Sıradaki maçlar'):(N.nextDay||'Sıradaki maçlar');
+  const upcomingDate=slate?(slate.next.length?scoreDateLabel(slate.next):''):(games.length?(fmtDot(nextDate())||N.nextDay||''):'');
   return tabs+`<div id="live-zone">${livePanelHtml('nba')}</div>`
-   +`<div class="nba-fresh"><small>${esc(scoreUpdatedLabel(slate?slate.u:+N.u))}</small><button type="button" data-do="nba-refresh" aria-label="NBA verisini yenile">↻ Yenile</button></div>`
+   +`<div class="nba-fresh"><small>${esc(scoreUpdatedLabel(slate?slate.u:+N.u))}</small></div>`
    +(stars?`<div class="stars">${stars}</div>`:'')
    +`<div class="sub"><a href="nba.html?s=puan">📊 NBA Standings</a></div>`
-   +`<h2>Son maçlar${esc(previousTitle)}</h2>`
+   +`<h2>Son maçlar</h2>`
    +(slate&&prev.some(([a,h,x,y])=>!hasDetail(a,h,sum(x),sum(y)))?'<small>Yeni sonuçlar geldi; ayrıntılı istatistikler sonraki veri güncellemesinde açılacak.</small>':'')
    +(resultCards?`<div class="grid2">${resultCards}</div>`:'<div class="c"><small>Henüz tamamlanmış maç verisi yok.</small></div>')
-   +`<h2>${esc(upcomingTitle)}</h2>`
+   +`<h2 class="nba-upcoming-heading">Sıradaki maçlar${upcomingDate?`<span class="nba-heading-date"> · ${esc(upcomingDate)}</span>`:''}</h2>`
    +(nextCards?`<div class="grid2 match-grid">${nextCards}</div>`:'<div class="c"><small>Şu anda sıradaki maç verisi yok.</small></div>');
 }
 const PAL=['#c2dca7','#f2bfc6','#f5da88','#b6ccf2','#d4c1f0','#f7c9a6','#a9dfd8','#e6c5a3'];
@@ -916,7 +919,7 @@ document.addEventListener('focusout',e=>{if(e.target&&e.target.id=='nt')saveNote
 document.addEventListener('click',e=>{
   if(!e.target.closest('#tp')&&!e.target.closest('#th')){$('#tp').classList.remove('open');$('#th').setAttribute('aria-expanded','false')}
   const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,v=b.dataset.v,k=iso(new Date());
-  if(['rem-prev','rem-next','rem-dismiss'].includes(a)){reminderAction(a)}else if(a=='fener'){e.preventDefault();tab=1;mSub='el';fbStandingView='';draw();loadFB();scrollTo(0,0)}else if(a=='fb-standing'&&FB_LEAGUES[v]){fbStandingView=v;draw();loadFB(true);scrollTo(0,0)}else if(a=='fb-back'){fbStandingView='';draw();scrollTo(0,0)}else if(a=='fb-refresh'){loadFB(true)}else if(a=='nba-refresh'){loadScores(true);loadNBA(true)}else if(a=='sub'){mSub=v;fbStandingView='';draw();if(v==='el')loadFB();else{loadScores();loadNBA()}}else if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
+  if(['rem-prev','rem-next','rem-dismiss'].includes(a)){reminderAction(a)}else if(a=='fener'){e.preventDefault();tab=1;mSub='el';fbStandingView='';draw();loadFB();scrollTo(0,0)}else if(a=='fb-standing'&&FB_LEAGUES[v]){fbStandingView=v;draw();loadFB(true);scrollTo(0,0)}else if(a=='fb-back'){fbStandingView='';draw();scrollTo(0,0)}else if(a=='fb-refresh'){loadFB(true)}else if(a=='sub'){mSub=v;fbStandingView='';draw();if(v==='el')loadFB();else{loadScores(false,true);loadNBA(false,true)}}else if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0);if(tab===1&&mSub==='mac'){loadScores(false,true);loadNBA(false,true)}};document.startViewTransition?document.startViewTransition(go):go()}
   else if(a=='go'){const go=()=>{open=v;tab=3;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
   else if(a=='tadd'){addOpen=!addOpen;draw()}
   else if(a=='cf'){calFlt=v;draw()}
@@ -949,9 +952,9 @@ function mergeNBA(loc,up){
   if(hasFull||(!m.news&&loc.news))m.news=loc.news;
   return m;
 }
-function loadNBA(force=false){
-  const day=nbaCycleDay(),inWindow=nbaWindow();
-  if(nbaBusy||!force&&(N.finalizedDay===day||Date.now()-lastNbaSync<(inWindow?120000:900000)))return;
+function loadNBA(force=false,resume=false){
+  const day=nbaCycleDay(),inWindow=nbaWindow(),finalized=N.finalizedDay===day;
+  if(nbaBusy||!force&&(finalized&&!resume&&lastNbaSync>0||lastNbaSync>0&&Date.now()-lastNbaSync<(inWindow&&!finalized?120000:900000)))return;
   nbaBusy=true;lastNbaSync=Date.now();
   const q='?t='+lastNbaSync;
   const apply=(key,d)=>{
@@ -962,17 +965,19 @@ function loadNBA(force=false){
     if(+fresh.u<+N.u)return;
     N=fresh;if(tab!==2&&tab!==3)draw();
   };
-  Promise.allSettled([jsonTimed('nba-data.json'+q).then(d=>apply('local',d)),jsonTimed(UP_NBA+q).then(d=>apply('upstream',d))]).finally(()=>{nbaBusy=false});
+  const jobs=[jsonTimed('nba-data.json'+q).then(d=>apply('local',d))];
+  if(!finalized)jobs.push(jsonTimed(UP_NBA+q).then(d=>apply('upstream',d)));
+  Promise.allSettled(jobs).finally(()=>{nbaBusy=false});
 }
 registerReminderEntry();restoreScores();restoreLive();
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){reminderHiddenAt=Date.now();return}
   if(reminderHiddenAt!==null&&Date.now()-reminderHiddenAt>=30000)registerReminderEntry();
-  reminderHiddenAt=null;draw();loadNBA();loadScores();
+  reminderHiddenAt=null;draw();loadNBA(false,true);loadScores(false,true);
 });
-window.addEventListener('focus',()=>{loadNBA();loadScores()});
+window.addEventListener('focus',()=>{if(!document.hidden){loadNBA(false,true);loadScores(false,true)}});
 window.addEventListener('online',()=>{lastNbaSync=0;lastScoreSync=0;loadNBA();loadScores();loadFB(true)});
-setInterval(()=>{if(!document.hidden&&nbaWindow()){if(!nightLocked())loadScores();if(N.finalizedDay!==nbaCycleDay())loadNBA()}},120000);
+setInterval(()=>{if(document.hidden||typeof navigator!=='undefined'&&navigator.onLine===false)return;const watching=tab===1&&mSub==='mac';if(nbaWindow()||watching){if(!nightLocked())loadScores();if(N.finalizedDay!==nbaCycleDay())loadNBA()}},120000);
 draw();loadNBA();loadScores();
 setInterval(liveTick,1000);
 window.addEventListener('online',()=>{liveInit=false;liveRequests.clear();liveTick()});
@@ -1132,17 +1137,17 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});s
 .live-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:14px 0 12px;padding:10px 0 2px;align-items:start}
 .live-hero-team{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px}.live-hero-line{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;height:56px}.live-right .live-hero-line{flex-direction:row-reverse}
 .live-hero-logo{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;background:#e4edff0b;border:1px solid #b1c4e51e;border-radius:12px}.gm.live-game .live-hero-logo img{width:35px!important;height:35px!important;object-fit:contain}.live-hero-logo span{font-size:10px!important}
-.live-total{display:inline-block;flex:none;min-width:0;font:850 clamp(36px,10vw,49px)/1 system-ui,sans-serif;letter-spacing:-2.5px;color:#f2f6ff;font-variant-numeric:tabular-nums;transition:color .22s,text-shadow .22s;white-space:nowrap}.live-total.live-leading{color:#8bf3c5;text-shadow:0 0 20px #45ed9b35}.live-separator{position:absolute;left:50%;top:30px;transform:translateX(-50%);font:800 24px/1 system-ui,sans-serif;color:#71849f;pointer-events:none}
+.live-total{display:inline-block;flex:none;min-width:0;font:700 clamp(36px,10vw,49px)/1.12 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;color:#f2f6ff;font-variant-numeric:tabular-nums;transition:color .22s;white-space:nowrap}.live-total.live-leading{color:#8bf3c5}.live-total.live-tied{color:#bac6d7}.live-separator{position:absolute;left:50%;top:30px;transform:translateX(-50%);font:800 24px/1 system-ui,sans-serif;color:#71849f;pointer-events:none}
 .live-hero-name{font-size:13px;font-weight:800;line-height:1.15;color:#e0e8f6;overflow-wrap:anywhere}.live-right .live-hero-name{text-align:right}
 .live-kind-football .live-hero{margin:18px 0 10px}.live-kind-football .live-total{font-size:clamp(46px,13vw,62px)}
 .live-period-wrap{overflow-x:auto;border:1px solid #c6d8ff18;background:#080f204b;border-radius:12px;padding:3px 5px;margin:3px 0 0;scrollbar-width:thin}
-.live-score-table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font:650 12px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;min-width:0;color:#dce6f7}.live-score-table th:first-child{width:72px;text-align:left}.live-score-table th:not(:first-child){min-width:22px}.live-score-table thead th{padding:5px 2px;font-size:10px;color:#93a5c3;font-weight:750}.live-score-table tbody th,.live-score-table td{padding:5px 2px;font-size:13px;border-radius:5px}.live-score-table .live-current-period{background:#6597ec20;color:#b6d5ff}.live-score-table thead .live-current-period{color:#dbeaff;background:#3768b458}
+.live-score-table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font:600 12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;text-align:center;min-width:0;color:#dce6f7}.live-score-table th:first-child{width:72px;text-align:left}.live-score-table th:not(:first-child){min-width:22px}.live-score-table thead th{padding:5px 2px;font-size:10px;color:#93a5c3;font-weight:750}.live-score-table tbody th,.live-score-table td{padding:5px 2px;font-size:13px;border-radius:5px}.live-score-table .live-current-period{background:#6597ec20;color:#b6d5ff}.live-score-table thead .live-current-period{color:#dbeaff;background:#3768b458}
 .live-team{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#b8c8e1;line-height:1.1;white-space:nowrap}.live-logo{display:grid;place-items:center;width:19px;height:19px;flex:none}.gm.live-game .live-logo img{width:19px!important;height:19px!important;object-fit:contain}
 .live-detail{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;margin-top:10px;border-radius:10px;background:linear-gradient(110deg,#315c9c,#284d87);border:1px solid #6898e777;color:#f5f9ff;font-size:13px;font-weight:800;transition:filter .15s,transform .15s}.live-detail>span{font-size:15px}.gm.live-game:active .live-detail{filter:brightness(1.12);transform:scale(.99)}
-.live-flash{animation:live-score-flash .55s ease-out}@keyframes live-score-flash{0%{transform:scale(1.10);text-shadow:0 0 22px #a6ffdcaa}100%{transform:scale(1)}}@keyframes live-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.live-flash{animation:live-score-flash .55s ease-out}@keyframes live-score-flash{0%{background:#75e8bc30}100%{background:transparent}}@keyframes live-pulse{0%,100%{opacity:1}50%{opacity:.55}}
 /* The old compact match/result layout stays; only numerical emphasis changes. */
-.match-score{display:inline-grid;place-items:center;flex:none;min-width:24px;padding:1px 4px;border-radius:7px;color:#a9f1d2;background:#36d39918;font:800 17px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.4px}.ln.lose .match-score{color:inherit;background:#879bb315}.nba-result .match-score{min-width:33px;padding:2px 3px}.nba-result .ln{min-height:27px}.nba-result .ln+.ln{margin-top:2px}.nba-result .ln>span{min-width:0}
-@media(max-width:360px){.gm.live-game{padding:11px 10px 10px;border-radius:17px}.live-top{gap:5px}.live-league{font-size:11px}.live-clock{font-size:12px}.live-hero{gap:17px;margin:10px 0}.live-hero-logo{width:34px;height:34px;flex-basis:34px;border-radius:9px}.gm.live-game .live-hero-logo img{width:29px!important;height:29px!important}.live-total{font-size:35px;letter-spacing:-2px}.live-hero-name{font-size:12px}.live-separator{font-size:21px;top:32px}.live-score-table th:first-child{width:59px}.live-score-table td{font-size:12px}.live-score-table th,.live-score-table td{padding-left:1px;padding-right:1px}.nba-result .match-score{font-size:15px;min-width:29px}}
+.match-score{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:24px;padding:1px 4px;border-radius:7px;color:#c3cedd;background:#8596b421;font:700 17px/22px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;letter-spacing:0}.match-score.score-win{color:#a9f1d2;background:#36d39918}.match-score.score-draw,.match-score.score-neutral{color:#c3cedd;background:#8596b421}.match-score.score-loss{color:inherit;background:#879bb315}.live-total,.live-score-table,.match-score{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-synthesis:none;text-shadow:none}.gm .ln>b.match-score{font-size:17px}.nba-result .match-score{min-width:33px;padding:2px 3px}.nba-result .ln{min-height:27px}.nba-result .ln+.ln{margin-top:2px}.nba-result .ln>span{min-width:0}
+@media(max-width:360px){.gm.live-game{padding:11px 10px 10px;border-radius:17px}.live-top{gap:5px}.live-league{font-size:11px}.live-clock{font-size:12px}.live-hero{gap:17px;margin:10px 0}.live-hero-logo{width:34px;height:34px;flex-basis:34px;border-radius:9px}.gm.live-game .live-hero-logo img{width:29px!important;height:29px!important}.live-total{font-size:35px;letter-spacing:0}.live-hero-name{font-size:12px}.live-separator{font-size:21px;top:32px}.live-score-table th:first-child{width:59px}.live-score-table td{font-size:12px}.live-score-table th,.live-score-table td{padding-left:1px;padding-right:1px}.gm.nba-result .ln>b.match-score{font-size:15px;min-width:29px;line-height:20px}}
 @media(prefers-reduced-motion:reduce){.live-flash,.live-fresh .live-badge:before{animation:none}.live-total,.live-detail{transition:none}}
 </style>
 </body></html>
@@ -1180,6 +1185,6 @@ if(typeof navigator!=='undefined'&&'serviceWorker' in navigator){
 .reminder-track{height:3px;background:#ffffff20;border-radius:4px;overflow:hidden;margin-top:9px}
 .reminder-track i{display:block;width:100%;height:100%;background:var(--ac);transform-origin:left;animation:reminder-countdown var(--duration) linear forwards}
 @keyframes reminder-countdown{from{transform:scaleX(var(--remaining))}to{transform:scaleX(0)}}
-.nba-fresh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0 8px}
-.nba-fresh small{font-size:11px;min-width:0}.nba-fresh button{min-height:30px;padding:3px 9px;font-size:12px;flex:none}
+.nba-fresh{display:flex;align-items:center;margin:7px 0 8px}
+.nba-fresh small{font-size:11px;min-width:0}.nba-heading-date{position:relative;top:3px;vertical-align:baseline;font-size:.72em;font-weight:500;color:var(--ac,#DDBB76);opacity:.88;font-variant-numeric:tabular-nums;letter-spacing:0}
 </style>
