@@ -134,7 +134,7 @@ def compute_el_table(games, logos):
             for i, code in enumerate(order, 1)]
 
 
-def fetch_fb_games(season_code: str, logos: dict):
+def fetch_all_el_games(season_code: str):
     all_games = []
     offset = 0
     limit = 100
@@ -149,6 +149,11 @@ def fetch_fb_games(season_code: str, logos: dict):
         if offset >= total or len(batch) < limit:
             break
 
+    return all_games
+
+
+def fetch_fb_games(season_code: str, logos: dict):
+    all_games = fetch_all_el_games(season_code)
     computed = compute_el_table(all_games, logos)
     latest_round = max((round_no(g) for g in all_games if g.get("played") and regular_game(g)), default=0)
     past = []
@@ -382,16 +387,7 @@ def fetch_football(old):
         events.extend(league_events.values())
         if not league_events:
             events.extend(e for e in old.get("events",[]) if e.get("lg")==league)
-        raw = get(f"https://site.api.espn.com/apis/v2/sports/soccer/{league}/standings")
-        try:
-            rows = parse_football_standings(raw,league)
-        except Exception as exc:
-            print(f"Futbol {league} tablosu islenemedi: {exc}")
-            rows = []
-        if rows:
-            previous = tables.get(league) or {}
-            tables[league] = {"rows":rows,"updated":previous.get("updated") if rows==previous.get("rows") and previous.get("updated") else int(time.time()*1000)}
-        print(f"Futbol {league}: {len(league_events)} mac, {len(rows)} takimlik tablo")
+        print(f"Futbol {league}: {len(league_events)} mac")
     ranks = {r["id"]:r["rank"] for r in (tables.get("tur.1") or {}).get("rows",[])} or old.get("ranks",{})
     return {"ranks":ranks,"events":sorted(events,key=lambda e:e["date"]),"tables":tables}
 
@@ -429,16 +425,9 @@ def main():
         past,upcoming,computed,latest_round = fetch_fb_games(season_code,logos)
         if not past and not upcoming:
             raise RuntimeError("No EuroLeague games returned")
-        standings,source = fetch_standings(season_code,latest_round,computed,logos)
-        if standings:
-            changed = standings != existing.get("standings") or source != existing.get("standingsSource") or season_code != existing.get("season")
-            payload["standings"] = standings
-            payload["standingsSource"] = source
-            payload["standingsUpdated"] = int(time.time()*1000) if changed or not existing.get("standingsUpdated") else existing["standingsUpdated"]
-            payload["ranks"] = {r[1]:r[0] for r in standings}
         w,l,streak = compute_record(past)
         payload.update({"season":season_code,"team":"Fenerbahçe Beko","record":f"{w}-{l}","streak":streak,"past":past,"upcoming":upcoming,"logos":logos})
-        print(f"EuroLeague: {len(past)} past, {len(upcoming)} upcoming, {len(standings)} standings rows ({source})")
+        print(f"EuroLeague: {len(past)} past, {len(upcoming)} upcoming, fikstur/sonuclar")
     except Exception as exc:
         print(f"EuroLeague fetch failed, preserving previous data: {exc}")
         traceback.print_exc()
