@@ -12,8 +12,10 @@ import requests
 try:
     from zoneinfo import ZoneInfo
     TR_TZ = ZoneInfo("Europe/Istanbul")
+    NBA_TZ = ZoneInfo("America/New_York")
 except Exception:
     TR_TZ = timezone(timedelta(hours=3))
+    NBA_TZ = timezone(timedelta(hours=-5))
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -565,16 +567,17 @@ def parse_summary_injuries(summary, away_code, home_code, bio_map=None):
     return by_team
 
 
-def fetch_prev_games(now_tr: datetime, bio_map=None, depth_by_id=None, depth_by_name=None, league_inj_by_team=None, roster_by_team=None):
+def fetch_prev_games(now_tr: datetime, bio_map=None, depth_by_id=None, depth_by_name=None, league_inj_by_team=None, roster_by_team=None, night_slate=None):
     base = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
-    for days_ago in range(1, 5):
-        target = (now_tr - timedelta(days=days_ago)).strftime("%Y%m%d")
+    anchor = datetime.fromisoformat(night_slate).date() if night_slate else now_tr.astimezone(NBA_TZ).date()
+    for days_ago in range(0, 5):
+        target = (anchor - timedelta(days=days_ago)).strftime("%Y%m%d")
         sb = fetch_json(f"{base}/scoreboard", params={"dates": target})
         events = sb.get("events") or []
         finished = []
         for ev in events:
             st = ((ev.get("status") or {}).get("type") or {})
-            if st.get("completed") or st.get("state") == "post":
+            if st.get("completed") and not any(x in str(st.get("name", "")).upper() for x in ("CANCEL", "POSTPON", "SUSPEND")):
                 finished.append(ev)
         if not finished:
             continue
@@ -693,6 +696,7 @@ def fetch_prev_games(now_tr: datetime, bio_map=None, depth_by_id=None, depth_by_
                 if pl_away or pl_home:
                     det_list.append({
                         "s": star,
+                        "gameDate": ev.get("date", ""),
                         "t": [ts_away, ts_home],
                         "p": [pl_away, pl_home],
                         "dnp": [dnp_a, dnp_h],
@@ -711,14 +715,14 @@ def fetch_prev_games(now_tr: datetime, bio_map=None, depth_by_id=None, depth_by_
 
 def fetch_next_games(now_tr: datetime):
     base = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
-    for ahead in range(0, 5):
-        target = (now_tr + timedelta(days=ahead)).strftime("%Y%m%d")
+    for ahead in range(-1, 5):
+        target = (now_tr.astimezone(NBA_TZ) + timedelta(days=ahead)).strftime("%Y%m%d")
         sb = fetch_json(f"{base}/scoreboard", params={"dates": target})
         events = sb.get("events") or []
         upcoming = []
         for ev in events:
             st = ((ev.get("status") or {}).get("type") or {})
-            if st.get("completed") or st.get("state") == "post":
+            if st.get("completed") or st.get("state") == "post" or any(x in str(st.get("name", "")).upper() for x in ("CANCEL", "POSTPON", "SUSPEND")):
                 continue
             comp = (ev.get("competitions") or [{}])[0]
             comps = comp.get("competitors") or []
@@ -1447,11 +1451,16 @@ def fetch_injuries(now_tr: datetime, prev_games, upcoming_tuples, bio_map, all_s
 
 def update_player_history(existing_phist, prev_games, det_list, now_tr: datetime):
     phist = {k: list(v) for k, v in (existing_phist or {}).items() if isinstance(v, list)}
-    date_lbl = f"{now_tr.day} {AY_SHORT[now_tr.month - 1]}"
     for idx, g in enumerate(prev_games or []):
         d = det_list[idx] if idx < len(det_list or []) else None
         if not d or not isinstance(d, dict):
             continue
+        try:
+            game_day = datetime.fromisoformat(d["gameDate"].replace("Z", "+00:00")).astimezone(TR_TZ)
+        except (KeyError, ValueError, TypeError):
+            # Legacy records have no game date; do not duplicate them under today's date.
+            continue
+        date_lbl = f"{game_day.day} {AY_SHORT[game_day.month - 1]}"
         away_c, home_c, away_q, home_q = g
         a_tot = sum(int(x) for x in away_q)
         h_tot = sum(int(x) for x in home_q)
@@ -1857,7 +1866,7 @@ def fetch_f1_calendar(now_tr: datetime, existing_list):
     print(f"F1 calendar entries: {len(events)}")
     return events
 
-def main():
+def main(morning_final=False):
     existing = {}
     if os.path.exists("nba-data.json"):
         try:
@@ -1867,11 +1876,42 @@ def main():
             existing = {}
 
     now_tr = datetime.now(TR_TZ)
+    final_day = now_tr.date().isoformat()
+    snapshot = {}
+    if morning_final:
+        try:
+            with open("nba-scores.json", "r", encoding="utf-8") as f:
+                snapshot = json.load(f)
+        except (OSError, ValueError):
+            print("Morning score snapshot not ready; detailed update skipped.")
+            return
+        if not (snapshot.get("closedDay") == final_day or snapshot.get("cutoffDay") == final_day):
+            print("NBA night is still active; detailed update skipped.")
+            return
+        if existing.get("finalizedDay") == final_day:
+            print("Today's detailed NBA data already finalized; no provider requests.")
+            return
+        if snapshot.get("closedDay") == final_day and not snapshot.get("schedulePending") and not snapshot.get("events"):
+            # No games in the entire available window (e.g. off-season).
+            existing["finalizedDay"] = final_day
+            with open("nba-data.json", "w", encoding="utf-8") as f:
+                json.dump(existing, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            print("No NBA games in the snapshot; expensive details skipped.")
+            return
     team_map = fetch_espn_team_map()
     depth_by_id, depth_by_name = fetch_depth_positions(team_map)
     bio_map, roster_by_team = fetch_rosters_bio(team_map, depth_by_id, depth_by_name, existing.get("bio"))
 
-    next_day, next_str, upcoming_tuples = fetch_next_games(now_tr)
+    if morning_final:
+        # Use the already refreshed next schedule instead of re-querying its scoreboard.
+        pending = [e for e in snapshot.get("events", []) if e.get("state") in ("pre", "in") and e.get("slate", "") > snapshot.get("nightSlate", "")]
+        first_slate = min((e["slate"] for e in pending), default="")
+        upcoming_tuples = sorted((datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(TR_TZ), e["a"], e["h"]) for e in pending if e["slate"] == first_slate)
+        next_day = fmt_tr_day(upcoming_tuples[0][0]) if upcoming_tuples else fmt_tr_day(now_tr + timedelta(days=1))
+        next_str = ",".join(f"{dt:%H:%M} {a} {h}" for dt, a, h in upcoming_tuples)
+    else:
+        next_day, next_str, upcoming_tuples = fetch_next_games(now_tr)
     leaders, all_stats_map = fetch_leaders_and_player_stats(bio_map, existing)
     injuries, league_inj_by_team = fetch_injuries(
         now_tr,
@@ -1882,9 +1922,14 @@ def main():
         existing,
     )
     prev_games, det_list = fetch_prev_games(
-        now_tr, bio_map, depth_by_id, depth_by_name, league_inj_by_team, roster_by_team
+        now_tr, bio_map, depth_by_id, depth_by_name, league_inj_by_team, roster_by_team, snapshot.get("nightSlate") if morning_final else None
     )
 
+    if morning_final:
+        expected = {(e["a"],e["h"],e["scores"][0],e["scores"][1]) for e in snapshot.get("events", []) if e.get("state") == "post" and e.get("slate") == snapshot.get("nightSlate")}
+        actual = {(a,h,sum(x),sum(y)) for a,h,x,y in prev_games}
+        if expected and not expected.issubset(actual):
+            raise RuntimeError("Complete night scores not available in detailed feed yet; retry before cutoff.")
     if not prev_games and not next_str:
         raise RuntimeError("ESPN'den maç verisi alınamadı, mevcut nba-data.json korundu.")
 
@@ -1895,8 +1940,8 @@ def main():
     team_hist = fetch_team_histories(team_map, existing.get("teamHist"))
     player_hist = update_player_history(
         existing.get("playerHist"),
-        prev_games if prev_games else existing.get("prev", []),
-        det_list if prev_games else existing.get("det", []),
+        prev_games,
+        det_list,
         now_tr,
     )
     news = fetch_news(existing.get("news", []))
@@ -1920,6 +1965,8 @@ def main():
         "news": news,
     }
 
+    if morning_final:
+        payload["finalizedDay"] = final_day
     with open("nba-data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -1934,4 +1981,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(morning_final="--morning-final" in sys.argv)

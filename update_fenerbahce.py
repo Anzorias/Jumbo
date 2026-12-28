@@ -192,6 +192,8 @@ def fetch_fb_games(season_code: str, logos: dict):
                 "date": d_iso,
                 "time": hhmm,
                 "round": rnd,
+                "gameCode": g.get("gameCode"),
+                "season": season_code,
                 "phase": str(field(g.get("phaseType"), "code") or ""),
                 "away": a_code,
                 "awayName": a_name,
@@ -206,6 +208,8 @@ def fetch_fb_games(season_code: str, logos: dict):
                 "date": d_iso,
                 "time": hhmm,
                 "round": rnd,
+                "gameCode": g.get("gameCode"),
+                "season": season_code,
                 "phase": str(field(g.get("phaseType"), "code") or ""),
                 "away": a_code,
                 "awayName": a_name,
@@ -374,7 +378,7 @@ def fetch_football(old):
                 if "home" not in teams or "away" not in teams or not e.get("date"):
                     continue
                 status = (comp.get("status") or e.get("status") or {}).get("type") or {}
-                league_events[e.get("id")] = {"lg":league,"date":e.get("date"),"done":bool(status.get("completed")),"timed":e.get("timeValid",True),**teams}
+                league_events[e.get("id")] = {"id":str(e.get("id") or ""),"lg":league,"date":e.get("date"),"done":bool(status.get("completed")),"timed":e.get("timeValid",True),**teams}
         events.extend(league_events.values())
         if not league_events:
             events.extend(e for e in old.get("events",[]) if e.get("lg")==league)
