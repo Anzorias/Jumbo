@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-daily-v18"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-daily-v19"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -132,8 +132,9 @@ dialog#nmod[open]{animation:pop .2s ease}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
 </style><style id="jd-style">
 
-.jd-launch{border:1px solid #d9bb7644;background:#1a2744;color:#e3c17f;border-radius:12px;padding:7px 12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;margin:6px 8px;white-space:nowrap}
-.jd-overlay[hidden]{display:none!important}
+
+.jd-overlay[hidden],#jd-news[hidden],#syncWrap[hidden]{display:none!important}
+.jd-news{margin:13px 0 17px;color:inherit;box-sizing:border-box}.jd-news *{box-sizing:border-box}.jd-nameform[hidden]{display:none!important}.jd-news .jd-greeting{font-size:23px;line-height:1.18;font-weight:800;color:var(--ac,#e3c17f);margin:0 0 10px;overflow-wrap:anywhere}.jd-nameform{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 10px}.jd-nameform .jd-input{width:0;min-width:110px;padding:8px 10px}.jd-nameform .jd-smallbtn{padding:8px 12px}.jd-news .jd-weather{padding:13px 14px;margin:0}.jd-news .jd-wtop{min-height:96px}.jd-news .jd-temp{font-size:38px}.jd-news .jd-art{max-width:119px}.jd-news .jd-weather.jd-permission{background:var(--card,#182648);color:inherit;min-height:80px;border:1px solid #ffffff17}.jd-permission-copy{font-size:14px;font-weight:650;line-height:1.35;color:inherit;margin:3px 0 9px}.jd-permission-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.jd-permission-actions .jd-smallbtn{padding:7px 11px;font-size:13px}.jd-news .jd-tip{font-size:14px}.jd-news .jd-src{margin-top:5px}@media(prefers-reduced-motion:reduce){.jd-news *{animation:none!important}}
 .jd-overlay{position:fixed;inset:0;z-index:99998;background:#10182f;color:#f2f2ed;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-family:inherit;line-height:1.4;padding:calc(14px + env(safe-area-inset-top)) 14px calc(25px + env(safe-area-inset-bottom));box-sizing:border-box}
 .jd-overlay *{box-sizing:border-box}.jd-inner{max-width:560px;margin:0 auto}
 .jd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:6px 0 14px}.jd-title{font-size:26px;font-weight:800;color:#e6c586;letter-spacing:-.5px;line-height:1.15}.jd-date{font-size:14px;color:#9daac0;margin-top:4px}
@@ -147,12 +148,12 @@ dialog#nmod[open]{animation:pop .2s ease}
 .jd-playergrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.jd-player{border-top:2px solid #d7b978;text-align:center;padding:10px 7px}.jd-player-label{font-size:11px;color:#dfbf80;font-weight:650;min-height:29px}.jd-player-photo{display:block;width:100%;height:88px;object-fit:contain;margin:0 auto 5px}.jd-player-name{font-size:14px;font-weight:800;line-height:1.2}.jd-player-stats{font-size:12px;color:#e5c584;font-weight:700;margin-top:3px}.jd-player-note{font-size:11px;color:#b3bed0;margin-top:3px}
 .jd-match{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.jd-side{text-align:center;min-width:0}.jd-side-logo{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 6px}.jd-side-name{font-weight:650;font-size:13px;overflow-wrap:anywhere}.jd-score{font-size:26px;font-weight:800;color:#a6aebe;font-variant-numeric:tabular-nums}.jd-score.win{color:#96ddb7}
 .jd-fixture{display:grid;grid-template-columns:1fr auto;gap:6px;margin-bottom:8px;padding:11px 13px}.jd-fixture-meta{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;color:#e2c38a;font-size:12px;font-weight:650}.jd-team{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14px;min-width:0}.jd-team img{width:22px;height:22px;object-fit:contain;flex-shrink:0}.jd-league{font-size:11px;color:#aabbd2;margin-top:4px;grid-column:span 2}.jd-live{color:#ffadac;font-size:11px}.jd-empty{font-size:13px;color:#a9b7cb;padding:10px 2px}
-.jd-go{width:100%;background:#e0be7b;color:#132038;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:800;padding:14px;margin-top:18px;cursor:pointer}.jd-overlay :focus-visible,.jd-launch:focus-visible{outline:2px solid #e4c17e;outline-offset:3px}
+.jd-go{width:100%;background:#e0be7b;color:#132038;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:800;padding:14px;margin-top:18px;cursor:pointer}.jd-overlay :focus-visible,.jd-news :focus-visible{outline:2px solid #e4c17e;outline-offset:3px}
 .jd-cloud{animation:jd-drift 6s ease-in-out infinite alternate}.jd-sunart{transform-origin:80px 40px;animation:jd-glow 5s ease-in-out infinite}.jd-rainart{animation:jd-rain 1.3s linear infinite}.jd-rainart.heavy{animation-duration:.75s}.jd-windart{animation:jd-wind 3s ease-in-out infinite}.jd-windart.fast{animation-duration:1.8s}.jd-snowart{animation:jd-snow 4s linear infinite}.jd-star{animation:jd-glow 5s ease-in-out infinite}.jd-lightning{animation:jd-flash 8s ease-in-out infinite}.jd-overlay[hidden] *{animation-play-state:paused!important}
 @keyframes jd-drift{to{transform:translateX(5px)}}@keyframes jd-glow{50%{opacity:.65}}@keyframes jd-rain{0%{transform:translateY(-4px);opacity:.35}40%{opacity:1}100%{transform:translateY(9px);opacity:0}}@keyframes jd-wind{0%,100%{transform:translateX(-3px);opacity:.4}50%{transform:translateX(6px);opacity:.85}}@keyframes jd-snow{0%{transform:translate(-2px,-7px);opacity:0}25%{opacity:1}100%{transform:translate(8px,13px);opacity:0}}@keyframes jd-flash{0%,75%,100%{opacity:.6}82%{opacity:1}86%{opacity:.7}}
 @media(max-width:340px){.jd-overlay{padding-left:9px;padding-right:9px}.jd-wtop{gap:4px}.jd-temp{font-size:37px}.jd-cond{font-size:16px}.jd-art{flex-basis:95px}.jd-player-name{font-size:12px}}@media(prefers-reduced-motion:reduce){.jd-overlay *{animation:none!important}}
 .jd-overlay [hidden]{display:none!important}
-.jd-launch{display:block;margin:8px 0 7px auto}.jd-tv{display:inline-block;padding:2px 8px;border-radius:999px;background:#582d39;border:1px solid #d4656c60;color:#ffb2ae;font-size:11px;line-height:1.15}.jd-overlay h2.jd-section{color:#e6c586;font-size:19px;margin:20px 0 9px}.jd-overlay .jd-go{color:#132038;background:#e0be7b}.jd-overlay .jd-card{color:#f2f2ed}.jd-overlay .jd-city-form{margin:0}
+.jd-tv{display:inline-block;padding:2px 8px;border-radius:999px;background:#582d39;border:1px solid #d4656c60;color:#ffb2ae;font-size:11px;line-height:1.15}.jd-overlay h2.jd-section{color:#e6c586;font-size:19px;margin:20px 0 9px}.jd-overlay .jd-go{color:#132038;background:#e0be7b}.jd-overlay .jd-card{color:#f2f2ed}.jd-overlay .jd-city-form{margin:0}
 
 </style></head><body><nav></nav><main></main><dialog id="nmod"></dialog><button id="th" aria-label="Tema seç" aria-expanded="false">🎨</button><div id="tp" role="menu"></div><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -928,7 +929,7 @@ function draw(){const now=new Date(),k=iso(now),td=(now.getDay()+6)%7,today=[...
 const ask=today.length&&!S.days[k]&&(now.getHours()*60+now.getMinutes()>=450);
 $('nav').innerHTML=['📰<br>Haber','🏆<br>Maçlar','🏫<br>Ders Programı','📚<br>Dersler','📅<br>Takvim'].map((t,i)=>`<button class="${i==tab?'on':''}" data-do="tab" data-v="${i}">${t}</button>`).join('');
 const reminder=ask?'':reminderHtml();
- $('main').innerHTML=ask?`<div class="c hi"><h2>🎒 Bugün okula gittin mi?</h2><p style="margin:0 0 12px"><small>Bugünkü derslerin: ${esc(today.join(', '))}</small></p><div class="r"><button class="on" data-do="yes">Evet</button><button data-do="no">Hayır</button></div></div>`:`<div id="reminder-slot">${reminder}</div>`+V[tab]();$('nav').hidden=!!ask;scheduleReminderHide();if(tab===1&&!ask&&!fbStandingView){patchLivePanel();setTimeout(liveTick,0)}}
+ $('main').innerHTML=ask?`<div class="c hi"><h2>🎒 Bugün okula gittin mi?</h2><p style="margin:0 0 12px"><small>Bugünkü derslerin: ${esc(today.join(', '))}</small></p><div class="r"><button class="on" data-do="yes">Evet</button><button data-do="no">Hayır</button></div></div>`:`<div id="reminder-slot">${reminder}</div>`+V[tab]();$('nav').hidden=!!ask;scheduleReminderHide();window.JumboDaily?.onDraw();if(tab===1&&!ask&&!fbStandingView){patchLivePanel();setTimeout(liveTick,0)}}
 $('#th').addEventListener('click',e=>{e.stopPropagation();const o=$('#tp').classList.toggle('open');$('#th').setAttribute('aria-expanded',o)});
 $('#tp').addEventListener('click',e=>{
   const b=e.target.closest('[data-th]');if(!b)return;
@@ -1051,10 +1052,10 @@ m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.close
 m.addEventListener('touchend',e=>{if(x==null||n.hidden)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)/2)return;const t=n.querySelector('.on');const next=t&&(dx<0?t.nextElementSibling:t.previousElementSibling);if(next)next.click()},{passive:true});
 })();
 </script>
-<p style="text-align:center"><button type="button" id="syncBtn">🔄 Cihazları eşitle</button><br><small id="syncMsg"></small></p>
+<p id="syncWrap" style="text-align:center"><button type="button" id="syncBtn">🔄 Cihazları eşitle</button><br><small id="syncMsg"></small></p>
 <script>
 // Veriler senin GitHub hesabındaki gizli bir Gist'te tutulur; anahtar yalnızca bu cihazda durur.
-(()=>{const F='jumbo-veri.json',ls=localStorage,msg=t=>{document.querySelector('#syncMsg').textContent=t};let timer,busy=false;
+(()=>{const F='jumbo-veri.json',ls=localStorage,msg=t=>{document.querySelector('#syncMsg').textContent=t};let timer,busy=false;const wrap=document.querySelector("#syncWrap");const syncVisible=()=>{wrap.hidden=!!(ls.synced&&ls.ghToken&&ls.gistId)};syncVisible();
 async function api(path,method='GET',body){const r=await fetch('https://api.github.com'+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+ls.ghToken,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()}
 const files=()=>({files:{[F]:{content:JSON.stringify(S)}}});
 async function sync(){if(!ls.ghToken||busy)return;busy=true;try{
@@ -1063,8 +1064,8 @@ async function sync(){if(!ls.ghToken||busy)return;busy=true;try{
  const take=!ls.synced?confirm('Buluttaki kayıtlar bu cihaza alınsın mı? İptal: bu cihazdakiler buluta yazılır.'):(R.mt||0)>(S.mt||0);
  if(take){S=Object.assign({lessons:[],exams:[],abs:{},days:{},notes:{},saved:[]},R);ls.asistan=JSON.stringify(S);draw()}
  else if(!ls.synced||(S.mt||0)>(R.mt||0))await api('/gists/'+ls.gistId,'PATCH',files());
- ls.synced=1;msg('')}
- catch(e){msg('Eşitlenemedi ('+e.message+')')}finally{busy=false}}
+ ls.synced=1;msg('');syncVisible()}
+ catch(e){wrap.hidden=false;msg('Eşitlenemedi ('+e.message+')')}finally{busy=false}}
 window.syncPush=()=>{clearTimeout(timer);timer=setTimeout(sync,1500)};
 document.querySelector('#syncBtn').onclick=()=>{if(!ls.ghToken){const t=prompt('GitHub anahtarını yapıştır (yalnızca Gists izni):');if(!t)return;ls.ghToken=t.trim()}sync()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});sync();
@@ -1214,11 +1215,11 @@ if(typeof navigator!=='undefined'&&'serviceWorker' in navigator){
 .nba-fresh{display:flex;align-items:center;margin:7px 0 8px}
 .nba-fresh small{font-size:11px;min-width:0}.nba-upcoming-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.nba-heading-date{margin-left:auto;min-width:0;text-align:right;position:relative;top:3px;font-size:.72em;font-weight:500;color:var(--ac,#DDBB76);opacity:.88;font-variant-numeric:tabular-nums;letter-spacing:0}
 </style>
-<script id="jumbo-daily-v18">
+<script id="jumbo-daily-v19">
 /* Jumbo Günün Özeti — V18. No account, paid API or NBA recommendation badges. */
 (function(root){
 'use strict';
-const VERSION='v18', STORE='jumbo-daily-v18', WEATHER='jumbo-weather-v18', GEO='jumbo-location-v18';
+const VERSION='v19', NAME='jumbo-display-name-v19', STORE='jumbo-daily-v18', WEATHER='jumbo-weather-v18', GEO='jumbo-location-v18';
 const DAY=86400000, WEATHER_TTL=30*60000, MAX_STALE=24*3600000;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>Number.isFinite(v)?v.toLocaleString('tr-TR',{maximumFractionDigits:1}):'—';
@@ -1296,7 +1297,7 @@ function weatherArt(w){
  if(kind==='storm')html+='<path class="jd-lightning" d="M76 54 61 76h12l-8 24 25-31H77l8-15Z" fill="#f3d48b"/>';
  return html+'</svg>';
 }
-let lastSportsHTML='',overlay=null,mode='morning',lastFocus=null,previousOverflow='',sportsTimer=null,currentWeather=null,weatherRequest=0,locationPanel=false,weatherErr='',cityResults=[],cityBusy=false;
+let lastSportsHTML='',overlay=null,news=null,mode='morning',lastFocus=null,previousOverflow='',sportsTimer=null,currentWeather=null,weatherRequest=0,locationPanel=false,weatherErr='',cityResults=[],cityBusy=false;
 const q=sel=>overlay?.querySelector(sel);
 const cityApi='https://geocoding-api.open-meteo.com/v1/search';
 const forecastApi='https://api.open-meteo.com/v1/forecast';
@@ -1310,12 +1311,12 @@ async function getWeather(place,force=false){
  if(!validCoord(place))return;
  const token=++weatherRequest;let old=cacheFor(place);
  if(old){currentWeather=old;renderWeather()}
- if(old&&!force&&old.slot===localDay()+'/'+mode&&Date.now()-old.at<WEATHER_TTL)return;
+ if(old&&!force&&old.slot===localDay()+'/'+chooseMode(new Date())&&Date.now()-old.at<WEATHER_TTL)return;
  const params=new URLSearchParams({latitude:String(place.lat),longitude:String(place.lon),timezone:'auto',forecast_days:'2',models:'best_match',
  current:'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,wind_speed_10m,wind_gusts_10m',
  hourly:'temperature_2m,apparent_temperature,precipitation_probability,rain,showers,snowfall,weather_code,wind_speed_10m,wind_gusts_10m',
  wind_speed_unit:'kmh'});
- try{const raw=await jsonFetch(forecastApi+'?'+params);if(!weatherModel(raw,mode))throw Error('Eksik hava verisi');if(token!==weatherRequest)return;currentWeather={raw,place,at:Date.now(),slot:localDay()+'/'+mode};save(WEATHER,currentWeather);weatherErr=''}
+ try{const raw=await jsonFetch(forecastApi+'?'+params);if(!weatherModel(raw,chooseMode(new Date())))throw Error('Eksik hava verisi');if(token!==weatherRequest)return;currentWeather={raw,place,at:Date.now(),slot:localDay()+'/'+chooseMode(new Date())};save(WEATHER,currentWeather);weatherErr=''}
  catch(e){if(token!==weatherRequest)return;weatherErr=old?'Son kayıtlı tahmin gösteriliyor.':'Hava durumuna bağlanılamadı.';if(!old)currentWeather=null}
  renderWeather();
 }
@@ -1341,11 +1342,22 @@ async function initialWeather(){
    await getWeather(p);return;
  }
  // Permission is requested only in response to the user's own press.
- locationPanel=true;renderWeather();
+ locationPanel=false;renderWeather();
 }
 
+let hydration=null,hydrationKey='',hydratedAt=0;
+function ensureWeather(force=false){
+ const key=localDay()+'/'+chooseMode(new Date());
+ if(hydration)return hydration;
+ if(!force&&key===hydrationKey&&Date.now()-hydratedAt<WEATHER_TTL){renderWeather();return Promise.resolve()}
+ hydrationKey=key;hydratedAt=Date.now();hydration=initialWeather().finally(()=>{hydration=null});return hydration;
+}
 function renderWeather(cityQuery=''){
- const area=q('#jd-weather');if(!area)return;const p=read(GEO,null),w=currentWeather&&weatherModel(currentWeather.raw,mode);
+ if(news&&!news.hidden)renderWeatherArea(news.querySelector('.jd-weather'),cityQuery,chooseMode(new Date()));
+ if(overlay&&!overlay.hidden)renderWeatherArea(q('#jd-weather'),cityQuery,mode);
+}
+function renderWeatherArea(area,cityQuery,viewMode){
+ if(!area)return;const p=read(GEO,null),w=currentWeather&&weatherModel(currentWeather.raw,viewMode);
  const age=currentWeather?Date.now()-currentWeather.at:Infinity,stale=age>WEATHER_TTL;
  let html='';
  if(w&&age<MAX_STALE){
@@ -1353,14 +1365,16 @@ function renderWeather(cityQuery=''){
     html='<div class="jd-wtop"><div class="jd-wcopy"><div class="jd-location">'+esc(currentWeather.place.name)+'</div><div class="jd-temp">'+Math.round(w.temp)+'°C</div><div class="jd-cond">'+esc(w.base)+'</div><div class="jd-metrics">'+(w.wet&&w.mm>0?'<span class="jd-metric">'+ico('rain')+esc(fmt(w.mm))+' mm/sa</span>':'')+(Number.isFinite(w.wind)?'<span class="jd-metric">'+ico('wind')+esc(fmt(w.wind))+' km/sa</span>':'')+'</div></div>'+weatherArt(w)+'</div>';
     if(!stale&&w.advice.length)html+='<div class="jd-tip">'+ico(w.wet||w.advice.some(x=>/şemsiye|Şemsiye|yağmurluk/.test(x))?'umbrella':'shirt')+'<span>'+w.advice.map(esc).join(' ')+'</span></div>';
     if(stale)html+='<div class="jd-error">Son kayıtlı tahmin · '+new Date(currentWeather.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' — güncel olmayabilir.</div>';
- }else{area.className='jd-weather';html='<div class="jd-cond">Hava durumu</div><div class="jd-empty">'+(validCoord(p)?'Konumuna göre tahmin hazırlanıyor.':'Konumunu seç ve kısa hava tavsiyeni gör.')+'</div>'}
- if(locationPanel||!validCoord(p)){
-    html+='<div class="jd-location-form"><button class="jd-smallbtn" type="button" data-jd="gps">Konumumu kullan</button><form class="jd-location-form" id="jd-city-form"><input class="jd-input" id="jd-city" autocomplete="off" aria-label="Şehir veya ilçe" placeholder="Şehir veya ilçe" value="'+esc(cityQuery)+'"><button type="submit" class="jd-smallbtn"'+(cityBusy?' disabled':'')+'>Ara</button></form></div>';
+ }else if(!validCoord(p)){
+    area.className='jd-weather jd-permission';html='<div class="jd-permission-copy">Hava Durumunu Görüntülemek için lütfen konumunuza izin veriniz</div><div class="jd-permission-actions"><button class="jd-smallbtn" type="button" data-jd="gps">Konumuma izin ver</button><button class="jd-textbtn" type="button" data-jd="location">'+(locationPanel?'Şehir seçimini kapat':'Şehir seç')+'</button></div>';
+ }else{area.className='jd-weather';html='<div class="jd-cond">Hava durumu</div><div class="jd-empty">Konumuna göre tahmin hazırlanıyor.</div>'}
+ if(locationPanel){
+    html+='<form class="jd-location-form" data-jd-city-form><input class="jd-input" name="jd-city" autocomplete="off" aria-label="Şehir veya ilçe" placeholder="Şehir veya ilçe" value="'+esc(cityQuery)+'"><button type="submit" class="jd-smallbtn"'+(cityBusy?' disabled':'')+'>Ara</button></form>';
     for(let i=0;i<cityResults.length;i++)html+='<button class="jd-smallbtn jd-search-result" data-jd="city" data-i="'+i+'" type="button">'+esc(cityResults[i].name)+'</button>';
-    if(validCoord(p))html+='<button class="jd-textbtn" type="button" data-jd="forget">Kayıtlı konumu sil</button>';
+    if(validCoord(p))html+='<div class="jd-permission-actions"><button class="jd-smallbtn" type="button" data-jd="gps">Konumumu kullan</button><button class="jd-textbtn" type="button" data-jd="forget">Kayıtlı konumu sil</button></div>';
  }
  if(weatherErr)html+='<div class="jd-error" role="status">'+esc(weatherErr)+'</div>';
- html+='<div class="jd-src"><span>Open-Meteo</span><button class="jd-textbtn" data-jd="location" type="button">'+(locationPanel?'Konumu kapat':'Konumu değiştir')+'</button></div>';
+ if(validCoord(p))html+='<div class="jd-src"><span>Open-Meteo</span><button class="jd-textbtn" data-jd="location" type="button">'+(locationPanel?'Konumu kapat':'Konumu değiştir')+'</button></div>';
  area.innerHTML=html;
 }
 const NBA_IDS={ATL:1610612737,BOS:1610612738,BKN:1610612751,CHA:1610612766,CHI:1610612741,CLE:1610612739,DAL:1610612742,DEN:1610612743,DET:1610612765,GSW:1610612744,HOU:1610612745,IND:1610612754,LAC:1610612746,LAL:1610612747,MEM:1610612763,MIA:1610612748,MIL:1610612749,MIN:1610612750,NOP:1610612740,NYK:1610612752,OKC:1610612760,ORL:1610612753,PHI:1610612755,PHX:1610612756,POR:1610612757,SAC:1610612758,SAS:1610612759,TOR:1610612761,UTA:1610612762,WAS:1610612764};
@@ -1463,50 +1477,71 @@ function renderSports(){
  if(lastSportsHTML!==html){area.innerHTML=html;lastSportsHTML=html;}
 }
 
-function dedupLaunch(){
- if(document.querySelector('#jd-launch'))return;
- const button=document.createElement('button');button.id='jd-launch';button.type='button';button.className='jd-launch';button.textContent='☀ Günün Özeti';button.addEventListener('click',()=>show(false));
- const header=document.querySelector('nav')||document.querySelector('header')||document.body;
- if(header===document.body)header.prepend(button);else header.insertAdjacentElement('afterend',button);
+function greeting(now=new Date()){
+ const h=now.getHours(),hello=h<5?'İyi geceler':h<12?'Günaydın':h<16?'İyi günler':'İyi akşamlar';
+ const name=String(read(NAME,'')||'');return hello+(name?', '+name:'')+'!';
+}
+function renderGreetings(){
+ for(const surface of [news,overlay]){
+   if(!surface)continue;
+   const head=surface.querySelector('[data-jd-greeting]'),form=surface.querySelector('[data-jd-name-form]');
+   if(head)head.textContent=greeting();if(form)form.hidden=!!read(NAME,'');
+ }
+}
+const nameForm='<form class="jd-nameform" data-jd-name-form><input class="jd-input" name="jd-name" maxlength="40" autocomplete="given-name" placeholder="Adın nedir?" aria-label="Adın" required><button type="submit" class="jd-smallbtn">Kaydet</button></form>';
+function createNews(){
+ if(news)return;
+ news=document.createElement('section');news.id='jd-news';news.className='jd-news';news.hidden=true;
+ news.innerHTML='<h2 class="jd-greeting" data-jd-greeting></h2>'+nameForm+'<div class="jd-weather"></div>';
+ document.querySelector('nav').insertAdjacentElement('afterend',news);bindSurface(news);
+}
+function onDraw(force=false){
+ if(!news)return;const visible=typeof tab!=='undefined'&&tab===0&&!document.querySelector('nav').hidden;
+ const wasVisible=!news.hidden;news.hidden=!visible;
+ if(visible){renderGreetings();if(!document.hidden&&(force||!wasVisible)){renderWeather();ensureWeather()}}
 }
 function create(){
  if(overlay)return;
  overlay=document.createElement('section');overlay.className='jd-overlay';overlay.hidden=true;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','jd-title');
- overlay.innerHTML='<div class="jd-inner"><div class="jd-head"><div><div class="jd-title" id="jd-title"></div><div class="jd-date" id="jd-date"></div></div><button class="jd-close" data-jd="close" type="button" aria-label="Günün özetini kapat">×</button></div><div class="jd-weather" id="jd-weather"></div><div id="jd-sports"></div><button class="jd-go" data-jd="close" type="button">Jumbo’ya devam et →</button></div>';
- document.body.append(overlay);
- overlay.addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(!b)return;const k=b.dataset.jd;
+ overlay.innerHTML='<div class="jd-inner"><div class="jd-head"><div><div class="jd-title" id="jd-title" data-jd-greeting></div><div class="jd-date" id="jd-date"></div></div><button class="jd-close" data-jd="close" type="button" aria-label="Günün özetini kapat">×</button></div>'+nameForm+'<div class="jd-weather" id="jd-weather"></div><div id="jd-sports"></div><button class="jd-go" data-jd="close" type="button">Jumbo’ya devam et →</button></div>';
+ document.body.append(overlay);bindSurface(overlay);
+ overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hide()}else if(e.key==='Tab'){const els=[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')].filter(x=>x.offsetParent!==null);if(!els.length)return;if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus()}}});
+}
+function bindSurface(surface){
+ surface.addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(!b)return;const k=b.dataset.jd;
    if(k==='close')hide();
    else if(k==='location'){locationPanel=!locationPanel;weatherErr='';renderWeather()}
    else if(k==='gps')requestGPS();
    else if(k==='city'){const item=cityResults[Number(b.dataset.i)];if(!validCoord(item))return;const p=coord(item);save(GEO,p);locationPanel=false;cityResults=[];weatherErr='';if(!samePlace(p,currentWeather?.place))currentWeather=null;getWeather(p,true)}
    else if(k==='forget'){++weatherRequest;try{localStorage.removeItem(GEO);localStorage.removeItem(WEATHER)}catch{}currentWeather=null;locationPanel=true;weatherErr='';cityResults=[];renderWeather()}
  });
- overlay.addEventListener('submit',e=>{if(e.target.id==='jd-city-form'){e.preventDefault();findCity(q('#jd-city')?.value||'')}});
- overlay.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true},true);
- overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hide()}else if(e.key==='Tab'){const els=[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')].filter(x=>x.offsetParent!==null);if(!els.length)return;if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus()}}});
+ surface.addEventListener('submit',e=>{
+   if(e.target.hasAttribute('data-jd-city-form')){e.preventDefault();findCity(e.target.querySelector('input').value||'')}
+   else if(e.target.hasAttribute('data-jd-name-form')){e.preventDefault();const name=e.target.querySelector('input').value.trim().slice(0,40);if(name){save(NAME,name);renderGreetings()}}
+ });
+ surface.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true},true);
 }
 function chooseMode(now){return slot(now)|| (now.getHours()>=12?'evening':'morning')}
 function show(auto=true){
  const now=new Date();if(auto&&!canOpen(now,read(STORE)))return false;
  create();if(!overlay.hidden)return false;
  mode=chooseMode(now);markOpen(now);lastFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
- q('#jd-title').textContent=mode==='morning'?'Günaydın!':'İyi akşamlar!';
+ renderGreetings();
  q('#jd-date').textContent=now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
  overlay.hidden=false;overlay.scrollTop=0;q('.jd-close').focus();
- renderSports();initialWeather();if(typeof liveTick==='function')liveTick();
+ renderSports();renderWeather();ensureWeather();if(typeof liveTick==='function')liveTick();
  clearInterval(sportsTimer);sportsTimer=setInterval(()=>{if(!overlay.hidden&&!document.hidden){renderSports()}},12000);return true;
 }
 function hide(){if(!overlay||overlay.hidden)return;overlay.hidden=true;clearInterval(sportsTimer);sportsTimer=null;document.body.style.overflow=previousOverflow;try{lastFocus?.focus()}catch{}}
-let startTimer=null,lastVisible=Date.now();
-function maybe(){if(document.hidden||!canOpen(new Date(),read(STORE)))return;clearTimeout(startTimer);startTimer=setTimeout(()=>{if(!document.hidden)show(true)},500)}
+
+function maybe(){if(!document.hidden&&canOpen(new Date(),read(STORE)))show(true)}
 function init(){
- dedupLaunch();maybe();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastVisible=Date.now();if(overlay&&!overlay.hidden){renderSports()}else maybe()}});
- root.addEventListener('pageshow',()=>{lastVisible=Date.now();maybe()});
- root.addEventListener('online',()=>{if(overlay&&!overlay.hidden){const p=read(GEO,null);if(validCoord(p))getWeather(p,true);if(typeof liveTick==='function')liveTick()}});
- // No timers for automatic reopening while the app remains foregrounded.
+ createNews();maybe();onDraw();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){maybe();onDraw(true);if(overlay&&!overlay.hidden){renderGreetings();renderSports();ensureWeather()}}});
+ root.addEventListener('pageshow',()=>{maybe();onDraw(true)});
+ root.addEventListener('online',()=>{if((overlay&&!overlay.hidden)||(news&&!news.hidden)){const p=read(GEO,null);if(validCoord(p))getWeather(p,true);if(typeof liveTick==='function')liveTick()}});
 }
-root.JumboDaily={open:()=>show(false),close:hide,isOpen:()=>!!overlay&&!overlay.hidden,refresh:()=>{if(overlay&&!overlay.hidden)renderSports()}};
+root.JumboDaily={open:()=>show(false),close:hide,isOpen:()=>!!overlay&&!overlay.hidden,onDraw,refresh:()=>{if(overlay&&!overlay.hidden)renderSports()}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(typeof window==='undefined'?globalThis:window);
 
