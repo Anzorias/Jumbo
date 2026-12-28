@@ -1,5 +1,5 @@
 {
-  "u": 1798465943230,
+  "u": 1798472119098,
   "when": "28 Aralık 2026 Pazartesi",
   "prev": [
     [
@@ -820,7 +820,7 @@
       ],
       "p": [
         "Kingston Flemings,30,13,1,5,3,0,1,5/14,0/2,3/4,-36,5149077,PG;Zuby Ejiofor,29,10,10,1,0,0,2,3/8,1/4,3/4,-11,5106262,PF;Jalen Wilson,26,16,6,1,0,0,2,2/7,2/5,10/10,-8,4431714,SG;Dyson Daniels,26,13,8,3,2,0,1,6/14,1/4,0/0,-16,4869342,PG;Nickeil Alexander-Walker,26,7,1,1,0,0,1,1/14,1/9,4/5,-30,4278039,PG;Onyeka Okongwu,25,12,9,3,0,0,0,5/10,2/3,0/0,-30,4431680,C;RayJ Dennis,23,9,5,2,0,1,1,3/8,1/4,2/2,-6,4431941,PG;Luguentz Dort,23,2,3,1,0,1,1,1/8,0/5,0/0,-29,4397020,SG;Jock Landale,19,11,6,2,0,0,0,5/7,1/2,0/0,-4,3146557,C;Dorian Finney-Smith,9,0,0,1,0,0,0,0/2,0/2,0/0,-8,2578185,SF;Rafael Castro,4,3,1,0,0,0,0,1/1,0/0,1/2,-2,4684443,C",
-        "Dylan Harper,28,26,4,8,3,0,2,11/19,4/9,0/1,+20,5037871,PG;Stephon Castle,28,24,4,4,0,0,2,6/13,3/9,9/13,+16,4845367,SG;Tobias Harris,28,11,7,3,1,1,2,3/9,2/6,3/4,+18,6440,PF;Devin Vassell,27,11,7,5,0,1,0,4/9,2/4,1/1,+37,4395630,SF;Carter Bryant,25,21,3,2,1,0,1,8/12,4/8,1/2,+15,5061568,SF;Julian Champagnie,23,11,8,2,0,0,0,4/9,3/7,0/0,+18,4592479,SG;Luke Kornet,22,2,6,1,1,3,1,1/1,0/0,0/0,+13,3064560,PF;Ja'Kobi Gillespie,18,7,5,4,2,0,0,3/6,1/4,0/0,+3,5107968,PG;Harrison Barnes,18,6,1,2,0,0,0,2/4,2/4,0/0,+26,6578,SG;Tarris Reed Jr.,17,7,9,2,0,1,0,3/5,0/0,1/1,+15,5105809,C;David Jones Garcia,7,6,1,1,0,0,0,2/5,1/1,1/2,-1,4713010,PG"
+        "Dylan Harper,28,26,4,8,3,0,2,11/19,4/9,0/1,+20,5037871,PG;Stephon Castle,28,24,4,4,0,0,2,6/13,3/9,9/13,+16,4845367,SG;Tobias Harris,28,11,7,3,1,1,2,3/9,2/6,3/4,+18,6440,PF;Devin Vassell,27,11,7,5,0,1,0,4/9,2/4,1/1,+37,4395630,SF;Carter Bryant,25,21,2,2,1,0,1,8/12,4/8,1/2,+15,5061568,SF;Julian Champagnie,23,11,8,2,0,0,0,4/9,3/7,0/0,+18,4592479,SG;Luke Kornet,22,2,6,1,1,3,1,1/1,0/0,0/0,+13,3064560,PF;Ja'Kobi Gillespie,18,7,5,4,2,0,0,3/6,1/4,0/0,+3,5107968,PG;Harrison Barnes,18,6,2,2,0,0,0,2/4,2/4,0/0,+26,6578,SG;Tarris Reed Jr.,17,7,9,2,0,1,0,3/5,0/0,1/1,+15,5105809,C;David Jones Garcia,7,6,1,1,0,0,0,2/5,1/1,1/2,-1,4713010,PG"
       ],
       "dnp": [
         [
@@ -2515,8 +2515,8 @@
         "Victor Wembanyama",
         "SAS",
         "C",
-        "OUT",
-        "out",
+        "Day to Day",
+        "dtd",
         "Sol Ayak Bileği (Burkulma)",
         "ankle",
         "~29 Ara"
@@ -2570,8 +2570,8 @@
         "LeBron James",
         "PHI",
         "SF",
-        "OUT",
-        "out",
+        "Day to Day",
+        "dtd",
         "Bel / Sırt",
         "back",
         "~29 Ara"
@@ -2603,8 +2603,8 @@
         "Naz Reid",
         "CHA",
         "PF",
-        "OUT",
-        "out",
+        "Day to Day",
+        "dtd",
         "Sağ Diz (Tendinit)",
         "knee",
         "~29 Ara"
@@ -2614,8 +2614,8 @@
         "Kyshawn George",
         "WAS",
         "SG",
-        "OUT",
-        "out",
+        "Day to Day",
+        "dtd",
         "Sağ Kasık (Ağrı)",
         "muscle",
         "~30 Ara"
@@ -2625,8 +2625,8 @@
         "Coby White",
         "CHA",
         "PG",
-        "OUT",
-        "out",
+        "Day to Day",
+        "dtd",
         "Sol Kasık (Zorlanma)",
         "muscle",
         "~29 Ara"
@@ -2671,8 +2671,8 @@
         "Victor Wembanyama",
         "SAS",
         "C",
-        "OUT",
-        "out",
+        "Day to Day",
+        "dtd",
         "Sol Ayak Bileği (Burkulma)",
         "ankle",
         "~29 Ara"
@@ -2781,8 +2781,8 @@
         "LeBron James",
         "PHI",
         "SF",
-        "OUT",
-        "out",
+        "Day to Day",
+        "dtd",
         "Bel / Sırt",
         "back",
         "~29 Ara"
@@ -36157,12 +36157,12 @@
       "An Anthony Davis deal seems like a matter of when, not if. We have every angle covered, including five blockbusters the Wizards could consider."
     ],
     [
-      "2026-27 NBA Power Rankings Week 11: Celtics remain on top with team's New Years resolutions",
-      "Denver and Dallas shoot up the rankings into the top 10.",
+      "The Playlist: Fantasy basketball waiver-wire adds and schedule breakdown for Week 10",
+      "Dan Titus breaks down what fantasy hoops managers need to know heading into Week 10 of the season.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/2026-27-nba-power-rankings-125030269.html",
+      "https://sports.yahoo.com/fantasy/article/the-playlist-fantasy-basketball-waiver-wire-adds-and-schedule-breakdown-for-week-10-145513368.html",
       "",
-      "Denver and Dallas shoot up the rankings into the top 10."
+      "Dan Titus breaks down what fantasy hoops managers need to know heading into Week 10 of the season."
     ],
     [
       "Orlando Magic's Desmond Bane says Nigerian influence on NBA deserves more recognition",
@@ -36173,12 +36173,12 @@
       "Orlando Magic guard Desmond Bane says the influence of Nigerians on the NBA deserves as much recognition as that of the league's European and Canadian players."
     ],
     [
-      "YouTube Gold: Walt Bellamy",
-      "Walt Bellamy was a huge talent but he played in a time of greater legends.",
+      "Austin Reaves overcomes illness to drop 40 points in Lakers win over Grizzlies",
+      "Austin Reaves said it was tough to eat or drink anything in the days leading up to Sunday's game.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/youtube-gold-walt-bellamy-115200600.html",
+      "https://sports.yahoo.com/nba/article/austin-reaves-overcomes-illness-to-drop-40-points-in-lakers-win-over-grizzlies-142219489.html",
       "",
-      "Walt Bellamy was a huge talent but he played in a time of greater legends."
+      "Austin Reaves said it was tough to eat or drink anything in the days leading up to Sunday's game."
     ],
     [
       "Tyrese Maxey nets season-high 39 with 7 3s in 76ers' win: 'He's back to himself'",
@@ -36189,12 +36189,12 @@
       "Tyrese Maxey, in a slump for most of December, scored a season-high 39 points and was 7-of-14 from 3-point range Sunday night against the Clippers, prompting Joel Embiid to say, \"He's back to himself.\"."
     ],
     [
-      "Highlights: San Antonio scorches the nets in blowout win over Atlanta",
-      "Highlights from the Spurs win over the Hawks.",
+      "Bucks vs. Magic Player Grades: Jakucionis flashes, Herro and Rollins do not",
+      "Milwaukee got punched in the mouth and had no answer.﻿.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/highlights-san-antonio-scorches-nets-110000115.html",
+      "https://sports.yahoo.com/nba/articles/bucks-vs-magic-player-grades-130000570.html",
       "",
-      "Highlights from the Spurs win over the Hawks."
+      "Milwaukee got punched in the mouth and had no answer.﻿."
     ],
     [
       "Sacramento plays Philadelphia on home skid",
@@ -36205,12 +36205,12 @@
       "Philadelphia 76ers (21-11, second in the Eastern Conference) vs. Sacramento Kings (4-26, 15th in the Western Conference)."
     ],
     [
-      "The Scratching Post",
-      "Here's a fresh weekly open thread, just for you.",
+      "NBA Game Preview: Wolves at Nuggets",
+      "The Minnesota Timberwolves take on the Denver Nuggets in a primetime matchup amid a dangerous skid.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/general/articles/scratching-post-105700977.html",
+      "https://sports.yahoo.com/nba/articles/nba-game-preview-wolves-nuggets-130000617.html",
       "",
-      "Here's a fresh weekly open thread, just for you."
+      "The Minnesota Timberwolves take on the Denver Nuggets in a primetime matchup amid a dangerous skid."
     ]
   ]
 }
