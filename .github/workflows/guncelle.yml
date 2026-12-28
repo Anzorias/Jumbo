@@ -2,10 +2,14 @@ name: Jumbo guncelle
 
 on:
   schedule:
-    - cron: '53 3,9,12,14,17 * * *'  # haber saatleri (TSİ 07, 13, 16, 18, 21 öncesi)
-    - cron: '20 6 * * *'
-    - cron: '5 21 * * *'
-    - cron: '17,47 * * * *'  # sadece Fenerbahçe: yaklaşık 30 dakikada bir
+    - cron: '53 3,9,12,14,17 * * *' # Haberler, eski saatleri
+    - cron: '11 5 * * *' # Onceki 08:11 haber kontrolu
+    - cron: '20 6 * * *' # Eski 09:20 haber kontrolu
+    - cron: '5 21 * * *' # Eski 00:05 haber kontrolu
+    - cron: '17,47 * * * *' # Fenerbahce, NBA pencere aciksa
+    - cron: '2,32 21-23,0-6 * * *' # TSI 00:02-09:32, ek NBA
+    - cron: '57 6 * * *' # TSI 09:57, son NBA kontrolu
+    - cron: '6,16,26,36,46,56 * * * *' # Canli skor yedegi; mac yoksa API cagrisi yok
   workflow_dispatch:
 
 permissions:
@@ -19,29 +23,89 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Guncelleme gereksinimini belirle
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          def read(name):
+              try:
+                  d = json.loads(Path(name).read_text(encoding="utf-8"))
+                  return d if isinstance(d, dict) else {}
+              except (OSError, ValueError):
+                  return {}
+          now = datetime.now(ZoneInfo("Europe/Istanbul"))
+          day = now.date().isoformat()
+          scores, full = read("nba-scores.json"), read("nba-data.json")
+          locked = scores.get("closedDay") == day or scores.get("cutoffDay") == day
+          manual = os.environ["EVENT"] == "workflow_dispatch"
+          schedule = os.environ["SCHEDULE"]
+          final = schedule == "57 6 * * *"
+          extra = schedule in ("2,32 21-23,0-6 * * *", "57 6 * * *")
+          live_only = schedule == "6,16,26,36,46,56 * * * *"
+          window = now.hour < 10 or final or manual
+          news = manual or not extra and not live_only and schedule != "17,47 * * * *"
+          fener = manual or not extra and not live_only
+          score_slot = extra or schedule == "17,47 * * * *"
+          nba = manual or window and not locked and score_slot
+          details = not live_only and window and locked and full.get("finalizedDay") != day
+          live = manual or live_only and subprocess.check_output([sys.executable,"update_live.py","--plan"],text=True).strip()=="true"
+          plan = dict(news=news, fener=fener, nba=nba, details=details, live=live, work=any((news,fener,nba,details,live)))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              for k,v in plan.items(): f.write(f"{k}={str(bool(v)).lower()}\n")
+          print(plan)
+          PY
       - uses: actions/setup-python@v7
+        if: steps.plan.outputs.work == 'true'
         with:
           python-version: '3.13'
-      - run: pip install -r requirements.txt requests
+      - if: steps.plan.outputs.work == 'true'
+        run: pip install -r requirements.txt
+      - name: NBA gece skorlari
+        id: nba_scores
+        if: steps.plan.outputs.nba == 'true'
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            python update_nba_scores.py --force
+          elif [ "$SCHEDULE" = '57 6 * * *' ]; then
+            python update_nba_scores.py --final
+          else
+            python update_nba_scores.py
+          fi
       - name: Haberler
-        if: ${{ always() && github.event.schedule != '17,47 * * * *' }}
+        if: ${{ always() && steps.plan.outputs.news == 'true' }}
         run: python update_news.py
       - name: Fenerbahce
-        if: always()
+        if: ${{ always() && steps.plan.outputs.fener == 'true' }}
         run: python update_fenerbahce.py
-      - name: NBA
-        if: ${{ always() && github.event.schedule != '17,47 * * * *' }}
+      - name: NBA gunluk ayrintilar
+        if: ${{ always() && (steps.plan.outputs.details == 'true' || steps.nba_scores.outputs.finalize == 'true') }}
+        run: python update_nba.py --morning-final
+      - name: Canli skorlar
+        if: ${{ always() && steps.plan.outputs.live == 'true' }}
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python update_nba.py
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then python update_live.py --force; else python update_live.py; fi
       - name: Kaydet ve yayinla
-        if: always()
+        if: ${{ always() && steps.plan.outputs.work == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add news-data.json fenerbahce-data.json nba-data.json
+          if [ -f nba-scores.json ]; then git add nba-scores.json; fi
+          if [ -f live-data.json ]; then git add live-data.json; fi
           if ! git diff --staged --quiet; then
             git commit -m "Jumbo guncelleme"
             git pull --rebase -X theirs
