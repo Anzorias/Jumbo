@@ -1,5 +1,5 @@
 {
-  "u": 1798454452333,
+  "u": 1798465943230,
   "when": "28 Aralık 2026 Pazartesi",
   "prev": [
     [
@@ -2861,7 +2861,7 @@
           "3112335",
           "Nikola Jokic",
           "DEN",
-          "9.1",
+          "9.2",
           "C"
         ],
         [
@@ -2869,11 +2869,11 @@
           "4277905",
           "Trae Young",
           "WAS",
-          "8.9",
+          "9.1",
           "PG"
         ],
         [
-          2,
+          3,
           "4871145",
           "Josh Giddey",
           "CHI",
@@ -2885,7 +2885,7 @@
           "4278053",
           "Davion Mitchell",
           "MIA",
-          "8.7",
+          "8.6",
           "PG"
         ],
         [
@@ -2916,14 +2916,6 @@
         ],
         [
           3,
-          "4432816",
-          "LaMelo Ball",
-          "MIN",
-          "3.5",
-          "PG"
-        ],
-        [
-          3,
           "6475",
           "Klay Thompson",
           "MIA",
@@ -2931,12 +2923,20 @@
           "SG"
         ],
         [
-          5,
-          "3936299",
-          "Jamal Murray",
-          "DEN",
-          "3.3",
+          4,
+          "4432816",
+          "LaMelo Ball",
+          "MIN",
+          "3.4",
           "PG"
+        ],
+        [
+          4,
+          "3157465",
+          "Duncan Robinson",
+          "DET",
+          "3.4",
+          "SG"
         ]
       ]
     },
@@ -2971,7 +2971,7 @@
           "3032977",
           "Giannis Antetokounmpo",
           "MIA",
-          "12.4",
+          "12.3",
           "PF"
         ],
         [
@@ -2997,7 +2997,7 @@
           "4433136",
           "Walker Kessler",
           "LAL",
-          "2.3",
+          "2.4",
           "C"
         ],
         [
@@ -3013,7 +3013,7 @@
           "5174983",
           "Aday Mara",
           "OKC",
-          "1.7",
+          "1.8",
           "PF"
         ],
         [
@@ -3039,7 +3039,7 @@
           "3907498",
           "Matisse Thybulle",
           "LAL",
-          "2.2",
+          "2.3",
           "SG"
         ],
         [
@@ -3052,19 +3052,19 @@
         ],
         [
           4,
-          "2991139",
-          "Kris Dunn",
-          "DEN",
-          "2.0",
-          "PG"
-        ],
-        [
-          5,
           "4251",
           "Paul George",
           "BOS",
           "1.9",
           "SF"
+        ],
+        [
+          4,
+          "2991139",
+          "Kris Dunn",
+          "DEN",
+          "1.9",
+          "PG"
         ]
       ]
     }
@@ -36149,6 +36149,22 @@
   },
   "news": [
     [
+      "Anthony Davis trade guide: 76ers, Warriors, Hawks, Blazers, Raptors proposals",
+      "An Anthony Davis deal seems like a matter of when, not if. We have every angle covered, including five blockbusters the Wizards could consider.",
+      "ESPN",
+      "https://www.espn.com/nba/story/_/id/50860930/anthony-davis-trades-76ers-warriors-hawks",
+      "",
+      "An Anthony Davis deal seems like a matter of when, not if. We have every angle covered, including five blockbusters the Wizards could consider."
+    ],
+    [
+      "2026-27 NBA Power Rankings Week 11: Celtics remain on top with team's New Years resolutions",
+      "Denver and Dallas shoot up the rankings into the top 10.",
+      "Yahoo Sports",
+      "https://sports.yahoo.com/nba/articles/2026-27-nba-power-rankings-125030269.html",
+      "",
+      "Denver and Dallas shoot up the rankings into the top 10."
+    ],
+    [
       "Orlando Magic's Desmond Bane says Nigerian influence on NBA deserves more recognition",
       "Orlando Magic guard Desmond Bane says the influence of Nigerians on the NBA deserves as much recognition as that of the league's European and Canadian players.",
       "ESPN",
@@ -36157,12 +36173,12 @@
       "Orlando Magic guard Desmond Bane says the influence of Nigerians on the NBA deserves as much recognition as that of the league's European and Canadian players."
     ],
     [
-      "Heard ‘em Say: Updates on Gary Trent Jr. waiver, GM search, & Ryan Rollins trade talk",
-      "This is not satire.",
+      "YouTube Gold: Walt Bellamy",
+      "Walt Bellamy was a huge talent but he played in a time of greater legends.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/heard-em-updates-gary-trent-070502873.html",
+      "https://sports.yahoo.com/nba/articles/youtube-gold-walt-bellamy-115200600.html",
       "",
-      "This is not satire."
+      "Walt Bellamy was a huge talent but he played in a time of greater legends."
     ],
     [
       "Tyrese Maxey nets season-high 39 with 7 3s in 76ers' win: 'He's back to himself'",
@@ -36173,12 +36189,12 @@
       "Tyrese Maxey, in a slump for most of December, scored a season-high 39 points and was 7-of-14 from 3-point range Sunday night against the Clippers, prompting Joel Embiid to say, \"He's back to himself.\"."
     ],
     [
-      "Austin Reaves drops 40 reminiscent of Michael Jordan’s finest moment",
-      "Austin Reaves was so sick over the last 48 hours that he hardly got out of bed. He woke up soaked in sweat as though he had just played an...",
+      "Highlights: San Antonio scorches the nets in blowout win over Atlanta",
+      "Highlights from the Spurs win over the Hawks.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/austin-reaves-drops-40-reminiscent-065529016.html",
+      "https://sports.yahoo.com/nba/articles/highlights-san-antonio-scorches-nets-110000115.html",
       "",
-      "Austin Reaves was so sick over the last 48 hours that he hardly got out of bed. He woke up soaked in sweat as though he had just played an..."
+      "Highlights from the Spurs win over the Hawks."
     ],
     [
       "Sacramento plays Philadelphia on home skid",
@@ -36189,28 +36205,12 @@
       "Philadelphia 76ers (21-11, second in the Eastern Conference) vs. Sacramento Kings (4-26, 15th in the Western Conference)."
     ],
     [
-      "LA Clippers rookie Keaton Wagler shows growth as an NBA starter",
-      "Los Angeles Clippers rookie Keaton Wagler reached a new milestone during the week of Christmas, logging his first three career starts.",
+      "The Scratching Post",
+      "Here's a fresh weekly open thread, just for you.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/la-clippers-rookie-keaton-wagler-065516622.html",
+      "https://sports.yahoo.com/general/articles/scratching-post-105700977.html",
       "",
-      "Los Angeles Clippers rookie Keaton Wagler reached a new milestone during the week of Christmas, logging his first three career starts."
-    ],
-    [
-      "Milwaukee takes on Oklahoma City, looks to break 10-game slide",
-      "Milwaukee Bucks (5-28, 15th in the Eastern Conference) vs. Oklahoma City Thunder (18-14, eighth in the Western Conference).",
-      "ESPN",
-      "http://www.espn.com/nba/preview?gameId=401910216",
-      "",
-      "Milwaukee Bucks (5-28, 15th in the Eastern Conference) vs. Oklahoma City Thunder (18-14, eighth in the Western Conference)."
-    ],
-    [
-      "Another slow start costs Sacramento Kings in loss to Utah Jazz as Acuff scores 37",
-      "The Sacramento Kings struggled from the start against the Utah Jazz on Sunday, Dec. 27, suffering their 26th loss of the season.",
-      "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/another-slow-start-costs-sacramento-064336368.html",
-      "",
-      "The Sacramento Kings struggled from the start against the Utah Jazz on Sunday, Dec. 27, suffering their 26th loss of the season."
+      "Here's a fresh weekly open thread, just for you."
     ]
   ]
 }
