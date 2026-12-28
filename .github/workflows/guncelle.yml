@@ -10,6 +10,7 @@ on:
     - cron: '2,32 21-23,0-6 * * *' # TSI 00:02-09:32, ek NBA
     - cron: '57 6 * * *' # TSI 09:57, son NBA kontrolu
     - cron: '6,16,26,36,46,56 * * * *' # Canli skor yedegi; mac yoksa API cagrisi yok
+    - cron: '1,11,21,31,41,51 * * * *' # Puan tablolari: diger 10 dk slotlariyla 5 dk aralik
   workflow_dispatch:
 
 permissions:
@@ -49,14 +50,16 @@ jobs:
           final = schedule == "57 6 * * *"
           extra = schedule in ("2,32 21-23,0-6 * * *", "57 6 * * *")
           live_only = schedule == "6,16,26,36,46,56 * * * *"
+          standings_only = schedule == "1,11,21,31,41,51 * * * *"
           window = now.hour < 10 or final or manual
-          news = manual or not extra and not live_only and schedule != "17,47 * * * *"
-          fener = manual or not extra and not live_only
+          news = manual or not extra and not live_only and not standings_only and schedule != "17,47 * * * *"
+          fener = manual or not extra and not live_only and not standings_only
           score_slot = extra or schedule == "17,47 * * * *"
           nba = manual or window and not locked and score_slot
-          details = not live_only and window and locked and full.get("finalizedDay") != day
+          details = not live_only and not standings_only and window and locked and full.get("finalizedDay") != day
           live = manual or live_only and subprocess.check_output([sys.executable,"update_live.py","--plan"],text=True).strip()=="true"
-          plan = dict(news=news, fener=fener, nba=nba, details=details, live=live, work=any((news,fener,nba,details,live)))
+          standings = manual or (live_only or standings_only) and subprocess.check_output([sys.executable,"update_standings.py","--plan"],text=True).strip()=="true"
+          plan = dict(news=news, fener=fener, nba=nba, details=details, live=live, standings=standings, work=any((news,fener,nba,details,live,standings)))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               for k,v in plan.items(): f.write(f"{k}={str(bool(v)).lower()}\n")
           print(plan)
@@ -87,6 +90,9 @@ jobs:
       - name: Fenerbahce
         if: ${{ always() && steps.plan.outputs.fener == 'true' }}
         run: python update_fenerbahce.py
+      - name: Lig puan tablolari
+        if: ${{ always() && steps.plan.outputs.standings == 'true' }}
+        run: python update_standings.py
       - name: NBA gunluk ayrintilar
         if: ${{ always() && (steps.plan.outputs.details == 'true' || steps.nba_scores.outputs.finalize == 'true') }}
         run: python update_nba.py --morning-final
@@ -106,9 +112,12 @@ jobs:
           git add news-data.json fenerbahce-data.json nba-data.json
           if [ -f nba-scores.json ]; then git add nba-scores.json; fi
           if [ -f live-data.json ]; then git add live-data.json; fi
+          if [ -f standings-watch.json ]; then git add standings-watch.json; fi
           if ! git diff --staged --quiet; then
+            publish=true
+            if git diff --staged --quiet -- news-data.json fenerbahce-data.json nba-data.json nba-scores.json live-data.json; then publish=false; fi
             git commit -m "Jumbo guncelleme"
             git pull --rebase -X theirs
             git push
-            gh api -X POST "repos/${{ github.repository }}/pages/builds"
+            if [ "$publish" = true ]; then gh api -X POST "repos/${{ github.repository }}/pages/builds"; fi
           fi
