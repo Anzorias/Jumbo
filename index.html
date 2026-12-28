@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-date-align-v15"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-date-right-v16"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -638,7 +638,7 @@ function matches(){
    +`<h2>Son maçlar</h2>`
    +(slate&&prev.some(([a,h,x,y])=>!hasDetail(a,h,sum(x),sum(y)))?'<small>Yeni sonuçlar geldi; ayrıntılı istatistikler sonraki veri güncellemesinde açılacak.</small>':'')
    +(resultCards?`<div class="grid2">${resultCards}</div>`:'<div class="c"><small>Henüz tamamlanmış maç verisi yok.</small></div>')
-   +`<h2 class="nba-upcoming-heading">Sıradaki maçlar${upcomingDate?`<span class="nba-heading-date"> · ${esc(upcomingDate)}</span>`:''}</h2>`
+   +`<h2 class="nba-upcoming-heading">Sıradaki maçlar${upcomingDate?`<span class="nba-heading-date">${esc(upcomingDate)}</span>`:''}</h2>`
    +(nextCards?`<div class="grid2 match-grid">${nextCards}</div>`:'<div class="c"><small>Şu anda sıradaki maç verisi yok.</small></div>');
 }
 const PAL=['#c2dca7','#f2bfc6','#f5da88','#b6ccf2','#d4c1f0','#f7c9a6','#a9dfd8','#e6c5a3'];
@@ -1186,5 +1186,5 @@ if(typeof navigator!=='undefined'&&'serviceWorker' in navigator){
 .reminder-track i{display:block;width:100%;height:100%;background:var(--ac);transform-origin:left;animation:reminder-countdown var(--duration) linear forwards}
 @keyframes reminder-countdown{from{transform:scaleX(var(--remaining))}to{transform:scaleX(0)}}
 .nba-fresh{display:flex;align-items:center;margin:7px 0 8px}
-.nba-fresh small{font-size:11px;min-width:0}.nba-heading-date{position:relative;top:3px;vertical-align:baseline;font-size:.72em;font-weight:500;color:var(--ac,#DDBB76);opacity:.88;font-variant-numeric:tabular-nums;letter-spacing:0}
+.nba-fresh small{font-size:11px;min-width:0}.nba-upcoming-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.nba-heading-date{margin-left:auto;min-width:0;text-align:right;position:relative;top:3px;font-size:.72em;font-weight:500;color:var(--ac,#DDBB76);opacity:.88;font-variant-numeric:tabular-nums;letter-spacing:0}
 </style>
