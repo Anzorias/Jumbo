@@ -1,5 +1,5 @@
 {
-  "u": 1798492475114,
+  "u": 1798575952933,
   "when": "29 Aralık 2026 Salı",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
@@ -574,22 +574,13 @@
       2,
       "ULK",
       "Fenerbahçe Beko",
-      19,
-      14,
+      20,
+      15,
       5,
-      138
+      142
     ],
     [
       3,
-      "PAN",
-      "Panathinaikos",
-      19,
-      13,
-      6,
-      119
-    ],
-    [
-      4,
       "PAM",
       "Valencia",
       19,
@@ -598,13 +589,22 @@
       102
     ],
     [
-      5,
+      4,
       "DUB",
       "Dubai",
       19,
       13,
       6,
       50
+    ],
+    [
+      5,
+      "PAN",
+      "Panathinaikos",
+      20,
+      13,
+      7,
+      115
     ],
     [
       6,
@@ -745,9 +745,9 @@
   "ranks": {
     "OLY": 1,
     "ULK": 2,
-    "PAN": 3,
-    "PAM": 4,
-    "DUB": 5,
+    "PAM": 3,
+    "DUB": 4,
+    "PAN": 5,
     "RED": 6,
     "MAD": 7,
     "VIR": 8,
@@ -2379,6 +2379,6 @@
     "PAN": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
   },
   "standingsSource": "computed",
-  "standingsUpdated": 1798492473279,
+  "standingsUpdated": 1798575951808,
   "standingsSeason": "E2026"
 }
