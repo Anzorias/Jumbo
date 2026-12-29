@@ -1,5 +1,5 @@
 {
-  "u": 1798580278429,
+  "u": 1798580762408,
   "when": "30 Aralık 2026 Çarşamba",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
@@ -584,10 +584,10 @@
       3,
       "PAM",
       "Valencia",
-      19,
-      13,
+      20,
+      14,
       6,
-      102
+      114
     ],
     [
       4,
@@ -699,21 +699,21 @@
     ],
     [
       16,
-      "BAS",
-      "Baskonia",
-      19,
-      6,
-      13,
-      -96
-    ],
-    [
-      17,
       "BES",
       "Besiktas",
       19,
       6,
       13,
       -139
+    ],
+    [
+      17,
+      "BAS",
+      "Baskonia",
+      20,
+      6,
+      14,
+      -108
     ],
     [
       18,
@@ -759,8 +759,8 @@
     "BAR": 13,
     "MIL": 14,
     "IST": 15,
-    "BAS": 16,
-    "BES": 17,
+    "BES": 16,
+    "BAS": 17,
     "MUN": 18,
     "TEL": 19,
     "ASV": 20
@@ -2380,7 +2380,7 @@
     "PAN": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
   },
   "standingsSource": "computed",
-  "standingsUpdated": 1798579135372,
+  "standingsUpdated": 1798580760697,
   "standingsSeason": "E2026",
   "matchDetails": {
     "f|tur.1|401888219": {
