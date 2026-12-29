@@ -392,6 +392,164 @@ def fetch_football(old):
     return {"ranks":ranks,"events":sorted(events,key=lambda e:e["date"]),"tables":tables}
 
 
+# Match-center snapshots are supplementary; never erase a successful previous snapshot on source failure.
+def finished_euro_periods(raw, game):
+    """Normalize the official header's cumulative or period scores; never guess missing values."""
+    import re
+    if not isinstance(raw, dict) or any(str(raw.get("CodeTeam"+side) or "").strip().upper() != str(game.get(team) or "").upper() for side,team in (("A","home"),("B","away"))):
+        return None
+    minutes = integer(str(raw.get("GameTime") or "").split(":")[0]) or 0
+    quarter = str(raw.get("Quarter") or "")
+    match = re.search(r"[0-9]+", quarter)
+    overtime = minutes > 40 or bool(match and int(match[0]) > 4) or bool(re.search(r"OT|EXTRA", quarter, re.I))
+    def convert(side, total):
+        q = [integer(raw.get(f"ScoreQuarter{i}{side}")) for i in range(1,5)]
+        if total is None or any(x is None or x < 0 for x in q):
+            return None
+        monotonic = all(q[i]>=q[i-1] for i in range(1,4))
+        cumulative = [q[0]]+[q[i]-q[i-1] for i in range(1,4)]
+        if overtime and monotonic and q[-1] <= total:
+            return cumulative+[total-q[-1]]
+        if sum(q)==total:
+            return q
+        if monotonic and q[-1]==total:
+            return cumulative
+        return None
+    scores = [integer(raw.get("ScoreB")), integer(raw.get("ScoreA"))]
+    expected=[integer(game.get("awayScore")),integer(game.get("homeScore"))]
+    if scores!=expected or None in scores:
+        return None
+    out=[convert(side,n) for side,n in zip(("B","A"),scores)]
+    return out if all(out) and len(out[0])==len(out[1]) else None
+
+
+def refresh_euro_periods(payload):
+    """Fetch only recent completed games that have no validated period breakdown."""
+    import re
+    saved=payload.get("euroQuarters") or {}
+    result={}
+    for game in (payload.get("past") or [])[:4]:
+        season=str(game.get("season") or payload.get("season") or "")
+        gid=str(game.get("gameCode") or "")
+        if not re.fullmatch(r"E[0-9]{4}",season) or not re.fullmatch(r"[0-9]+",gid):
+            continue
+        key=season+"|"+gid
+        old=saved.get(key)
+        totals=[integer(game.get("awayScore")),integer(game.get("homeScore"))]
+        if isinstance(old,list) and len(old)==2 and all(isinstance(q,list) and 4<=len(q)<=8 and all(isinstance(v,int) and v>=0 for v in q) and sum(q)==total for q,total in zip(old,totals)) and len(old[0])==len(old[1]):
+            result[key]=old
+            continue
+        try:
+            response=requests.get(f"https://live.euroleague.net/api/Header?gamecode={gid}&seasoncode={season}", headers=HEADERS,timeout=8)
+            response.raise_for_status()
+            q=finished_euro_periods(response.json(),game)
+            if q:
+                result[key]=q
+        except (ValueError,requests.RequestException,TypeError,AttributeError) as exc:
+            print(f"EuroLeague periods {key}: {exc}")
+    return result
+
+
+def player_box_complete(raw, kind):
+    """A finalized match should actually include individual stats for both teams."""
+    if kind == "e":
+        teams=raw.get("Stats") or raw.get("stats") or []
+        return sum(any(isinstance(p,dict) and any(p.get(k) is not None for k in ("Points","points","Minutes","minutes","TotalRebounds","FieldGoalsMade2","PTS","MIN")) for p in (t.get("Players") or t.get("players") or [])) for t in teams if isinstance(t,dict))>=2
+    ids=set()
+    for t in (raw.get("rosters") or []):
+        if not isinstance(t,dict): continue
+        team_id=str((t.get("team") or {}).get("id") or t.get("teamId") or "")
+        if team_id and any(isinstance(p,dict) and (p.get("statistics") or p.get("stats")) for p in (t.get("roster") or [])):
+            ids.add(team_id)
+    for t in ((raw.get("boxscore") or {}).get("players") or []):
+        if not isinstance(t,dict): continue
+        team_id=str((t.get("team") or {}).get("id") or "")
+        if team_id and any(isinstance(g,dict) and any(isinstance(a,dict) and a.get("stats") for a in (g.get("athletes") or [])) for g in (t.get("statistics") or [])):
+            ids.add(team_id)
+    return len(ids)>=2
+
+
+def refresh_match_details(payload, now):
+    import re
+    saved = dict(payload.get("matchDetails") or {})
+    candidates = []
+    for g in (payload.get("football") or {}).get("events", []):
+        if g.get("lg") not in ("tur.1", "uefa.champions") or not re.fullmatch(r"\d+", str(g.get("id", ""))):
+            continue
+        candidates.append(("f", g["lg"], str(g["id"]), g.get("date"), bool(g.get("done")), g))
+    for done, games in ((True, payload.get("past", [])), (False, payload.get("upcoming", []))):
+        for g in games:
+            season = str(g.get("season") or payload.get("season") or "")
+            if not re.fullmatch(r"E\d{4}", season) or not re.fullmatch(r"\d+", str(g.get("gameCode", ""))):
+                continue
+            candidates.append(("e", season, str(g["gameCode"]), str(g.get("date"))+"T"+str(g.get("time"))+":00+03:00", done, g))
+    chosen = []
+    for kind in ("f", "e"):
+        past, near = [], []
+        for c in candidates:
+            if c[0] != kind:
+                continue
+            try:
+                dt = datetime.fromisoformat(str(c[3]).replace("Z", "+00:00"))
+                if not dt.tzinfo:
+                    continue
+                age = (now-dt).total_seconds()
+            except (ValueError, TypeError):
+                continue
+            if c[4]:
+                past.append((dt, c))
+            elif -90*60 <= age <= 5*3600:
+                near.append(c)
+        chosen += near[:2] + [c for _, c in sorted(past, key=lambda v:v[0], reverse=True)[:4]]
+    result = {}
+    stamp = int(now.timestamp()*1000)
+    for kind, league, gid, date, done, game in chosen:
+        key = "|".join((kind, league, gid))
+        old = saved.get(key)
+        if isinstance(old, dict) and old.get("raw"):
+            result[key] = old
+        # Retain already finalized box scores; retry incomplete responses in later existing scheduled runs.
+        if old and old.get("final") and player_box_complete(old.get("raw") or {},kind):
+            continue
+        if old and not done and stamp-int(old.get("at", 0)) < 15*60*1000:
+            continue
+        url = (f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/summary?event={gid}" if kind=="f"
+               else f"https://live.euroleague.net/api/Boxscore?gamecode={gid}&seasoncode={league}")
+        try:
+            response=requests.get(url, headers=HEADERS, timeout=9)
+            response.raise_for_status()
+            raw=response.json()
+            if not isinstance(raw, dict):
+                continue
+            if kind=="f":
+                header=raw.get("header") or {}
+                if header.get("id") and str(header["id"])!=gid:
+                    continue
+                roster=raw.get("rosters") or []
+                bs=raw.get("boxscore") or {}
+                if not any(x.get("roster") for x in roster if isinstance(x,dict)) and not any(x.get("statistics") for x in bs.get("teams",[]) if isinstance(x,dict)):
+                    continue
+                mini={k:raw[k] for k in ("header","rosters","boxscore","gameInfo","injuries","keyEvents") if k in raw}
+                if "keyEvents" not in mini and isinstance(raw.get("commentary"),list):
+                    mini["commentary"]=[x for x in raw["commentary"] if isinstance(x,dict) and any(x.get(k) for k in ("scoringPlay","yellowCard","redCard","substitution"))]
+            else:
+                stats=raw.get("Stats") or raw.get("stats") or []
+                if not isinstance(stats,list) or not any(isinstance(x,dict) and (x.get("Players") or x.get("players")) for x in stats):
+                    continue
+                mini={k:raw[k] for k in ("Stats","stats","ByQuarter","EndOfQuarter") if k in raw}
+            # Do not write new timestamps into static snapshots if data is unchanged.
+            final=bool(done) and player_box_complete(mini,kind)
+            if old and player_box_complete(old.get("raw") or {},kind) and not player_box_complete(mini,kind):
+                continue
+            if old and old.get("raw")==mini and bool(old.get("final"))==final:
+                continue
+            result[key]={"at":stamp,"final":final,"raw":mini}
+            print(f"Match center: {key} stored")
+        except (ValueError, requests.RequestException, TypeError, AttributeError) as exc:
+            print(f"Match center: {key} unavailable ({exc})")
+    return result
+
+
 def save_payload(existing, payload, now):
     # Her 30 dakika kontrol edilir fakat değişiklik yoksa yeni commit oluşturulmaz.
     comparable = lambda d:{k:v for k,v in d.items() if k not in ("u","when")}
@@ -431,6 +589,14 @@ def main():
     except Exception as exc:
         print(f"EuroLeague fetch failed, preserving previous data: {exc}")
         traceback.print_exc()
+    try:
+        payload["matchDetails"] = refresh_match_details(payload,now_tr)
+    except Exception as exc:
+        print(f"Match center refresh skipped: {exc}")
+    try:
+        payload["euroQuarters"] = refresh_euro_periods(payload)
+    except Exception as exc:
+        print(f"EuroLeague periods refresh skipped: {exc}")
     save_payload(existing,payload,now_tr)
 
 
