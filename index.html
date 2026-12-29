@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-v2.3"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="theme-color" content="#101727">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-v2.4"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="theme-color" content="#101727">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -353,7 +353,27 @@ main .nw-flt button:focus-visible,.nw-heading .nw-bookmark:focus-visible{outline
 @media(hover:hover){main .nw-flt button:hover{color:var(--ac)}.nw-heading .nw-bookmark:hover{color:var(--ac);border-color:var(--ac)}}
 @media(max-width:350px){main .nw-flt{padding-inline:3px}main .nw-flt .nw-track button,main .nw-flt .nw-track button[data-v]{font-size:11px;padding-inline:1px}}
 @media(prefers-reduced-motion:reduce){.nw-marker,main .nw-flt .nw-track button,.nw-heading .nw-bookmark,.nw-heading .nw-bookmark .ico{transition:none!important}}
-</style></head><body class="v2-pending"><header class="v2-top" id="v2-top"><div class="v2-brand"><img src="icon.svg?v=3" alt=""><span>Jumbo</span></div><button class="v2-settings-btn" type="button" data-do="tab" data-v="5" aria-label="Ayarlar"></button></header><nav aria-label="Ana menü"></nav><main></main><section class="v2-setup" id="v2-setup" role="dialog" aria-modal="true" aria-label="Jumbo ilk kurulum" hidden></section><dialog id="nmod"></dialog><script>
+</style><style id="jumbo-v24-motion">
+/* V2.4 — motion and compact detail controls. */
+.v24-splash{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,var(--mid,#16243b),var(--bg,#101727) 68%);pointer-events:none;animation:v24SplashOut 780ms ease both;overflow:hidden}
+.v24-splash-inner{display:grid;justify-items:center;gap:12px;color:var(--text,#edf1f7);font-size:27px;font-weight:850;letter-spacing:-.8px;animation:v24BrandIn 550ms cubic-bezier(.18,.72,.2,1) both}.v24-splash-inner img{width:84px;height:84px;border-radius:22px;filter:drop-shadow(0 7px 17px #0002)}.v24-splash-inner span{animation:v24LogoText 400ms 75ms both}
+@keyframes v24BrandIn{0%{opacity:0;transform:translateY(13px) scale(.86)}65%{opacity:1;transform:translateY(0) scale(1.035)}100%{opacity:1;transform:none}}
+@keyframes v24LogoText{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes v24SplashOut{0%,53%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+main.v2-enter{animation:v24Page 300ms cubic-bezier(.2,.8,.25,1) both}
+@keyframes v24Page{from{opacity:.25;transform:translateX(var(--v2-slide,0px)) translateY(4px)}to{opacity:1;transform:none}}
+body>nav button{transition:background-color 200ms ease,color 200ms ease,transform 130ms ease}body>nav button .ico{transition:transform 220ms cubic-bezier(.2,.8,.3,1)}body>nav button.on .ico{transform:translateY(-2px) scale(1.06)}
+main .course-card{padding:0;overflow:hidden}main .course-card .course-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px;border:0;border-radius:inherit;background:transparent;text-align:left;min-height:62px;cursor:pointer;transform:none}
+.course-toggle b{flex:1;min-width:0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.course-absence{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;flex:none;text-align:right;min-width:66px}.course-absence small{font-size:10px;line-height:1.2;font-weight:500;color:var(--muted)}.course-absence strong{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.1;font-weight:750;color:var(--text)}.course-details{padding:0 15px 15px;overflow:hidden}.course-toggle:focus-visible{outline-offset:-3px}
+dialog#nmod[open]{animation:v24ModalIn 280ms cubic-bezier(.2,.8,.25,1) both}dialog#nmod[open]::backdrop{animation:v24BackdropIn 220ms ease both}dialog#nmod.nm-leave[open]{animation:v24ModalOut 180ms ease both}dialog#nmod.nm-leave[open]::backdrop{animation:v24BackdropOut 180ms ease both}
+@keyframes v24ModalIn{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}@keyframes v24ModalOut{to{opacity:0;transform:translateY(9px) scale(.985)}}@keyframes v24BackdropIn{from{opacity:0}to{opacity:1}}@keyframes v24BackdropOut{to{opacity:0}}
+.nm-act{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:13px}.nm-act .nm-source{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:44px;padding:8px 12px;background:var(--ac);color:var(--accent-ink);border:1px solid var(--ac);text-decoration:none;border-radius:12px;font-weight:800;white-space:nowrap;font-size:14px;line-height:1.25}.nm-source .ico{width:16px;height:16px;flex:none;vertical-align:0}.nm-secondary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nm-secondary button{min-height:42px;font-size:13px;font-weight:700;color:var(--text);background:transparent;border:1px solid var(--line)}.nm-secondary button[data-do=sv]{color:var(--ac)}.nm-source:active,.nm-secondary button:active{transform:scale(.98)}
+.v2-setup:not([hidden])>.v2-setup-inner{animation:v24ModalIn 480ms calc(var(--setup-delay,0ms) + 30ms) cubic-bezier(.2,.8,.25,1) both}
+.v2-setup:not([hidden]) .v2-setup-hero{animation:jdPieceIn 460ms calc(var(--setup-delay,0ms) + 70ms) both}
+.v2-setup:not([hidden]) .v2-setting-card{animation:jdPieceIn 430ms calc(var(--setup-delay,0ms) + 130ms) both}.v2-setup:not([hidden]) .v2-setting-card:nth-child(2){animation-delay:calc(var(--setup-delay,0ms) + 200ms)}.v2-setup:not([hidden]) .v2-setting-card:nth-child(3){animation-delay:calc(var(--setup-delay,0ms) + 260ms)}.v2-setup:not([hidden]) #v2-finish{animation:jdPieceIn 400ms calc(var(--setup-delay,0ms) + 330ms) both}
+.jd-overlay.jd-enter{animation-delay:var(--jd-delay,0ms)}.jd-overlay.jd-enter .jd-inner{animation-delay:var(--jd-delay,0ms)}.jd-overlay.jd-enter .jd-head{animation-delay:calc(var(--jd-delay,0ms) + 40ms)}.jd-overlay.jd-enter .jd-weather{animation-delay:calc(var(--jd-delay,0ms) + 90ms)}.jd-overlay.jd-enter #jd-sports{animation-delay:calc(var(--jd-delay,0ms) + 140ms)}.jd-overlay.jd-enter .jd-go{animation-delay:calc(var(--jd-delay,0ms) + 200ms)}.jd-overlay.jd-leave{animation:v24BackdropOut 180ms ease both;pointer-events:none}.jd-overlay.jd-leave .jd-inner{animation:v24ModalOut 180ms ease both}
+@media(prefers-reduced-motion:reduce){.v24-splash{display:none!important}main.v2-enter,dialog#nmod[open],dialog#nmod[open]::backdrop,.jd-overlay.jd-leave,.jd-overlay.jd-leave .jd-inner,.v2-setup:not([hidden]) *{animation:none!important}body>nav button,body>nav button .ico{transition:none!important}}
+</style></head><body class="v2-pending"><div class="v24-splash" id="v24-splash" aria-hidden="true"><div class="v24-splash-inner"><img src="icon.svg?v=3" alt=""><span>Jumbo</span></div></div><header class="v2-top" id="v2-top"><div class="v2-brand"><img src="icon.svg?v=3" alt=""><span>Jumbo</span></div><button class="v2-settings-btn" type="button" data-do="tab" data-v="5" aria-label="Ayarlar"></button></header><nav aria-label="Ana menü"></nav><main></main><section class="v2-setup" id="v2-setup" role="dialog" aria-modal="true" aria-label="Jumbo ilk kurulum" hidden></section><dialog id="nmod"></dialog><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V2_ICON_PATHS={"news":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 8h4v4H7zM14 8h3m-3 4h3M7 16h10\"/>","trophy":"<path d=\"M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","school":"<path d=\"m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-1v6\"/>","calendar":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1\"/>","settings":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m10 3-.6 2.2-2 .9-2-.9-2.1 3.7 1.7 1.4v2.4l-1.7 1.4 2 3.7 2-.9 2 .9L10 21h4l.6-2.2 2-.9 2 .9 2.1-3.7-1.7-1.4v-2.4l1.7-1.4-2-3.7-2 .9-2-.9L14 3z\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/>","devices":"<rect x=\"2\" y=\"3\" width=\"15\" height=\"12\" rx=\"2\"/><path d=\"M7 19h4m-2-4v4\"/><rect x=\"15\" y=\"10\" width=\"7\" height=\"12\" rx=\"2\"/>","cloud":"<path d=\"M7 17H6a4 4 0 1 1 1-7.8A6 6 0 0 1 18 12a3 3 0 0 1 0 6h-2M9 20l1-2m3 3 1-2M3 4l2 1m3-3 1 2\"/>","palette":"<path d=\"M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.2-3.6c-1.2-1 .1-2.4 1.7-2.4H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9Z\"/><path d=\"M7 10h.01M11 7h.01m5 2h.01\" stroke-width=\"3\"/>","bell":"<path d=\"M5 17h14l-2-3V9a5 5 0 1 0-10 0v5zM10 20a2 2 0 0 0 4 0\"/>","sunrise":"<path d=\"M3 18h18M5 22h14M7 18a5 5 0 0 1 10 0M12 3v6m-3-3 3-3 3 3M3 10l3 3m15-3-3 3\"/>","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7\"/>","arrow":"<path d=\"M4 12h15m-6-6 6 6-6 6\"/>","check":"<path d=\"m3 12 4 4 8-8m-2 8 8-8\"/>","bookmark":"<path d=\"M6 4h12v17l-6-4-6 4z\"/>","nba":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M4 8c6 2 10 6 12 12M8 4c2 6 6 10 12 12M6 18 18 6\"/>","football":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 8 4 3-1.5 4.5h-5L8 11zM12 3v5m7 1-3 2m1 7-2.5-2.5m-7 2.5L9.5 15.5M5 9l3 2\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v3M3 12h3m12 0h3m-9 6v3\"/>","flag":"<path d=\"M5 21V4m0 1c5-3 9 3 14 0v10c-5 3-9-3-14 0\"/>","heart":"<path d=\"M20 6a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-4 4 2 10 8 15 6-5 12-11 8-15Z\"/>","note":"<path d=\"M4 3h16v18H4zM8 7h8m-8 4h8m-8 4h5\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","star":"<path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z\"/>"};const v2Icon=k=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+(V2_ICON_PATHS[k]||V2_ICON_PATHS.news)+'</svg>';
 let v2Started=false;try{v2Started=JSON.parse(localStorage.getItem('jumbo-v2-setup')||'false')===true;if(!localStorage.getItem('jumbo-v2-migrated')){for(const k of ['ghToken','gistId','synced'])localStorage.removeItem(k);localStorage.setItem('jumbo-v2-migrated','1')}}catch{};
@@ -404,7 +424,7 @@ function scheduleReminderHide(){
 function reminderAction(a){
   if(a==='rem-dismiss'){reminderEligible=false;reminderDeadline=Date.now()}
   else{reminderIndex+=a==='rem-next'?1:-1;if(tab<2&&reminderEligible)reminderDeadline=Date.now()+20000}
-  updateReminderSlot();
+  updateReminderSlot();if(a!=='rem-dismiss')v24Motion($('.reminder-info'),a==='rem-next'?12:-12,0,220);
 }
 
 const G=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],GS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -925,17 +945,17 @@ function coursesView(){
   const listHtml=cList.length?cList.map(c=>{
     const slots=S.lessons.map((x,j)=>({...x,j})).filter(x=>x.n==c).sort((a,b)=>a.g-b.g||a.a.localeCompare(b.a));
     const exs=S.exams.map((x,j)=>({...x,j})).filter(x=>x.n==c).sort((a,b)=>String(a.d).localeCompare(String(b.d)));
-    const hasNote=!!(S.notes[c]&&S.notes[c].trim());
-    return `<div class="c ${open==c?'hi':''}">`
-      +`<div class="r" style="cursor:pointer" data-do="open" data-v="${esc(c)}"><b>${esc(c)}</b><small style="text-align:right">${hasNote?'':''}${exs.length?''+exs.length+' · ':''}${S.abs[c]||0} gün</small></div>`
-      +(open==c?`<div class="sub-sec"><small><b>Ders saatleri</b></small>`
+    const absence=Math.max(0,Math.trunc(Number(S.abs[c])||0));
+    return `<div class="c course-card ${open==c?'hi':''}">`
+      +`<button type="button" class="course-toggle" data-do="open" data-v="${esc(c)}" aria-expanded="${open===c}"><b>${esc(c)}</b><span class="course-absence" aria-label="Devamsızlık: ${absence}"><small>Devamsızlık</small><strong>${absence}</strong></span></button>`
+      +(open==c?`<div class="course-details"><div class="sub-sec"><small><b>Ders saatleri</b></small>`
         +slots.map(x=>`<div class="slot-row"><small>${G[x.g]} ${esc(x.a)}–${esc(x.b)}${x.s?' · '+esc(x.s):''}${x.h?' · '+esc(x.h):''}</small><button type="button" class="sm-btn" data-do="dl" data-v="${x.j}">Sil</button></div>`).join('')
         +`</div>`
         +`<div class="sub-sec"><small><b>Ödev & Sınavlar</b></small>`
         +(exs.length?exs.map(x=>`<div class="item-row"><span>${kindIcon(x.k)}<b>${esc(x.k)}</b>: ${esc(fmtDot(x.d))}${x.t?' '+esc(x.t):''}${x.desc?'<br><small>'+esc(x.desc)+'</small>':''}</span><button type="button" class="sm-btn" data-do="dx" data-v="${x.j}">Sil</button></div>`).join(''):'<p style="margin:4px 0"><small>Henüz ödev veya sınav eklenmedi.</small></p>')
         +`<form class="ef" data-n="${esc(c)}" style="margin-top:8px"><p class="r"><select name="k"><option>Ödev</option><option>Quiz</option><option>Vize</option><option>Final</option></select><input type="date" name="d" required><input type="time" name="t"></p><p class="r"><input name="desc" placeholder="Açıklama (isteğe bağlı, ör. Bölüm 3)"><button class="on">Ekle</button></p></form></div>`
         +`<div class="sub-sec"><small><b>Ders notları</b></small><p style="margin:6px 0"><textarea id="nt" data-note="${esc(c)}" placeholder="Bu dersle ilgili notlarını buraya yaz...">${esc(S.notes[c]||'')}</textarea></p><div class="r"><button type="button" class="on" data-do="sn" data-v="${esc(c)}">Notu kaydet</button><span id="nst" class="note-st"></span></div></div>`
-        +`<div class="sub-sec"><div class="r"><button type="button" data-do="am" data-v="${esc(c)}">Devamsızlık −1</button><button type="button" data-do="ap" data-v="${esc(c)}">Devamsızlık +1</button></div><p class="r" style="margin-bottom:0"><button type="button" data-do="dc" data-v="${esc(c)}">Bu dersi kaldır</button></p></div>`
+        +`<div class="sub-sec"><div class="r"><button type="button" data-do="am" data-v="${esc(c)}">Devamsızlık −1</button><button type="button" data-do="ap" data-v="${esc(c)}">Devamsızlık +1</button></div><p class="r" style="margin-bottom:0"><button type="button" data-do="dc" data-v="${esc(c)}">Bu dersi kaldır</button></p></div></div>`
         :'')
       +`</div>`;
   }).join(''):'<div class="c"><small>Henüz ders eklemedin. Aşağıdaki <b>Ders Ekle</b> bölümüne dokunarak ekleyebilirsin.</small></div>';
@@ -1082,14 +1102,14 @@ function openNewsModal(idx){
   const [lbl,bCls]=NW_META[cat]||['Haber','nb-nba'];
   const full=String(body||s||'').trim();
   const paras=full.split(/\n\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')||`<p>${esc(s||'')}</p>`;
-  const ext=/^https?:\/\//.test(String(u||''))?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Kaynağa git ↗</a>`:'';
+  const ext=/^https?:\/\//.test(String(u||''))?`<a class="nm-source" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span>Haberin tamamı</span><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path d="M13 5h6v6m0-6-8 8M19 13v6H5V5h6"/></svg></a>`:'';
   const m=$('#nmod');
   m.innerHTML=`<div class="nm-hd"><span class="nw-b ${bCls}">${lbl}</span><button type="button" class="nm-x" data-nmclose aria-label="Kapat">✕</button></div>`
     +`<h3 class="nm-title">${esc(t)}</h3>`
     +`<span class="nm-meta">${esc(k)}${dt?' · '+esc(dt):''}</span>`
     +`<div class="nm-body">${paras}</div>`
-    +`<div class="nm-act">${ext}<button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'Kaydedildi':'Kaydet'}</button><button type="button" class="on" data-nmclose>Kapat</button></div>`;
-  m.scrollTop=0;
+    +`<div class="nm-act">${ext}<div class="nm-secondary"><button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'Kaydedildi':'Kaydet'}</button><button type="button" data-nmclose>Kapat</button></div></div>`;
+  m.classList.remove('nm-leave');m.scrollTop=0;
   m.showModal();
 }
 // "24 Ara 09:20" -> zaman damgası (yıl yazmadığı için tahmin edilir)
@@ -1150,7 +1170,7 @@ function selectNewsFilter(v){
   bookmark.setAttribute('aria-pressed',String(saved));
   bookmark.setAttribute('aria-label',saved?'Haber akışına dön':'Kaydedilen haberleri aç');
   bookmark.title=saved?'Haber akışına dön':'Kaydedilenler';
-  list.innerHTML=newsFeed();
+  list.innerHTML=newsFeed();v24Motion(list,0,5,180);
 }
 
 const V=[
@@ -1161,7 +1181,11 @@ coursesView,
 calendarView,
 ()=>window.JumboV2?.settingsHTML?.()||''
 ];
-let v2LastPage=-1;
+let v2LastPage=-1,v24SwipeDirection=0;
+const v24Reduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function v24Motion(el,x=0,y=7,duration=220){if(!el||v24Reduced()||!el.animate)return;try{el.animate([{opacity:.35,transform:'translate('+x+'px,'+y+'px)'},{opacity:1,transform:'none'}],{duration,easing:'cubic-bezier(.2,.75,.25,1)'})}catch{}}
+function v24Boot(){const el=$('#v24-splash');if(!el)return;if(v24Reduced()){el.remove();return}const finish=()=>el.remove();el.addEventListener('animationend',e=>{if(e.target===el)finish()});setTimeout(finish,1100)}
+v24Boot();
 function draw(){if(!v2Started)return;const now=new Date(),k=iso(now),td=(now.getDay()+6)%7,today=[...new Set(S.lessons.filter(l=>l.g==td).map(l=>l.n))];
 const ask=tab!==5&&today.length&&!S.days[k]&&(now.getHours()*60+now.getMinutes()>=450);
 const nav=$('nav'),main=$('main'),navItems=[['news','Haberler'],['trophy','Maçlar'],['clock','Program'],['school','Dersler'],['calendar','Takvim']];
@@ -1171,7 +1195,7 @@ const sb=$('.v2-settings-btn');if(tab===5)sb.setAttribute('aria-current','page')
 if(tab===5&&v2LastPage===5&&main.dataset.page==='5'){nav.hidden=false;window.JumboV2?.refreshSettings?.();window.JumboDaily?.onDraw();return}
 const pageChanged=v2LastPage!==tab,previousPage=v2LastPage;v2LastPage=tab;main.dataset.page=String(tab);
 const reminder=ask?'':reminderHtml();
- $('main').innerHTML=ask?`<div class="c hi"><h2>Bugün okula gittin mi?</h2><p style="margin:0 0 12px"><small>Bugünkü derslerin: ${esc(today.join(', '))}</small></p><div class="r"><button class="on" data-do="yes">Evet</button><button data-do="no">Hayır</button></div></div>`:`<div id="reminder-slot">${reminder}</div>`+V[tab]();$('nav').hidden=!!ask;if(pageChanged){main.classList.remove('v2-enter');main.style.setProperty('--v2-slide',previousPage<0?'0px':tab>previousPage?'8px':'-8px');void main.offsetWidth;main.classList.add('v2-enter')}scheduleReminderHide();window.JumboDaily?.onDraw();if(tab===1&&!ask&&!fbStandingView){patchLivePanel();setTimeout(liveTick,0)}}
+ $('main').innerHTML=ask?`<div class="c hi"><h2>Bugün okula gittin mi?</h2><p style="margin:0 0 12px"><small>Bugünkü derslerin: ${esc(today.join(', '))}</small></p><div class="r"><button class="on" data-do="yes">Evet</button><button data-do="no">Hayır</button></div></div>`:`<div id="reminder-slot">${reminder}</div>`+V[tab]();$('nav').hidden=!!ask;if(pageChanged){main.classList.remove('v2-enter');main.style.setProperty('--v2-slide',previousPage<0?'0px':(v24SwipeDirection|| (tab>previousPage?1:-1))*16+'px');v24SwipeDirection=0;void main.offsetWidth;main.classList.add('v2-enter')}scheduleReminderHide();window.JumboDaily?.onDraw();if(tab===1&&!ask&&!fbStandingView){patchLivePanel();setTimeout(liveTick,0)}}
 function saveNote(c,silent){
   const el=$('#nt');if(!el||el.dataset.note!=c)return;
   S.notes[c]=el.value;
@@ -1192,17 +1216,19 @@ document.addEventListener('click',e=>{
   else if(a=='sn'){saveNote(v,false)}
   else if(a=='dc'){if(confirm(v+' dersi, tarihleri, notları ve devamsızlığıyla silinsin mi?')){S.lessons=S.lessons.filter(l=>l.n!=v);S.exams=S.exams.filter(x=>x.n!=v);delete S.abs[v];delete S.notes[v];if(open==v)open='';save()}}
   else if(a=='new'){if(confirm('Tüm dersler, ödev/sınav tarihleri, notlar ve devamsızlıklar silinecek. Emin misin?')){S={lessons:[],exams:[],abs:{},days:{},notes:{},saved:S.saved};open='';save()}}
-  else if(a=='open'){open=open==v?'':v;draw()}
+  else if(a=='open'){open=open==v?'':v;draw();if(open)v24Motion($('.course-card.hi .course-details'),0,8,260)}
   else if(a=='day'){sel=v;const[y,m]=v.split('-').map(Number);if(y&&m)month=new Date(y,m-1,1);draw()}
-  else if(a=='mo'){month=new Date(month.getFullYear(),month.getMonth()+ +v,1);draw()}
+  else if(a=='mo'){month=new Date(month.getFullYear(),month.getMonth()+ +v,1);draw();v24Motion($('main .g'),+v*13,0,220)}
   else if(a=='yes'||a=='no'){S.days[k]=a;if(a=='no'){const td=(new Date().getDay()+6)%7;new Set(S.lessons.filter(l=>l.g==td).map(l=>l.n)).forEach(n=>S.abs[n]=(S.abs[n]||0)+1)}save()}
-  else if(a=='ap'||a=='am'){S.abs[v]=Math.max(0,(S.abs[v]||0)+(a=='ap'?1:-1));save()}
+  else if(a=='ap'||a=='am'){S.abs[v]=Math.max(0,(Number(S.abs[v])||0)+(a=='ap'?1:-1));save();v24Motion($('.course-card.hi .course-absence strong'),0,a==='ap'?6:-6,240)}
   else if(a=='dl'&&confirm('Bu ders saati silinsin mi?')){S.lessons.splice(+v,1);save()}
   else if(a=='dx'&&confirm('Bu kayıt silinsin mi?')){S.exams.splice(+v,1);save()}
 });
 document.addEventListener('submit',e=>{const f=e.target;if(e.defaultPrevented||!(f.id==='lf'||f.classList.contains('ef')))return;e.preventDefault();const o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();o.s=(o.s||'').trim();o.h=(o.h||'').trim();S.lessons.push(o);open=o.n;addOpen=false}else{o.desc=(o.desc||'').trim();S.exams.push({...o,n:f.dataset.n})}save()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-do=rn]')){e.preventDefault();e.target.click()}});
-$('#nmod').addEventListener('click',e=>{if(e.target===$('#nmod')||e.target.closest('[data-nmclose]'))$('#nmod').close()});
+function closeNewsModal(){const m=$('#nmod');if(!m.open||m.classList.contains('nm-leave'))return;if(v24Reduced()){m.close();return}m.classList.add('nm-leave');setTimeout(()=>{if(m.classList.contains('nm-leave')){m.close();m.classList.remove('nm-leave')}},180)}
+$('#nmod').addEventListener('click',e=>{if(e.target===$('#nmod')||e.target.closest('[data-nmclose]'))closeNewsModal()});
+$('#nmod').addEventListener('cancel',e=>{e.preventDefault();closeNewsModal()});
 const UP_NBA='https://djuliann.github.io/Gunluk-NBA-Guncelleme/nba-data.json';
 let lastNbaSync=0,nbaBusy=false,nbaSources={local:null,upstream:null};
 function mergeNBA(loc,up){
@@ -1270,11 +1296,12 @@ function v2StartRuntime(){registerReminderEntry();draw();loadNBA();loadScores();
 </script>
 
 <script>
-(()=>{const m=document.querySelector('main'),n=document.querySelector('nav');let last,timer,x,y;
-new MutationObserver(()=>{const b=n.querySelector('.on'),v=b&&b.dataset.v;if(v===last)return;last=v;m.classList.add('in');clearTimeout(timer);timer=setTimeout(()=>m.classList.remove('in'),600)}).observe(m,{childList:true});
-// sağa-sola kaydırınca sekme değiştir
-m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.closest('input,select,textarea,.nw-flt,.sub,.fb-table-wrap,.fb-table-tabs,.fb-standings'))return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
-m.addEventListener('touchend',e=>{if(x==null||n.hidden)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)/2)return;const t=n.querySelector('.on');const next=t&&(dx<0?t.nextElementSibling:t.previousElementSibling);if(next)next.click()},{passive:true});
+(()=>{const m=document.querySelector('main'),n=document.querySelector('nav');let gesture=null;
+const excluded='input,select,textarea,[contenteditable],.nw-flt,.sub,.fb-table-wrap,.fb-table-tabs,.fb-standings,.cal-flt,.tt-wrap,.reminder-card';
+function horizontallyScrollable(target){for(let e=target;e&&e!==m;e=e.parentElement){const style=getComputedStyle(e);if(/auto|scroll/.test(style.overflowX)&&e.scrollWidth>e.clientWidth+2)return true}return false}
+m.addEventListener('touchstart',e=>{gesture=null;if(e.touches.length!==1||n.hidden||tab===5||e.target.closest(excluded)||horizontallyScrollable(e.target))return;const t=e.touches[0];gesture={x:t.clientX,y:t.clientY,id:t.identifier}}, {passive:true});
+m.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
+m.addEventListener('touchend',e=>{const g=gesture;gesture=null;if(!g||n.hidden||tab===5||$('#nmod').open||window.JumboDaily?.isOpen())return;const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);if(!t)return;const dx=t.clientX-g.x,dy=t.clientY-g.y;if(Math.abs(dx)<58||Math.abs(dx)<Math.abs(dy)*1.65)return;const buttons=[...n.querySelectorAll('button[data-do="tab"]')],index=buttons.findIndex(b=>b.classList.contains('on'));if(index<0||buttons.length<2)return;const direction=dx<0?1:-1;v24SwipeDirection=direction;buttons[(index+direction+buttons.length)%buttons.length].click()}, {passive:true});
 })();
 </script>
 <script>
@@ -1732,11 +1759,11 @@ function create(){
  overlay=document.createElement('section');overlay.className='jd-overlay';overlay.hidden=true;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','jd-title');
  overlay.innerHTML='<div class="jd-inner"><div class="jd-head"><div><div class="jd-title" id="jd-title" data-jd-greeting></div><div class="jd-date" id="jd-date"></div></div><button class="jd-close" data-jd="close" type="button" aria-label="Günün özetini kapat">×</button></div>'+nameForm+'<div class="jd-weather" id="jd-weather"></div><div id="jd-sports"></div><button class="jd-go" data-jd="close" type="button">Jumbo’ya devam et →</button></div>';
  document.body.append(overlay);bindSurface(overlay);
- overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hide()}else if(e.key==='Tab'){const els=[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')].filter(x=>x.offsetParent!==null);if(!els.length)return;if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus()}}});
+ overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hideAnimated()}else if(e.key==='Tab'){const els=[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')].filter(x=>x.offsetParent!==null);if(!els.length)return;if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus()}}});
 }
 function bindSurface(surface){
  surface.addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(!b)return;const k=b.dataset.jd;
-   if(k==='close')hide();
+   if(k==='close')hideAnimated();
    else if(k==='location'){locationPanel=!locationPanel;weatherErr='';renderWeather()}
    else if(k==='gps')requestGPS();
    else if(k==='city'){const item=cityResults[Number(b.dataset.i)];if(!validCoord(item))return;const p=coord(item);save(GEO,p);locationPanel=false;cityResults=[];weatherErr='';if(!samePlace(p,currentWeather?.place))currentWeather=null;getWeather(p,true)}
@@ -1755,11 +1782,13 @@ function show(auto=true){
  mode=chooseMode(now);markOpen(now);lastFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
  renderGreetings();
  q('#jd-date').textContent=now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
- overlay.hidden=false;overlay.scrollTop=0;overlay.classList.remove('jd-enter');void overlay.offsetWidth;overlay.classList.add('jd-enter');setTimeout(()=>overlay?.classList.remove('jd-enter'),650);q('.jd-close').focus({preventScroll:true});
+ overlay.style.setProperty('--jd-delay',$('#v24-splash')?'260ms':'0ms');overlay.hidden=false;overlay.scrollTop=0;overlay.classList.remove('jd-enter','jd-leave');void overlay.offsetWidth;overlay.classList.add('jd-enter');setTimeout(()=>overlay?.classList.remove('jd-enter'),1000);q('.jd-close').focus({preventScroll:true});
  renderSports();renderWeather();ensureWeather();if(typeof liveTick==='function')liveTick();
  clearInterval(sportsTimer);sportsTimer=setInterval(()=>{if(!overlay.hidden&&!document.hidden){renderSports()}},12000);return true;
 }
-function hide(){if(!overlay||overlay.hidden)return;overlay.hidden=true;clearInterval(sportsTimer);sportsTimer=null;document.body.style.overflow=previousOverflow;try{lastFocus?.focus()}catch{}}
+function hide(){if(!overlay||overlay.hidden)return;overlay.hidden=true;overlay.classList.remove('jd-leave','jd-enter');clearInterval(sportsTimer);sportsTimer=null;document.body.style.overflow=previousOverflow;try{lastFocus?.focus()}catch{}}
+
+function hideAnimated(){if(!overlay||overlay.hidden||overlay.classList.contains('jd-leave'))return;if(v24Reduced()){hide();return}overlay.classList.remove('jd-enter');overlay.classList.add('jd-leave');setTimeout(()=>{if(overlay?.classList.contains('jd-leave'))hide()},180)}
 
 function maybe(){if(v2Started&&!document.hidden&&canOpen(new Date(),read(STORE)))show(true)}
 function init(){
@@ -1801,7 +1830,7 @@ function settingsHTML(){
  card('cloud','Hava durumu için konum bilgisi',`${status('v2-location-status',locationLabel())}<div class="v2-row">${button('secondary','Konumuma izin ver','gps')}${button('','Konumu kaldır','forget')}</div><p>Konum, hava tahmini için kullanılır. İstersen Haberler kartından şehir de seçebilirsin.</p>`)+
  card('bell','Bildirimler',`${status('v2-notify-status',notificationLabel())}<div class="v2-row">${button('primary','Bildirimlere izin ver','notify-enable')}${button('','Test bildirimi','notify-test')}${button('','Kapat','notify-disable')}</div><label class="v2-toggle-row">Quiz ve sınavlar <input type="checkbox" data-v2-pref="exam" ${p.exam?'checked':''}></label><label class="v2-toggle-row">Fenerbahçe maçları <input type="checkbox" data-v2-pref="fb" ${p.fb?'checked':''}></label><label class="v2-toggle-row">NBA maçları <input type="checkbox" data-v2-pref="nba" ${p.nba?'checked':''}></label><details><summary>Arka plan bildirimleri (isteğe bağlı kurulum)</summary><div><p>Uygulama kapalıyken bildirim almak için özel bir Web Push göndericisi kurulması gerekir. Bu ayar yalnızca abonelik oluşturur; göndericiyi ayrıca kurmalısın.</p><label for="v2-vapid">VAPID public key</label><input class="v2-field" id="v2-vapid" autocomplete="off" spellcheck="false" value="${esc(read(KEY,''))}" placeholder="Göndericinin açık anahtarı"><div class="v2-row">${button('secondary','Abonelik oluştur','push-subscribe')}${button('','Aboneliği kopyala','push-copy')}${button('','Aboneliği kaldır','push-remove')}</div>${status('v2-push-status')}</div></details>`,true)+
  card('sunrise','Günlük özet',`<p>Seçili zaman aralığında ilk girişte otomatik açılır.</p><label class="v2-toggle-row">Sabah (05.00–12.00) <input type="checkbox" data-v2-daily="morning" ${read('jumbo-v2-daily-pref',{}).morning!==false?'checked':''}></label><label class="v2-toggle-row">Akşam (16.00–00.00) <input type="checkbox" data-v2-daily="evening" ${read('jumbo-v2-daily-pref',{}).evening!==false?'checked':''}></label>${button('secondary','Özeti şimdi göster','summary')}`)+
- card('database','Veri ve uygulama',`<p>Derslerin, sınavların ve kaydedilen haberlerin bu cihazda korunur. Görseller ve son spor verileri çevrimdışı kullanılabilir.</p><div class="v2-row">${button('secondary','Kurulum ekranını yeniden aç','restart')}</div><small>Jumbo V2.3 · Midnight J</small>`)+`</div>`;
+ card('database','Veri ve uygulama',`<p>Derslerin, sınavların ve kaydedilen haberlerin bu cihazda korunur. Görseller ve son spor verileri çevrimdışı kullanılabilir.</p><div class="v2-row">${button('secondary','Kurulum ekranını yeniden aç','restart')}</div><small>Jumbo V2.4 · Midnight J</small>`)+`</div>`;
 }
 function refreshSettings(){
  if(!el('v2-pair-status'))return;const t=window.JumboSync?.state();showStatus('v2-pair-status',pairLabel(),t?.error?'error':t?.paired?'ok':'');const paired=!!t?.paired;
@@ -1815,7 +1844,7 @@ function setupHTML(){return `<div class="v2-setup-inner"><div class="v2-setup-he
  `<button id="v2-finish" class="v2-action primary" type="submit">Jumbo'ya başla ${v2Icon('arrow')}</button>${status('v2-setup-status')}<p class="v2-setup-note">İsteğe bağlı izinleri daha sonra Ayarlar'dan değiştirebilirsin.</p></form></div>`}
 let runtimeStarted=false,setupBusy=false;
 function beginRuntime(){if(runtimeStarted)return;runtimeStarted=true;v2StartRuntime();window.JumboDaily?.start?.();window.JumboSync?.sync?.();checkNotices();setInterval(checkNotices,30000)}
-function setupOpen(){const s=el('v2-setup');s.innerHTML=setupHTML();s.hidden=false;document.body.classList.add('v2-pending');document.body.style.overflow='hidden';for(const e of [el('v2-top'),document.querySelector('nav'),document.querySelector('main'),el('jd-news')])if(e)e.inert=true;window.JumboDaily?.close?.();}
+function setupOpen(){const s=el('v2-setup');s.innerHTML=setupHTML();s.style.setProperty('--setup-delay',$('#v24-splash')?'300ms':'0ms');s.hidden=false;document.body.classList.add('v2-pending');document.body.style.overflow='hidden';for(const e of [el('v2-top'),document.querySelector('nav'),document.querySelector('main'),el('jd-news')])if(e)e.inert=true;window.JumboDaily?.close?.();}
 function setupClose(){const s=el('v2-setup');s.hidden=true;document.body.classList.remove('v2-pending');document.body.style.overflow='';for(const e of [el('v2-top'),document.querySelector('nav'),document.querySelector('main'),el('jd-news')])if(e)e.inert=false;s.innerHTML='';}
 async function pair(setup){const input=el(setup?'v2-setup-token':'v2-token'),id=setup?'v2-setup-pair-status':'v2-pair-status',token=input?.value.trim();if(!token){showStatus(id,'Eşleştirme anahtarını gir.','error');return false}showStatus(id,'Bağlantı kuruluyor…');const result=await window.JumboSync.connect(token);if(result.ok){input.value='';showStatus(id,'Cihaz eşleştirildi.','ok');refreshSettings();return true}showStatus(id,result.message||'Eşleştirme tamamlanmadı.','error');return false}
 async function gps(setup){let id=setup?'v2-setup-location-status':'v2-location-status';showStatus(id,'Konum alınıyor…');try{await window.JumboDaily.captureLocation();showStatus(id,locationLabel(),'ok')}catch{showStatus(id,'Konum alınamadı. İstersen sonra şehir seçebilirsin.','error')}}
