@@ -1,11 +1,26 @@
 {
-  "u": 1798575952933,
+  "u": 1798577672040,
   "when": "29 Aralık 2026 Salı",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
-  "record": "14-5",
-  "streak": "G6",
+  "record": "15-5",
+  "streak": "G7",
   "past": [
+    {
+      "date": "2026-12-29",
+      "time": "20:45",
+      "round": 20,
+      "gameCode": 193,
+      "season": "E2026",
+      "phase": "RS",
+      "away": "PAN",
+      "awayName": "Panathinaikos AKTOR Athens",
+      "home": "ULK",
+      "homeName": "Fenerbahçe Beko",
+      "awayScore": 72,
+      "homeScore": 76,
+      "venue": "ULKER SPORTS AND EVENT HALL"
+    },
     {
       "date": "2026-12-22",
       "time": "20:00",
@@ -293,20 +308,6 @@
     }
   ],
   "upcoming": [
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": 20,
-      "gameCode": 193,
-      "season": "E2026",
-      "phase": "RS",
-      "away": "PAN",
-      "awayName": "Panathinaikos AKTOR Athens",
-      "home": "ULK",
-      "homeName": "Fenerbahçe Beko",
-      "venue": "ULKER SPORTS AND EVENT HALL",
-      "tv": "S Sport"
-    },
     {
       "date": "2027-01-07",
       "time": "20:30",
