@@ -1,5 +1,5 @@
 {
-  "u": 1798580762408,
+  "u": 1798581730829,
   "when": "30 Aralık 2026 Çarşamba",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
@@ -593,10 +593,10 @@
       4,
       "DUB",
       "Dubai",
-      19,
-      13,
+      20,
+      14,
       6,
-      50
+      64
     ],
     [
       5,
@@ -618,12 +618,12 @@
     ],
     [
       7,
-      "MAD",
-      "Real Madrid",
-      19,
-      10,
+      "PAR",
+      "Partizan",
+      20,
+      11,
       9,
-      91
+      16
     ],
     [
       8,
@@ -636,24 +636,6 @@
     ],
     [
       9,
-      "PAR",
-      "Partizan",
-      19,
-      10,
-      9,
-      4
-    ],
-    [
-      10,
-      "ZAL",
-      "Zalgiris",
-      19,
-      10,
-      9,
-      -14
-    ],
-    [
-      11,
       "PRS",
       "Paris",
       19,
@@ -662,13 +644,31 @@
       -36
     ],
     [
-      12,
+      10,
+      "MAD",
+      "Real Madrid",
+      20,
+      10,
+      10,
+      77
+    ],
+    [
+      11,
       "HTA",
       "Hapoel TLV",
       20,
       10,
       10,
       34
+    ],
+    [
+      12,
+      "ZAL",
+      "Zalgiris",
+      20,
+      10,
+      10,
+      -26
     ],
     [
       13,
@@ -750,12 +750,12 @@
     "DUB": 4,
     "PAN": 5,
     "RED": 6,
-    "MAD": 7,
+    "PAR": 7,
     "VIR": 8,
-    "PAR": 9,
-    "ZAL": 10,
-    "PRS": 11,
-    "HTA": 12,
+    "PRS": 9,
+    "MAD": 10,
+    "HTA": 11,
+    "ZAL": 12,
     "BAR": 13,
     "MIL": 14,
     "IST": 15,
@@ -2380,7 +2380,7 @@
     "PAN": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
   },
   "standingsSource": "computed",
-  "standingsUpdated": 1798580760697,
+  "standingsUpdated": 1798581729463,
   "standingsSeason": "E2026",
   "matchDetails": {
     "f|tur.1|401888219": {
