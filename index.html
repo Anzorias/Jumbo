@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-v2.7"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="theme-color" content="#101727">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-v2.8"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="theme-color" content="#101727">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -475,7 +475,18 @@ function paint(){
 }
 paint();
 const TN={ATL:'Hawks',BOS:'Celtics',BKN:'Nets',CHA:'Hornets',CHI:'Bulls',CLE:'Cavaliers',DAL:'Mavericks',DEN:'Nuggets',DET:'Pistons',GSW:'Warriors',HOU:'Rockets',IND:'Pacers',LAC:'Clippers',LAL:'Lakers',MEM:'Grizzlies',MIA:'Heat',MIL:'Bucks',MIN:'Timberwolves',NOP:'Pelicans',NYK:'Knicks',OKC:'Thunder',ORL:'Magic',PHI:'76ers',PHX:'Suns',POR:'Trail Blazers',SAC:'Kings',SAS:'Spurs',TOR:'Raptors',UTA:'Jazz',WAS:'Wizards'};
-const NBA_SCORE_URL='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard';
+const NBA_SCORE_URL='https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard';
+const NBA_SCORE_FALLBACK='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard',nbaScorePending=new Map();
+function nbaScoreboard(day){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return Promise.reject(Error('Invalid slate'));
+  if(nbaScorePending.has(day))return nbaScorePending.get(day);
+  const query='?dates='+day.replaceAll('-','')+'&limit=50';
+  const check=raw=>{if(!Array.isArray(raw?.events))throw Error('Invalid NBA scoreboard');return raw};
+  const promise=jsonTimed(NBA_SCORE_URL+query,4500).then(check).catch(()=>jsonTimed(NBA_SCORE_FALLBACK+query,4500).then(check)).finally(()=>nbaScorePending.delete(day));
+  nbaScorePending.set(day,promise);return promise;
+}
+function nbaRawPeriods(a,h){return [a,h].map(t=>(t?.linescores||[]).map(liveNumber));}
+
 const SCORE_CACHE='jumboNBAQuickV1';
 let quickScores=null,scoreBusy=false,lastScoreSync=0,lastLiveScoreFailure=0,lastDirectScoreCheck=0,directNightComplete="";
 function validScoreSnapshot(d){
@@ -509,7 +520,7 @@ function normalizeLiveScores(raw,now=Date.now()){
     const code=t=>{const x=String(t?.team?.abbreviation||'').toUpperCase();return NBA_ALIAS[x]||x};
     const ac=code(a),hc=code(h),scores=state==='pre'?null:[Number(a?.score),Number(h?.score)];
     if(!ev.id||!TN[ac]||!TN[hc]||!Number.isFinite(+dt)||scores&&scores.some(x=>!Number.isFinite(x)))throw Error('NBA maçı okunamadı');
-    byId.set(String(ev.id),{id:String(ev.id),date:dt.toISOString(),slate:tzDay(dt,'America/New_York'),a:ac,h:hc,state,scores});
+    byId.set(String(ev.id),{id:String(ev.id),date:dt.toISOString(),slate:tzDay(dt,'America/New_York'),a:ac,h:hc,state,scores,quarters:state==='pre'?null:nbaRawPeriods(a,h)});
   }
   return {u:now,source:'ESPN',events:[...byId.values()].sort((a,b)=>a.date.localeCompare(b.date))};
 }
@@ -531,7 +542,7 @@ function acceptScores(d){
 function applyNightDirect(raw,now=Date.now()){
   const current=new Date(now),cycle=nbaCycleDay(current),target=nbaNightSlate(current);
   if(!nbaWindow(current)||nightLocked(quickScores,current)||quickScores?.nightCompleteDay===cycle)return;
-  const fresh=normalizeLiveScores(raw,now);
+  const fresh=normalizeLiveScores(raw,now);rememberNbaFinals(raw);
   const incoming=fresh.events.map(e=>({...e,slate:target}));
   const knownNight=(quickScores?.events||[]).filter(e=>e.slate===target);
   const cancelled=new Set(raw.events.filter(e=>/CANCEL|POSTPON/i.test(String(e.status?.type?.name||''))).map(e=>String(e.id)));
@@ -555,7 +566,7 @@ function loadScores(force=false,resume=false){
   const staticLoad=jsonTimed('nba-scores.json?t='+lastScoreSync).then(acceptScores).catch(()=>{});
   const directAllowed=inWindow&&!locked&&quickScores?.nightCompleteDay!==day&&directNightComplete!==day&&(force||Date.now()-lastDirectScoreCheck>=15*60e3)&&(!lastLiveScoreFailure||Date.now()-lastLiveScoreFailure>=15*60e3);
   let liveLoad=Promise.resolve();
-  if(directAllowed){lastDirectScoreCheck=Date.now();liveLoad=jsonTimed(NBA_SCORE_URL+'?dates='+nbaNightSlate(now).replaceAll('-','')+'&limit=50',6500).then(d=>{applyNightDirect(d);lastLiveScoreFailure=0}).catch(()=>{lastLiveScoreFailure=Date.now()})}
+  if(directAllowed){lastDirectScoreCheck=Date.now();liveLoad=nbaScoreboard(nbaNightSlate(now)).then(d=>{applyNightDirect(d);lastLiveScoreFailure=0}).catch(()=>{lastLiveScoreFailure=Date.now()})}
   Promise.allSettled([staticLoad,liveLoad]).finally(()=>{scoreBusy=false});
 }
 function quickSchedule(snapshot=quickScores,now=Date.now()){
@@ -575,6 +586,8 @@ function scoreDateLabel(events){
 }
 /* Foreground-only live scoreboard. Sources are public sports APIs; no private sync data. */
 const FRIEND_NBA='https://djuliann.github.io/Gunluk-NBA-Guncelleme/';
+function friendLiveHref(g){const u=new URL(FRIEND_NBA);if(/^\d+$/.test(String(g.id||'')))u.searchParams.set('live',g.id);if(TN[g.a]&&TN[g.h])u.searchParams.set('pair',g.a+'@'+g.h);return u.href;}
+
 const LIVE_STORE='jumboLiveGamesV1',liveGames=new Map(),liveRequests=new Map();
 let liveStaticLast=0,liveStaticBusy=false,liveInit=false;
 const liveKey=(kind,a,h,date)=>kind+'|'+tzDay(new Date(date))+'|'+a+'|'+h;
@@ -702,7 +715,7 @@ function liveCard(g){
   const qhead=Array.from({length:cols},(_,i)=>'<th scope="col" data-live-period="'+(i+1)+'"'+(g.state==='in'&&g.period===i+1?' class="live-current-period"':'')+'>'+(i<4?'P'+(i+1):'U'+(i-3))+'</th>').join('');
   const row=side=>'<tr><th scope="row"><div class="live-team"><span class="live-logo">'+liveTeamLogo(g,side)+'</span><span>'+esc(g[side])+'</span></div></th>'+Array.from({length:cols},(_,i)=>'<td data-live-period="'+(i+1)+'" class="'+(g.state==='in'&&g.period===i+1?'live-current-period':'')+'" data-lf="'+side+i+'">'+esc(f[side+i])+'</td>').join('')+'</tr>';
   const fmc=g.kind==='football'&&g.id?window.JumboMatchCenter?.attrs(window.JumboMatchCenter.teamKey('football',g.league,g.id)):g.kind==='euro'&&g.gameCode&&g.season?window.JumboMatchCenter?.attrs(window.JumboMatchCenter.teamKey('euro',g.season,g.gameCode)):'';
-  return '<'+tag+' class="gm live-game live-kind-'+g.kind+(liveBadge(g)==='CANLI'?' live-fresh':'')+'" data-live-card="'+esc(g.key)+'" data-live-cols="'+cols+'"'+(fmc||'')+(tag==='a'?' href="'+FRIEND_NBA+'" target="_blank" rel="noopener noreferrer" aria-label="NBA Canlı: '+esc(liveSideName(g,'a')+' – '+liveSideName(g,'h'))+'"':'')+'><div class="live-top"><span class="live-league">'+esc(league)+'</span><b class="live-clock" data-lf="clock">'+esc(f.clock)+'</b><span class="live-badge" data-lf="badge">'+esc(f.badge)+'</span></div><div class="live-hero">'+order.map(team).join('')+'<span class="live-separator" aria-hidden="true">:</span></div>'+(cols?'<div class="live-period-wrap"><table class="live-score-table" aria-label="Periyot skorları"><thead><tr><th scope="col">PERİYOT</th>'+qhead+'</tr></thead><tbody>'+row('a')+row('h')+'</tbody></table></div>':'')+(tag==='a'?'<span class="live-detail">NBA Canlı <span aria-hidden="true">↗</span></span>':'')+'</'+tag+'>';
+  return '<'+tag+' class="gm live-game live-kind-'+g.kind+(liveBadge(g)==='CANLI'?' live-fresh':'')+'" data-live-card="'+esc(g.key)+'" data-live-cols="'+cols+'"'+(fmc||'')+(tag==='a'?' href="'+esc(friendLiveHref(g))+'" target="_blank" rel="noopener noreferrer" aria-label="NBA Canlı: '+esc(liveSideName(g,'a')+' – '+liveSideName(g,'h'))+'"':'')+'><div class="live-top"><span class="live-league">'+esc(league)+'</span><b class="live-clock" data-lf="clock">'+esc(f.clock)+'</b><span class="live-badge" data-lf="badge">'+esc(f.badge)+'</span></div><div class="live-hero">'+order.map(team).join('')+'<span class="live-separator" aria-hidden="true">:</span></div>'+(cols?'<div class="live-period-wrap"><table class="live-score-table" aria-label="Periyot skorları"><thead><tr><th scope="col">PERİYOT</th>'+qhead+'</tr></thead><tbody>'+row('a')+row('h')+'</tbody></table></div>':'')+(tag==='a'?'<span class="live-detail">NBA Canlı <span aria-hidden="true">↗</span></span>':'')+'</'+tag+'>';
 }
 function livePanelHtml(kind){
   const games=liveShown(kind);return games.length?'<h2 class="live-heading">Canlı maçlar</h2>'+games.map(liveCard).join(''):'';
@@ -722,7 +735,7 @@ function patchLivePanel(){
   if(structural)zone.innerHTML=livePanelHtml(kind);
   else for(let i=0;i<games.length;i++){
     const g=games[i],card=cards[i],fields=liveFields(g);
-    card.classList.toggle('live-fresh',liveBadge(g)==='CANLI');
+    card.classList.toggle('live-fresh',liveBadge(g)==='CANLI');if(card.tagName==='A')card.href=friendLiveHref(g);
     for(const p of card.querySelectorAll('[data-live-period]'))p.classList.toggle('live-current-period',g.state==='in'&&+p.dataset.livePeriod===g.period);
     for(const cell of card.querySelectorAll('[data-lf]')){
       const value=String(fields[cell.dataset.lf]??'');
@@ -741,7 +754,7 @@ function liveTick(){
   if(document.hidden||(!daily&&(tab!==1||fbStandingView)))return;
   patchLivePanel();
   if(typeof navigator!=='undefined'&&navigator.onLine===false)return;
-  if(tab===1&&mSub==='el'&&!fbStandingView)fillPastEuroPeriods();
+  if(tab===1&&!fbStandingView){if(mSub==='el')fillPastEuroPeriods();else fillNbaResultPeriods();}
   const targets=daily?[...liveTargets('nba'),...liveTargets('fb')]:liveTargets(mSub==='el'?'fb':'nba'),now=Date.now();
   if(!liveStaticBusy&&(!liveInit||targets.length&&now-liveStaticLast>=20000)){
     liveInit=true;liveStaticBusy=true;liveStaticLast=now;
@@ -759,7 +772,8 @@ function liveTick(){
     liveRequests.set(id,{busy:true,last:now,retry:0});
     const keys=new Set(group.items.map(x=>x.key));
     const url=c.kind==='nba'?NBA_SCORE_URL+'?dates='+group.day.replaceAll('-','')+'&limit=50':c.kind==='football'?'https://site.api.espn.com/apis/site/v2/sports/soccer/'+c.league+'/scoreboard?dates='+group.day.replaceAll('-','')+'&limit=100':'https://live.euroleague.net/api/Header?gamecode='+encodeURIComponent(c.gameCode)+'&seasoncode='+encodeURIComponent(c.season);
-    jsonTimed(url,7000).then(raw=>{
+    (c.kind==='nba'?nbaScoreboard(group.day):jsonTimed(url,7000)).then(raw=>{
+      if(c.kind==='nba')rememberNbaFinals(raw);
       let list=c.kind==='euro'?[parseLiveEuro(raw,c)].filter(Boolean):parseLiveESPN(raw,c.kind,c.kind==='nba'?group.day:c.league);
       const newFinal=c.kind==='nba'&&list.some(g=>keys.has(g.key)&&g.state==='post'&&liveGames.get(g.key)?.state!=='post');
       mergeLive(list.filter(g=>keys.has(g.key)));
@@ -937,6 +951,69 @@ function starCard(title,p,note){
   if(!p)return '';const g=N.prev[p.i];
   return `<a class="st" href="nba.html?${esc(new URLSearchParams({m:g[0]+'-'+g[1],...(N.det?.[p.i]?.gameDate?{date:N.det[p.i].gameDate}:{}),team:p.team,player:p.name,pid:p.id}).toString())}"><small>${title}</small><img alt="" src="https://a.espncdn.com/i/headshots/nba/players/full/${esc(p.id)}.png" onerror="this.remove()"><b>${esc(p.name)}</b><span class="stl">${p.pts} SAY · ${p.reb} RİB · ${p.ast} AST</span><small>${esc(TN[p.team]||p.team)} · ${note}</small></a>`;
 }
+/* NBA quarter detail: use the friend's published snapshot, then the same live scoreboard. */
+const nbaPeriodStore='jumboNbaPeriodsV1',nbaPeriodAttempts=new Map();
+let nbaPeriodCache={};try{nbaPeriodCache=JSON.parse(localStorage.getItem(nbaPeriodStore)||'{}')||{}}catch{}
+function nbaPeriodGame(a,h,p,q){return {away:a,home:h,awayScore:p,homeScore:q}}
+function rememberNbaFinals(raw){
+  let changed=false;
+  for(const e of raw?.events||[]){
+    const c=e.competitions?.[0]||{},st=c.status?.type||e.status?.type||{};
+    if(st.state!=='post'||/CANCEL|POSTPON/i.test(String(st.name||''))||!/^\d+$/.test(String(e.id||'')))continue;
+    const a=c.competitors?.find(t=>t.homeAway==='away'),h=c.competitors?.find(t=>t.homeAway==='home');
+    const ac=NBA_ALIAS[a?.team?.abbreviation]||a?.team?.abbreviation,hc=NBA_ALIAS[h?.team?.abbreviation]||h?.team?.abbreviation;
+    if(!TN[ac]||!TN[hc])continue;
+    const p=liveNumber(a.score),q=liveNumber(h.score),periods=nbaRawPeriods(a,h);
+    if(p===null||q===null||!validEuroPeriods(periods,nbaPeriodGame(ac,hc,p,q)))continue;
+    const v={a:ac,h:hc,p,q,periods};if(JSON.stringify(nbaPeriodCache[e.id])===JSON.stringify(v))continue;
+    nbaPeriodCache[e.id]=v;changed=true;
+  }
+  if(changed){nbaPeriodCache=Object.fromEntries(Object.entries(nbaPeriodCache).slice(-180));try{localStorage.setItem(nbaPeriodStore,JSON.stringify(nbaPeriodCache))}catch{}}
+}
+function ingestFriendNba(d){
+  if(!Array.isArray(d?.fikstur))return;
+  rememberNbaFinals({events:d.fikstur});
+  // Published snapshots are not a real-time stream. Never refresh their timestamp locally.
+  if(Date.now()-Number(d.u)>90000||Number(d.u)>Date.now()+10000)return;
+  const live=parseLiveESPN({events:d.fikstur},'nba','',Number(d.u)).filter(g=>g.state==='in'&&TN[g.a]&&TN[g.h]);
+  mergeLive(live.map(g=>({...g,slate:tzDay(new Date(g.date),'America/New_York'),source:'NBA snapshot'})));
+}
+function nbaResultPeriods(a,h,x,y,e){
+  const g=nbaPeriodGame(a,h,sum(x),sum(y)),valid=q=>validEuroPeriods(q,g);
+  if(valid([x,y]))return [x,y];
+  if(valid(e?.quarters))return e.quarters;
+  const cached=nbaPeriodCache[e?.id];if(cached?.a===a&&cached?.h===h&&valid(cached.periods))return cached.periods;
+  if(e?.date){const live=liveGames.get(liveKey('nba',a,h,e.date));if(live?.state==='post'&&live.id===e.id&&valid(live.quarters))return live.quarters;}
+  for(const source of [nbaSources.upstream,N,nbaSources.local]){
+    for(let i=0;i<(source?.prev||[]).length;i++){
+      const [ac,hc,ax,hx]=source.prev[i],d=source.det?.[i]||{},tip=d.tip||d.gameDate;
+      if(ac!==a||hc!==h||!valid([ax,hx]))continue;
+      if(e?.id&&d.id){if(String(e.id)!==String(d.id))continue;}
+      else if(e?.slate){if(!tip||!Number.isFinite(Date.parse(tip))||(/^\d{4}-\d{2}-\d{2}$/.test(tip)?tip:tzDay(new Date(tip),'America/New_York'))!==e.slate)continue;}
+      else if(e?.id)continue;
+      return [ax,hx];
+    }
+  }
+  return null;
+}
+function nbaResultSlot(a,h,x,y,e){
+  const g=nbaPeriodGame(a,h,sum(x),sum(y)),q=nbaResultPeriods(a,h,x,y,e);
+  return '<div class="euro-periods nba-periods" data-nba-periods="'+esc(e?.id||'')+'"'+(q?'':' hidden')+'>'+euroPeriodsHtml(g,q)+'</div>';
+}
+function fillNbaResultPeriods(){
+  const missing=new Set();
+  for(const node of document.querySelectorAll('[data-nba-periods][hidden]')){
+    const e=quickScores?.events?.find(x=>x.id===node.dataset.nbaPeriods&&x.state==='post');if(!e)continue;
+    const [p,q]=e.scores,g=nbaPeriodGame(e.a,e.h,p,q),periods=nbaResultPeriods(e.a,e.h,[p],[q],e);
+    if(periods){node.innerHTML=euroPeriodsHtml(g,periods);node.hidden=false;continue;}
+    if(e.slate)missing.add(e.slate);
+  }
+  for(const day of missing){const old=nbaPeriodAttempts.get(day)||{},now=Date.now();if(old.busy||old.count>=3||now<(old.retry||0))continue;
+    nbaPeriodAttempts.set(day,{busy:true,count:(old.count||0)+1});
+    nbaScoreboard(day).then(rememberNbaFinals).catch(()=>{}).finally(()=>{nbaPeriodAttempts.set(day,{count:(old.count||0)+1,retry:Date.now()+120000});});
+  }
+}
+
 function matches(){
   const tabs=`<div class="sub">${[['mac','NBA Maçları'],['el','Fenerbahçe']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}</div>`;
   if(mSub=='el'&&fbStandingView)return tabs+fbStandingsHtml(fbStandingView);
@@ -950,7 +1027,7 @@ function matches(){
   const slate=quickSchedule();
   const prev=slate?slate.results.map(e=>[e.a,e.h,[e.scores[0]],[e.scores[1]],e]):(N.prev||[]).slice();
   prev.sort((x,y)=>hou(y[0],y[1])-hou(x[0],x[1]));
-  const games=slate?slate.next.map(e=>({a:e.a,h:e.h,t:trTime(new Date(e.date)),date:tzDay(new Date(e.date)),state:e.state,scores:e.scores})):next().map(([t,a,h])=>({t,a,h,date:nextDate(),state:'pre'}));
+  const games=slate?slate.next.map(e=>({a:e.a,h:e.h,t:trTime(new Date(e.date)),date:tzDay(new Date(e.date)),state:e.state,scores:e.scores,id:e.id,quarters:e.quarters})):next().map(([t,a,h])=>({t,a,h,date:nextDate(),state:'pre'}));
   const line=t=>matchRow({image:logo(t),name:TN[t]||t});
   const resultLine=(t,v,other)=>`<div class="ln ${scoreTone(v,other)==='loss'?'lose':''}">${logo(t)}<span>${esc(TN[t]||t)}</span><b class="match-score score-${scoreTone(v,other)}">${v}</b></div>`;
   const hasDetail=(a,h,p,q)=>!slate||(N.prev||[]).some(g=>g[0]===a&&g[1]===h&&sum(g[2])===p&&sum(g[3])===q);
@@ -958,13 +1035,13 @@ function matches(){
   const starIsCurrent=p=>{if(!p)return false;const g=(N.prev||[])[p.i];return g&&(!slate||prev.some(r=>r[0]===g[0]&&r[1]===g[1]&&sum(r[2])===sum(g[2])&&sum(r[3])===sum(g[3])))};
   const stars=starCard('Günün Oyuncusu',starIsCurrent(best)?best:null,best?'şut '+esc(best.fg):'')+starCard('Günün Tahmin Edilemez Performansı',starIsCurrent(odd)?odd:null,odd?esc(oddPerformanceNote(odd)):'');
   const resultCards=prev.map(([a,h,x,y,e])=>{
-    const p=sum(x),q=sum(y),cls=`gm nba-result ${hou(a,h)?'hi':''}`,body=resultLine(a,p,q)+resultLine(h,q,p);
+    const p=sum(x),q=sum(y),cls=`gm nba-result ${hou(a,h)?'hi':''}`,body=resultLine(a,p,q)+resultLine(h,q,p)+nbaResultSlot(a,h,x,y,e);
     return hasDetail(a,h,p,q)?`<a class="${cls}"${liveHideAttr('nba',a,h,e?.date)} href="nba.html?m=${a}-${h}">${body}</a>`:`<div class="${cls}"${liveHideAttr('nba',a,h,e?.date)}>${body}</div>`;
   }).join('');
   const nextCards=games.map(g=>{
     const {t,a,h}=g,tv=getSSportCal().find(x=>x[2]==a&&x[3]==h&&(x[0]==g.date||x[1]==t));
     const live=g.state==='in',cardTag=live?'a':'div',fresh=live&&Date.now()-slate.u<=90000&&navigator.onLine!==false,lbl=live?'':esc(t);
-    return `<${cardTag} class="gm match-card ${hou(a,h)?'hi':''}"${liveHideAttr('nba',a,h,g.date+'T'+t+':00+03:00')}${live?' href="'+FRIEND_NBA+'" target="_blank" rel="noopener noreferrer"':''}><div class="nh"><b>${lbl}${!live&&slate&&games.some(x=>x.date!==g.date)?' · '+esc(fmtDot(g.date).slice(0,5)):''}</b>${live?'<span class="match-live-pill '+(fresh?'is-live':'')+'">'+(fresh?'Canlı Yayın':'Son skor')+'</span>':tv?'<span class="tv-b tv-ss">S Sport</span>':''}</div>${live&&g.scores?matchRow({image:logo(a),name:TN[a]||a,score:g.scores[0],other:g.scores[1]})+matchRow({image:logo(h),name:TN[h]||h,score:g.scores[1],other:g.scores[0]}):[a,h].map(line).join('')}</${cardTag}>`;
+    return `<${cardTag} class="gm match-card ${hou(a,h)?'hi':''}"${liveHideAttr('nba',a,h,g.date+'T'+t+':00+03:00')}${live?' href="'+esc(friendLiveHref(g))+'" target="_blank" rel="noopener noreferrer"':''}><div class="nh"><b>${lbl}${!live&&slate&&games.some(x=>x.date!==g.date)?' · '+esc(fmtDot(g.date).slice(0,5)):''}</b>${live?'<span class="match-live-pill '+(fresh?'is-live':'')+'">'+(fresh?'Canlı Yayın':'Son skor')+'</span>':tv?'<span class="tv-b tv-ss">S Sport</span>':''}</div>${live&&g.scores?matchRow({image:logo(a),name:TN[a]||a,score:g.scores[0],other:g.scores[1]})+matchRow({image:logo(h),name:TN[h]||h,score:g.scores[1],other:g.scores[0]}):[a,h].map(line).join('')}</${cardTag}>`;
   }).join('');
   const upcomingDate=slate?(slate.next.length?scoreDateLabel(slate.next):''):(games.length?(fmtDot(nextDate())||N.nextDay||''):'');
   return tabs+`<div id="live-zone">${livePanelHtml('nba')}</div>`
@@ -1336,6 +1413,7 @@ function loadNBA(force=false,resume=false){
     if(!d||!Array.isArray(d.prev)||!Number.isFinite(+d.u))return;
     const old=nbaSources[key];if(old&&+old.u>+d.u)return;
     nbaSources[key]=d;
+    if(key==='upstream')ingestFriendNba(d);
     const fresh=mergeNBA(nbaSources.local,nbaSources.upstream);
     if(+fresh.u<+N.u)return;
     N=fresh;if([0,1,4].includes(tab))draw();window.JumboDaily?.refresh?.();
@@ -1912,7 +1990,7 @@ function settingsHTML(){
  card('cloud','Hava durumu için konum bilgisi',`${status('v2-location-status',locationLabel())}<div class="v2-row">${button('secondary','Konumuma izin ver','gps')}${button('','Konumu kaldır','forget')}</div><p>Konum, hava tahmini için kullanılır. İstersen Haberler kartından şehir de seçebilirsin.</p>`)+
  card('bell','Bildirimler',`${status('v2-notify-status',notificationLabel())}<div class="v2-row">${button('primary','Bildirimlere izin ver','notify-enable')}${button('','Test bildirimi','notify-test')}${button('','Kapat','notify-disable')}</div><label class="v2-toggle-row">Quiz ve sınavlar <input type="checkbox" data-v2-pref="exam" ${p.exam?'checked':''}></label><label class="v2-toggle-row">Fenerbahçe maçları <input type="checkbox" data-v2-pref="fb" ${p.fb?'checked':''}></label><label class="v2-toggle-row">NBA maçları <input type="checkbox" data-v2-pref="nba" ${p.nba?'checked':''}></label><details><summary>Arka plan bildirimleri (isteğe bağlı kurulum)</summary><div><p>Uygulama kapalıyken bildirim almak için özel bir Web Push göndericisi kurulması gerekir. Bu ayar yalnızca abonelik oluşturur; göndericiyi ayrıca kurmalısın.</p><label for="v2-vapid">VAPID public key</label><input class="v2-field" id="v2-vapid" autocomplete="off" spellcheck="false" value="${esc(read(KEY,''))}" placeholder="Göndericinin açık anahtarı"><div class="v2-row">${button('secondary','Abonelik oluştur','push-subscribe')}${button('','Aboneliği kopyala','push-copy')}${button('','Aboneliği kaldır','push-remove')}</div>${status('v2-push-status')}</div></details>`,true)+
  card('sunrise','Günlük özet',`<p>Seçili zaman aralığında ilk girişte otomatik açılır.</p><label class="v2-toggle-row">Sabah (05.00–12.00) <input type="checkbox" data-v2-daily="morning" ${read('jumbo-v2-daily-pref',{}).morning!==false?'checked':''}></label><label class="v2-toggle-row">Akşam (16.00–00.00) <input type="checkbox" data-v2-daily="evening" ${read('jumbo-v2-daily-pref',{}).evening!==false?'checked':''}></label>${button('secondary','Özeti şimdi göster','summary')}`)+
- card('database','Veri ve uygulama',`<p>Derslerin, sınavların ve kaydedilen haberlerin bu cihazda korunur. Görseller ve son spor verileri çevrimdışı kullanılabilir.</p><div class="v2-row">${button('secondary','Kurulum ekranını yeniden aç','restart')}</div><small>Jumbo V2.7 · Midnight J</small>`)+`</div>`;
+ card('database','Veri ve uygulama',`<p>Derslerin, sınavların ve kaydedilen haberlerin bu cihazda korunur. Görseller ve son spor verileri çevrimdışı kullanılabilir.</p><div class="v2-row">${button('secondary','Kurulum ekranını yeniden aç','restart')}</div><small>Jumbo V2.8 · Midnight J</small>`)+`</div>`;
 }
 function refreshSettings(){
  if(!el('v2-pair-status'))return;const t=window.JumboSync?.state();showStatus('v2-pair-status',pairLabel(),t?.error?'error':t?.paired?'ok':'');const paired=!!t?.paired;
