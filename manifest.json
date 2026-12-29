@@ -3,26 +3,27 @@
   "short_name": "Jumbo",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0E1830",
-  "theme_color": "#0E1830",
+  "background_color": "#101727",
+  "theme_color": "#101727",
   "icons": [
     {
-      "src": "icon.svg?v=2",
+      "src": "icon.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon-192.png?v=2",
+      "src": "icon-192.png?v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png?v=2",
+      "src": "icon-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "./"
 }

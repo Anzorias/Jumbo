@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-daily-v19"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><meta name="theme-color" content="#0E1830">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-v2.0"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="theme-color" content="#101727">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -130,7 +130,8 @@ dialog#nmod[open]{animation:pop .2s ease}
 #tp i{width:18px;height:18px;border-radius:50%;border:1px solid #ffffff66;flex:none;display:inline-block}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
-</style><style id="jd-style">
+</style>
+<style id="jd-style">
 
 
 .jd-overlay[hidden],#jd-news[hidden],#syncWrap[hidden]{display:none!important}
@@ -155,8 +156,171 @@ dialog#nmod[open]{animation:pop .2s ease}
 .jd-overlay [hidden]{display:none!important}
 .jd-tv{display:inline-block;padding:2px 8px;border-radius:999px;background:#582d39;border:1px solid #d4656c60;color:#ffb2ae;font-size:11px;line-height:1.15}.jd-overlay h2.jd-section{color:#e6c586;font-size:19px;margin:20px 0 9px}.jd-overlay .jd-go{color:#132038;background:#e0be7b}.jd-overlay .jd-card{color:#f2f2ed}.jd-overlay .jd-city-form{margin:0}
 
-</style></head><body><nav></nav><main></main><dialog id="nmod"></dialog><button id="th" aria-label="Tema seç" aria-expanded="false">🎨</button><div id="tp" role="menu"></div><script>
+</style>
+<style id="smooth">
+html{scroll-behavior:smooth}body,button,input,select,textarea{font-family:'Manrope',system-ui,sans-serif}
+body{-webkit-tap-highlight-color:transparent;padding-left:14px;padding-right:14px}
+nav{top:env(safe-area-inset-top,0px);margin:8px -6px;padding:6px;gap:2px;border-radius:24px;background:color-mix(in srgb,var(--bg,#0E1830) 78%,transparent);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0005}
+nav button{border:0!important;background:transparent!important;border-radius:18px!important;min-height:52px;line-height:1.15}
+nav button.on{background:var(--ac,#DDBB76)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--ac,#DDBB76) 45%,transparent)}
+.c{border:0;border-radius:22px;padding:15px 16px;margin:12px 0;background:color-mix(in srgb,var(--card,#182648) 90%,transparent);box-shadow:0 6px 18px #0003}
+.c.hi{border:2px solid var(--ac,#DDBB76)}h2{margin:22px 0 8px;font-size:21px}
+main button,input,select{border-radius:16px}
+button,a.c,.c[data-do]{transition:transform .2s cubic-bezier(.3,2,.5,1),background-color .2s;touch-action:manipulation}
+button:active,a.c:active,.c[data-do]:active{transform:scale(.96)}
+main.in>*{animation:up .34s cubic-bezier(.2,.8,.2,1) backwards}
+main.in>:nth-child(2){animation-delay:.03s}main.in>:nth-child(3){animation-delay:.06s}main.in>:nth-child(4){animation-delay:.09s}main.in>:nth-child(n+5){animation-delay:.12s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main.in>*{animation:none}button{transition:none}}
+</style>
+<style>.nw-flt{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:6px}.nw-flt button{flex:1 0 auto}</style>
+<style>
+.nw-c.unread{border:2px solid var(--ac,#DDBB76);box-shadow:0 0 10px color-mix(in srgb,var(--ac,#DDBB76) 45%,transparent)}
+.nw-c.read{opacity:.6}
+</style>
+<style>
+.sub{display:flex;gap:6px;margin:4px 0 10px}.sub button{flex:1;font-size:13px;font-weight:800;padding:4px}
+.stars,.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.st,.gm{display:block;background:var(--card,#182648);border-radius:16px;padding:8px 10px;color:inherit!important;text-decoration:none;border:1px solid #ffffff14}
+.st{display:flex;flex-direction:column;text-align:center;border-top:3px solid var(--ac,#DDBB76)}.st small{font-size:11px;line-height:1.25}.st img{width:100%;height:76px;object-fit:contain;margin:2px 0}.st b{font-size:16px;line-height:1.2}.stl{font-size:12px;font-weight:800;color:var(--ac,#DDBB76)}
+.gm.hi{border:2px solid var(--ac,#DDBB76)}.ln{display:flex;align-items:center;gap:6px;line-height:1.3}.ln img,.gm img{width:22px!important;height:22px!important}.ln span:not([style]){flex:1;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ln b{font-size:17px}
+</style>
+<style>
+.sub a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:16px;border:1px solid #2C3D66;background:var(--card,#182648);color:inherit;text-decoration:none;font-size:13px;font-weight:800;padding:4px}
+.nh{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;min-height:22px}.nh .tv-b{font-size:10px;padding:1px 6px}.ln span:not([style]){font-size:12.5px}
+/* Futbol, EuroLeague ve NBA ortak mac kartlari. */
+.match-card .ln{min-height:30px;gap:8px}
+.match-card .ln+.ln{margin-top:8px}
+.match-card .nh{margin-bottom:6px}
+.match-card .tags{margin-top:7px}
+.match-card .ln>.match-logo{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;overflow:hidden}
+.match-card .match-logo img{display:block;width:28px!important;height:28px!important;object-fit:contain;flex:none}
+.match-card .match-logo-beko img{width:30px!important;height:30px!important}
+.match-card .match-logo span{flex:none!important;width:30px!important;min-width:0!important;height:30px!important;font-size:9px!important;text-align:center;line-height:30px}
+.match-card .ln>span{min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.2}
+@media(max-width:360px){.match-grid{grid-template-columns:minmax(0,1fr)}.match-card .ln{gap:6px}.match-card .ln>span{font-size:12px}}
+.match-card .ln>b{flex:none}
+</style>
+<style>
+/* Ortak Fenerbahçe başlık ve puan durumu kartları */
+.fb-team-group{display:grid;gap:8px;font-family:'Manrope',system-ui,sans-serif}
+.fb-team-basket{margin-top:22px}
+.fb-team-head{display:flex;align-items:center;gap:10px;min-height:68px;padding:9px 12px}
+.fb-team-logo{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;overflow:hidden}
+.fb-team-head .fb-team-logo img{width:40px!important;height:40px!important;object-fit:contain}
+.fb-team-basket .fb-team-head .fb-team-logo img{width:46px!important;height:46px!important}
+.fb-team-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.fb-team-info b{font-size:17px;font-weight:800;overflow-wrap:anywhere}
+.fb-team-info small{color:#C3B798;font-size:13px;font-weight:500}
+.fb-team-rank{flex:none;margin-left:auto;text-align:right;white-space:nowrap;font-size:13px;font-weight:800;color:var(--ac,#DDBB76);font-variant-numeric:tabular-nums}
+.fb-standings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fb-standings-single{grid-template-columns:minmax(0,1fr)}
+.fb-standing{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:48px;padding:7px 11px;border-radius:13px;transition:background-color .15s,border-color .15s,transform .15s}
+.fb-standing-text{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.fb-standing b{font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.fb-standing small{font-size:11.5px;font-weight:500;color:#C3B798}
+.fb-standing-arrow{color:var(--ac,#DDBB76);font-size:16px;font-weight:700;flex:none}
+.fb-standing:hover,.fb-standing:focus-visible{border-color:var(--ac,#DDBB76);outline:none}
+.fb-standing:active{transform:scale(.98)}
+@media(max-width:360px){.fb-team-head{gap:7px;padding:8px 9px}.fb-team-info b{font-size:16px}.fb-team-info small,.fb-team-rank{font-size:12px}.fb-standing{padding:7px 8px}.fb-standing b{font-size:12px}}
+</style>
+<style>
+.bg{display:inline-block;margin:4px 4px 0 0;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid}
+.bg-po{color:#fff;border-color:#fff;background:#ffffff22}.bg-ff{color:#1a1300;background:#ffd23f;border-color:#ffd23f}.bg-iz{color:#6ff0b0;border-color:#6ff0b0;background:#6ff0b01f}.bg-cl{color:#c4b5fd;background:#7b3fe424;border-color:#a78bfa88}.bg-sl{color:#9aa6c4;border-color:#9aa6c455}
+</style>
+<style>.tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}.tags .bg,.tags .tv-b{margin:0;white-space:nowrap;font-size:9px;padding:2px 5px;letter-spacing:-.1px}</style>
+<style id="fb-standings-view">
+.fb-standing{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:48px}
+.fb-table-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.fb-table-top button{min-height:36px;font-size:13px;font-weight:700;padding:4px 12px}
+.fb-table-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
+.fb-table-tabs button{font-size:12px;font-weight:800;line-height:1.15;padding:5px 3px;min-width:0;overflow-wrap:anywhere}
+.fb-table-wrap{overflow-x:auto;padding:0;border-radius:15px;scrollbar-width:thin}
+.fb-table{width:100%;min-width:310px;border-collapse:collapse;table-layout:fixed;font-size:12px;font-variant-numeric:tabular-nums;text-align:center}
+.fb-table th{padding:9px 2px;color:#C3B798;font-weight:700;border-bottom:1px solid #ffffff26}
+.fb-table td{padding:7px 2px;border-bottom:1px solid #ffffff0f;vertical-align:middle}
+.fb-table th:first-child,.fb-table td:first-child{width:25px}
+.fb-table th:nth-child(2),.fb-table td:nth-child(2){width:37%;text-align:left;padding-left:3px}
+.fb-table-el th:nth-child(2),.fb-table-el td:nth-child(2){width:48%}
+.fb-table-team{display:flex;align-items:center;gap:5px;min-width:0;font-weight:700;line-height:1.2}
+.fb-table-team img{width:19px!important;height:19px!important;object-fit:contain}
+.fb-table-team span{min-width:0;overflow-wrap:anywhere}
+.fb-table .fb-me{background:color-mix(in srgb,var(--ac,#DDBB76) 13%,var(--card,#182648));color:var(--ac,#DDBB76);font-weight:800}
+.fb-table .fb-me td:first-child{box-shadow:inset 3px 0 var(--ac,#DDBB76)}
+.fb-table .fb-points{font-weight:800;color:var(--ac,#DDBB76)}
+.fb-table tbody tr:last-child td{border-bottom:0}
+.fb-table-note{display:flex;flex-direction:column;gap:3px;margin:9px 2px;line-height:1.35}
+@media(max-width:360px){.fb-table{font-size:11px}.fb-table-team img{width:16px!important;height:16px!important}.fb-table th:first-child,.fb-table td:first-child{width:21px}}
+</style>
+<style id="live-score-style">
+#live-zone:empty{display:none}[data-live-hide][hidden]{display:none!important}
+.live-heading{margin:15px 0 8px;font-size:20px;letter-spacing:-.35px}
+.gm.live-game{--live-accent:#60a5fa;--live-panel:#101b32;display:block;position:relative;isolation:isolate;margin:0 0 12px;padding:14px 14px 12px;border:1px solid #a2b4d426;border-radius:20px;background:radial-gradient(ellipse at 5% 0%,#3864ad32,transparent 57%),radial-gradient(ellipse at 100% 50%,#36d3a516,transparent 60%),linear-gradient(145deg,#1b2c4d,#101a30 76%);color:#f2f6ff!important;box-shadow:0 8px 20px #0002;overflow:hidden;text-decoration:none}
+.gm.live-kind-euro{--live-accent:#fbab62;background:radial-gradient(ellipse at 5% 0%,#eb8d3130,transparent 58%),linear-gradient(145deg,#25324b,#101a30 76%)}
+.gm.live-kind-football{--live-accent:#6ee7b7;background:radial-gradient(ellipse at 0% 0%,#208c7040,transparent 57%),linear-gradient(145deg,#1b3543,#101c30 80%)}
+.gm.live-fresh{border-color:color-mix(in srgb,var(--live-accent) 40%,#1b2944)}
+.live-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;line-height:1.15}
+.live-badge{display:inline-flex;align-items:center;gap:5px;color:#c3cfe1;background:#c9d5ed15;border:1px solid #c9d5ed25;border-radius:7px;padding:4px 7px;font:800 10px/1.1 system-ui,sans-serif;letter-spacing:.25px;white-space:nowrap}
+.live-fresh .live-badge{color:#ff9da5;background:#ff57651c;border-color:#ff64654b}.live-fresh .live-badge:before{content:'';width:7px;height:7px;border-radius:50%;background:#ff6577;box-shadow:0 0 8px #ff657799;animation:live-pulse 2s ease-in-out infinite}
+.live-league{font-size:12px;color:#b9c7df;font-weight:750;min-width:0;overflow-wrap:anywhere;flex:1}.live-clock{margin-left:auto;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;color:var(--live-accent);letter-spacing:.1px}
+.live-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:14px 0 12px;padding:10px 0 2px;align-items:start}
+.live-hero-team{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px}.live-hero-line{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;height:56px}.live-right .live-hero-line{flex-direction:row-reverse}
+.live-hero-logo{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;background:#e4edff0b;border:1px solid #b1c4e51e;border-radius:12px}.gm.live-game .live-hero-logo img{width:35px!important;height:35px!important;object-fit:contain}.live-hero-logo span{font-size:10px!important}
+.live-total{display:inline-block;flex:none;min-width:0;font:700 clamp(36px,10vw,49px)/1.12 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;color:#f2f6ff;font-variant-numeric:tabular-nums;transition:color .22s;white-space:nowrap}.live-total.live-leading{color:#8bf3c5}.live-total.live-tied{color:#bac6d7}.live-separator{position:absolute;left:50%;top:30px;transform:translateX(-50%);font:800 24px/1 system-ui,sans-serif;color:#71849f;pointer-events:none}
+.live-hero-name{font-size:13px;font-weight:800;line-height:1.15;color:#e0e8f6;overflow-wrap:anywhere}.live-right .live-hero-name{text-align:right}
+.live-kind-football .live-hero{margin:18px 0 10px}.live-kind-football .live-total{font-size:clamp(46px,13vw,62px)}
+.live-period-wrap{overflow-x:auto;border:1px solid #c6d8ff18;background:#080f204b;border-radius:12px;padding:3px 5px;margin:3px 0 0;scrollbar-width:thin}
+.live-score-table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font:600 12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;text-align:center;min-width:0;color:#dce6f7}.live-score-table th:first-child{width:72px;text-align:left}.live-score-table th:not(:first-child){min-width:22px}.live-score-table thead th{padding:5px 2px;font-size:10px;color:#93a5c3;font-weight:750}.live-score-table tbody th,.live-score-table td{padding:5px 2px;font-size:13px;border-radius:5px}.live-score-table .live-current-period{background:#6597ec20;color:#b6d5ff}.live-score-table thead .live-current-period{color:#dbeaff;background:#3768b458}
+.live-team{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#b8c8e1;line-height:1.1;white-space:nowrap}.live-logo{display:grid;place-items:center;width:19px;height:19px;flex:none}.gm.live-game .live-logo img{width:19px!important;height:19px!important;object-fit:contain}
+.live-detail{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;margin-top:10px;border-radius:10px;background:linear-gradient(110deg,#315c9c,#284d87);border:1px solid #6898e777;color:#f5f9ff;font-size:13px;font-weight:800;transition:filter .15s,transform .15s}.live-detail>span{font-size:15px}.gm.live-game:active .live-detail{filter:brightness(1.12);transform:scale(.99)}
+.live-flash{animation:live-score-flash .55s ease-out}@keyframes live-score-flash{0%{background:#75e8bc30}100%{background:transparent}}@keyframes live-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* The old compact match/result layout stays; only numerical emphasis changes. */
+.match-score{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:24px;padding:1px 4px;border-radius:7px;color:#c3cedd;background:#8596b421;font:700 17px/22px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;letter-spacing:0}.match-score.score-win{color:#a9f1d2;background:#36d39918}.match-score.score-draw,.match-score.score-neutral{color:#c3cedd;background:#8596b421}.match-score.score-loss{color:inherit;background:#879bb315}.live-total,.live-score-table,.match-score{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-synthesis:none;text-shadow:none}.gm .ln>b.match-score{font-size:17px}.nba-result .match-score{min-width:33px;padding:2px 3px}.nba-result .ln{min-height:27px}.nba-result .ln+.ln{margin-top:2px}.nba-result .ln>span{min-width:0}
+@media(max-width:360px){.gm.live-game{padding:11px 10px 10px;border-radius:17px}.live-top{gap:5px}.live-league{font-size:11px}.live-clock{font-size:12px}.live-hero{gap:17px;margin:10px 0}.live-hero-logo{width:34px;height:34px;flex-basis:34px;border-radius:9px}.gm.live-game .live-hero-logo img{width:29px!important;height:29px!important}.live-total{font-size:35px;letter-spacing:0}.live-hero-name{font-size:12px}.live-separator{font-size:21px;top:32px}.live-score-table th:first-child{width:59px}.live-score-table td{font-size:12px}.live-score-table th,.live-score-table td{padding-left:1px;padding-right:1px}.gm.nba-result .ln>b.match-score{font-size:15px;min-width:29px;line-height:20px}}
+@media(prefers-reduced-motion:reduce){.live-flash,.live-fresh .live-badge:before{animation:none}.live-total,.live-detail{transition:none}}
+</style>
+<style>
+#reminder-slot:empty{display:none}
+.reminder-card{padding:10px 12px 8px;overflow:hidden;position:relative;margin:8px 0 12px}
+.reminder-top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:5px}
+.reminder-top>small{flex:1;font-weight:700;color:var(--ac)}
+.reminder-count{font-size:11px;font-variant-numeric:tabular-nums;color:#c3b798}
+.reminder-top .reminder-dismiss{min-height:24px;width:26px;padding:0;border:0;background:transparent;font-size:20px;line-height:1}
+.reminder-main{display:flex;align-items:center;gap:8px}
+.reminder-main button{min-height:34px;width:30px;flex:0 0 30px;padding:0;font-size:21px}
+.reminder-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3;overflow-wrap:anywhere}
+.reminder-info b{font-size:13px}.reminder-date{color:var(--ac);font-weight:700;font-variant-numeric:tabular-nums}
+.reminder-track{height:3px;background:#ffffff20;border-radius:4px;overflow:hidden;margin-top:9px}
+.reminder-track i{display:block;width:100%;height:100%;background:var(--ac);transform-origin:left;animation:reminder-countdown var(--duration) linear forwards}
+@keyframes reminder-countdown{from{transform:scaleX(var(--remaining))}to{transform:scaleX(0)}}
+.nba-fresh{display:flex;align-items:center;margin:7px 0 8px}
+.nba-fresh small{font-size:11px;min-width:0}.nba-upcoming-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.nba-heading-date{margin-left:auto;min-width:0;text-align:right;position:relative;top:3px;font-size:.72em;font-weight:500;color:var(--ac,#DDBB76);opacity:.88;font-variant-numeric:tabular-nums;letter-spacing:0}
+</style>
+<style id="jumbo-v2-design">
+/* Jumbo V2 design system. Weather illustration/animation rules are deliberately retained. */
+:root{--text:#edf1f7;--muted:#a8b5cb;--line:#ffffff16;--accent-ink:#101727;--surface:#172238;--app-width:680px}
+body{max-width:var(--app-width);padding:0 16px calc(94px + env(safe-area-inset-bottom,0px));font-family:'Manrope',system-ui,-apple-system,sans-serif;background:linear-gradient(170deg,var(--mid),var(--bg) 52%) fixed;color:var(--text);line-height:1.5;font-size:14px}
+body,button,input,select,textarea,.fb-team-group{font-family:'Manrope',system-ui,-apple-system,sans-serif}body[data-theme="ivory"]{color-scheme:light}body *{scrollbar-color:var(--muted) transparent}button,input,select,textarea{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px}button{cursor:pointer}a{color:var(--ac)}button.on,.on{color:var(--accent-ink);background:var(--ac);border-color:var(--ac)}button.danger{background:#a32e3a;color:white;border-color:#e36772}small,.caption,.nw-top small,.nba-fresh small,.cal-leg,.tt-lbl,.tt-head,.nm-meta,.reminder-count,.m-row .mt,.ev-at,.fb-sep-pill{color:var(--muted)}h2,h3{color:var(--text);font-weight:800;letter-spacing:-.5px;line-height:1.25}h2{font-size:21px;margin:24px 0 12px}h2:first-child{margin-top:8px}h3{font-size:16px}main{min-width:0}main button,input,select{border-radius:12px}main .c{border:1px solid var(--line);background:var(--card);box-shadow:none;border-radius:17px;padding:14px 15px;margin:9px 0}main .c.hi{border:1px solid color-mix(in srgb,var(--ac) 38%,var(--line));box-shadow:none}main .c.add-box{padding:0}.ico{width:17px;height:17px;vertical-align:-3px;flex:none;display:inline-block;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.v2-top{padding:calc(15px + env(safe-area-inset-top,0px)) 0 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);margin-bottom:17px}.v2-brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.7px;color:var(--text)}.v2-brand img{width:35px;height:35px;border-radius:10px}.v2-settings-btn{display:grid;place-items:center;width:43px;height:43px;min-height:43px;padding:0;border-radius:13px;color:var(--muted)}.v2-settings-btn .ico{width:21px;height:21px}.v2-settings-btn[aria-current="page"]{color:var(--ac);border-color:var(--ac)}
+body>nav{position:fixed;inset:auto 10px calc(8px + env(safe-area-inset-bottom,0px));max-width:650px;width:calc(100% - 20px);margin:auto;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);box-shadow:0 8px 30px #0005}body>nav[hidden]{display:none!important}body>nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:57px;min-height:57px;font-size:10px;font-weight:700;letter-spacing:-.15px;white-space:nowrap;padding:4px 1px;color:var(--muted);border-radius:15px!important;box-shadow:none!important}body>nav button .ico{width:22px;height:22px}body>nav button.on{color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 14%,transparent)!important;box-shadow:none!important}#th,#tp,#syncWrap{display:none!important}.jd-news{margin:15px 0 23px}.jd-news .jd-greeting{color:var(--text);font-size:24px;font-weight:850;letter-spacing:-.7px}.jd-news .jd-weather{color:#f2f2ed}.jd-news .jd-weather.jd-permission{color:var(--text);background:var(--card);border:1px solid var(--line)}.jd-permission .jd-textbtn{color:var(--ac)}
+main .nw-c{position:relative;gap:10px;border:1px solid var(--line)!important;box-shadow:none!important;margin:0;min-width:0;padding:16px}.nw-c.read{opacity:1}.nw-c.read>b,.nw-c.read p{color:var(--muted);opacity:.76}.nw-c>b{font-size:15px;line-height:1.4;overflow-wrap:anywhere}.nw-c p{color:var(--muted);font-size:13px;line-height:1.55}.nw-readmark{display:inline-flex;gap:5px;align-items:center;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}.nw-readmark .ico{width:13px;height:13px}.nw-unread-dot{width:7px;height:7px;border-radius:50%;background:var(--ac);display:inline-block;flex:none}.nw-meta-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end;min-width:0}.nw-top small{font-size:10.5px}.nw-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.nw-flt{margin:12px 0 18px!important;gap:6px!important}.nw-flt button,.cal-flt button{border-radius:999px;background:color-mix(in srgb,var(--card) 78%,transparent);border:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:750;padding:5px 9px}.nw-flt button.on,.cal-flt button.on{background:var(--ac);color:var(--accent-ink);border-color:var(--ac)}.nw-foot{color:var(--ac);font-size:12px}.nw-foot button{min-height:35px;font-size:12px;padding:6px 10px}.nw-b .ico{width:12px;height:12px}.nw-countdown{display:flex;align-items:center;gap:10px}.nw-countdown>.ico{width:22px;height:22px;color:var(--ac)}.nw-countdown b{font-size:13px;font-variant-numeric:tabular-nums}.nw-countdown small{display:block;font-size:11px;margin-top:3px}.nm-title,.nm-body{color:var(--text)}dialog#nmod{background:var(--card);color:var(--text);border-color:var(--line)}
+.grid2,.match-grid{gap:9px}.gm,.st,.fb-standing,.sub a{background:var(--card);border:1px solid var(--line);border-radius:15px;color:var(--text)}.gm.hi{border:1px solid color-mix(in srgb,var(--ac) 50%,var(--line))}.sub button,.sub a{border-radius:13px;font-weight:750;font-size:13px}.sub button.on{background:color-mix(in srgb,var(--ac) 16%,var(--card));color:var(--ac);border-color:color-mix(in srgb,var(--ac) 55%,var(--line))}.st{border-top:2px solid var(--ac)}.stl{font-size:11px;color:var(--muted)}.st b{font-size:15px}.nba-heading-date{color:var(--muted)}.match-score{font-variant-numeric:tabular-nums}.gm .ln span:not([style]){font-size:12px}.match-card .ln>span{font-weight:650}.live-flash{animation:v2-score-in .38s cubic-bezier(.2,.8,.2,1)}@keyframes v2-score-in{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}.live-score-table td.live-flash{animation:v2-period-in .38s ease-out}@keyframes v2-period-in{from{opacity:.4}to{opacity:1}}.live-total{color:#f2f6ff}.live-total.live-leading{color:#8bf3c5}.live-total.live-tied{color:#bac6d7}.live-game .live-top,.live-game .live-team{color:#b9c7df}.fb-table{color:var(--text)}
+main[data-page="2"] .c,main[data-page="3"] .c,main[data-page="4"] .c{border-radius:14px}main[data-page="2"] h2,main[data-page="3"] h2,main[data-page="4"] h2{font-size:21px}main[data-page="3"] .r>b{font-size:15px}main[data-page="3"] .sub-sec{border-color:var(--line);margin-top:14px;padding-top:14px}.tt-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px}.tt-blk{box-shadow:none}.tt-head{font-size:11px}.tt-lbl{font-variant-numeric:tabular-nums;font-size:10px}.cal-d{border-color:var(--line);min-height:42px}.cal-d.is-td{border-color:var(--ac)}.cal-d.on{background:var(--ac);color:var(--accent-ink)}.cal-leg{font-size:10.5px}.ev-card{gap:9px}.reminder-card{background:color-mix(in srgb,var(--card) 92%,#bf525f)!important;border-color:color-mix(in srgb,#d87580 34%,var(--line))!important}.reminder-top>small{color:var(--text)}.reminder-date{color:var(--muted)}
+.v2-settings{display:grid;gap:12px}.v2-setting-card{display:grid;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px}.v2-setting-title{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:var(--text)}.v2-setting-title .ico{width:21px;height:21px;color:var(--ac)}.v2-setting-card p{color:var(--muted);font-size:12px;line-height:1.45;margin:0}.v2-setting-card label{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}.v2-field{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:11px}.v2-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.v2-row>*{min-width:0}.v2-row .v2-field{flex:1;width:0;min-width:110px}.v2-action{min-height:40px;font-size:12px;font-weight:750;display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:7px 11px}.v2-action.primary{background:var(--ac);color:var(--accent-ink);border-color:var(--ac);font-weight:850}.v2-action.secondary{color:var(--ac)}.v2-status{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.v2-status[data-kind="ok"]{color:#62d7a9}body[data-theme="ivory"] .v2-status[data-kind="ok"]{color:#16724a}.v2-status[data-kind="error"]{color:#f59494}body[data-theme="ivory"] .v2-status[data-kind="error"]{color:#a52e37}.v2-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v2-theme{display:flex;align-items:center;gap:7px;text-align:left;padding:9px 7px;font-size:11px;min-width:0;min-height:44px}.v2-theme[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}.v2-swatches{width:30px;height:30px;border-radius:8px;display:flex;overflow:hidden;flex:none;border:1px solid #ffffff35}.v2-swatches>i{flex:1}.v2-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.v2-toggle-row input{appearance:auto;min-height:22px;width:19px;height:19px;accent-color:var(--ac)}.v2-settings details{border-top:1px solid var(--line);padding-top:10px}.v2-settings summary{font-size:12px;color:var(--muted);cursor:pointer}.v2-settings details[open]>div{display:grid;gap:9px;padding-top:9px}.v2-setup[hidden]{display:none!important}.v2-pending>.v2-top,.v2-pending>nav,.v2-pending>main,.v2-pending>#jd-news{visibility:hidden}.v2-setup{position:fixed;inset:0;z-index:100005;overflow:auto;background:radial-gradient(ellipse at 30% 0%,#2b3c5c 0%,#111b2e 44%,#101727 100%);color:#f4f5f8;padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));color-scheme:dark}.v2-setup-inner{max-width:460px;margin:auto;display:grid;gap:14px}.v2-setup-hero{text-align:center;margin:4px 0 6px}.v2-setup-hero img{width:78px;height:78px;border-radius:21px;margin-bottom:9px;box-shadow:0 12px 30px #0004}.v2-setup-hero h1{font-size:27px;line-height:1.1;margin:5px 0 8px;letter-spacing:-1px;color:#f4f5f8}.v2-setup-hero p{font-size:13px;color:#a8b5cb;margin:0}.v2-setup .v2-setting-card{background:#1b2940;border-color:#ffffff18;color:#edf1f7}.v2-setup .v2-setting-title{color:#edf1f7}.v2-setup .v2-setting-title .ico{color:#e4c080}.v2-setup .v2-setting-card label,.v2-setup .v2-setting-card p,.v2-setup .v2-status{color:#b6c4d9}.v2-setup .v2-field{background:#101a2e;border-color:#ffffff22;color:#f4f5f8}.v2-setup .v2-action{background:#24344f;color:#e4c080;border-color:#ffffff20}.v2-setup .v2-action.primary{background:#e4c080;color:#101727;border-color:#e4c080;width:100%;font-size:15px;min-height:51px}.v2-setup .v2-status[data-kind="ok"]{color:#7de4b8}.v2-setup .v2-status[data-kind="error"]{color:#ff9aa2}.v2-setup .v2-field:focus,.v2-action:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.v2-setup-note{font-size:11px;text-align:center;color:#96a4bb;margin:0}.v2-setup .v2-optional{font-size:10px;color:#97a7c0;margin-left:auto;font-weight:550}.v2-setup .v2-field[type="password"]{font-size:13px}.v2-setup h2{color:#edf1f7}
+.jd-overlay{background:var(--bg);color:var(--text)}.jd-overlay .jd-card{background:var(--card);color:var(--text);border-color:var(--line)}.jd-overlay .jd-section,.jd-overlay h2.jd-section{color:var(--text)}.jd-overlay .jd-title{color:var(--ac)}.jd-overlay .jd-weather{color:#f2f2ed}.jd-overlay .jd-go{background:var(--ac);color:var(--accent-ink)}.jd-overlay .jd-weather.jd-permission{background:#27384f;color:#f2f2ed}.jd-overlay .jd-player-label,.jd-overlay .jd-fixture-meta,.jd-overlay .jd-player-stats{color:var(--ac)}.jd-overlay .jd-empty,.jd-overlay .jd-league,.jd-overlay .jd-player-note{color:var(--muted)}body[data-theme="ivory"] .jd-overlay .jd-weather .jd-src,body[data-theme="ivory"] .jd-overlay .jd-weather .jd-location{color:#c4cede}body[data-theme="ivory"] .jd-overlay .jd-score{color:#667182}body[data-theme="ivory"] .jd-overlay .jd-score.win{color:#277854}body[data-theme="ivory"] .gm:not(.live-game) .match-score{color:#536070;background:#d5dce5}body[data-theme="ivory"] .gm:not(.live-game) .match-score.score-win{color:#176a48;background:#d4efdf}body[data-theme="ivory"] .fb-table th,body[data-theme="ivory"] .fb-table td{color:var(--text)}body[data-theme="ivory"] .nw-b,body[data-theme="ivory"] .bg,body[data-theme="ivory"] .tv-b{filter:saturate(1.25);color:#38475b}body[data-theme="ivory"] .bg-iz{color:#176748}body[data-theme="ivory"] .bg-cl{color:#5a3d93}body[data-theme="ivory"] .tv-ss{color:#a52d34}body[data-theme="ivory"] .live-game .live-badge{color:#f8abb2}
+main.v2-enter{animation:v2-slide .25s cubic-bezier(.2,.8,.2,1) both}@keyframes v2-slide{from{opacity:0;transform:translateX(var(--v2-slide,0px)) translateY(5px)}to{opacity:1;transform:none}}main.in>*{animation:none!important}html{scroll-behavior:auto}button:active,a.c:active,.c[data-do]:active{transform:scale(.985)}
+@media(min-width:760px){body{--app-width:940px;margin:0 auto;padding:0 26px 45px 236px;max-width:1180px}body>nav{height:auto;max-width:none;width:184px;top:90px;bottom:auto;left:max(20px,calc((100vw - 1180px)/2 + 20px));right:auto;grid-template-columns:1fr;margin:0;padding:8px;border-radius:19px;gap:4px;box-shadow:none}body>nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:13px;min-height:47px;height:47px;padding:9px 12px;white-space:normal}.v2-top{padding-top:25px;margin-bottom:20px}.nw-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.nw-list .nw-c{min-height:172px}.nw-foot{margin-top:auto}.jd-news .jd-weather{padding:15px 18px}.v2-settings{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.v2-setting-card.wide{grid-column:1/-1}.grid2.match-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-setup{display:flex;align-items:safe center;justify-content:center}.v2-setup-inner{width:100%;max-width:460px}.v2-themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){body{padding-left:10px;padding-right:10px}body>nav{inset-inline:6px;width:calc(100% - 12px);gap:1px}body>nav button{font-size:9px}.v2-top{padding-top:12px}.v2-setup{padding-left:12px;padding-right:12px}.v2-themes{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){main.v2-enter,.live-flash,.live-score-table td.live-flash{animation:none!important}button,a.c{transition:none!important}}
+[hidden]{display:none!important}.v2-setting-card label.v2-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--text);margin:0;font-size:13px}.v2-setup .v2-setting-title{align-items:center;flex-wrap:wrap}.v2-nameform[hidden]{display:none!important}.v2-settings .v2-action:disabled,.v2-setup .v2-action:disabled{opacity:.5;cursor:wait}
+.v2-setup{padding-top:calc(17px + env(safe-area-inset-top,0px));padding-bottom:calc(17px + env(safe-area-inset-bottom,0px))}.v2-setup-inner{gap:10px}.v2-setup-hero{margin:0 0 4px}.v2-setup-hero img{width:65px;height:65px;margin-bottom:3px;border-radius:17px}.v2-setup-hero h1{font-size:25px;margin:4px 0 6px}.v2-setup .v2-setting-card{padding:12px;gap:8px}.v2-setup .v2-setting-title{font-size:14px;gap:7px}.v2-setup .v2-setting-title .ico{width:19px;height:19px}.v2-setup .v2-field{min-height:41px;padding:8px 10px}.v2-setup .v2-action{min-height:37px}.v2-setup .v2-action.primary{min-height:49px}.v2-setup .v2-optional{font-size:10px}.v2-setup .v2-status:empty,.v2-settings .v2-status:empty{display:none}.v2-setup .v2-status{font-size:11px}.v2-setup .v2-setting-card p{font-size:12px}.v2-setup .v2-row{gap:6px}.v2-theme{background:var(--bg);color:var(--text)}.v2-theme[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 13%,var(--card));color:var(--ac)}.v2-settings-btn{background:var(--card)}.v2-settings-btn[aria-current="page"]{background:color-mix(in srgb,var(--ac) 10%,var(--card))}.v2-setting-card .v2-action.primary{background:var(--ac);color:var(--accent-ink)}.v2-settings .v2-theme,.v2-settings .v2-action,.v2-settings-btn{transition:transform .15s}.jd-live-score{font-variant-numeric:tabular-nums}.v2-brand{font-weight:800}.jd-news .jd-greeting{font-weight:800}
+@media(min-width:760px){.jd-news .jd-weather{max-width:620px}}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head><body class="v2-pending"><header class="v2-top" id="v2-top"><div class="v2-brand"><img src="icon.svg?v=3" alt=""><span>Jumbo</span></div><button class="v2-settings-btn" type="button" data-do="tab" data-v="5" aria-label="Ayarlar"></button></header><nav aria-label="Ana menü"></nav><main></main><section class="v2-setup" id="v2-setup" role="dialog" aria-modal="true" aria-label="Jumbo ilk kurulum" hidden></section><dialog id="nmod"></dialog><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const V2_ICON_PATHS={"news":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 8h4v4H7zM14 8h3m-3 4h3M7 16h10\"/>","trophy":"<path d=\"M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","school":"<path d=\"m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-1v6\"/>","calendar":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1\"/>","settings":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m10 3-.6 2.2-2 .9-2-.9-2.1 3.7 1.7 1.4v2.4l-1.7 1.4 2 3.7 2-.9 2 .9L10 21h4l.6-2.2 2-.9 2 .9 2.1-3.7-1.7-1.4v-2.4l1.7-1.4-2-3.7-2 .9-2-.9L14 3z\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/>","devices":"<rect x=\"2\" y=\"3\" width=\"15\" height=\"12\" rx=\"2\"/><path d=\"M7 19h4m-2-4v4\"/><rect x=\"15\" y=\"10\" width=\"7\" height=\"12\" rx=\"2\"/>","cloud":"<path d=\"M7 17H6a4 4 0 1 1 1-7.8A6 6 0 0 1 18 12a3 3 0 0 1 0 6h-2M9 20l1-2m3 3 1-2M3 4l2 1m3-3 1 2\"/>","palette":"<path d=\"M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.2-3.6c-1.2-1 .1-2.4 1.7-2.4H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9Z\"/><path d=\"M7 10h.01M11 7h.01m5 2h.01\" stroke-width=\"3\"/>","bell":"<path d=\"M5 17h14l-2-3V9a5 5 0 1 0-10 0v5zM10 20a2 2 0 0 0 4 0\"/>","sunrise":"<path d=\"M3 18h18M5 22h14M7 18a5 5 0 0 1 10 0M12 3v6m-3-3 3-3 3 3M3 10l3 3m15-3-3 3\"/>","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7\"/>","arrow":"<path d=\"M4 12h15m-6-6 6 6-6 6\"/>","check":"<path d=\"m3 12 4 4 8-8m-2 8 8-8\"/>","bookmark":"<path d=\"M6 4h12v17l-6-4-6 4z\"/>","nba":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M4 8c6 2 10 6 12 12M8 4c2 6 6 10 12 12M6 18 18 6\"/>","football":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 8 4 3-1.5 4.5h-5L8 11zM12 3v5m7 1-3 2m1 7-2.5-2.5m-7 2.5L9.5 15.5M5 9l3 2\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v3M3 12h3m12 0h3m-9 6v3\"/>","flag":"<path d=\"M5 21V4m0 1c5-3 9 3 14 0v10c-5 3-9-3-14 0\"/>","heart":"<path d=\"M20 6a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-4 4 2 10 8 15 6-5 12-11 8-15Z\"/>","note":"<path d=\"M4 3h16v18H4zM8 7h8m-8 4h8m-8 4h5\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","star":"<path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z\"/>"};const v2Icon=k=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+(V2_ICON_PATHS[k]||V2_ICON_PATHS.news)+'</svg>';
+let v2Started=false;try{v2Started=JSON.parse(localStorage.getItem('jumbo-v2-setup')||'false')===true;if(!localStorage.getItem('jumbo-v2-migrated')){for(const k of ['ghToken','gistId','synced'])localStorage.removeItem(k);localStorage.setItem('jumbo-v2-migrated','1')}}catch{};
+document.querySelector('.v2-settings-btn').innerHTML=v2Icon('settings');
 let S={lessons:[],exams:[],abs:{},days:{},notes:{},saved:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.asistan||'{}'))}catch(e){}
 if(!S.notes||typeof S.notes!='object')S.notes={};
@@ -181,7 +345,7 @@ function registerReminderEntry(today=iso(new Date())){
 }
 function reminderHtml(){
   const items=upcomingReminders();if(!items.length)return '';
-  const permanent=tab>=2;
+  const permanent=tab>=2&&tab<=4;if(tab===5)return '';
   if(!permanent){
     if(!reminderEligible)return '';
     if(!reminderDeadline)reminderDeadline=Date.now()+20000;
@@ -217,9 +381,12 @@ const b=document.createElement('span');b.textContent=img.dataset.t||img.alt;b.st
 const elLogo=(c,t='')=>{const u=(E.logos||{})[c];return u?`<img alt="${esc(t||c)}" title="${esc(t||c)}" src="${esc(u)}" data-t="${esc(c)}" onerror="logoFail(this)">`:`<span class="el-code">${esc(c)}</span>`};
 const next=()=>(N.next||'').split(',').filter(Boolean).map(x=>x.trim().split(' '));
 function nextDate(){const [g,a]=(N.nextDay||'').split(' '),m=AY.indexOf(a),n=new Date();if(m<0)return'';return iso(new Date(n.getFullYear()+(m<n.getMonth()-6?1:0),m,+g))}
-const kindIcon=k=>k=='Ödev'?'📝 ':k=='Quiz'?'✏️ ':'🎓 ';
+const kindIcon=k=>v2Icon(k==='Ödev'?'note':'school')+' ';
 const TM={
-  bej:['Lacivert ve bej','#0E1830','#14244a','#DDBB76','#182648'],
+  bej:['Midnight Gold','#101727','#16243b','#e4c080','#1b2940'],
+  obsidian:['Obsidian','#101112','#17191b','#b5ef9a','#232527'],
+  nordic:['Nordic Blue','#101c2c','#182c41','#8acbef','#203147'],
+  ivory:['Ivory','#f1ece3','#e6e0d6','#8a642e','#fffaf1'],
   mor:['Koyu mor','#10072a','#2b175e','#a98bff','#1a1138'],
   lacivert:['Koyu lacivert','#040a1d','#10245a','#7d9cff','#0c1533'],
   yesil:['Koyu yeşil','#021510','#0b3a2a','#52d3a0','#09241c'],
@@ -228,10 +395,11 @@ const TM={
 };
 let theme='bej';try{theme=TM[localStorage.asistanTema]?localStorage.asistanTema:'bej'}catch(e){}
 function paint(){
-  const[,bg,mid,ac,card]=TM[theme];
+  const[,bg,mid,ac,card]=TM[theme];document.body.dataset.theme=theme;
+  const ivory=theme==='ivory';
+  for(const[k,v]of Object.entries({text:ivory?'#27313d':'#edf1f7',muted:ivory?'#596574':'#a8b5cb',line:ivory?'#34415322':'#ffffff16','accent-ink':ivory?'#fffaf1':'#101727',surface:card}))document.documentElement.style.setProperty('--'+k,v);
   for(const[k,v]of Object.entries({bg,mid,ac,card}))document.documentElement.style.setProperty('--'+k,v);
   const mc=$('meta[name="theme-color"]');if(mc)mc.content=bg;
-  $('#tp').innerHTML=Object.entries(TM).map(([k,v])=>`<button type="button" data-th="${k}" class="${k==theme?'act':''}"><i style="background:linear-gradient(135deg,${v[2]},${v[3]})"></i>${esc(v[0])}</button>`).join('');
 }
 paint();
 const TN={ATL:'Hawks',BOS:'Celtics',BKN:'Nets',CHA:'Hornets',CHI:'Bulls',CLE:'Cavaliers',DAL:'Mavericks',DEN:'Nuggets',DET:'Pistons',GSW:'Warriors',HOU:'Rockets',IND:'Pacers',LAC:'Clippers',LAL:'Lakers',MEM:'Grizzlies',MIA:'Heat',MIL:'Bucks',MIN:'Timberwolves',NOP:'Pelicans',NYK:'Knicks',OKC:'Thunder',ORL:'Magic',PHI:'76ers',PHX:'Suns',POR:'Trail Blazers',SAC:'Kings',SAS:'Spurs',TOR:'Raptors',UTA:'Jazz',WAS:'Wizards'};
@@ -307,6 +475,7 @@ function applyNightDirect(raw,now=Date.now()){
   acceptScores({u:now,source:'ESPN',cycleDay:cycle,nightSlate:target,events});
 }
 function loadScores(force=false,resume=false){
+  if(!v2Started)return;
   const now=new Date(),day=nbaCycleDay(now),inWindow=nbaWindow(now),locked=nightLocked(quickScores,now);
   if(scoreBusy||!force&&(locked&&!resume&&lastScoreSync>0||lastScoreSync>0&&Date.now()-lastScoreSync<(inWindow&&!locked?120000:900000)))return;
   scoreBusy=true;lastScoreSync=Date.now();
@@ -484,7 +653,7 @@ function patchLivePanel(){
     for(const cell of card.querySelectorAll('[data-lf]')){
       const value=String(fields[cell.dataset.lf]??'');
       if(cell.dataset.lf.endsWith('Score')){cell.classList.toggle('live-leading',liveLeader(g,cell.dataset.lf[0]));cell.classList.toggle('live-tied',g.scores[0]===g.scores[1])}
-      if(cell.textContent!==value){cell.textContent=value;if(cell.dataset.lf.endsWith('Score')){cell.classList.remove('live-flash');void cell.offsetWidth;cell.classList.add('live-flash')}}
+      if(cell.textContent!==value){cell.textContent=value;if(/^(a|h)(Score|\d+)$/.test(cell.dataset.lf)){cell.classList.remove('live-flash');void cell.offsetWidth;cell.classList.add('live-flash')}}
     }
   }
   updateLiveDuplicates(games);
@@ -493,6 +662,7 @@ function patchLivePanel(){
 const LIVE_ACTIVE_INTERVAL=5000,LIVE_PREGAME_INTERVAL=15000;
 function livePollInterval(items,now){return items.some(c=>liveGames.get(c.key)?.state==='in'||Date.parse(c.date)<=now)?LIVE_ACTIVE_INTERVAL:LIVE_PREGAME_INTERVAL;}
 function liveTick(){
+  if(!v2Started)return;
   const daily=window.JumboDaily?.isOpen?.()===true;
   if(document.hidden||(!daily&&(tab!==1||fbStandingView)))return;
   patchLivePanel();
@@ -541,7 +711,7 @@ const bdg=(t,k)=>`<span class="bg bg-${k}">${t}</span>`;
 function elBadges(g,done){
   const ph=String(g.phase||'').toUpperCase(),r=(E.ranks||{})[g.home=='ULK'?g.away:g.home];
   const stage=ph=='FF'?bdg('Final Four','ff'):(ph=='PO'||ph=='PI'||+g.round>38)?bdg('Playoff','po'):'';
-  return stage+(!done&&r&&r<=6?bdg('🔥 İzlemeye değer','iz'):'');
+  return stage+(!done&&r&&r<=6?bdg('İzlemeye değer','iz'):'');
 }
 function scoreTone(score,other){
   if(score==null||other==null||String(score).trim()===''||String(other).trim()===''||!Number.isFinite(+score)||!Number.isFinite(+other))return 'neutral';
@@ -554,7 +724,7 @@ function ftCard(e,rank){
   const row=(x,o)=>matchRow({image:`<img alt="" src="${esc(x.logo)}" onerror="this.remove()">`,name:x.name,score:done?x.score:null,other:done?o.score:null,lose:done&&scoreTone(x.score,o.score)==='loss'});
   const big=!cl&&!done&&(/Galatasaray|Besiktas|Beşiktaş|Trabzon/i.test(opp.name)||(rank[opp.id]||99)<=5);
   const when=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+(done||!e.timed?'':' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));
-  return `<div class="gm match-card"${liveHideAttr('football',a.id,h.id,e.date)}><div class="nh"><b>${when}</b></div>${row(h,a)}${row(a,h)}<div class="tags">${cl?bdg('Şampiyonlar Ligi','cl'):bdg('Süper Lig','sl')}${big?bdg('🔥 İzlemeye değer','iz'):''}</div></div>`;
+  return `<div class="gm match-card"${liveHideAttr('football',a.id,h.id,e.date)}><div class="nh"><b>${when}</b></div>${row(h,a)}${row(a,h)}<div class="tags">${cl?bdg('Şampiyonlar Ligi','cl'):bdg('Süper Lig','sl')}${big?bdg('İzlemeye değer','iz'):''}</div></div>`;
 }
 // Futbol ve basketbol başlığı için ortak kart ve puan durumu bağlantıları.
 function fbTeamHeader({name,detail,rank,logo,links,basket=false}){
@@ -629,7 +799,7 @@ function starCard(title,p,note){
   return `<a class="st" href="nba.html?m=${g[0]}-${g[1]}"><small>${title}</small><img alt="" src="https://a.espncdn.com/i/headshots/nba/players/full/${esc(p.id)}.png" onerror="this.remove()"><b>${esc(p.name)}</b><span class="stl">${p.pts} SAY · ${p.reb} RİB · ${p.ast} AST</span><small>${esc(TN[p.team]||p.team)} · ${note}</small></a>`;
 }
 function matches(){
-  const tabs=`<div class="sub">${[['mac','🏀 NBA Maçları'],['el','💛 Fenerbahçe']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}</div>`;
+  const tabs=`<div class="sub">${[['mac',v2Icon('nba')+' NBA Maçları'],['el',v2Icon('heart')+' Fenerbahçe']].map(([k,t])=>`<button data-do="sub" data-v="${k}" class="${mSub==k?'on':''}">${t}</button>`).join('')}</div>`;
   if(mSub=='el'&&fbStandingView)return tabs+fbStandingsHtml(fbStandingView);
   if(mSub=='el'){const last=[...(E.past||[])].sort((x,y)=>y.date.localeCompare(x.date)).slice(0,1);
     return tabs+`<div id="live-zone">${livePanelHtml('fb')}</div>`+footballHtml()+fbTeamHeader({
@@ -647,21 +817,21 @@ function matches(){
   const hasDetail=(a,h,p,q)=>!slate||(N.prev||[]).some(g=>g[0]===a&&g[1]===h&&sum(g[2])===p&&sum(g[3])===q);
   const {best,odd}=gameStars();
   const starIsCurrent=p=>{if(!p)return false;const g=(N.prev||[])[p.i];return g&&(!slate||prev.some(r=>r[0]===g[0]&&r[1]===g[1]&&sum(r[2])===sum(g[2])&&sum(r[3])===sum(g[3])))};
-  const stars=starCard('⭐ Günün Oyuncusu',starIsCurrent(best)?best:null,best?'şut '+esc(best.fg):'')+starCard('🔥 Günün Tahmin Edilemez Performansı',starIsCurrent(odd)?odd:null,odd?`sezon ort. +${Math.round(odd.jump)} (sayı+rib+ast)`:'');
+  const stars=starCard('Günün Oyuncusu',starIsCurrent(best)?best:null,best?'şut '+esc(best.fg):'')+starCard('Günün Tahmin Edilemez Performansı',starIsCurrent(odd)?odd:null,odd?`sezon ort. +${Math.round(odd.jump)} (sayı+rib+ast)`:'');
   const resultCards=prev.map(([a,h,x,y,e])=>{
     const p=sum(x),q=sum(y),cls=`gm nba-result ${hou(a,h)?'hi':''}`,body=resultLine(a,p,q)+resultLine(h,q,p);
     return hasDetail(a,h,p,q)?`<a class="${cls}"${liveHideAttr('nba',a,h,e?.date)} href="nba.html?m=${a}-${h}">${body}</a>`:`<div class="${cls}"${liveHideAttr('nba',a,h,e?.date)}>${body}</div>`;
   }).join('');
   const nextCards=games.map(g=>{
     const {t,a,h}=g,tv=getSSportCal().find(x=>x[2]==a&&x[3]==h&&(x[0]==g.date||x[1]==t));
-    const live=g.state==='in',lbl=live?(Date.now()-slate.u>3600000?'Son bilinen':'Canlı'):'🕒 '+esc(t);
+    const live=g.state==='in',lbl=live?(Date.now()-slate.u>3600000?'Son bilinen':'Canlı'):''+esc(t);
     return `<div class="gm match-card ${hou(a,h)?'hi':''}"${liveHideAttr('nba',a,h,g.date+'T'+t+':00+03:00')}><div class="nh"><b>${lbl}${slate&&games.some(x=>x.date!==g.date)?' · '+esc(fmtDot(g.date).slice(0,5)):''}</b>${tv?'<span class="tv-b tv-ss">S Sport</span>':''}</div>${live&&g.scores?matchRow({image:logo(a),name:TN[a]||a,score:g.scores[0],other:g.scores[1]})+matchRow({image:logo(h),name:TN[h]||h,score:g.scores[1],other:g.scores[0]}):[a,h].map(line).join('')}</div>`;
   }).join('');
   const upcomingDate=slate?(slate.next.length?scoreDateLabel(slate.next):''):(games.length?(fmtDot(nextDate())||N.nextDay||''):'');
   return tabs+`<div id="live-zone">${livePanelHtml('nba')}</div>`
    +`<div class="nba-fresh"><small>${esc(scoreUpdatedLabel(slate?slate.u:+N.u))}</small></div>`
    +(stars?`<div class="stars">${stars}</div>`:'')
-   +`<div class="sub"><a href="nba.html?s=puan">📊 NBA Standings</a></div>`
+   +`<div class="sub"><a href="nba.html?s=puan">${v2Icon('trophy')} NBA Puan Durumu</a></div>`
    +`<h2>Son maçlar</h2>`
    +(slate&&prev.some(([a,h,x,y])=>!hasDetail(a,h,sum(x),sum(y)))?'<small>Yeni sonuçlar geldi; ayrıntılı istatistikler sonraki veri güncellemesinde açılacak.</small>':'')
    +(resultCards?`<div class="grid2">${resultCards}</div>`:'<div class="c"><small>Henüz tamamlanmış maç verisi yok.</small></div>')
@@ -673,9 +843,9 @@ const toMin=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return(h||0)*
 const fmtMin=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function timetable(){
   const n=new Date(),td=(n.getDay()+6)%7;
-  const hd=`<h2>📆 ${n.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</h2>`;
+  const hd=`<h2>${n.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</h2>`;
   if(!S.lessons.length){
-    return hd+`<div class="c empty-tt"><p><b>Lütfen ders programını giriniz.</b></p><small>Derslerini, saatlerini, ödev ve notlarını Dersler sekmesinden ekleyebilirsin.</small><p style="margin-top:12px"><button class="on" data-do="tab" data-v="3">📚 Dersler sekmesine git</button></p></div>`;
+    return hd+`<div class="c empty-tt"><p><b>Lütfen ders programını giriniz.</b></p><small>Derslerini, saatlerini, ödev ve notlarını Dersler sekmesinden ekleyebilirsin.</small><p style="margin-top:12px"><button class="on" data-do="tab" data-v="3">Dersler sekmesine git</button></p></div>`;
   }
   const cList=courses(),colOf=name=>PAL[Math.max(0,cList.indexOf(name))%PAL.length];
   const days=[0,1,2,3,4];
@@ -720,23 +890,23 @@ function coursesView(){
     const exs=S.exams.map((x,j)=>({...x,j})).filter(x=>x.n==c).sort((a,b)=>String(a.d).localeCompare(String(b.d)));
     const hasNote=!!(S.notes[c]&&S.notes[c].trim());
     return `<div class="c ${open==c?'hi':''}">`
-      +`<div class="r" style="cursor:pointer" data-do="open" data-v="${esc(c)}"><b>${esc(c)}</b><small style="text-align:right">${hasNote?'📝 ':''}${exs.length?'📌 '+exs.length+' · ':''}🚫 ${S.abs[c]||0} gün</small></div>`
-      +(open==c?`<div class="sub-sec"><small><b>🕒 Ders saatleri</b></small>`
+      +`<div class="r" style="cursor:pointer" data-do="open" data-v="${esc(c)}"><b>${esc(c)}</b><small style="text-align:right">${hasNote?'':''}${exs.length?''+exs.length+' · ':''}${S.abs[c]||0} gün</small></div>`
+      +(open==c?`<div class="sub-sec"><small><b>Ders saatleri</b></small>`
         +slots.map(x=>`<div class="slot-row"><small>${G[x.g]} ${esc(x.a)}–${esc(x.b)}${x.s?' · '+esc(x.s):''}${x.h?' · '+esc(x.h):''}</small><button type="button" class="sm-btn" data-do="dl" data-v="${x.j}">Sil</button></div>`).join('')
         +`</div>`
-        +`<div class="sub-sec"><small><b>📌 Ödev & Sınavlar</b></small>`
+        +`<div class="sub-sec"><small><b>Ödev & Sınavlar</b></small>`
         +(exs.length?exs.map(x=>`<div class="item-row"><span>${kindIcon(x.k)}<b>${esc(x.k)}</b>: ${esc(fmtDot(x.d))}${x.t?' '+esc(x.t):''}${x.desc?'<br><small>'+esc(x.desc)+'</small>':''}</span><button type="button" class="sm-btn" data-do="dx" data-v="${x.j}">Sil</button></div>`).join(''):'<p style="margin:4px 0"><small>Henüz ödev veya sınav eklenmedi.</small></p>')
         +`<form class="ef" data-n="${esc(c)}" style="margin-top:8px"><p class="r"><select name="k"><option>Ödev</option><option>Quiz</option><option>Vize</option><option>Final</option></select><input type="date" name="d" required><input type="time" name="t"></p><p class="r"><input name="desc" placeholder="Açıklama (isteğe bağlı, ör. Bölüm 3)"><button class="on">Ekle</button></p></form></div>`
-        +`<div class="sub-sec"><small><b>📝 Ders notları</b></small><p style="margin:6px 0"><textarea id="nt" data-note="${esc(c)}" placeholder="Bu dersle ilgili notlarını buraya yaz...">${esc(S.notes[c]||'')}</textarea></p><div class="r"><button type="button" class="on" data-do="sn" data-v="${esc(c)}">💾 Notu kaydet</button><span id="nst" class="note-st"></span></div></div>`
+        +`<div class="sub-sec"><small><b>Ders notları</b></small><p style="margin:6px 0"><textarea id="nt" data-note="${esc(c)}" placeholder="Bu dersle ilgili notlarını buraya yaz...">${esc(S.notes[c]||'')}</textarea></p><div class="r"><button type="button" class="on" data-do="sn" data-v="${esc(c)}">Notu kaydet</button><span id="nst" class="note-st"></span></div></div>`
         +`<div class="sub-sec"><div class="r"><button type="button" data-do="am" data-v="${esc(c)}">Devamsızlık −1</button><button type="button" data-do="ap" data-v="${esc(c)}">Devamsızlık +1</button></div><p class="r" style="margin-bottom:0"><button type="button" data-do="dc" data-v="${esc(c)}">Bu dersi kaldır</button></p></div>`
         :'')
       +`</div>`;
   }).join(''):'<div class="c"><small>Henüz ders eklemedin. Aşağıdaki <b>Ders Ekle</b> bölümüne dokunarak ekleyebilirsin.</small></div>';
   const dlOpts=cList.map(c=>`<option value="${esc(c)}">`).join('');
   const addBox=`<div class="c add-box ${addOpen?'open':''}">`
-    +`<button type="button" class="add-tog" data-do="tadd"><span>➕ Ders Ekle</span><span class="chv">▾</span></button>`
+    +`<button type="button" class="add-tog" data-do="tadd"><span>${v2Icon('plus')} Ders Ekle</span><span class="chv">▾</span></button>`
     +`<div class="add-body"><form id="lf"><p class="r"><input name="n" list="c-list" placeholder="Ders adı" required><input name="s" placeholder="Sınıf" required></p><datalist id="c-list">${dlOpts}</datalist><p class="r"><select name="g">${G.map((g,i)=>`<option value="${i}">${g}</option>`).join('')}</select><input type="time" name="a" required><input type="time" name="b" required></p><p class="r" style="margin-bottom:0"><input name="h" placeholder="Hoca (isteğe bağlı)"><button class="on">Dersi kaydet</button></p></form></div></div>`;
-  return `<h2>📚 Dersler</h2>`+listHtml+addBox+`<p class="r" style="margin-top:16px"><button type="button" class="danger" data-do="new">⚠️ Yeni döneme başla</button></p>`;
+  return `<h2>Dersler</h2>`+listHtml+addBox+`<p class="r" style="margin-top:16px"><button type="button" class="danger" data-do="new">Yeni döneme başla</button></p>`;
 }
 function getSSportCal(){
   const list=Array.isArray(N.ssportCal)?N.ssportCal.slice():[];
@@ -787,26 +957,26 @@ function renderEventCard(ev){
   const sc=ev.type=='nba'&&nbaScore(sel,ev.a,ev.h);
   if(sc){
     const i=(N.prev||[]).findIndex(p=>p[0]==ev.a&&p[1]==ev.h);
-    return `<a class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}" href="nba.html?m=${ev.a}-${ev.h}" style="display:block;text-decoration:none;color:inherit"><small>✅ Maç bitti${i<0?'':' · istatistikler ›'}</small>${row(ev.a,sc[0],sc[0]<sc[1])}${row(ev.h,sc[1],sc[1]<sc[0])}</a>`;
+    return `<a class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}" href="nba.html?m=${ev.a}-${ev.h}" style="display:block;text-decoration:none;color:inherit"><small>Maç bitti${i<0?'':' · istatistikler ›'}</small>${row(ev.a,sc[0],sc[0]<sc[1])}${row(ev.h,sc[1],sc[1]<sc[0])}</a>`;
   }
   if(ev.type=='nba'){
     return `<div class="c ev-card ev-nba ${hou(ev.a,ev.h)?'hi':''}">`
-      +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><span class="tv-b tv-ss">${TV_SVG}${esc(ev.ch)}</span></div>`
+      +`<div class="ev-hd"><span class="ev-t">${esc(ev.t)} TSİ</span><span class="tv-b tv-ss">${TV_SVG}${esc(ev.ch)}</span></div>`
       +`<div class="ev-nba-m"><span class="ev-tm">${logo(ev.a)}${esc(TN[ev.a]||ev.a)}</span><span class="ev-at">@</span><span class="ev-tm">${logo(ev.h)}${esc(TN[ev.h]||ev.h)}</span></div>`
       +`</div>`;
   }
   if(ev.type=='fb'){
     const g=ev.g,done=g.homeScore!=null,fbHome=['ULK','FBB','FEN'].includes(g.home);
     return `<a class="c ev-card ev-fb" href="#" data-do="fener" style="text-decoration:none;color:inherit">`
-      +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><div style="display:flex;gap:5px"><span class="tv-b el-b">${fbHome?'🏠 Ev':'✈️ Dep'}</span><span class="tv-b tv-ss">${TV_SVG}${esc(g.tv||'S Sport')}</span></div></div>`
+      +`<div class="ev-hd"><span class="ev-t">${esc(ev.t)} TSİ</span><div style="display:flex;gap:5px"><span class="tv-b el-b">${fbHome?'Ev':'Dep'}</span><span class="tv-b tv-ss">${TV_SVG}${esc(g.tv||'S Sport')}</span></div></div>`
       +`<div class="ev-fb-em">${elLogo(g.away,g.awayName)}${done?`<b class="ev-fb-sc">${g.awayScore}</b>`:''}<span class="fb-sep-pill">—</span>${done?`<b class="ev-fb-sc">${g.homeScore}</b>`:''}${elLogo(g.home,g.homeName)}</div>`
-      +(g.venue?`<small>🏟️ ${esc(g.venue)}</small>`:'')
+      +(g.venue?`<small>${esc(g.venue)}</small>`:'')
       +`</a>`;
   }
   if(ev.type=='f1'){
     const isRace=ev.kind=='Yarış';
     return `<div class="c ev-card ev-f1">`
-      +`<div class="ev-hd"><span class="ev-t">🕒 ${esc(ev.t)} TSİ</span><span class="f1-b ${isRace?'f1-race':'f1-quali'}">${isRace?'🏁 Yarış':'⏱️ Sıralama'}</span></div>`
+      +`<div class="ev-hd"><span class="ev-t">${esc(ev.t)} TSİ</span><span class="f1-b ${isRace?'f1-race':'f1-quali'}">${isRace?'Yarış':'Sıralama'}</span></div>`
       +`<div class="f1-title"><span>${esc(ev.flag)}</span><span>${esc(ev.gp)}</span>${ev.circ?`<small>· ${esc(ev.circ)}</small>`:''}</div>`
       +`</div>`;
   }
@@ -818,7 +988,7 @@ function renderEventCard(ev){
 function calendarView(){
   const y=month.getFullYear(),m=month.getMonth(),ym=`${y}-${String(m+1).padStart(2,'0')}`,todayIso=iso(new Date());
   const top=`<div class="cal-top"><button type="button" class="cal-nav" data-do="mo" data-v="-1">‹</button><b>${AY[m]} ${y}</b><button type="button" class="cal-td" data-do="td">Bugün</button><button type="button" class="cal-nav" data-do="mo" data-v="1">›</button></div>`;
-  const flts=[['all','Tümü'],['sch','📚 Okul'],['nba','🏀 NBA'],['fb','💛 FB'],['f1','🏎️ F1']];
+  const flts=[['all','Tümü'],['sch',v2Icon('school')+' Okul'],['nba',v2Icon('nba')+' NBA'],['fb',v2Icon('heart')+' FB'],['f1',v2Icon('flag')+' F1']];
   const fltBar=`<div class="cal-flt">${flts.map(([k,lbl])=>`<button type="button" class="${calFlt==k?'on':''}" data-do="cf" data-v="${k}">${lbl}</button>`).join('')}</div>`;
   let grid=`<div class="g">${GS.map(g=>`<span class="wd">${g}</span>`).join('')}${'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7)}`;
   const daysInMonth=new Date(y,m+1,0).getDate();
@@ -859,12 +1029,12 @@ function calendarView(){
 
   return top+fltBar+grid+selHtml+mListHtml;
 }
-const NW_META={nba:['🏀 NBA','nb-nba','nw-nba'],fb:['💛 FB','nb-fb','nw-fb'],cs2:['🎯 CS2','nb-cs2','nw-cs2'],f1:['🏎️ F1','nb-f1','nw-f1'],football:['⚽ Futbol','nb-football','nw-football']};
+const NW_META={nba:[v2Icon('nba')+' NBA','nb-nba','nw-nba'],fb:[v2Icon('heart')+' FB','nb-fb','nw-fb'],cs2:[v2Icon('target')+' CS2','nb-cs2','nw-cs2'],f1:[v2Icon('flag')+' F1','nb-f1','nw-f1'],football:[v2Icon('football')+' Futbol','nb-football','nw-football']};
 let NEWS_CUR=[];
 function newsCard(cat,item,idx){
   const [t,s,k,u,dt]=item;
-  const [lbl,bCls,cCls]=NW_META[cat]||['📰 Haber','nb-nba','nw-nba'];
-  const inner=`<div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><small>${esc(k)}${dt?' · '+esc(dt):''}</small></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>Oku ›</span><button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'✅ Kaydedildi':'🔖 Kaydet'}</button></div>`;
+  const [lbl,bCls,cCls]=NW_META[cat]||['Haber','nb-nba','nw-nba'];
+  const wasRead=!!(S.read||{})[item[3]];const inner=`<div class="nw-top"><span class="nw-b ${bCls}">${lbl}</span><div class="nw-meta-right"><small>${esc(k)}${dt?' · '+esc(dt):''}</small>${wasRead?'<span class="nw-readmark">'+v2Icon('check')+' Okundu</span>':'<span class="nw-unread-dot" aria-label="Okunmadı" title="Okunmadı"></span>'}</div></div><b>${esc(t)}</b><p>${esc(String(s||'').slice(0,260))}</p><div class="nw-foot"><span>Oku ›</span><button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'Kaydedildi':'Kaydet'}</button></div>`;
   return `<article class="c nw-c ${cCls} ${(S.read||{})[item[3]]?'read':'unread'}" data-do="rn" data-v="${idx}" role="button" tabindex="0">${inner}</article>`;
 }
 const isSaved=it=>(S.saved||[]).some(e=>e[1][3]==it[3]);
@@ -872,7 +1042,7 @@ function openNewsModal(idx){
   const entry=NEWS_CUR[idx];if(!entry)return;
   const [cat,item]=entry;
   const [t,s,k,u,dt,body]=item;
-  const [lbl,bCls]=NW_META[cat]||['📰 Haber','nb-nba'];
+  const [lbl,bCls]=NW_META[cat]||['Haber','nb-nba'];
   const full=String(body||s||'').trim();
   const paras=full.split(/\n\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')||`<p>${esc(s||'')}</p>`;
   const ext=/^https?:\/\//.test(String(u||''))?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Kaynağa git ↗</a>`:'';
@@ -881,7 +1051,7 @@ function openNewsModal(idx){
     +`<h3 class="nm-title">${esc(t)}</h3>`
     +`<span class="nm-meta">${esc(k)}${dt?' · '+esc(dt):''}</span>`
     +`<div class="nm-body">${paras}</div>`
-    +`<div class="nm-act">${ext}<button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'✅ Kaydedildi':'🔖 Kaydet'}</button><button type="button" class="on" data-nmclose>Kapat</button></div>`;
+    +`<div class="nm-act">${ext}<button type="button" data-do="sv" data-v="${idx}">${isSaved(item)?'Kaydedildi':'Kaydet'}</button><button type="button" class="on" data-nmclose>Kapat</button></div>`;
   m.scrollTop=0;
   m.showModal();
 }
@@ -893,12 +1063,12 @@ const itemTs=([cat,x])=>newsTs(x[4]);
 const SLOTS=[[4,0],[10,0],[13,0],[15,0],[18,0]];
 function slot(dir){const now=Date.now(),all=[];for(const g of[-1,0,1]){const d=new Date(now+g*864e5);for(const[h,m]of SLOTS)all.push(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h,m))}return dir>0?all.find(t=>t>now):all.filter(t=>t<=now).pop()}
 const waiting=()=>(+NW.u||0)<slot(-1)-9e5&&Date.now()-slot(-1)<3*36e5;
-function cdText(){if(waiting())return '⏳ Yeni haberler hazırlanıyor…';const s=Math.floor((slot(1)-Date.now())/1000),p=n=>String(n).padStart(2,'0');return `⏱️ Yeni haberlere ${p(s/3600|0)}:${p(s/60%60|0)}:${p(s%60)} kaldı`}
+function cdText(){if(waiting())return 'Yeni haberler hazırlanıyor…';const s=Math.floor((slot(1)-Date.now())/1000),p=n=>String(n).padStart(2,'0');return `Yeni haberlere ${p(s/3600|0)}:${p(s/60%60|0)}:${p(s%60)} kaldı`}
 let lastPoll=0;
-setInterval(()=>{const e=$('#cd');if(e)e.textContent=cdText();if(waiting()&&Date.now()-lastPoll>12e4){lastPoll=Date.now();fetch('news-data.json?t='+lastPoll,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.u!=NW.u){NW=d;if(tab==0)draw()}}).catch(()=>{})}},1000);
+setInterval(()=>{if(!v2Started)return;const e=$('#cd');if(e)e.textContent=cdText();if(waiting()&&Date.now()-lastPoll>12e4){lastPoll=Date.now();fetch('news-data.json?t='+lastPoll,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.u!=NW.u){NW=d;if(tab==0)draw()}}).catch(()=>{})}},1000);
 function newsView(){
-  const flts=[['all','Tümü'],['nba','🏀 NBA'],['fb','💛 FB'],['cs2','🎯 CS2'],['f1','🏎️ F1'],['football','⚽ Futbol']];
-  flts.push(['saved','🔖 Kaydedilenler']);
+  const flts=[['all','Tümü'],...Object.entries(NW_META).map(([k,v])=>[k,v[0]])];
+  flts.push(['saved',v2Icon('bookmark')+' Kaydedilenler']);
   const bar=`<div class="nw-flt">${flts.map(([k,l])=>`<button type="button" class="${newsFlt==k?'on':''}" data-do="nf" data-v="${k}">${l}</button>`).join('')}</div>`;
   const buckets={
     nba:(NW.nba||[]).map(x=>['nba',x]),
@@ -913,29 +1083,30 @@ function newsView(){
     .filter(e=>{const r=(S.read||{})[e[1][3]];return !r||r==NW.u||isSaved(e[1])});
   const list=newsFlt=='saved'?(S.saved||[]):newsFlt=='all'?fresh:fresh.filter(e=>e[0]==newsFlt);
   const when=NW.u?new Date(+NW.u).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'henüz yok';
-  const info=`<div class="c"><b id="cd">${cdText()}</b><br><small>Son güncelleme: ${when}</small></div>`;
+  const info=`<div class="c nw-countdown">${v2Icon('clock')}<div><b id="cd">${cdText()}</b><small>Son güncelleme: ${when}</small></div></div>`;
   NEWS_CUR=list;
   const body=list.length?list.map(([cat,item],i)=>newsCard(cat,item,i)).join(''):'<div class="c"><small>Bu kategori için henüz haber verisi yok.</small></div>';
-  return `<h2>📰 Spor Haberleri</h2>`+info+bar+body;
+  return `<h2>Spor Haberleri</h2>`+info+bar+`<div class="nw-list">${body}</div>`;
 }
 const V=[
 newsView,
 matches,
 timetable,
 coursesView,
-calendarView
+calendarView,
+()=>window.JumboV2?.settingsHTML?.()||''
 ];
-function draw(){const now=new Date(),k=iso(now),td=(now.getDay()+6)%7,today=[...new Set(S.lessons.filter(l=>l.g==td).map(l=>l.n))];
-const ask=today.length&&!S.days[k]&&(now.getHours()*60+now.getMinutes()>=450);
-$('nav').innerHTML=['📰<br>Haber','🏆<br>Maçlar','🏫<br>Ders Programı','📚<br>Dersler','📅<br>Takvim'].map((t,i)=>`<button class="${i==tab?'on':''}" data-do="tab" data-v="${i}">${t}</button>`).join('');
+let v2LastPage=-1;
+function draw(){if(!v2Started)return;const now=new Date(),k=iso(now),td=(now.getDay()+6)%7,today=[...new Set(S.lessons.filter(l=>l.g==td).map(l=>l.n))];
+const ask=tab!==5&&today.length&&!S.days[k]&&(now.getHours()*60+now.getMinutes()>=450);
+const nav=$('nav'),main=$('main'),navItems=[['news','Haberler'],['trophy','Maçlar'],['clock','Program'],['school','Dersler'],['calendar','Takvim']];
+if(!nav.children.length)nav.innerHTML=navItems.map(([ico,t],i)=>`<button type="button" data-do="tab" data-v="${i}">${v2Icon(ico)}<span>${t}</span></button>`).join('');
+for(const b of nav.children){const active=+b.dataset.v===tab;b.classList.toggle('on',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+const sb=$('.v2-settings-btn');if(tab===5)sb.setAttribute('aria-current','page');else sb.removeAttribute('aria-current');
+if(tab===5&&v2LastPage===5&&main.dataset.page==='5'){nav.hidden=false;window.JumboV2?.refreshSettings?.();window.JumboDaily?.onDraw();return}
+const pageChanged=v2LastPage!==tab,previousPage=v2LastPage;v2LastPage=tab;main.dataset.page=String(tab);
 const reminder=ask?'':reminderHtml();
- $('main').innerHTML=ask?`<div class="c hi"><h2>🎒 Bugün okula gittin mi?</h2><p style="margin:0 0 12px"><small>Bugünkü derslerin: ${esc(today.join(', '))}</small></p><div class="r"><button class="on" data-do="yes">Evet</button><button data-do="no">Hayır</button></div></div>`:`<div id="reminder-slot">${reminder}</div>`+V[tab]();$('nav').hidden=!!ask;scheduleReminderHide();window.JumboDaily?.onDraw();if(tab===1&&!ask&&!fbStandingView){patchLivePanel();setTimeout(liveTick,0)}}
-$('#th').addEventListener('click',e=>{e.stopPropagation();const o=$('#tp').classList.toggle('open');$('#th').setAttribute('aria-expanded',o)});
-$('#tp').addEventListener('click',e=>{
-  const b=e.target.closest('[data-th]');if(!b)return;
-  theme=b.dataset.th;try{localStorage.asistanTema=theme;if(theme!='bej')localStorage.tema2=theme}catch(x){}
-  paint();$('#tp').classList.remove('open');$('#th').setAttribute('aria-expanded','false');
-});
+ $('main').innerHTML=ask?`<div class="c hi"><h2>Bugün okula gittin mi?</h2><p style="margin:0 0 12px"><small>Bugünkü derslerin: ${esc(today.join(', '))}</small></p><div class="r"><button class="on" data-do="yes">Evet</button><button data-do="no">Hayır</button></div></div>`:`<div id="reminder-slot">${reminder}</div>`+V[tab]();$('nav').hidden=!!ask;if(pageChanged){main.classList.remove('v2-enter');main.style.setProperty('--v2-slide',previousPage<0?'0px':tab>previousPage?'8px':'-8px');void main.offsetWidth;main.classList.add('v2-enter')}scheduleReminderHide();window.JumboDaily?.onDraw();if(tab===1&&!ask&&!fbStandingView){patchLivePanel();setTimeout(liveTick,0)}}
 function saveNote(c,silent){
   const el=$('#nt');if(!el||el.dataset.note!=c)return;
   S.notes[c]=el.value;
@@ -944,15 +1115,14 @@ function saveNote(c,silent){
 }
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id=='nt')saveNote(e.target.dataset.note,true)});
 document.addEventListener('click',e=>{
-  if(!e.target.closest('#tp')&&!e.target.closest('#th')){$('#tp').classList.remove('open');$('#th').setAttribute('aria-expanded','false')}
   const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,v=b.dataset.v,k=iso(new Date());
-  if(['rem-prev','rem-next','rem-dismiss'].includes(a)){reminderAction(a)}else if(a=='fener'){e.preventDefault();tab=1;mSub='el';fbStandingView='';draw();loadFB();scrollTo(0,0)}else if(a=='fb-standing'&&FB_LEAGUES[v]){fbStandingView=v;draw();loadFB(true);scrollTo(0,0)}else if(a=='fb-back'){fbStandingView='';draw();scrollTo(0,0)}else if(a=='fb-refresh'){loadFB(true)}else if(a=='sub'){mSub=v;fbStandingView='';draw();if(v==='el')loadFB();else{loadScores(false,true);loadNBA(false,true)}}else if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0);if(tab===1&&mSub==='mac'){loadScores(false,true);loadNBA(false,true)}};document.startViewTransition?document.startViewTransition(go):go()}
-  else if(a=='go'){const go=()=>{open=v;tab=3;draw();scrollTo(0,0)};document.startViewTransition?document.startViewTransition(go):go()}
+  if(['rem-prev','rem-next','rem-dismiss'].includes(a)){reminderAction(a)}else if(a=='fener'){e.preventDefault();tab=1;mSub='el';fbStandingView='';draw();loadFB();scrollTo(0,0)}else if(a=='fb-standing'&&FB_LEAGUES[v]){fbStandingView=v;draw();loadFB(true);scrollTo(0,0)}else if(a=='fb-back'){fbStandingView='';draw();scrollTo(0,0)}else if(a=='fb-refresh'){loadFB(true)}else if(a=='sub'){mSub=v;fbStandingView='';draw();if(v==='el')loadFB();else{loadScores(false,true);loadNBA(false,true)}}else if(a=='tab'){const go=()=>{tab=+v;draw();scrollTo(0,0);if(tab===1&&mSub==='mac'){loadScores(false,true);loadNBA(false,true)}};go()}
+  else if(a=='go'){const go=()=>{open=v;tab=3;draw();scrollTo(0,0)};go()}
   else if(a=='tadd'){addOpen=!addOpen;draw()}
   else if(a=='cf'){calFlt=v;draw()}
   else if(a=='nf'){newsFlt=v;draw()}
   else if(a=='rn'){openNewsModal(+v);const en=NEWS_CUR[+v];if(en&&!(S.read||{})[en[1][3]]){const live=new Set(['nba','fb','cs2','f1','football'].flatMap(k=>(NW[k]||[]).map(x=>x[3])));S.read=Object.fromEntries(Object.entries(S.read||{}).filter(([u])=>live.has(u)));S.read[en[1][3]]=NW.u||1;save()}}
-  else if(a=='sv'){const en=NEWS_CUR[+v];if(!en)return;const was=isSaved(en[1]);S.saved=was?S.saved.filter(x=>x[1][3]!=en[1][3]):[en,...(S.saved||[])];if($('#nmod').open)b.textContent=was?'🔖 Kaydet':'✅ Kaydedildi';save()}
+  else if(a=='sv'){const en=NEWS_CUR[+v];if(!en)return;const was=isSaved(en[1]);S.saved=was?S.saved.filter(x=>x[1][3]!=en[1][3]):[en,...(S.saved||[])];if($('#nmod').open)b.textContent=was?'Kaydet':'Kaydedildi';save()}
   else if(a=='td'){const n=new Date();month=new Date(n.getFullYear(),n.getMonth(),1);sel=iso(n);draw()}
   else if(a=='sn'){saveNote(v,false)}
   else if(a=='dc'){if(confirm(v+' dersi, tarihleri, notları ve devamsızlığıyla silinsin mi?')){S.lessons=S.lessons.filter(l=>l.n!=v);S.exams=S.exams.filter(x=>x.n!=v);delete S.abs[v];delete S.notes[v];if(open==v)open='';save()}}
@@ -965,7 +1135,8 @@ document.addEventListener('click',e=>{
   else if(a=='dl'&&confirm('Bu ders saati silinsin mi?')){S.lessons.splice(+v,1);save()}
   else if(a=='dx'&&confirm('Bu kayıt silinsin mi?')){S.exams.splice(+v,1);save()}
 });
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();o.s=(o.s||'').trim();o.h=(o.h||'').trim();S.lessons.push(o);open=o.n;addOpen=false}else{o.desc=(o.desc||'').trim();S.exams.push({...o,n:f.dataset.n})}save()});
+document.addEventListener('submit',e=>{const f=e.target;if(e.defaultPrevented||!(f.id==='lf'||f.classList.contains('ef')))return;e.preventDefault();const o=Object.fromEntries(new FormData(f));if(f.id=='lf'){if(o.b<=o.a)return alert('Bitiş saati başlangıçtan sonra olmalı');o.g=+o.g;o.n=o.n.trim();o.s=(o.s||'').trim();o.h=(o.h||'').trim();S.lessons.push(o);open=o.n;addOpen=false}else{o.desc=(o.desc||'').trim();S.exams.push({...o,n:f.dataset.n})}save()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-do=rn]')){e.preventDefault();e.target.click()}});
 $('#nmod').addEventListener('click',e=>{if(e.target===$('#nmod')||e.target.closest('[data-nmclose]'))$('#nmod').close()});
 const UP_NBA='https://djuliann.github.io/Gunluk-NBA-Guncelleme/nba-data.json';
 let lastNbaSync=0,nbaBusy=false,nbaSources={local:null,upstream:null};
@@ -980,6 +1151,7 @@ function mergeNBA(loc,up){
   return m;
 }
 function loadNBA(force=false,resume=false){
+  if(!v2Started)return;
   const day=nbaCycleDay(),inWindow=nbaWindow(),finalized=N.finalizedDay===day;
   if(nbaBusy||!force&&(finalized&&!resume&&lastNbaSync>0||lastNbaSync>0&&Date.now()-lastNbaSync<(inWindow&&!finalized?120000:900000)))return;
   nbaBusy=true;lastNbaSync=Date.now();
@@ -990,28 +1162,29 @@ function loadNBA(force=false,resume=false){
     nbaSources[key]=d;
     const fresh=mergeNBA(nbaSources.local,nbaSources.upstream);
     if(+fresh.u<+N.u)return;
-    N=fresh;if(tab!==2&&tab!==3)draw();window.JumboDaily?.refresh?.();
+    N=fresh;if([0,1,4].includes(tab))draw();window.JumboDaily?.refresh?.();
   };
   const jobs=[jsonTimed('nba-data.json'+q).then(d=>apply('local',d))];
   if(!finalized)jobs.push(jsonTimed(UP_NBA+q).then(d=>apply('upstream',d)));
   Promise.allSettled(jobs).finally(()=>{nbaBusy=false});
 }
-registerReminderEntry();restoreScores();restoreLive();
+restoreScores();restoreLive();
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){reminderHiddenAt=Date.now();return}
+  if(!v2Started)return;if(document.hidden){reminderHiddenAt=Date.now();return}
   if(reminderHiddenAt!==null&&Date.now()-reminderHiddenAt>=30000)registerReminderEntry();
   reminderHiddenAt=null;draw();loadNBA(false,true);loadScores(false,true);
 });
 window.addEventListener('focus',()=>{if(!document.hidden){loadNBA(false,true);loadScores(false,true)}});
 window.addEventListener('online',()=>{lastNbaSync=0;lastScoreSync=0;loadNBA();loadScores();loadFB(true)});
 setInterval(()=>{if(document.hidden||typeof navigator!=='undefined'&&navigator.onLine===false)return;const watching=tab===1&&mSub==='mac';if(nbaWindow()||watching){if(!nightLocked())loadScores();if(N.finalizedDay!==nbaCycleDay())loadNBA()}},120000);
-draw();loadNBA();loadScores();
+
 setInterval(liveTick,1000);
 window.addEventListener('online',()=>{liveInit=false;liveRequests.clear();liveTick()});
 window.addEventListener('focus',()=>{liveStaticLast=0;liveTick()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){liveStaticLast=0;liveTick()}});
 let lastFbSync=0,fbBusy=false,fbFetchError=false;
 function loadFB(force=false){
+  if(!v2Started)return;
   if(fbBusy||(!force&&Date.now()-lastFbSync<90000))return;
   lastFbSync=Date.now();fbBusy=true;
   const refresh=$('.fb-refresh');if(force&&refresh){refresh.disabled=true;refresh.textContent='Yenileniyor…'}
@@ -1022,28 +1195,12 @@ function loadFB(force=false){
     fbBusy=false;const b=$('.fb-refresh');if(force&&b){b.disabled=false;b.textContent=fbFetchError?'↻ Tekrar dene':'✓ Yenilendi';if(!fbFetchError)setTimeout(()=>{if(b.isConnected)b.textContent='↻ Yenile'},1500)}
   });
 }
-loadFB();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadFB()});
 window.addEventListener('focus',()=>loadFB());
 setInterval(()=>{if(!document.hidden&&tab===1&&mSub==='el')loadFB()},120000);
-fetch('news-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{NW=d;if(tab==0)draw()}).catch(()=>{});
-</script><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
-<style id="smooth">
-html{scroll-behavior:smooth}body,button,input,select,textarea{font-family:'Baloo 2',system-ui,sans-serif}
-body{-webkit-tap-highlight-color:transparent;padding-left:14px;padding-right:14px}
-nav{top:env(safe-area-inset-top,0px);margin:8px -6px;padding:6px;gap:2px;border-radius:24px;background:color-mix(in srgb,var(--bg,#0E1830) 78%,transparent);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0005}
-nav button{border:0!important;background:transparent!important;border-radius:18px!important;min-height:52px;line-height:1.15}
-nav button.on{background:var(--ac,#DDBB76)!important;box-shadow:0 4px 14px color-mix(in srgb,var(--ac,#DDBB76) 45%,transparent)}
-.c{border:0;border-radius:22px;padding:15px 16px;margin:12px 0;background:color-mix(in srgb,var(--card,#182648) 90%,transparent);box-shadow:0 6px 18px #0003}
-.c.hi{border:2px solid var(--ac,#DDBB76)}h2{margin:22px 0 8px;font-size:21px}
-main button,input,select{border-radius:16px}
-button,a.c,.c[data-do]{transition:transform .2s cubic-bezier(.3,2,.5,1),background-color .2s;touch-action:manipulation}
-button:active,a.c:active,.c[data-do]:active{transform:scale(.96)}
-main.in>*{animation:up .34s cubic-bezier(.2,.8,.2,1) backwards}
-main.in>:nth-child(2){animation-delay:.03s}main.in>:nth-child(3){animation-delay:.06s}main.in>:nth-child(4){animation-delay:.09s}main.in>:nth-child(n+5){animation-delay:.12s}
-@keyframes up{from{opacity:0;transform:translateY(14px)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main.in>*{animation:none}button{transition:none}}
-</style>
+function v2StartRuntime(){registerReminderEntry();draw();loadNBA();loadScores();loadFB();fetch('news-data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{NW=d;if(tab==0)draw()}).catch(()=>{});}
+</script>
+
 <script>
 (()=>{const m=document.querySelector('main'),n=document.querySelector('nav');let last,timer,x,y;
 new MutationObserver(()=>{const b=n.querySelector('.on'),v=b&&b.dataset.v;if(v===last)return;last=v;m.classList.add('in');clearTimeout(timer);timer=setTimeout(()=>m.classList.remove('in'),600)}).observe(m,{childList:true});
@@ -1052,132 +1209,41 @@ m.addEventListener('touchstart',e=>{x=null;if(e.touches.length>1||e.target.close
 m.addEventListener('touchend',e=>{if(x==null||n.hidden)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)/2)return;const t=n.querySelector('.on');const next=t&&(dx<0?t.nextElementSibling:t.previousElementSibling);if(next)next.click()},{passive:true});
 })();
 </script>
-<p id="syncWrap" style="text-align:center"><button type="button" id="syncBtn">🔄 Cihazları eşitle</button><br><small id="syncMsg"></small></p>
 <script>
-// Veriler senin GitHub hesabındaki gizli bir Gist'te tutulur; anahtar yalnızca bu cihazda durur.
-(()=>{const F='jumbo-veri.json',ls=localStorage,msg=t=>{document.querySelector('#syncMsg').textContent=t};let timer,busy=false;const wrap=document.querySelector("#syncWrap");const syncVisible=()=>{wrap.hidden=!!(ls.synced&&ls.ghToken&&ls.gistId)};syncVisible();
-async function api(path,method='GET',body){const r=await fetch('https://api.github.com'+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+ls.ghToken,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()}
+(()=>{
+const F='jumbo-veri.json',ls=localStorage;let timer,busy=false,error='',generation=0;
+function state(){return {busy,error,paired:!!(ls.synced&&ls.ghToken&&ls.gistId)}}
+function changed(){window.JumboV2?.refreshSettings?.()}
+function clean(){for(const k of ['ghToken','gistId','synced'])try{ls.removeItem(k)}catch{}}
+async function api(token,path,method='GET',body){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch('https://api.github.com'+path,{method,cache:'no-store',credentials:'omit',signal:c.signal,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error(r.status===401||r.status===403?'GitHub anahtarı geçersiz veya Gists izni yok.':'GitHub yanıtı: '+r.status);return await r.json()}finally{clearTimeout(t)}}
 const files=()=>({files:{[F]:{content:JSON.stringify(S)}}});
-async function sync(){if(!ls.ghToken||busy)return;busy=true;try{
- if(!ls.gistId){const g=(await api('/gists?per_page=100')).find(x=>x.files[F]);if(g)ls.gistId=g.id;else{ls.gistId=(await api('/gists','POST',{public:false,...files()})).id;ls.synced=1}}
- const R=JSON.parse((await api('/gists/'+ls.gistId)).files[F].content);
- const take=!ls.synced?confirm('Buluttaki kayıtlar bu cihaza alınsın mı? İptal: bu cihazdakiler buluta yazılır.'):(R.mt||0)>(S.mt||0);
- if(take){S=Object.assign({lessons:[],exams:[],abs:{},days:{},notes:{},saved:[]},R);ls.asistan=JSON.stringify(S);draw()}
- else if(!ls.synced||(S.mt||0)>(R.mt||0))await api('/gists/'+ls.gistId,'PATCH',files());
- ls.synced=1;msg('');syncVisible()}
- catch(e){wrap.hidden=false;msg('Eşitlenemedi ('+e.message+')')}finally{busy=false}}
-window.syncPush=()=>{clearTimeout(timer);timer=setTimeout(sync,1500)};
-document.querySelector('#syncBtn').onclick=()=>{if(!ls.ghToken){const t=prompt('GitHub anahtarını yapıştır (yalnızca Gists izni):');if(!t)return;ls.ghToken=t.trim()}sync()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});sync();
+function unpack(g){const f=g.files?.[F];if(!f||f.truncated||typeof f.content!=='string')throw Error('Bulut kaydı okunamadı.');const r=JSON.parse(f.content);if(!r||typeof r!=='object'||!Array.isArray(r.lessons)||!Array.isArray(r.exams))throw Error('Buluttaki Jumbo kaydı geçersiz.');return r}
+function receive(r){S=Object.assign({lessons:[],exams:[],abs:{},days:{},notes:{},saved:[]},r);ls.asistan=JSON.stringify(S);if(v2Started)draw()}
+async function connect(token){if(busy)return {ok:false,message:'Başka bir eşleştirme işlemi devam ediyor.'};token=String(token||'').trim();if(!token)return {ok:false,message:'Anahtarı gir.'};busy=true;error='';const gen=generation;changed();try{
+ const gists=await api(token,'/gists?per_page=100');if(gen!==generation)return {ok:false,message:'İşlem iptal edildi.'};if(!Array.isArray(gists))throw Error('GitHub Gist listesi okunamadı.');let g=gists.find(x=>x.files?.[F]);
+ if(g){const r=unpack(await api(token,'/gists/'+g.id));if(gen!==generation)return {ok:false,message:'İşlem iptal edildi.'};if(JSON.stringify(r)!==JSON.stringify(S)){
+   if(confirm('Daha önce kaydettiğin Jumbo verileri bulundu. Buluttaki dersler, sınavlar ve notlar bu cihaza alınsın mı?'))receive(r);
+   else if(confirm('Bu cihazdaki kayıtlar bulutun yerine yazılsın mı? Bu, buluttaki sürümü değiştirecektir.'))await api(token,'/gists/'+g.id,'PATCH',files());
+   else return {ok:false,message:'Eşleştirme iptal edildi; kayıtlar değiştirilmedi.'};
+ }}else g=await api(token,'/gists','POST',{public:false,...files()});
+ if(gen!==generation||!g?.id)return {ok:false,message:'Eşleştirme tamamlanmadı.'};ls.ghToken=token;ls.gistId=g.id;ls.synced='1';return {ok:true};
+ }catch(e){error=e.message||'Bağlantı kurulamadı.';return {ok:false,message:error}}finally{busy=false;changed()}}
+async function sync(force=false){if(!v2Started||busy||!state().paired)return false;busy=true;error='';const gen=generation,token=ls.ghToken,id=ls.gistId;changed();try{const r=unpack(await api(token,'/gists/'+id));if(gen!==generation)return false;if((r.mt||0)>(S.mt||0))receive(r);else if((S.mt||0)>(r.mt||0))await api(token,'/gists/'+id,'PATCH',files());return true}catch(e){error=e.message||'Eşitleme yapılamadı.';return false}finally{busy=false;changed()}}
+function disconnect(){generation++;clearTimeout(timer);clean();error='';changed()}
+window.JumboSync={state,connect,sync,disconnect};window.syncPush=()=>{clearTimeout(timer);timer=setTimeout(()=>sync(),1500)};document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 })();
+
 </script>
-<style>.nw-flt{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:6px}.nw-flt button{flex:1 0 auto}</style>
-<style>
-.nw-c.unread{border:2px solid var(--ac,#DDBB76);box-shadow:0 0 10px color-mix(in srgb,var(--ac,#DDBB76) 45%,transparent)}
-.nw-c.read{opacity:.6}
-</style>
-<style>
-.sub{display:flex;gap:6px;margin:4px 0 10px}.sub button{flex:1;font-size:13px;font-weight:800;padding:4px}
-.stars,.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.st,.gm{display:block;background:var(--card,#182648);border-radius:16px;padding:8px 10px;color:inherit!important;text-decoration:none;border:1px solid #ffffff14}
-.st{display:flex;flex-direction:column;text-align:center;border-top:3px solid var(--ac,#DDBB76)}.st small{font-size:11px;line-height:1.25}.st img{width:100%;height:76px;object-fit:contain;margin:2px 0}.st b{font-size:16px;line-height:1.2}.stl{font-size:12px;font-weight:800;color:var(--ac,#DDBB76)}
-.gm.hi{border:2px solid var(--ac,#DDBB76)}.ln{display:flex;align-items:center;gap:6px;line-height:1.3}.ln img,.gm img{width:22px!important;height:22px!important}.ln span:not([style]){flex:1;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ln b{font-size:17px}
-</style>
-<style>
-.sub a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:16px;border:1px solid #2C3D66;background:var(--card,#182648);color:inherit;text-decoration:none;font-size:13px;font-weight:800;padding:4px}
-.nh{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:4px;min-height:22px}.nh .tv-b{font-size:10px;padding:1px 6px}.ln span:not([style]){font-size:12.5px}
-/* Futbol, EuroLeague ve NBA ortak mac kartlari. */
-.match-card .ln{min-height:30px;gap:8px}
-.match-card .ln+.ln{margin-top:8px}
-.match-card .nh{margin-bottom:6px}
-.match-card .tags{margin-top:7px}
-.match-card .ln>.match-logo{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;overflow:hidden}
-.match-card .match-logo img{display:block;width:28px!important;height:28px!important;object-fit:contain;flex:none}
-.match-card .match-logo-beko img{width:30px!important;height:30px!important}
-.match-card .match-logo span{flex:none!important;width:30px!important;min-width:0!important;height:30px!important;font-size:9px!important;text-align:center;line-height:30px}
-.match-card .ln>span{min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.2}
-@media(max-width:360px){.match-grid{grid-template-columns:minmax(0,1fr)}.match-card .ln{gap:6px}.match-card .ln>span{font-size:12px}}
-.match-card .ln>b{flex:none}
-</style>
-<style>
-/* Ortak Fenerbahçe başlık ve puan durumu kartları */
-.fb-team-group{display:grid;gap:8px;font-family:'Baloo 2',system-ui,sans-serif}
-.fb-team-basket{margin-top:22px}
-.fb-team-head{display:flex;align-items:center;gap:10px;min-height:68px;padding:9px 12px}
-.fb-team-logo{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;overflow:hidden}
-.fb-team-head .fb-team-logo img{width:40px!important;height:40px!important;object-fit:contain}
-.fb-team-basket .fb-team-head .fb-team-logo img{width:46px!important;height:46px!important}
-.fb-team-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
-.fb-team-info b{font-size:17px;font-weight:800;overflow-wrap:anywhere}
-.fb-team-info small{color:#C3B798;font-size:13px;font-weight:500}
-.fb-team-rank{flex:none;margin-left:auto;text-align:right;white-space:nowrap;font-size:13px;font-weight:800;color:var(--ac,#DDBB76);font-variant-numeric:tabular-nums}
-.fb-standings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.fb-standings-single{grid-template-columns:minmax(0,1fr)}
-.fb-standing{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:48px;padding:7px 11px;border-radius:13px;transition:background-color .15s,border-color .15s,transform .15s}
-.fb-standing-text{min-width:0;display:flex;flex-direction:column;line-height:1.2}
-.fb-standing b{font-size:13px;font-weight:800;overflow-wrap:anywhere}
-.fb-standing small{font-size:11.5px;font-weight:500;color:#C3B798}
-.fb-standing-arrow{color:var(--ac,#DDBB76);font-size:16px;font-weight:700;flex:none}
-.fb-standing:hover,.fb-standing:focus-visible{border-color:var(--ac,#DDBB76);outline:none}
-.fb-standing:active{transform:scale(.98)}
-@media(max-width:360px){.fb-team-head{gap:7px;padding:8px 9px}.fb-team-info b{font-size:16px}.fb-team-info small,.fb-team-rank{font-size:12px}.fb-standing{padding:7px 8px}.fb-standing b{font-size:12px}}
-</style>
-<style>
-.bg{display:inline-block;margin:4px 4px 0 0;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid}
-.bg-po{color:#fff;border-color:#fff;background:#ffffff22}.bg-ff{color:#1a1300;background:#ffd23f;border-color:#ffd23f}.bg-iz{color:#6ff0b0;border-color:#6ff0b0;background:#6ff0b01f}.bg-cl{color:#c4b5fd;background:#7b3fe424;border-color:#a78bfa88}.bg-sl{color:#9aa6c4;border-color:#9aa6c455}
-</style>
-<style>.tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}.tags .bg,.tags .tv-b{margin:0;white-space:nowrap;font-size:9px;padding:2px 5px;letter-spacing:-.1px}</style>
-<style id="fb-standings-view">
-.fb-standing{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:48px}
-.fb-table-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
-.fb-table-top button{min-height:36px;font-size:13px;font-weight:700;padding:4px 12px}
-.fb-table-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
-.fb-table-tabs button{font-size:12px;font-weight:800;line-height:1.15;padding:5px 3px;min-width:0;overflow-wrap:anywhere}
-.fb-table-wrap{overflow-x:auto;padding:0;border-radius:15px;scrollbar-width:thin}
-.fb-table{width:100%;min-width:310px;border-collapse:collapse;table-layout:fixed;font-size:12px;font-variant-numeric:tabular-nums;text-align:center}
-.fb-table th{padding:9px 2px;color:#C3B798;font-weight:700;border-bottom:1px solid #ffffff26}
-.fb-table td{padding:7px 2px;border-bottom:1px solid #ffffff0f;vertical-align:middle}
-.fb-table th:first-child,.fb-table td:first-child{width:25px}
-.fb-table th:nth-child(2),.fb-table td:nth-child(2){width:37%;text-align:left;padding-left:3px}
-.fb-table-el th:nth-child(2),.fb-table-el td:nth-child(2){width:48%}
-.fb-table-team{display:flex;align-items:center;gap:5px;min-width:0;font-weight:700;line-height:1.2}
-.fb-table-team img{width:19px!important;height:19px!important;object-fit:contain}
-.fb-table-team span{min-width:0;overflow-wrap:anywhere}
-.fb-table .fb-me{background:color-mix(in srgb,var(--ac,#DDBB76) 13%,var(--card,#182648));color:var(--ac,#DDBB76);font-weight:800}
-.fb-table .fb-me td:first-child{box-shadow:inset 3px 0 var(--ac,#DDBB76)}
-.fb-table .fb-points{font-weight:800;color:var(--ac,#DDBB76)}
-.fb-table tbody tr:last-child td{border-bottom:0}
-.fb-table-note{display:flex;flex-direction:column;gap:3px;margin:9px 2px;line-height:1.35}
-@media(max-width:360px){.fb-table{font-size:11px}.fb-table-team img{width:16px!important;height:16px!important}.fb-table th:first-child,.fb-table td:first-child{width:21px}}
-</style>
-<style id="live-score-style">
-#live-zone:empty{display:none}[data-live-hide][hidden]{display:none!important}
-.live-heading{margin:15px 0 8px;font-size:20px;letter-spacing:-.35px}
-.gm.live-game{--live-accent:#60a5fa;--live-panel:#101b32;display:block;position:relative;isolation:isolate;margin:0 0 12px;padding:14px 14px 12px;border:1px solid #a2b4d426;border-radius:20px;background:radial-gradient(ellipse at 5% 0%,#3864ad32,transparent 57%),radial-gradient(ellipse at 100% 50%,#36d3a516,transparent 60%),linear-gradient(145deg,#1b2c4d,#101a30 76%);color:#f2f6ff!important;box-shadow:0 8px 20px #0002;overflow:hidden;text-decoration:none}
-.gm.live-kind-euro{--live-accent:#fbab62;background:radial-gradient(ellipse at 5% 0%,#eb8d3130,transparent 58%),linear-gradient(145deg,#25324b,#101a30 76%)}
-.gm.live-kind-football{--live-accent:#6ee7b7;background:radial-gradient(ellipse at 0% 0%,#208c7040,transparent 57%),linear-gradient(145deg,#1b3543,#101c30 80%)}
-.gm.live-fresh{border-color:color-mix(in srgb,var(--live-accent) 40%,#1b2944)}
-.live-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;line-height:1.15}
-.live-badge{display:inline-flex;align-items:center;gap:5px;color:#c3cfe1;background:#c9d5ed15;border:1px solid #c9d5ed25;border-radius:7px;padding:4px 7px;font:800 10px/1.1 system-ui,sans-serif;letter-spacing:.25px;white-space:nowrap}
-.live-fresh .live-badge{color:#ff9da5;background:#ff57651c;border-color:#ff64654b}.live-fresh .live-badge:before{content:'';width:7px;height:7px;border-radius:50%;background:#ff6577;box-shadow:0 0 8px #ff657799;animation:live-pulse 2s ease-in-out infinite}
-.live-league{font-size:12px;color:#b9c7df;font-weight:750;min-width:0;overflow-wrap:anywhere;flex:1}.live-clock{margin-left:auto;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;color:var(--live-accent);letter-spacing:.1px}
-.live-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:14px 0 12px;padding:10px 0 2px;align-items:start}
-.live-hero-team{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px}.live-hero-line{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;height:56px}.live-right .live-hero-line{flex-direction:row-reverse}
-.live-hero-logo{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;background:#e4edff0b;border:1px solid #b1c4e51e;border-radius:12px}.gm.live-game .live-hero-logo img{width:35px!important;height:35px!important;object-fit:contain}.live-hero-logo span{font-size:10px!important}
-.live-total{display:inline-block;flex:none;min-width:0;font:700 clamp(36px,10vw,49px)/1.12 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;color:#f2f6ff;font-variant-numeric:tabular-nums;transition:color .22s;white-space:nowrap}.live-total.live-leading{color:#8bf3c5}.live-total.live-tied{color:#bac6d7}.live-separator{position:absolute;left:50%;top:30px;transform:translateX(-50%);font:800 24px/1 system-ui,sans-serif;color:#71849f;pointer-events:none}
-.live-hero-name{font-size:13px;font-weight:800;line-height:1.15;color:#e0e8f6;overflow-wrap:anywhere}.live-right .live-hero-name{text-align:right}
-.live-kind-football .live-hero{margin:18px 0 10px}.live-kind-football .live-total{font-size:clamp(46px,13vw,62px)}
-.live-period-wrap{overflow-x:auto;border:1px solid #c6d8ff18;background:#080f204b;border-radius:12px;padding:3px 5px;margin:3px 0 0;scrollbar-width:thin}
-.live-score-table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font:600 12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;text-align:center;min-width:0;color:#dce6f7}.live-score-table th:first-child{width:72px;text-align:left}.live-score-table th:not(:first-child){min-width:22px}.live-score-table thead th{padding:5px 2px;font-size:10px;color:#93a5c3;font-weight:750}.live-score-table tbody th,.live-score-table td{padding:5px 2px;font-size:13px;border-radius:5px}.live-score-table .live-current-period{background:#6597ec20;color:#b6d5ff}.live-score-table thead .live-current-period{color:#dbeaff;background:#3768b458}
-.live-team{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#b8c8e1;line-height:1.1;white-space:nowrap}.live-logo{display:grid;place-items:center;width:19px;height:19px;flex:none}.gm.live-game .live-logo img{width:19px!important;height:19px!important;object-fit:contain}
-.live-detail{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;margin-top:10px;border-radius:10px;background:linear-gradient(110deg,#315c9c,#284d87);border:1px solid #6898e777;color:#f5f9ff;font-size:13px;font-weight:800;transition:filter .15s,transform .15s}.live-detail>span{font-size:15px}.gm.live-game:active .live-detail{filter:brightness(1.12);transform:scale(.99)}
-.live-flash{animation:live-score-flash .55s ease-out}@keyframes live-score-flash{0%{background:#75e8bc30}100%{background:transparent}}@keyframes live-pulse{0%,100%{opacity:1}50%{opacity:.55}}
-/* The old compact match/result layout stays; only numerical emphasis changes. */
-.match-score{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:24px;padding:1px 4px;border-radius:7px;color:#c3cedd;background:#8596b421;font:700 17px/22px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;letter-spacing:0}.match-score.score-win{color:#a9f1d2;background:#36d39918}.match-score.score-draw,.match-score.score-neutral{color:#c3cedd;background:#8596b421}.match-score.score-loss{color:inherit;background:#879bb315}.live-total,.live-score-table,.match-score{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-synthesis:none;text-shadow:none}.gm .ln>b.match-score{font-size:17px}.nba-result .match-score{min-width:33px;padding:2px 3px}.nba-result .ln{min-height:27px}.nba-result .ln+.ln{margin-top:2px}.nba-result .ln>span{min-width:0}
-@media(max-width:360px){.gm.live-game{padding:11px 10px 10px;border-radius:17px}.live-top{gap:5px}.live-league{font-size:11px}.live-clock{font-size:12px}.live-hero{gap:17px;margin:10px 0}.live-hero-logo{width:34px;height:34px;flex-basis:34px;border-radius:9px}.gm.live-game .live-hero-logo img{width:29px!important;height:29px!important}.live-total{font-size:35px;letter-spacing:0}.live-hero-name{font-size:12px}.live-separator{font-size:21px;top:32px}.live-score-table th:first-child{width:59px}.live-score-table td{font-size:12px}.live-score-table th,.live-score-table td{padding-left:1px;padding-right:1px}.gm.nba-result .ln>b.match-score{font-size:15px;min-width:29px;line-height:20px}}
-@media(prefers-reduced-motion:reduce){.live-flash,.live-fresh .live-badge:before{animation:none}.live-total,.live-detail{transition:none}}
-</style>
-</body></html>
+
+
+
+
+
+
+
+
+
+
 
 <script>
 if(typeof navigator!=='undefined'&&'serviceWorker' in navigator){
@@ -1198,28 +1264,12 @@ if(typeof navigator!=='undefined'&&'serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(warm).catch(()=>{});
 }
 </script>
-<style>
-#reminder-slot:empty{display:none}
-.reminder-card{padding:10px 12px 8px;overflow:hidden;position:relative;margin:8px 0 12px}
-.reminder-top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:5px}
-.reminder-top>small{flex:1;font-weight:700;color:var(--ac)}
-.reminder-count{font-size:11px;font-variant-numeric:tabular-nums;color:#c3b798}
-.reminder-top .reminder-dismiss{min-height:24px;width:26px;padding:0;border:0;background:transparent;font-size:20px;line-height:1}
-.reminder-main{display:flex;align-items:center;gap:8px}
-.reminder-main button{min-height:34px;width:30px;flex:0 0 30px;padding:0;font-size:21px}
-.reminder-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3;overflow-wrap:anywhere}
-.reminder-info b{font-size:13px}.reminder-date{color:var(--ac);font-weight:700;font-variant-numeric:tabular-nums}
-.reminder-track{height:3px;background:#ffffff20;border-radius:4px;overflow:hidden;margin-top:9px}
-.reminder-track i{display:block;width:100%;height:100%;background:var(--ac);transform-origin:left;animation:reminder-countdown var(--duration) linear forwards}
-@keyframes reminder-countdown{from{transform:scaleX(var(--remaining))}to{transform:scaleX(0)}}
-.nba-fresh{display:flex;align-items:center;margin:7px 0 8px}
-.nba-fresh small{font-size:11px;min-width:0}.nba-upcoming-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.nba-heading-date{margin-left:auto;min-width:0;text-align:right;position:relative;top:3px;font-size:.72em;font-weight:500;color:var(--ac,#DDBB76);opacity:.88;font-variant-numeric:tabular-nums;letter-spacing:0}
-</style>
+
 <script id="jumbo-daily-v19">
 /* Jumbo Günün Özeti — V18. No account, paid API or NBA recommendation badges. */
 (function(root){
 'use strict';
-const VERSION='v19', NAME='jumbo-display-name-v19', STORE='jumbo-daily-v18', WEATHER='jumbo-weather-v18', GEO='jumbo-location-v18';
+const VERSION='v2', NAME='jumbo-display-name-v19', STORE='jumbo-daily-v2', WEATHER='jumbo-weather-v18', GEO='jumbo-location-v18';
 const DAY=86400000, WEATHER_TTL=30*60000, MAX_STALE=24*3600000;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>Number.isFinite(v)?v.toLocaleString('tr-TR',{maximumFractionDigits:1}):'—';
@@ -1230,7 +1280,7 @@ function dayOffset(d,n){const z=new Date(d);z.setDate(z.getDate()+n);return z}
 function slot(d=new Date()){const h=d.getHours();return h>=5&&h<12?'morning':h>=16?'evening':null}
 function read(key,def={}){try{return JSON.parse(root.localStorage.getItem(key)||'null')??def}catch{return def}}
 function save(key,val){try{root.localStorage.setItem(key,JSON.stringify(val))}catch{}}
-function canOpen(d,seen){const s=slot(d);return !!s&&!seen[localDay(d)+'/'+s]}
+function canOpen(d,seen){const s=slot(d),prefs=read('jumbo-v2-daily-pref',{});return !!s&&prefs[s]!==false&&!seen[localDay(d)+'/'+s]}
 function markOpen(d){const s=slot(d);if(!s)return;const seen=read(STORE);const fresh=Object.fromEntries(Object.entries(seen).filter(([k])=>k.startsWith(localDay(d))));fresh[localDay(d)+'/'+s]=true;save(STORE,fresh)}
 function rainLabel(mm){return mm>8?'Çok yoğun yağış':mm>3?'Çok yağmurlu':mm>1?'Yağmurlu':'Hafif yağmurlu'}
 function windLabel(v){return v>=60?'Şiddetli rüzgâr':v>=40?'Çok rüzgârlı':v>=20?'Rüzgârlı':''}
@@ -1457,7 +1507,7 @@ function photo(p){const id=String(p?.id||'');return /^\d+$/.test(id)?'https://a.
 function img(url,cls){const u=safeImg(url);return u?'<img class="'+cls+'" src="'+u+'" alt="" loading="lazy" decoding="async">':''}
 function player(p,title,odd=false){if(!p)return '';return '<div class="jd-card jd-player"><div class="jd-player-label">'+esc(title)+'</div>'+img(photo(p),'jd-player-photo')+'<div class="jd-player-name">'+esc(p.name)+'</div><div class="jd-player-stats">'+esc(fmt(num(p.pts)))+' SAY · '+esc(fmt(num(p.reb)))+' RİB · '+esc(fmt(num(p.ast)))+' AST</div><div class="jd-player-note">'+esc(nbaTeam(p.team).name)+(odd&&finite(p.jump)?' · Ort. +'+fmt(num(p.jump)):p.fg?' · Şut '+esc(p.fg):'')+'</div></div>'}
 function side(team,score,win){return '<div class="jd-side">'+img(team.logo,'jd-side-logo')+'<div class="jd-side-name">'+esc(team.name)+'</div><div class="jd-score'+(win?' win':'')+'">'+esc(fmt(score))+'</div></div>'}
-function fixture(g){const at=new Date(g.at),time=Number.isFinite(g.at)?at.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+(localDay(at)!==localDay()?' · '+at.toLocaleDateString('tr-TR',{day:'numeric',month:'numeric'}):''):'';return '<div class="jd-card jd-fixture"><div class="jd-fixture-meta"><span>'+esc(time)+'</span>'+(g.live?'<span class="jd-live">● '+(g.liveStale?'Son skor':'CANLI')+'</span>':g.tv?'<span class="jd-tv">'+esc(g.tv)+'</span>':'')+'</div><div class="jd-team">'+img(g.a.logo,'')+esc(g.a.name)+'</div><span>'+(g.live&&finite(g.as)?esc(fmt(g.as)):'')+'</span><div class="jd-team">'+img(g.h.logo,'')+esc(g.h.name)+'</div><span>'+(g.live&&finite(g.hs)?esc(fmt(g.hs)):'')+'</span><div class="jd-league">'+esc(g.league)+'</div></div>'}
+function fixture(g){const at=new Date(g.at),time=Number.isFinite(g.at)?at.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+(localDay(at)!==localDay()?' · '+at.toLocaleDateString('tr-TR',{day:'numeric',month:'numeric'}):''):'';return '<div class="jd-card jd-fixture"><div class="jd-fixture-meta"><span>'+esc(time)+'</span>'+(g.live?'<span class="jd-live">● '+(g.liveStale?'Son skor':'CANLI')+'</span>':g.tv?'<span class="jd-tv">'+esc(g.tv)+'</span>':'')+'</div><div class="jd-team">'+img(g.a.logo,'')+esc(g.a.name)+'</div><span class="jd-live-score">'+(g.live&&finite(g.as)?esc(fmt(g.as)):'')+'</span><div class="jd-team">'+img(g.h.logo,'')+esc(g.h.name)+'</div><span class="jd-live-score">'+(g.live&&finite(g.hs)?esc(fmt(g.hs)):'')+'</span><div class="jd-league">'+esc(g.league)+'</div></div>'}
 function selectedFixtures(fixtures,now){const until=dayOffset(now,1);until.setHours(10,0,0,0);const midnight=dayOffset(now,1);midnight.setHours(0,0,0,0);const seen=new Set(),valid=fixtures.filter(g=>g&&!g.final&&Number.isFinite(g.at)&&(g.live||g.at>=+now)&&g.at<(g.league==='NBA'?+until:+midnight)).filter(g=>{const key=g.league+'|'+g.a.name+'|'+g.h.name+'|'+g.at;if(seen.has(key))return false;seen.add(key);return true});const other=valid.filter(g=>g.league!=='NBA'),ordered=valid.filter(g=>g.league==='NBA').sort((a,b)=>(Number(b.live)-Number(a.live))||(b.priority-a.priority)||a.at-b.at),marked=ordered.filter(g=>g.live||g.priority>0),nba=(marked.length?marked:ordered).slice(0,3);return [...other,...nba].sort((a,b)=>(Number(b.live)-Number(a.live))||a.at-b.at)}
 function renderSports(){
  const area=q('#jd-sports');if(!area)return;
@@ -1467,14 +1517,20 @@ function renderSports(){
  if(exams.length){html+='<div class="jd-exams">'+exams.map(e=>{const today=e.d===localDay(now),kind=String(e.k||'sınav').toLocaleLowerCase('tr-TR');return '<div class="jd-exam'+(today?'':' tomorrow')+'"><span class="jd-exam-icon">📚</span><div><strong>'+(today?'Unutma, bugün ':'Yarın ')+esc(kind)+' var!</strong><small>'+esc(e.n||'Ders')+(e.t?' · '+esc(e.t):'')+'</small></div></div>'}).join('')+'</div>'}
  if(mode==='morning'){
    html+='<h2 class="jd-section">NBA gecesinden</h2>';
-   if(stars.best||stars.odd)html+='<div class="jd-playergrid">'+player(stars.best,'⭐ Günün Oyuncusu')+player(stars.odd,'🔥 Beklenmeyen Performans',true)+'</div>';else html+='<div class="jd-empty">Gecenin oyuncu verileri hazır olduğunda burada görünecek.</div>';
+   if(stars.best||stars.odd)html+='<div class="jd-playergrid">'+player(stars.best,'Günün Oyuncusu')+player(stars.odd,'Beklenmeyen Performans',true)+'</div>';else html+='<div class="jd-empty">Gecenin oyuncu verileri hazır olduğunda burada görünecek.</div>';
  }
  html+='<h2 class="jd-section">Maç özetini sakın kaçırma</h2>';
  if(chosen)html+='<div class="jd-card jd-match">'+side(chosen.a,chosen.as,chosen.as>chosen.hs)+side(chosen.h,chosen.hs,chosen.hs>chosen.as)+'</div>';
  else html+='<div class="jd-empty">Tamamlanan NBA maçları geldiğinde öneri hazır olacak.</div>';
  html+='<h2 class="jd-section">'+(mode==='evening'?'Bu maçları kaçırma':'Bugün izlenebilecekler')+'</h2>';
  html+=fixtures.length?fixtures.map(fixture).join(''):'<div class="jd-empty">Kalan maçlar veriler geldikçe burada görünecek.</div>';
- if(lastSportsHTML!==html){area.innerHTML=html;lastSportsHTML=html;}
+ if(lastSportsHTML!==html){
+ const shape=x=>x.replace(/(<span class="jd-live-score">)[^<]*(<\/span>)/g,'$1$2');
+ if(lastSportsHTML&&shape(lastSportsHTML)===shape(html)){
+   const fresh=document.createElement('template');fresh.innerHTML=html;const cells=area.querySelectorAll('.jd-live-score'),values=fresh.content.querySelectorAll('.jd-live-score');
+   if(cells.length===values.length){cells.forEach((cell,i)=>{if(cell.textContent!==values[i].textContent){cell.textContent=values[i].textContent;cell.classList.remove('live-flash');void cell.offsetWidth;cell.classList.add('live-flash')}})}else area.innerHTML=html;
+ }else area.innerHTML=html;lastSportsHTML=html;
+}
 }
 
 function greeting(now=new Date()){
@@ -1496,7 +1552,7 @@ function createNews(){
  document.querySelector('nav').insertAdjacentElement('afterend',news);bindSurface(news);
 }
 function onDraw(force=false){
- if(!news)return;const visible=typeof tab!=='undefined'&&tab===0&&!document.querySelector('nav').hidden;
+ if(!news)return;if(!v2Started){news.hidden=true;return}const visible=typeof tab!=='undefined'&&tab===0&&!document.querySelector('nav').hidden;
  const wasVisible=!news.hidden;news.hidden=!visible;
  if(visible){renderGreetings();if(!document.hidden&&(force||!wasVisible)){renderWeather();ensureWeather()}}
 }
@@ -1523,7 +1579,7 @@ function bindSurface(surface){
 }
 function chooseMode(now){return slot(now)|| (now.getHours()>=12?'evening':'morning')}
 function show(auto=true){
- const now=new Date();if(auto&&!canOpen(now,read(STORE)))return false;
+ const now=new Date();if(!v2Started||auto&&!canOpen(now,read(STORE)))return false;
  create();if(!overlay.hidden)return false;
  mode=chooseMode(now);markOpen(now);lastFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
  renderGreetings();
@@ -1534,16 +1590,93 @@ function show(auto=true){
 }
 function hide(){if(!overlay||overlay.hidden)return;overlay.hidden=true;clearInterval(sportsTimer);sportsTimer=null;document.body.style.overflow=previousOverflow;try{lastFocus?.focus()}catch{}}
 
-function maybe(){if(!document.hidden&&canOpen(new Date(),read(STORE)))show(true)}
+function maybe(){if(v2Started&&!document.hidden&&canOpen(new Date(),read(STORE)))show(true)}
 function init(){
- createNews();maybe();onDraw();
+ createNews();onDraw();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){maybe();onDraw(true);if(overlay&&!overlay.hidden){renderGreetings();renderSports();ensureWeather()}}});
  root.addEventListener('pageshow',()=>{maybe();onDraw(true)});
  root.addEventListener('online',()=>{if((overlay&&!overlay.hidden)||(news&&!news.hidden)){const p=read(GEO,null);if(validCoord(p))getWeather(p,true);if(typeof liveTick==='function')liveTick()}});
 }
-root.JumboDaily={open:()=>show(false),close:hide,isOpen:()=>!!overlay&&!overlay.hidden,onDraw,refresh:()=>{if(overlay&&!overlay.hidden)renderSports()}};
+root.JumboDaily={open:()=>show(false),close:hide,isOpen:()=>!!overlay&&!overlay.hidden,onDraw,start:()=>{maybe();onDraw(true)},updateGreeting:renderGreetings,getLocation:()=>read(GEO,null),captureLocation:async()=>{const p=await position();save(GEO,p);if(!samePlace(p,currentWeather?.place))currentWeather=null;locationPanel=false;weatherErr='';if(v2Started)await getWeather(p,true);return p},clearLocation:()=>{++weatherRequest;try{localStorage.removeItem(GEO);localStorage.removeItem(WEATHER)}catch{}currentWeather=null;locationPanel=false;hydrationKey='';weatherErr='';renderWeather()},refresh:()=>{if(overlay&&!overlay.hidden)renderSports()}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(typeof window==='undefined'?globalThis:window);
+
+</script>
+
+
+
+<script id="jumbo-v2-runtime">
+/* V2 onboarding/settings. This script runs after the existing sports and weather modules. */
+(()=>{
+const NAME='jumbo-display-name-v19',SETUP='jumbo-v2-setup',PREF='jumbo-v2-notify',KEY='jumbo-v2-vapid';
+const el=id=>document.getElementById(id),read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const name=()=>String(read(NAME,'')||'');
+const card=(icon,title,contents,wide=false)=>`<section class="v2-setting-card${wide?' wide':''}"><div class="v2-setting-title">${v2Icon(icon)}${title}</div>${contents}</section>`;
+const status=(id,t='')=>`<div class="v2-status" id="${id}" role="status">${esc(t)}</div>`;
+const button=(kind,label,action,extra='')=>`<button type="button" class="v2-action ${kind}" data-v2="${action}" ${extra}>${label}</button>`;
+const prefs=()=>Object.assign({exam:true,fb:true,nba:false,enabled:false},read(PREF,{}));
+function showStatus(id,message,kind=''){const e=el(id);if(e){e.textContent=message;e.dataset.kind=kind}}
+function settingIcon(name){return v2Icon(name)}
+function pairLabel(){const t=window.JumboSync?.state();return t?.error?'Bağlantı hatası: eşleştirmeyi kontrol et.':t?.busy?'Eşitleniyor…':t?.paired?'Cihaz eşleştirildi.':'Cihaz henüz eşleştirilmedi.'}
+function locationLabel(){const p=window.JumboDaily?.getLocation?.();return p?`Kayıtlı konum: ${p.name||'Cihaz konumu'}`:'Konum izni isteğe bağlıdır.'}
+function notificationLabel(){if(!('Notification' in window)||!('serviceWorker' in navigator))return 'Bu tarayıcı sistem bildirimlerini desteklemiyor.';if(Notification.permission==='denied')return 'Bildirim izni kapalı. Tarayıcı/site ayarlarından açabilirsin.';return Notification.permission==='granted'&&prefs().enabled?'Bildirimler açık. Uygulama açıkken hatırlatmalar çalışır.':'Bildirimler henüz etkin değil.'}
+function settingsHTML(){
+ const p=prefs();
+ const themes=Object.entries(TM).map(([k,v])=>`<button type="button" class="v2-theme" data-v2-theme="${k}" aria-pressed="${k===theme}"><span class="v2-swatches"><i style="background:${v[1]}"></i><i style="background:${v[4]}"></i><i style="background:${v[3]}"></i></span>${esc(v[0])}</button>`).join('');
+ return `<h2>Ayarlar</h2><div class="v2-settings">`+
+ card('user','Profil',`<form id="v2-name-form"><label for="v2-name">Adın</label><div class="v2-row"><input id="v2-name" name="name" class="v2-field" maxlength="40" autocomplete="given-name" required value="${esc(name())}"><button class="v2-action primary" type="submit">Kaydet</button></div></form>${status('v2-profile-status')}`)+
+ card('palette','Görünüm',`<div class="v2-themes">${themes}</div>`)+
+ card('devices','Cihaz eşleştirme',`${status('v2-pair-status',pairLabel())}<div id="v2-pair-fields" ${window.JumboSync?.state()?.paired?'hidden':''}><label for="v2-token">GitHub eşleştirme anahtarı (Gists izni)</label><div class="v2-row"><input id="v2-token" type="password" autocomplete="off" class="v2-field" placeholder="Anahtar" spellcheck="false">${button('primary','Eşleştir','pair')}</div></div><div class="v2-row" id="v2-pair-actions" ${window.JumboSync?.state()?.paired?'':'hidden'}>${button('secondary','Şimdi eşitle','sync')}${button('','Bağlantıyı kaldır','disconnect')}</div>`)+
+ card('cloud','Hava durumu için konum bilgisi',`${status('v2-location-status',locationLabel())}<div class="v2-row">${button('secondary','Konumuma izin ver','gps')}${button('','Konumu kaldır','forget')}</div><p>Konum, hava tahmini için kullanılır. İstersen Haberler kartından şehir de seçebilirsin.</p>`)+
+ card('bell','Bildirimler',`${status('v2-notify-status',notificationLabel())}<div class="v2-row">${button('primary','Bildirimlere izin ver','notify-enable')}${button('','Test bildirimi','notify-test')}${button('','Kapat','notify-disable')}</div><label class="v2-toggle-row">Quiz ve sınavlar <input type="checkbox" data-v2-pref="exam" ${p.exam?'checked':''}></label><label class="v2-toggle-row">Fenerbahçe maçları <input type="checkbox" data-v2-pref="fb" ${p.fb?'checked':''}></label><label class="v2-toggle-row">NBA maçları <input type="checkbox" data-v2-pref="nba" ${p.nba?'checked':''}></label><details><summary>Arka plan bildirimleri (isteğe bağlı kurulum)</summary><div><p>Uygulama kapalıyken bildirim almak için özel bir Web Push göndericisi kurulması gerekir. Bu ayar yalnızca abonelik oluşturur; göndericiyi ayrıca kurmalısın.</p><label for="v2-vapid">VAPID public key</label><input class="v2-field" id="v2-vapid" autocomplete="off" spellcheck="false" value="${esc(read(KEY,''))}" placeholder="Göndericinin açık anahtarı"><div class="v2-row">${button('secondary','Abonelik oluştur','push-subscribe')}${button('','Aboneliği kopyala','push-copy')}${button('','Aboneliği kaldır','push-remove')}</div>${status('v2-push-status')}</div></details>`,true)+
+ card('sunrise','Günlük özet',`<p>Seçili zaman aralığında ilk girişte otomatik açılır.</p><label class="v2-toggle-row">Sabah (05.00–12.00) <input type="checkbox" data-v2-daily="morning" ${read('jumbo-v2-daily-pref',{}).morning!==false?'checked':''}></label><label class="v2-toggle-row">Akşam (16.00–00.00) <input type="checkbox" data-v2-daily="evening" ${read('jumbo-v2-daily-pref',{}).evening!==false?'checked':''}></label>${button('secondary','Özeti şimdi göster','summary')}`)+
+ card('database','Veri ve uygulama',`<p>Derslerin, sınavların ve kaydedilen haberlerin bu cihazda korunur. Görseller ve son spor verileri çevrimdışı kullanılabilir.</p><div class="v2-row">${button('secondary','Kurulum ekranını yeniden aç','restart')}</div><small>Jumbo V2 · Midnight J</small>`)+`</div>`;
+}
+function refreshSettings(){
+ if(!el('v2-pair-status'))return;const t=window.JumboSync?.state();showStatus('v2-pair-status',pairLabel(),t?.error?'error':t?.paired?'ok':'');const paired=!!t?.paired;
+ if(el('v2-pair-fields'))el('v2-pair-fields').hidden=paired;if(el('v2-pair-actions'))el('v2-pair-actions').hidden=!paired;
+ showStatus('v2-location-status',locationLabel());showStatus('v2-notify-status',notificationLabel());
+}
+function setupHTML(){return `<div class="v2-setup-inner"><div class="v2-setup-hero"><img src="icon.svg?v=3" alt="Jumbo"><h1>Jumbo'ya hoş geldin.</h1><p>Günün, senin için tek bir yerde.</p></div><form id="v2-setup-form" class="v2-setup-inner">`+
+ card('user','Adını gir',`<input id="v2-setup-name" name="name" class="v2-field" placeholder="Adın" aria-label="Adın" required maxlength="40" autocomplete="given-name" value="${esc(name())}">`)+
+ card('devices','Cihazlarını eşleştir <span class="v2-optional">İsteğe bağlı</span>',`<p>Bilgisayardan da kullanmak istiyorsan GitHub eşleştirme anahtarını (Gists izni) gir. Mevcut verilerin korunur.</p><div class="v2-row"><input id="v2-setup-token" type="password" class="v2-field" aria-label="GitHub eşleştirme anahtarı" placeholder="Eşleştirme anahtarı" autocomplete="off" spellcheck="false">${button('secondary','Eşleştir','setup-pair')}</div>${status('v2-setup-pair-status',window.JumboSync?.state()?.paired?pairLabel():'')}`)+
+ card('cloud','Hava durumu için konum bilgisi <span class="v2-optional">İsteğe bağlı</span>',`<p>Bulunduğun yere göre hava durumu ve günlük öneriler.</p><div class="v2-row">${button('secondary','Konumuma izin ver','setup-gps')}${button('','Konumu kaldır','setup-forget')}</div>${status('v2-setup-location-status',window.JumboDaily?.getLocation?.()?locationLabel():'')}`)+
+ `<button id="v2-finish" class="v2-action primary" type="submit">Jumbo'ya başla ${v2Icon('arrow')}</button>${status('v2-setup-status')}<p class="v2-setup-note">İsteğe bağlı izinleri daha sonra Ayarlar'dan değiştirebilirsin.</p></form></div>`}
+let runtimeStarted=false,setupBusy=false;
+function beginRuntime(){if(runtimeStarted)return;runtimeStarted=true;v2StartRuntime();window.JumboDaily?.start?.();window.JumboSync?.sync?.();checkNotices();setInterval(checkNotices,30000)}
+function setupOpen(){const s=el('v2-setup');s.innerHTML=setupHTML();s.hidden=false;document.body.classList.add('v2-pending');document.body.style.overflow='hidden';for(const e of [el('v2-top'),document.querySelector('nav'),document.querySelector('main'),el('jd-news')])if(e)e.inert=true;window.JumboDaily?.close?.();}
+function setupClose(){const s=el('v2-setup');s.hidden=true;document.body.classList.remove('v2-pending');document.body.style.overflow='';for(const e of [el('v2-top'),document.querySelector('nav'),document.querySelector('main'),el('jd-news')])if(e)e.inert=false;s.innerHTML='';}
+async function pair(setup){const input=el(setup?'v2-setup-token':'v2-token'),id=setup?'v2-setup-pair-status':'v2-pair-status',token=input?.value.trim();if(!token){showStatus(id,'Eşleştirme anahtarını gir.','error');return false}showStatus(id,'Bağlantı kuruluyor…');const result=await window.JumboSync.connect(token);if(result.ok){input.value='';showStatus(id,'Cihaz eşleştirildi.','ok');refreshSettings();return true}showStatus(id,result.message||'Eşleştirme tamamlanmadı.','error');return false}
+async function gps(setup){let id=setup?'v2-setup-location-status':'v2-location-status';showStatus(id,'Konum alınıyor…');try{await window.JumboDaily.captureLocation();showStatus(id,locationLabel(),'ok')}catch{showStatus(id,'Konum alınamadı. İstersen sonra şehir seçebilirsin.','error')}}
+async function finish(e){e.preventDefault();if(setupBusy)return;const n=el('v2-setup-name').value.trim();if(!n){showStatus('v2-setup-status','Lütfen adını gir.','error');return}setupBusy=true;el('v2-finish').disabled=true;try{if(el('v2-setup-token').value.trim()&&!await pair(true)){showStatus('v2-setup-status','Anahtarı düzelt veya isteğe bağlı alanı boş bırakarak devam et.','error');return}if(!write(NAME,n)||!write(SETUP,true)){showStatus('v2-setup-status','Cihaz kayıtlarına erişilemiyor. Tarayıcı depolama iznini kontrol et.','error');return}v2Started=true;tab=0;setupClose();if(runtimeStarted){draw();window.JumboDaily?.start?.();window.JumboSync?.sync?.()}else beginRuntime()}finally{setupBusy=false;const b=el('v2-finish');if(b)b.disabled=false}}
+async function swReg(){if(!('serviceWorker' in navigator))throw Error('Service worker desteği yok.');const reg=await navigator.serviceWorker.getRegistration('./');if(!reg?.active)throw Error('Uygulamayı internet açıkken yeniden aç ve tekrar dene.');return reg}
+function sendPref(reg,p){reg.active?.postMessage({type:'JUMBO_NOTIFICATION_PREFS',prefs:p})}
+async function savePrefs(p){write(PREF,p);try{sendPref(await swReg(),p)}catch{}showStatus('v2-notify-status',notificationLabel())}
+async function enableNotify(){if(!('Notification' in window)){showStatus('v2-notify-status','Bu tarayıcı bildirimleri desteklemiyor.','error');return false}let perm;try{perm=await Notification.requestPermission()}catch{perm='denied'}if(perm!=='granted'){showStatus('v2-notify-status','Bildirim izni verilmedi. Tarayıcı ayarlarından açabilirsin.','error');return false}await savePrefs({...prefs(),enabled:true});try{await swReg();showStatus('v2-notify-status',notificationLabel(),'ok');return true}catch(e){showStatus('v2-notify-status',e.message,'error');return false}}
+async function notify(title,body,tag,url='./',category='test'){let reg=await swReg();await reg.showNotification(title,{body,icon:'icon-192.png?v=3',badge:'icon-192.png?v=3',tag,renotify:false,data:{url,category}})}
+let noticeBusy=false;
+function localEvents(now){const events=[],add=(id,title,body,at,cat,lead)=>{if(Number.isFinite(at))events.push({id,title,body,at,cat,lead})};
+ for(const x of S.exams||[]){if(x.done||x.completed||!x.d)continue;const at=Date.parse(x.d+'T'+(x.t||'08:00')+':00');add('exam:'+x.d+'|'+x.t+'|'+x.n+'|'+x.k,'Unutma, bugün '+(String(x.k||'sınav').toLocaleLowerCase('tr-TR'))+' var!',x.n+(x.t?' · '+x.t:''),at,'exam',x.t?60:0)}
+ for(const x of E.football?.events||[]){if(!x.done&&x.timed!==false&&x.home&&x.away)add('fb:'+x.id,'Fenerbahçe maçı yaklaşıyor',x.home.name+' – '+x.away.name,Date.parse(x.date),'fb',30)}
+ for(const x of E.upcoming||[])add('el:'+x.gameCode,'Fenerbahçe Beko maçı yaklaşıyor',x.homeName+' – '+x.awayName,Date.parse(x.date+'T'+x.time+':00+03:00'),'fb',30);
+ for(const x of quickSchedule()?.next||[]){if(x.state==='pre')add('nba:'+x.id,'NBA maçı yaklaşıyor',(TN[x.a]||x.a)+' – '+(TN[x.h]||x.h),Date.parse(x.date),'nba',15)}
+ return events;
+}
+async function checkNotices(){if(noticeBusy||!v2Started||document.hidden||!('Notification' in window)||Notification.permission!=='granted'||!prefs().enabled)return;noticeBusy=true;try{const now=Date.now(),p=prefs(),seen=read('jumbo-v2-notice-seen',{}),kept=Object.fromEntries(Object.entries(seen).filter(([,t])=>now-t<3*86400000));for(const x of localEvents(now)){const target=x.at-x.lead*60000;if(!p[x.cat]||kept[x.id]||now<target||now>target+15*60000)continue;try{await notify(x.title,x.body,x.id,'./?open='+(x.cat==='exam'?'calendar':'matches'),x.cat);kept[x.id]=now}catch{}}write('jumbo-v2-notice-seen',kept)}finally{noticeBusy=false}}
+function vapidBytes(k){if(!/^[A-Za-z0-9_-]{87}$/.test(k))throw Error('Geçerli bir VAPID public key gir.');const a=atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=');const bytes=Uint8Array.from(a,x=>x.charCodeAt(0));if(bytes.length!==65||bytes[0]!==4)throw Error('VAPID public key geçersiz.');return bytes}
+async function pushAction(action){const id='v2-push-status';try{const reg=await swReg();if(!reg.pushManager)throw Error('Web Push bu tarayıcıda desteklenmiyor.');if(action==='push-remove'){const s=await reg.pushManager.getSubscription();if(s)await s.unsubscribe();showStatus(id,'Abonelik kaldırıldı.','ok');return}if(action==='push-subscribe'){const k=el('v2-vapid').value.trim(),applicationServerKey=vapidBytes(k);if(!await enableNotify())return;const old=await reg.pushManager.getSubscription();if(old&&read(KEY,'')!==k)throw Error('Önce eski aboneliği kaldır, sonra yeni anahtarla abone ol.');if(!old)await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});write(KEY,k);showStatus(id,'Abonelik oluşturuldu. Gönderici ayarlanmadıysa arka plan bildirimi henüz gelmez.','ok');return}const sub=await reg.pushManager.getSubscription();if(!sub)throw Error('Önce abonelik oluştur.');const {exam,fb,nba}=prefs();await navigator.clipboard.writeText(JSON.stringify({subscription:sub.toJSON(),preferences:{exam,fb,nba}}));showStatus(id,'Abonelik kopyalandı. Yalnızca kendi özel göndericinde kullan.','ok')}catch(e){showStatus(id,e.message||'İşlem tamamlanamadı.','error')}}
+document.addEventListener('submit',e=>{if(e.target.id==='v2-setup-form'){finish(e);return}if(e.target.id==='v2-name-form'){e.preventDefault();const n=el('v2-name').value.trim();if(n&&write(NAME,n)){window.JumboDaily?.updateGreeting?.();showStatus('v2-profile-status','Adın kaydedildi.','ok')}}});
+document.addEventListener('change',e=>{const k=e.target.dataset?.v2Pref;if(k&&['exam','fb','nba'].includes(k)){savePrefs({...prefs(),[k]:e.target.checked});showStatus('v2-push-status','Arka plan göndericisi varsa güncel abonelik ayarlarını yeniden kopyala.')}const d=e.target.dataset?.v2Daily;if(d&&['morning','evening'].includes(d))write('jumbo-v2-daily-pref',{...read('jumbo-v2-daily-pref',{}),[d]:e.target.checked})});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-v2-theme]');if(t){const k=t.dataset.v2Theme;if(TM[k]){theme=k;try{localStorage.asistanTema=k}catch{}paint();document.querySelectorAll('[data-v2-theme]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v2Theme===k)))}return}const b=e.target.closest('[data-v2]');if(!b)return;const a=b.dataset.v2;if(b.disabled)return;b.disabled=true;try{
+ if(a==='setup-pair'||a==='pair')await pair(a==='setup-pair');else if(a==='sync'){await window.JumboSync.sync(true);refreshSettings()}else if(a==='disconnect'){if(confirm('Cihaz bağlantısı kaldırılacak. Derslerin, notların ve buluttaki kayıtlar silinmeyecek. Devam edilsin mi?')){window.JumboSync.disconnect();refreshSettings()}}
+ else if(a==='gps'||a==='setup-gps')await gps(a==='setup-gps');else if(a==='forget'||a==='setup-forget'){window.JumboDaily?.clearLocation?.();showStatus(a==='setup-forget'?'v2-setup-location-status':'v2-location-status','Kayıtlı konum kaldırıldı.','ok')}
+ else if(a==='summary')window.JumboDaily?.open?.();else if(a==='restart'){if(confirm('Kurulum yeniden açılacak. Cihaz bağlantısı kaldırılır, diğer kayıtlar korunur. Devam edilsin mi?')){window.JumboSync.disconnect();v2Started=false;write(SETUP,false);setupOpen()}}
+ else if(a==='notify-enable')await enableNotify();else if(a==='notify-disable'){await savePrefs({...prefs(),enabled:false});try{const sub=await (await swReg()).pushManager?.getSubscription();if(sub)await sub.unsubscribe()}catch{}showStatus('v2-notify-status','Jumbo bildirimleri kapatıldı.','ok')}else if(a==='notify-test'){if(!('Notification' in window)||Notification.permission!=='granted'||!prefs().enabled){showStatus('v2-notify-status','Önce bildirimlere izin ver.','error');return}try{await notify('Jumbo V2','Bildirimlerin çalışıyor!','jumbo-test');showStatus('v2-notify-status','Test bildirimi gönderildi.','ok')}catch(x){showStatus('v2-notify-status',x.message,'error')}}else if(a.startsWith('push-'))await pushAction(a);
+ }finally{if(b.isConnected)b.disabled=false}});
+window.JumboV2={settingsHTML,refreshSettings};
+function init(){if(v2Started){setupClose();const target=new URLSearchParams(location.search).get('open');if(target==='calendar')tab=4;else if(target==='matches')tab=1;beginRuntime();if(target==='calendar'||target==='matches')window.JumboDaily?.close?.()}else setupOpen();if('serviceWorker' in navigator){navigator.serviceWorker.ready.then(reg=>sendPref(reg,prefs())).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>navigator.serviceWorker.ready.then(reg=>sendPref(reg,prefs())).catch(()=>{}));navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='JUMBO_OPEN'){const dest=e.data.page;tab=dest==='calendar'?4:dest==='matches'?1:0;window.JumboDaily?.close?.();if(v2Started){draw();scrollTo(0,0)}}})}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
 
 </script>
 </body></html>

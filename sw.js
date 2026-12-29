@@ -1,5 +1,5 @@
 /* Jumbo: only public app resources are cached. Never cache GitHub sync requests. */
-const SHELL='jumbo-shell-v19', DATA='jumbo-public-data-v1', IMAGES='jumbo-images-v1', FONTS='jumbo-fonts-v1';
+const SHELL='jumbo-shell-v20', DATA='jumbo-public-data-v1', IMAGES='jumbo-images-v1', FONTS='jumbo-fonts-v1';
 const base=new URL(self.registration.scope);
 const local=p=>new URL(p,base).href;
 const appFiles=['index.html','manifest.json','icon.svg','icon-192.png','icon-512.png','nba.html'];
@@ -53,8 +53,8 @@ self.addEventListener('fetch',event=>{
   if(same&&r.mode==='navigate'&&(p===''||p==='index.html'||p==='nba.html')){
     event.respondWith(networkFirst(r,SHELL,local(p==='nba.html'?'nba.html':'index.html'),4000));return;
   }
-  if(r.destination==='image'&&publicImage(u)){event.respondWith(imageCache(r));return;}
   if(same&&appFiles.includes(p)){event.respondWith(networkFirst(r,SHELL,local(p),4000));return;}
+  if(r.destination==='image'&&publicImage(u)){event.respondWith(imageCache(r));return;}
   if((u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com')&&(r.destination==='style'||r.destination==='font')){
     event.respondWith((async()=>{const c=await caches.open(FONTS),old=await c.match(r);if(old)return old;const res=await boundedFetch(r,4500);if(res.ok||res.type==='opaque')await store(c,r,res);return res;})());return;
   }
@@ -74,3 +74,10 @@ self.addEventListener('message',event=>{
     })());
   }
 });
+
+/* Notification preferences remain local in a separate cache, never in public sports data. */
+const NOTIFY_CACHE='jumbo-private-settings-v1',NOTIFY_KEY=local('__notification_preferences__');
+async function notificationPrefs(){try{const r=await (await caches.open(NOTIFY_CACHE)).match(NOTIFY_KEY);return r?await r.json():{enabled:false}}catch{return {enabled:false}}}
+self.addEventListener('message',e=>{if(e.data?.type!=='JUMBO_NOTIFICATION_PREFS')return;const p=e.data.prefs||{};e.waitUntil(caches.open(NOTIFY_CACHE).then(c=>c.put(NOTIFY_KEY,new Response(JSON.stringify({enabled:p.enabled===true,exam:p.exam===true,fb:p.fb===true,nba:p.nba===true}),{headers:{'Content-Type':'application/json'}}))))});
+self.addEventListener('push',e=>e.waitUntil((async()=>{let p;try{p=e.data?.json()}catch{return}if(!p||typeof p.title!=='string'||typeof p.body!=='string')return;const pref=await notificationPrefs();const cat=String(p.category||'test');if(!pref.enabled||!['test','exam','fb','nba'].includes(cat)||(cat!=='test'&&!pref[cat]))return;const page=cat==='exam'?'calendar':cat==='fb'||cat==='nba'?'matches':'news';await self.registration.showNotification(p.title.slice(0,100),{body:p.body.slice(0,250),icon:local('icon-192.png?v=3'),badge:local('icon-192.png?v=3'),tag:String(p.tag||'jumbo-push').slice(0,120),renotify:false,data:{url:local('./?open='+page),category:cat}})})()));
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{let u;try{u=new URL(e.notification.data?.url||'./',base);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))u=new URL('./',base)}catch{u=new URL('./',base)}const page=u.searchParams.get('open')||'news';for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true})){const v=new URL(c.url);if(v.origin===base.origin&&v.pathname.startsWith(base.pathname)&&!v.pathname.endsWith('nba.html')){c.postMessage({type:'JUMBO_OPEN',page});await c.focus();return}}await self.clients.openWindow(u.href)})())});
