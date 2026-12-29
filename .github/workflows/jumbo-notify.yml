@@ -1,0 +1,42 @@
+name: Jumbo V2 Bildirimleri (opsiyonel)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jumbo-notifications
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.JUMBO_PUSH_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Send private notification
+        env:
+          EVENT: ${{ github.event_name }}
+          JUMBO_PUSH_SUBSCRIPTION: ${{ secrets.JUMBO_PUSH_SUBSCRIPTION }}
+          JUMBO_VAPID_PRIVATE_KEY: ${{ secrets.JUMBO_VAPID_PRIVATE_KEY }}
+          JUMBO_VAPID_SUBJECT: ${{ secrets.JUMBO_VAPID_SUBJECT }}
+          JUMBO_GIST_TOKEN: ${{ secrets.JUMBO_GIST_TOKEN }}
+          JUMBO_GIST_ID: ${{ secrets.JUMBO_GIST_ID }}
+        run: |
+          if [ -z "$JUMBO_PUSH_SUBSCRIPTION" ] || [ -z "$JUMBO_VAPID_PRIVATE_KEY" ] || [ -z "$JUMBO_VAPID_SUBJECT" ]; then
+            echo 'Optional sender is not configured.'
+            exit 0
+          fi
+          python -m pip install pywebpush
+          if [ "$EVENT" = workflow_dispatch ]; then
+            python jumbo_notify.py --test
+          else
+            python jumbo_notify.py
+          fi
