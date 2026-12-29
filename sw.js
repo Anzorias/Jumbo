@@ -1,5 +1,5 @@
 /* Jumbo: only public app resources are cached. Never cache GitHub sync requests. */
-const SHELL='jumbo-shell-v20', DATA='jumbo-public-data-v1', IMAGES='jumbo-images-v1', FONTS='jumbo-fonts-v1';
+const SHELL='jumbo-shell-v21', DATA='jumbo-public-data-v1', IMAGES='jumbo-images-v1', FONTS='jumbo-fonts-v1';
 const base=new URL(self.registration.scope);
 const local=p=>new URL(p,base).href;
 const appFiles=['index.html','manifest.json','icon.svg','icon-192.png','icon-512.png','nba.html'];

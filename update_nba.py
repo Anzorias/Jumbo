@@ -567,6 +567,109 @@ def parse_summary_injuries(summary, away_code, home_code, bio_map=None):
     return by_team
 
 
+def extract_watch_evidence(ev, summary, away_code, home_code, away, home, away_q, home_q):
+    """Extract a compact, score-validated NBA watch record from the already fetched summary.
+
+    If play-by-play is absent, partial, inconsistent or score-corrected, retain only
+    known period/season facts. Never invent a late lead change from a final score.
+    """
+    def integer(x):
+        if x is None or isinstance(x, bool):
+            return None
+        try:
+            n = float(x)
+            return int(n) if n >= 0 and n.is_integer() else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    def clock_seconds(raw):
+        s = str(raw or '').strip()
+        try:
+            if ':' in s:
+                mm, ss = s.split(':', 1)
+                if not mm.isdigit() or not 0 <= float(ss) < 60:
+                    return None
+                return int(mm)*60+float(ss)
+            # ESPN may use a decimal value for the final minute.
+            if re.fullmatch(r'\d+(?:\.\d+)?', s):
+                return float(s)
+        except (TypeError, ValueError, OverflowError):
+            pass
+        return None
+
+    away_score, home_score = integer(away.get('score')), integer(home.get('score'))
+    if away_score is None or home_score is None or away_score == home_score:
+        return None
+    header = summary.get('header') or {}
+    if not isinstance(header, dict):
+        header = {}
+    season = ev.get('season') or header.get('season') or {}
+    if not isinstance(season, dict):
+        season = {}
+    season_type = integer(season.get('type'))
+    count = None
+    if len(away_q) == len(home_q) and 4 <= len(away_q) <= 10 and sum(away_q) == away_score and sum(home_q) == home_score:
+        # An overtime can occur only when regulation and earlier OT periods are tied.
+        if all(sum(away_q[:i]) == sum(home_q[:i]) for i in range(4, len(away_q))):
+            count = len(away_q)
+    comp = (ev.get('competitions') or [{}])[0]
+    status = comp.get('status') or ev.get('status') or {}
+    reported_period = integer(status.get('period'))
+    if count is None and reported_period is not None and 4 <= reported_period <= 10:
+        count = reported_period
+    result = {'id': str(ev.get('id') or ''), 'date': ev.get('date') or '', 'a': away_code, 'h': home_code,
+              'as': away_score, 'hs': home_score, 'periods': count, 'seasonType': season_type,
+              'timeline': False, 'deficit': None, 'clutch30': False, 'winningSeconds': None}
+    if count is None:
+        return result
+
+    plays = summary.get('plays')
+    if not isinstance(plays, list) or not plays:
+        return result
+    rows = []
+    for idx, p in enumerate(plays):
+        if not isinstance(p, dict):
+            continue
+        pr, clk = p.get('period'), p.get('clock')
+        period = integer(pr.get('number')) if isinstance(pr, dict) else integer(pr)
+        sec = clock_seconds(clk.get('displayValue')) if isinstance(clk, dict) else clock_seconds(clk)
+        av, hv = integer(p.get('awayScore')), integer(p.get('homeScore'))
+        if period is None or not 1 <= period <= count or sec is None or not 0 <= sec <= (720 if period <= 4 else 300) or av is None or hv is None:
+            continue
+        sequence = integer(p.get('sequenceNumber'))
+        rows.append((period, -sec, sequence if sequence is not None else idx, idx, av, hv, p.get('scoringPlay'), integer(p.get('scoreValue'))))
+    rows.sort(key=lambda x: x[:4])
+    if not rows or rows[-1][0] != count or rows[-1][4:6] != (away_score, home_score):
+        return result
+
+    winner_away = away_score > home_score
+    av = hv = max_deficit = 0
+    winning_seconds = None
+    at_30 = None
+    for period, neg_sec, _, _, next_a, next_h, scoring, score_value in rows:
+        sec = -neg_sec
+        da, dh = next_a-av, next_h-hv
+        if da < 0 or dh < 0 or (da and dh) or da+dh > 4:
+            return result
+        if da+dh and (scoring is not True and score_value is None or score_value is not None and score_value != da+dh):
+            return result
+        before = av-hv if winner_away else hv-av
+        after = next_a-next_h if winner_away else next_h-next_a
+        max_deficit = max(max_deficit, -before, -after)
+        if period == count and sec <= 30 and at_30 is None:
+            at_30 = abs(before)
+        if before <= 0 < after:
+            winning_seconds = sec if period == count else None
+        if after <= 0:
+            winning_seconds = None
+        av, hv = next_a, next_h
+    if (av, hv) != (away_score, home_score):
+        return result
+    result.update(timeline=True, deficit=max_deficit, clutch30=at_30 is not None and at_30 <= 3 and abs(av-hv) <= 5,
+                  winningSeconds=winning_seconds if winning_seconds is not None and winning_seconds <= 5 else None)
+    return result
+
+
 def fetch_prev_games(now_tr: datetime, bio_map=None, depth_by_id=None, depth_by_name=None, league_inj_by_team=None, roster_by_team=None, night_slate=None):
     base = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
     anchor = datetime.fromisoformat(night_slate).date() if night_slate else now_tr.astimezone(NBA_TZ).date()
@@ -606,6 +709,11 @@ def fetch_prev_games(now_tr: datetime, bio_map=None, depth_by_id=None, depth_by_
 
             try:
                 summary = fetch_json(f"{base}/summary", params={"event": ev["id"]})
+                try:
+                    watch = extract_watch_evidence(ev, summary, away_code, home_code, away, home, away_q, home_q)
+                except Exception:
+                    # A provider-specific play format must never disrupt existing boxscores.
+                    watch = None
                 bx = summary.get("boxscore") or {}
                 bx_teams = bx.get("teams") or []
                 bx_players = bx.get("players") or []
@@ -697,6 +805,7 @@ def fetch_prev_games(now_tr: datetime, bio_map=None, depth_by_id=None, depth_by_
                     det_list.append({
                         "s": star,
                         "gameDate": ev.get("date", ""),
+                        "watch": watch,
                         "t": [ts_away, ts_home],
                         "p": [pl_away, pl_home],
                         "dnp": [dnp_a, dnp_h],
@@ -1951,6 +2060,7 @@ def main(morning_final=False):
         "when": fmt_tr_full(now_tr),
         "prev": prev_games if prev_games else existing.get("prev", []),
         "det": det_list if prev_games else existing.get("det", []),
+        "watchEvidence": [d["watch"] for d in det_list if isinstance(d, dict) and d.get("watch")] if prev_games else existing.get("watchEvidence", []),
         "nextDay": next_day,
         "next": next_str,
         "trTv": tr_tv,

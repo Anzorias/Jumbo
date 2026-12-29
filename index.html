@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-v2.0"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="theme-color" content="#101727">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jumbo</title><meta name="jumbo-version" content="jumbo-v2.1"><meta name="apple-mobile-web-app-title" content="Jumbo"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="theme-color" content="#101727">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:520px;padding:0 14px 76px;background:linear-gradient(170deg,var(--mid,#14244a),var(--bg,#0E1830) 45%) fixed;min-height:100vh;color:#F0E6D0;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
@@ -316,7 +316,15 @@ main.v2-enter{animation:v2-slide .25s cubic-bezier(.2,.8,.2,1) both}@keyframes v
 @media(min-width:760px){.jd-news .jd-weather{max-width:620px}}
 
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head><body class="v2-pending"><header class="v2-top" id="v2-top"><div class="v2-brand"><img src="icon.svg?v=3" alt=""><span>Jumbo</span></div><button class="v2-settings-btn" type="button" data-do="tab" data-v="5" aria-label="Ayarlar"></button></header><nav aria-label="Ana menü"></nav><main></main><section class="v2-setup" id="v2-setup" role="dialog" aria-modal="true" aria-label="Jumbo ilk kurulum" hidden></section><dialog id="nmod"></dialog><script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="jumbo-watch-badges">
+/* Compact watch-reason cards. Colors encode the reason, not team or result. */
+.jd-watch-badges{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:7px;margin-top:5px;padding-top:10px;border-top:1px solid var(--line,#ffffff18)}
+.jd-watch-tag{--watch-color:#c1ccdb;--watch-bg:#8d9eb517;min-width:0;border-radius:11px;background:var(--watch-bg);border:1px solid color-mix(in srgb,var(--watch-color) 27%,transparent);padding:8px 9px;display:flex;flex-direction:column;gap:3px;line-height:1.25;color:var(--watch-color)}
+.jd-watch-label{display:flex;align-items:center;gap:6px;font-size:12px}.jd-watch-label .ico{width:15px;height:15px;color:var(--watch-color);flex:none}.jd-watch-label strong{font-weight:800;overflow-wrap:anywhere}.jd-watch-detail{font-size:10.5px;font-weight:600;line-height:1.35;color:var(--text,#edf1f7);opacity:.77;overflow-wrap:anywhere}
+.watch-gold{--watch-color:#e7c989;--watch-bg:#d8ac4920}.watch-mint{--watch-color:#95e3c4;--watch-bg:#41b98f1c}.watch-purple{--watch-color:#d3b4fb;--watch-bg:#a77af31d}.watch-orange{--watch-color:#ffc28f;--watch-bg:#f6a3571c}.watch-blue{--watch-color:#a8cbff;--watch-bg:#6ea8fa1a}.watch-neutral{--watch-color:var(--muted,#bbc7d7);--watch-bg:#95a9bc13}
+body[data-theme="ivory"] .watch-gold{--watch-color:#886226;--watch-bg:#dec48640}body[data-theme="ivory"] .watch-mint{--watch-color:#226f53;--watch-bg:#9adbbf38}body[data-theme="ivory"] .watch-purple{--watch-color:#7545ae;--watch-bg:#ccb5f336}body[data-theme="ivory"] .watch-orange{--watch-color:#9d5529;--watch-bg:#f3c7a948}body[data-theme="ivory"] .watch-blue{--watch-color:#345d9c;--watch-bg:#b3d3fc50}
+@media(max-width:345px){.jd-watch-badges{grid-template-columns:1fr}.jd-watch-tag{padding:7px 8px}}
+</style></head><body class="v2-pending"><header class="v2-top" id="v2-top"><div class="v2-brand"><img src="icon.svg?v=3" alt=""><span>Jumbo</span></div><button class="v2-settings-btn" type="button" data-do="tab" data-v="5" aria-label="Ayarlar"></button></header><nav aria-label="Ana menü"></nav><main></main><section class="v2-setup" id="v2-setup" role="dialog" aria-modal="true" aria-label="Jumbo ilk kurulum" hidden></section><dialog id="nmod"></dialog><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V2_ICON_PATHS={"news":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 8h4v4H7zM14 8h3m-3 4h3M7 16h10\"/>","trophy":"<path d=\"M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","school":"<path d=\"m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-1v6\"/>","calendar":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1\"/>","settings":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m10 3-.6 2.2-2 .9-2-.9-2.1 3.7 1.7 1.4v2.4l-1.7 1.4 2 3.7 2-.9 2 .9L10 21h4l.6-2.2 2-.9 2 .9 2.1-3.7-1.7-1.4v-2.4l1.7-1.4-2-3.7-2 .9-2-.9L14 3z\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/>","devices":"<rect x=\"2\" y=\"3\" width=\"15\" height=\"12\" rx=\"2\"/><path d=\"M7 19h4m-2-4v4\"/><rect x=\"15\" y=\"10\" width=\"7\" height=\"12\" rx=\"2\"/>","cloud":"<path d=\"M7 17H6a4 4 0 1 1 1-7.8A6 6 0 0 1 18 12a3 3 0 0 1 0 6h-2M9 20l1-2m3 3 1-2M3 4l2 1m3-3 1 2\"/>","palette":"<path d=\"M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.2-3.6c-1.2-1 .1-2.4 1.7-2.4H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9Z\"/><path d=\"M7 10h.01M11 7h.01m5 2h.01\" stroke-width=\"3\"/>","bell":"<path d=\"M5 17h14l-2-3V9a5 5 0 1 0-10 0v5zM10 20a2 2 0 0 0 4 0\"/>","sunrise":"<path d=\"M3 18h18M5 22h14M7 18a5 5 0 0 1 10 0M12 3v6m-3-3 3-3 3 3M3 10l3 3m15-3-3 3\"/>","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7\"/>","arrow":"<path d=\"M4 12h15m-6-6 6 6-6 6\"/>","check":"<path d=\"m3 12 4 4 8-8m-2 8 8-8\"/>","bookmark":"<path d=\"M6 4h12v17l-6-4-6 4z\"/>","nba":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M4 8c6 2 10 6 12 12M8 4c2 6 6 10 12 12M6 18 18 6\"/>","football":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m12 8 4 3-1.5 4.5h-5L8 11zM12 3v5m7 1-3 2m1 7-2.5-2.5m-7 2.5L9.5 15.5M5 9l3 2\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v3M3 12h3m12 0h3m-9 6v3\"/>","flag":"<path d=\"M5 21V4m0 1c5-3 9 3 14 0v10c-5 3-9-3-14 0\"/>","heart":"<path d=\"M20 6a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-4 4 2 10 8 15 6-5 12-11 8-15Z\"/>","note":"<path d=\"M4 3h16v18H4zM8 7h8m-8 4h8m-8 4h5\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","star":"<path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z\"/>"};const v2Icon=k=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+(V2_ICON_PATHS[k]||V2_ICON_PATHS.news)+'</svg>';
 let v2Started=false;try{v2Started=JSON.parse(localStorage.getItem('jumbo-v2-setup')||'false')===true;if(!localStorage.getItem('jumbo-v2-migrated')){for(const k of ['ghToken','gistId','synced'])localStorage.removeItem(k);localStorage.setItem('jumbo-v2-migrated','1')}}catch{};
@@ -1144,6 +1152,9 @@ function mergeNBA(loc,up){
   loc=loc||{};up=up||{};
   const useUp=up.prev&&((+up.u||0)>=(+loc.u||0)||!loc.prev);
   const m=useUp?Object.assign({},loc,up):Object.assign({},up,loc);
+  // The companion feed may be newer; keep our verified event evidence separately, matched by id/date/totals later.
+  if(Array.isArray(loc.watchEvidence))m.watchEvidence=loc.watchEvidence;
+  if(Array.isArray(loc.prev)&&Array.isArray(loc.det))m.watchDetailRows=loc.prev.map((row,i)=>({row,detail:loc.det[i]}));
   if(loc.ssportCal&&loc.ssportCal.length)m.ssportCal=loc.ssportCal;
   if(loc.f1Cal&&loc.f1Cal.length)m.f1Cal=loc.f1Cal;
   const hasFull=Array.isArray(loc.news)&&loc.news.some(x=>Array.isArray(x)&&x.length>=6&&String(x[5]||'').length>180);
@@ -1330,7 +1341,105 @@ function weatherModel(raw,mode='morning'){
 }
 function eventTime(d,t=''){if(!d)return NaN;if(/^\d{4}-\d\d-\d\d$/.test(d)){if(!t)return NaN;return Date.parse(d+'T'+String(t).slice(0,5)+':00+03:00')}return Date.parse(d)}
 function examRows(exams,now){const today=localDay(now),tomorrow=localDay(dayOffset(now,1));return (Array.isArray(exams)?exams:[]).filter(e=>e&&[today,tomorrow].includes(e.d)&&(!e.done&&!e.completed)).filter(e=>e.d!==today||!e.t||!finite(Date.parse(e.d+'T'+e.t))||Date.parse(e.d+'T'+e.t)>=+now).sort((a,b)=>String(a.d+' '+(a.t||'23:59')).localeCompare(b.d+' '+(b.t||'23:59')))}
-function finalChoice(games){const good=games.filter(g=>Number.isFinite(g.as)&&Number.isFinite(g.hs)&&g.as!==g.hs);return good.sort((a,b)=>Math.abs(a.as-a.hs)-Math.abs(b.as-b.hs)||String(a.id).localeCompare(String(b.id)))[0]||null}
+/* Jumbo NBA watch recommendations: only completed games and verified matching stats. */
+const watchInt=v=>{if(v===null||v===undefined||String(v).trim()==='')return null;const n=Number(v);return Number.isInteger(n)&&n>=0?n:null};
+const watchTotal=q=>Array.isArray(q)&&q.length&&q.every(x=>watchInt(x)!==null)?q.reduce((a,x)=>a+Number(x),0):null;
+const watchDate=v=>typeof v==='number'&&Number.isFinite(v)?v:Date.parse(v||'');
+const watchSameDate=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=120000;
+const watchSame=(g,a,h,as,hs,at,id)=>g.a.code===nbaCode(a)&&g.h.code===nbaCode(h)&&g.as===as&&g.hs===hs&&(Number.isFinite(g.at)?watchSameDate(g.at,at):false)&&(!id||!g.sourceId||String(id)===String(g.sourceId));
+const recordLimits=[['pts',100,'sayı'],['reb',55,'ribaund'],['ast',30,'asist'],['three',14,'üçlük'],['blk',17,'blok'],['stl',11,'top çalma']];
+// NBA 2026-27 Official Guide, Regular Season Single-Game Bests. A frozen reference,
+// not an assertion that a later game officially broke a record.
+const watchRecordSource='2026–27 NBA rehberi';
+const watchMake=(key,label,detail,tone,weight,icon)=>({key,label,detail,tone,weight,icon});
+const watchDoubleLine=p=>[['pts','SAY'],['reb','RİB'],['ast','AST'],['stl','TÇ'],['blk','BLK']].filter(([k])=>p[k]!==null&&p[k]>=10).map(([k,u])=>`${p[k]} ${u}`).join(' · ');
+function watchPlayerRows(detail,as,hs){
+ if(!Array.isArray(detail?.p)||detail.p.length!==2)return [];
+ const sides=[];
+ for(let i=0;i<2;i++){
+   const parsed=String(detail.p[i]||'').split(';').filter(Boolean).map(row=>{
+     const p=row.split(','),pts=watchInt(p[2]),reb=watchInt(p[3]),ast=watchInt(p[4]),stl=watchInt(p[5]),blk=watchInt(p[6]);
+     const three=/^\d+\/\d+$/.test(p[9]||'')?watchInt(p[9].split('/')[0]):null;
+     return {name:String(p[0]||'').trim(),pts,reb,ast,stl,blk,three,side:i};
+   });
+   // A missing/partial roster must not be associated with the wrong match or score line.
+   if(!parsed.length||parsed.some(p=>!p.name||p.pts===null)||parsed.reduce((s,p)=>s+p.pts,0)!==(i===0?as:hs))continue;
+   sides.push(...parsed);
+ }
+ return sides;
+}
+function watchPeriods(a,h,as,hs){
+ if(!Array.isArray(a)||!Array.isArray(h)||a.length!==h.length||a.length<4||a.length>10||watchTotal(a)!==as||watchTotal(h)!==hs)return null;
+ let av=0,hv=0,maxDeficit=0;const winAway=as>hs;
+ for(let i=0;i<a.length;i++){av+=Number(a[i]);hv+=Number(h[i]);maxDeficit=Math.max(maxDeficit,winAway?hv-av:av-hv);
+   // Additional periods are valid only when regulation and each preceding OT end tied.
+   if(i>=3&&i<a.length-1&&av!==hv)return null;
+ }
+ return {periods:a.length,deficit:maxDeficit};
+}
+function watchEvidence(g,n){
+ const list=Array.isArray(n?.watchEvidence)?n.watchEvidence:[];
+ return list.find(w=>w&&watchSame(g,w.a,w.h,watchInt(w.as),watchInt(w.hs),watchDate(w.date),w.id))||null;
+}
+function watchAttach(g,n){
+ const prev=Array.isArray(n?.prev)?n.prev:[],details=Array.isArray(n?.det)?n.det:[];
+ let detail=null,periods=null,players=[];
+ const candidates=[...prev.map((row,i)=>({row,detail:details[i],index:i})),...(Array.isArray(n?.watchDetailRows)?n.watchDetailRows:[])];
+ for(const candidate of candidates){
+   const r=candidate.row,d=candidate.detail;if(!Array.isArray(r)||r.length<4)continue;
+   let at=watchDate(d?.gameDate||r.find(x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT/.test(x)));
+   // When the fallback slate is the detailed source itself, use its own row/date;
+   // otherwise require exact teams + totals + game date (and id if published).
+   const direct=Number.isInteger(candidate.index)&&g.sourceIndex===candidate.index&&g.a.code===nbaCode(r[0])&&g.h.code===nbaCode(r[1])&&g.as===watchTotal(r[2])&&g.hs===watchTotal(r[3]);
+   if(!direct&&!watchSame(g,r[0],r[1],watchTotal(r[2]),watchTotal(r[3]),at,d?.watch?.id))continue;
+   if(direct&&!Number.isFinite(g.at)&&Number.isFinite(at))g={...g,at};
+   periods=periods||watchPeriods(r[2],r[3],g.as,g.hs);const p=watchPlayerRows(d,g.as,g.hs);if(p.length>players.length){players=p;detail=d||null}else if(!detail&&d)detail=d;
+ }
+ const evidence=watchEvidence(g,n)||(detail?.watch&&watchSame(g,detail.watch.a,detail.watch.h,watchInt(detail.watch.as),watchInt(detail.watch.hs),watchDate(detail.watch.date),detail.watch.id)?detail.watch:null);
+ return {...g,watchPeriods:periods,watchPlayers:players,watchEvidence:evidence};
+}
+function watchBadges(g){
+ const tags=[],push=(...x)=>tags.push(watchMake(...x)),margin=Math.abs(g.as-g.hs),players=g.watchPlayers||[],ev=g.watchEvidence||{},periods=g.watchPeriods;
+ if(!g.final||!Number.isInteger(g.as)||!Number.isInteger(g.hs)||!Number.isFinite(margin)||margin<=0)return [];
+ // Real, official pre-season benchmark only; don't call an unverified live record broken.
+ if(Number(ev.seasonType)===2){let record=null;for(const p of players)for(const [stat,limit,unit]of recordLimits)if(p[stat]!==null&&p[stat]>=limit&&(!record||p[stat]/limit>record.value/record.limit))record={p,unit,value:p[stat],limit};
+   if(record)push('record','Tarihi rekor eşiği',`${record.p.name} · ${record.value} ${record.unit} (${watchRecordSource}: ${record.limit})`,'gold',1200,'trophy');
+ }
+ let historic=null,star=null,td=null;
+ for(const p of players){
+   const values=[['pts',60,40,'sayı'],['reb',30,20,'ribaund'],['ast',25,15,'asist'],['three',12,8,'üçlük'],['blk',10,5,'blok'],['stl',10,5,'top çalma']];
+   const multi=[p.pts,p.reb,p.ast,p.stl,p.blk].filter(v=>v!==null&&v>=10).length;
+   if(multi>=4){const hit={p,value:multi,unit:'double',strength:2+multi/10,multi};if(!historic||hit.strength>historic.strength)historic=hit}
+   for(const [key,h,s,unit]of values){const value=p[key];if(value===null||value===undefined)continue;if(value>=h&&(!historic||value/h>historic.strength))historic={p,value,unit,strength:value/h};else if(value>=s&&(!star||value/s>star.strength))star={p,value,unit,strength:value/s}}
+   if(multi>=3&&(!td||p.pts>td.pts))td=p;
+ }
+ if(historic&&!tags.some(t=>t.key==='record'))push('historic',historic.multi>=4?'Quadruple-double':'Tarihi performans',historic.multi>=4?historic.p.name+' · '+watchDoubleLine(historic.p):`${historic.p.name} · ${historic.value} ${historic.unit}`,'gold',900,'star');
+ // Timeline-derived badges are trusted only with exact game/date match and a complete scoring stream.
+ if(ev.timeline===true){
+   const secs=Number(ev.winningSeconds),hasWinner=ev.winningSeconds!==null&&ev.winningSeconds!==undefined&&Number.isFinite(secs)&&secs>=0&&secs<=5;
+   if(hasWinner&&margin<=5)push('winner','Son saniye galibiyeti',secs===0?'Süre biterken galibiyet sayısı':`Bitime ${String(secs).replace('.',',')} sn kala öne geçti`,'mint',820,'clock');
+   else if(ev.clutch30===true&&margin<=5)push('clutch','Son 30 saniyeye kadar',`${margin} sayı farkla bitti`,'mint',620,'clock');
+ }
+ const count=ev.periods===null||ev.periods===undefined?null:watchInt(ev.periods),ot=Math.max(periods?.periods||0,count&&count>=4&&count<=10?count:0)-4;
+ if(ot>0)push('ot',ot===1?'Uzatmaya gitti':`${ot} uzatma`,ot===1?'48 dakika yetmedi':`${ot} ekstra periyot`,'purple',ot>=2?760:560,'clock');
+ const deficit=Math.max(periods?.deficit||0,ev.timeline===true&&watchInt(ev.deficit)!==null?Math.min(watchInt(ev.deficit),Math.max(g.as,g.hs)):0);
+ if(deficit>=15)push('comeback','Büyük geri dönüş',`${deficit} sayı geriden galibiyet`,'orange',deficit>=25?800:deficit>=20?690:470,'arrow');
+ if(!tags.some(x=>['winner','clutch'].includes(x.key))&&margin<=5)push('close',margin===1?'Tek sayılık fark':margin<=3?'Tek pozisyonluk fark':'Çekişmeli skor',`${margin} sayı farkla bitti`,'mint',margin<=3?410:300,'target');
+ if(star&&!historic&&!tags.some(t=>t.key==='record'))push('star',star.unit==='sayı'?`${star.value} sayılık performans`:star.unit==='üçlük'?'Üçlük yağmuru':'Yıldız performansı',`${star.p.name} · ${star.value} ${star.unit}`,'blue',star.value>=50&&star.unit==='sayı'?510:270,'star');
+ if(td&&!historic)push('triple','Triple-double',`${td.name} · ${watchDoubleLine(td)}`,'blue',310,'star');
+ const scorers=players.filter(p=>p.pts>=35);if(scorers.some(p=>p.side===0)&&scorers.some(p=>p.side===1))push('duel','Yıldız düellosu',scorers.sort((a,b)=>b.pts-a.pts).filter((p,i,a)=>a.findIndex(x=>x.side===p.side)===i).map(p=>`${p.name} ${p.pts}`).join(' · '),'blue',290,'trophy');
+ if(g.as+g.hs>=250&&Math.min(g.as,g.hs)>=115)push('points','Skor şöleni',`${g.as+g.hs} toplam sayı`,'orange',200,'nba');
+ return tags.sort((a,b)=>b.weight-a.weight||a.key.localeCompare(b.key));
+}
+function finalChoice(games){
+ const rows=games.filter(g=>g.final&&Number.isInteger(g.as)&&Number.isInteger(g.hs)&&g.as>=0&&g.hs>=0&&g.as!==g.hs).map(g=>{const tags=watchBadges(g),score=tags.length?tags[0].weight+Math.min(140,tags.slice(1).reduce((s,t)=>s+t.weight*.08,0)):0;return {...g,tags,watchRank:score}});
+ rows.sort((a,b)=>b.watchRank-a.watchRank||Math.abs(a.as-a.hs)-Math.abs(b.as-b.hs)||(b.at||0)-(a.at||0)||String(a.id).localeCompare(String(b.id)));
+ const best=rows[0];if(!best)return null;if(!best.tags.length)best.tags=[watchMake('fallback',rows.length>1?'Gecenin en düşük skor farkı':'Gecenin tamamlanan maçı',`${Math.abs(best.as-best.hs)} sayı fark`,'neutral',0,'nba')];return best;
+}
+function watchBadgeHtml(g){
+ const tags=(g.tags||[]).slice(0,3);return tags.length?'<div class="jd-watch-badges" aria-label="Bu maç neden izlenmeli?">'+tags.map(t=>'<div class="jd-watch-tag watch-'+esc(t.tone)+'"><div class="jd-watch-label">'+v2Icon(t.icon)+'<strong>'+esc(t.label)+'</strong></div><span class="jd-watch-detail">'+esc(t.detail)+'</span></div>').join('')+'</div>':'';
+}
+
 
 
 const ICONS={umbrella:'<path d="M2 12a10 10 0 0 1 20 0H2m10 0v7a3 3 0 0 0 6 0"/>',wind:'<path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M3 16h8a3 3 0 1 1-3 3"/>',rain:'<path d="M12 2C9 6 5 11 5 15a7 7 0 0 0 14 0c0-4-4-9-7-13Z"/>',shirt:'<path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z"/>'};
@@ -1442,7 +1551,7 @@ function nbaGame(g,final=false){
  if(!Number.isFinite(at)&&!Array.isArray(g)&&g.day)at=eventTime(g.day,g.time);
  const state=String(g.state??g.status?.type?.state??g.status??'');
  const live=state==='in'||state==='live'||g.live===true;
- return {id:String(g.id??a.code+'-'+h.code+'-'+at),a,h,as,hs,at,league:'NBA',live,final:final||state==='post'||g.done===true,priority:g.watch||g.recommended||g.tv?1:0};
+ return {id:String(g.id??a.code+'-'+h.code+'-'+at),sourceId:g.id??null,a,h,as,hs,at,league:'NBA',live,final:final||state==='post'||g.done===true,priority:g.watch||g.recommended||g.tv?1:0};
 }
 function footballGame(g){
  if(!g?.home||!g?.away||g.done)return null;
@@ -1490,7 +1599,7 @@ function currentStars(n,slate){
 function getSports(){
  const nba=typeof N!=='undefined'?N||{}:{},fb=typeof E!=='undefined'?E||{}:{},school=typeof S!=='undefined'?S||{}:{};
  const slate=typeof quickSchedule==='function'?quickSchedule():null;
- const finals=(slate?slate.results:Array.isArray(nba.prev)?nba.prev:[]).map(g=>nbaGame(g,true)).filter(Boolean);
+ const finals=(slate?slate.results:Array.isArray(nba.prev)?nba.prev:[]).map((raw,i)=>{const g=nbaGame(raw,true);if(!g)return null;if(!slate)g.sourceIndex=i;return watchAttach(g,nba)}).filter(Boolean);
  const upcoming=(slate?slate.next:typeof next==='function'&&typeof nextDate==='function'?next().map(([t,a,h])=>({a,h,date:nextDate()+'T'+t+':00+03:00',state:'pre'})):[]).map(g=>nbaGame(g)).filter(Boolean);
  const tvList=typeof getSSportCal==='function'?getSSportCal():[];
  for(const g of upcoming){
@@ -1520,7 +1629,7 @@ function renderSports(){
    if(stars.best||stars.odd)html+='<div class="jd-playergrid">'+player(stars.best,'Günün Oyuncusu')+player(stars.odd,'Beklenmeyen Performans',true)+'</div>';else html+='<div class="jd-empty">Gecenin oyuncu verileri hazır olduğunda burada görünecek.</div>';
  }
  html+='<h2 class="jd-section">Maç özetini sakın kaçırma</h2>';
- if(chosen)html+='<div class="jd-card jd-match">'+side(chosen.a,chosen.as,chosen.as>chosen.hs)+side(chosen.h,chosen.hs,chosen.hs>chosen.as)+'</div>';
+ if(chosen)html+='<div class="jd-card jd-match">'+side(chosen.a,chosen.as,chosen.as>chosen.hs)+side(chosen.h,chosen.hs,chosen.hs>chosen.as)+watchBadgeHtml(chosen)+'</div>';
  else html+='<div class="jd-empty">Tamamlanan NBA maçları geldiğinde öneri hazır olacak.</div>';
  html+='<h2 class="jd-section">'+(mode==='evening'?'Bu maçları kaçırma':'Bugün izlenebilecekler')+'</h2>';
  html+=fixtures.length?fixtures.map(fixture).join(''):'<div class="jd-empty">Kalan maçlar veriler geldikçe burada görünecek.</div>';
@@ -1630,7 +1739,7 @@ function settingsHTML(){
  card('cloud','Hava durumu için konum bilgisi',`${status('v2-location-status',locationLabel())}<div class="v2-row">${button('secondary','Konumuma izin ver','gps')}${button('','Konumu kaldır','forget')}</div><p>Konum, hava tahmini için kullanılır. İstersen Haberler kartından şehir de seçebilirsin.</p>`)+
  card('bell','Bildirimler',`${status('v2-notify-status',notificationLabel())}<div class="v2-row">${button('primary','Bildirimlere izin ver','notify-enable')}${button('','Test bildirimi','notify-test')}${button('','Kapat','notify-disable')}</div><label class="v2-toggle-row">Quiz ve sınavlar <input type="checkbox" data-v2-pref="exam" ${p.exam?'checked':''}></label><label class="v2-toggle-row">Fenerbahçe maçları <input type="checkbox" data-v2-pref="fb" ${p.fb?'checked':''}></label><label class="v2-toggle-row">NBA maçları <input type="checkbox" data-v2-pref="nba" ${p.nba?'checked':''}></label><details><summary>Arka plan bildirimleri (isteğe bağlı kurulum)</summary><div><p>Uygulama kapalıyken bildirim almak için özel bir Web Push göndericisi kurulması gerekir. Bu ayar yalnızca abonelik oluşturur; göndericiyi ayrıca kurmalısın.</p><label for="v2-vapid">VAPID public key</label><input class="v2-field" id="v2-vapid" autocomplete="off" spellcheck="false" value="${esc(read(KEY,''))}" placeholder="Göndericinin açık anahtarı"><div class="v2-row">${button('secondary','Abonelik oluştur','push-subscribe')}${button('','Aboneliği kopyala','push-copy')}${button('','Aboneliği kaldır','push-remove')}</div>${status('v2-push-status')}</div></details>`,true)+
  card('sunrise','Günlük özet',`<p>Seçili zaman aralığında ilk girişte otomatik açılır.</p><label class="v2-toggle-row">Sabah (05.00–12.00) <input type="checkbox" data-v2-daily="morning" ${read('jumbo-v2-daily-pref',{}).morning!==false?'checked':''}></label><label class="v2-toggle-row">Akşam (16.00–00.00) <input type="checkbox" data-v2-daily="evening" ${read('jumbo-v2-daily-pref',{}).evening!==false?'checked':''}></label>${button('secondary','Özeti şimdi göster','summary')}`)+
- card('database','Veri ve uygulama',`<p>Derslerin, sınavların ve kaydedilen haberlerin bu cihazda korunur. Görseller ve son spor verileri çevrimdışı kullanılabilir.</p><div class="v2-row">${button('secondary','Kurulum ekranını yeniden aç','restart')}</div><small>Jumbo V2 · Midnight J</small>`)+`</div>`;
+ card('database','Veri ve uygulama',`<p>Derslerin, sınavların ve kaydedilen haberlerin bu cihazda korunur. Görseller ve son spor verileri çevrimdışı kullanılabilir.</p><div class="v2-row">${button('secondary','Kurulum ekranını yeniden aç','restart')}</div><small>Jumbo V2.1 · Midnight J</small>`)+`</div>`;
 }
 function refreshSettings(){
  if(!el('v2-pair-status'))return;const t=window.JumboSync?.state();showStatus('v2-pair-status',pairLabel(),t?.error?'error':t?.paired?'ok':'');const paired=!!t?.paired;
