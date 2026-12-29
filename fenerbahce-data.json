@@ -1,6 +1,6 @@
 {
-  "u": 1798577672040,
-  "when": "29 Aralık 2026 Salı",
+  "u": 1798579136473,
+  "when": "30 Aralık 2026 Çarşamba",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
   "record": "15-5",
@@ -665,10 +665,10 @@
       12,
       "HTA",
       "Hapoel TLV",
-      19,
-      9,
+      20,
       10,
-      32
+      10,
+      34
     ],
     [
       13,
@@ -717,20 +717,20 @@
     ],
     [
       18,
-      "TEL",
-      "Maccabi",
-      19,
-      5,
-      14,
-      -144
-    ],
-    [
-      19,
       "MUN",
       "Bayern Munich",
       19,
       5,
       14,
+      -146
+    ],
+    [
+      19,
+      "TEL",
+      "Maccabi",
+      20,
+      5,
+      15,
       -146
     ],
     [
@@ -761,8 +761,8 @@
     "IST": 15,
     "BAS": 16,
     "BES": 17,
-    "TEL": 18,
-    "MUN": 19,
+    "MUN": 18,
+    "TEL": 19,
     "ASV": 20
   },
   "football": {
@@ -2380,6 +2380,6 @@
     "PAN": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
   },
   "standingsSource": "computed",
-  "standingsUpdated": 1798575951808,
+  "standingsUpdated": 1798579135372,
   "standingsSeason": "E2026"
 }
