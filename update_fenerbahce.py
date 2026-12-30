@@ -454,7 +454,7 @@ def player_box_complete(raw, kind):
     """A finalized match should actually include individual stats for both teams."""
     if kind == "e":
         teams=raw.get("Stats") or raw.get("stats") or []
-        return sum(any(isinstance(p,dict) and any(p.get(k) is not None for k in ("Points","points","Minutes","minutes","TotalRebounds","FieldGoalsMade2","PTS","MIN")) for p in (t.get("Players") or t.get("players") or [])) for t in teams if isinstance(t,dict))>=2
+        return sum(any(isinstance(p,dict) and any(p.get(k) is not None for k in ("Points","points","Minutes","minutes","TotalRebounds","FieldGoalsMade2","PTS","MIN")) for p in (t.get("PlayersStats") or t.get("playersStats") or t.get("Players") or t.get("players") or [])) for t in teams if isinstance(t,dict))>=2
     ids=set()
     for t in (raw.get("rosters") or []):
         if not isinstance(t,dict): continue
@@ -534,7 +534,7 @@ def refresh_match_details(payload, now):
                     mini["commentary"]=[x for x in raw["commentary"] if isinstance(x,dict) and any(x.get(k) for k in ("scoringPlay","yellowCard","redCard","substitution"))]
             else:
                 stats=raw.get("Stats") or raw.get("stats") or []
-                if not isinstance(stats,list) or not any(isinstance(x,dict) and (x.get("Players") or x.get("players")) for x in stats):
+                if not isinstance(stats,list) or not any(isinstance(x,dict) and (x.get("PlayersStats") or x.get("playersStats") or x.get("Players") or x.get("players")) for x in stats):
                     continue
                 mini={k:raw[k] for k in ("Stats","stats","ByQuarter","EndOfQuarter") if k in raw}
             # Do not write new timestamps into static snapshots if data is unchanged.
