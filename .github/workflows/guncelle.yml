@@ -57,8 +57,8 @@ jobs:
           score_slot = extra or schedule == "17,47 * * * *"
           nba = manual or window and not locked and score_slot
           details = not live_only and not standings_only and window and locked and full.get("finalizedDay") != day
-          live = manual or live_only and subprocess.check_output([sys.executable,"update_live.py","--plan"],text=True).strip()=="true"
-          standings = manual or (live_only or standings_only) and subprocess.check_output([sys.executable,"update_standings.py","--plan"],text=True).strip()=="true"
+          live = manual or live_only and subprocess.check_output([sys.executable,"scripts/update_live.py","--plan"],text=True).strip()=="true"
+          standings = manual or (live_only or standings_only) and subprocess.check_output([sys.executable,"scripts/update_standings.py","--plan"],text=True).strip()=="true"
           plan = dict(news=news, fener=fener, nba=nba, details=details, live=live, standings=standings, work=any((news,fener,nba,details,live,standings)))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               for k,v in plan.items(): f.write(f"{k}={str(bool(v)).lower()}\n")
@@ -69,7 +69,7 @@ jobs:
         with:
           python-version: '3.13'
       - if: steps.plan.outputs.work == 'true'
-        run: pip install -r requirements.txt
+        run: pip install -r scripts/requirements.txt
       - name: NBA gece skorlari
         id: nba_scores
         if: steps.plan.outputs.nba == 'true'
@@ -78,30 +78,30 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           if [ "$EVENT" = workflow_dispatch ]; then
-            python update_nba_scores.py --force
+            python scripts/update_nba_scores.py --force
           elif [ "$SCHEDULE" = '57 6 * * *' ]; then
-            python update_nba_scores.py --final
+            python scripts/update_nba_scores.py --final
           else
-            python update_nba_scores.py
+            python scripts/update_nba_scores.py
           fi
       - name: Haberler
         if: ${{ always() && steps.plan.outputs.news == 'true' }}
-        run: python update_news.py
+        run: python scripts/update_news.py
       - name: Fenerbahce
         if: ${{ always() && steps.plan.outputs.fener == 'true' }}
-        run: python update_fenerbahce.py
+        run: python scripts/update_fenerbahce.py
       - name: Lig puan tablolari
         if: ${{ always() && steps.plan.outputs.standings == 'true' }}
-        run: python update_standings.py
+        run: python scripts/update_standings.py
       - name: NBA gunluk ayrintilar
         if: ${{ always() && (steps.plan.outputs.details == 'true' || steps.nba_scores.outputs.finalize == 'true') }}
-        run: python update_nba.py --morning-final
+        run: python scripts/update_nba.py --morning-final
       - name: Canli skorlar
         if: ${{ always() && steps.plan.outputs.live == 'true' }}
         env:
           EVENT: ${{ github.event_name }}
         run: |
-          if [ "$EVENT" = workflow_dispatch ]; then python update_live.py --force; else python update_live.py; fi
+          if [ "$EVENT" = workflow_dispatch ]; then python scripts/update_live.py --force; else python scripts/update_live.py; fi
       - name: Kaydet ve yayinla
         if: ${{ always() && steps.plan.outputs.work == 'true' }}
         env:
@@ -109,6 +109,26 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Compact existing snapshots even if a provider had no new results.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ("fenerbahce-data.json", "nba-data.json", "news-data.json", "standings-watch.json", "nba-scores.json", "live-data.json"):
+              path = Path(name)
+              try:
+                  before = path.read_bytes()
+                  obj = json.loads(before)
+                  if not isinstance(obj, dict):
+                      continue
+                  after = (json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+                  if len(after) < len(before):
+                      tmp = path.with_suffix(".compact.tmp")
+                      tmp.write_bytes(after)
+                      tmp.replace(path)
+                      print(f"{name}: {len(before)} -> {len(after)} bytes")
+              except (OSError, ValueError) as exc:
+                  print(f"Compact skipped for {name}: {type(exc).__name__}")
+          PY
           git add news-data.json fenerbahce-data.json nba-data.json
           if [ -f nba-scores.json ]; then git add nba-scores.json; fi
           if [ -f live-data.json ]; then git add live-data.json; fi

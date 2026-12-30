@@ -36,7 +36,7 @@ jobs:
           fi
           python -m pip install pywebpush
           if [ "$EVENT" = workflow_dispatch ]; then
-            python jumbo_notify.py --test
+            python scripts/jumbo_notify.py --test
           else
-            python jumbo_notify.py
+            python scripts/jumbo_notify.py
           fi
