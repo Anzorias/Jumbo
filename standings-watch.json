@@ -2,14 +2,14 @@
   "tur.1": {
     "season": 2026,
     "attempt": 4,
-    "retryAt": 1798660516,
-    "next": 1798660516
+    "retryAt": 1798664381,
+    "next": 1798664381
   },
   "uefa.champions": {
     "season": 2026,
     "attempt": 4,
-    "retryAt": 1798660516,
-    "next": 1798660516
+    "retryAt": 1798664381,
+    "next": 1798664381
   },
   "euroleague": {
     "season": 2026,
@@ -3448,8 +3448,8 @@
       }
     },
     "observed": "046dc1818e7027c9c441334354051a7337da9568577492f011a4129f222cec82",
-    "attempt": 1,
-    "retryAt": 1798660255,
-    "next": 1798660255
+    "attempt": 2,
+    "retryAt": 1798661381,
+    "next": 1798661381
   }
 }
