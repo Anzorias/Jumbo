@@ -1,6 +1,6 @@
 {
-  "u": 1798659957760,
-  "when": "30 Aralık 2026 Çarşamba",
+  "u": 1798665481111,
+  "when": "31 Aralık 2026 Perşembe",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
   "record": "15-5",
@@ -566,10 +566,10 @@
       1,
       "OLY",
       "Olympiacos",
-      19,
-      15,
+      20,
+      16,
       4,
-      176
+      202
     ],
     [
       2,
@@ -737,10 +737,10 @@
       20,
       "ASV",
       "LDLC ASVEL",
-      19,
+      20,
       4,
-      15,
-      -197
+      16,
+      -223
     ]
   ],
   "ranks": {
@@ -2380,7 +2380,7 @@
     "PAN": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
   },
   "standingsSource": "computed",
-  "standingsUpdated": 1798659955726,
+  "standingsUpdated": 1798665479330,
   "standingsSeason": "E2026",
   "matchDetails": {
     "f|tur.1|401888219": {

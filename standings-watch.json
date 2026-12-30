@@ -2,14 +2,14 @@
   "tur.1": {
     "season": 2026,
     "attempt": 4,
-    "retryAt": 1798664381,
-    "next": 1798664381
+    "retryAt": 1798669079,
+    "next": 1798669079
   },
   "uefa.champions": {
     "season": 2026,
     "attempt": 4,
-    "retryAt": 1798664381,
-    "next": 1798664381
+    "retryAt": 1798669079,
+    "next": 1798669079
   },
   "euroleague": {
     "season": 2026,
@@ -1483,8 +1483,10 @@
         "at": 1798657200,
         "h": "ASV",
         "a": "OLY",
-        "final": false,
-        "stopped": false
+        "final": true,
+        "stopped": false,
+        "hs": 83,
+        "as_": 109
       },
       "197": {
         "id": "197",
@@ -3447,9 +3449,9 @@
         "as_": 77
       }
     },
-    "observed": "046dc1818e7027c9c441334354051a7337da9568577492f011a4129f222cec82",
-    "attempt": 3,
-    "retryAt": 1798663739,
-    "next": 1798663390
+    "observed": "d5d59c19f775274a16fa8ecb26740c1866e7d4818a4f5bbfbad3f71c9e08873b",
+    "attempt": 1,
+    "retryAt": 1798665779,
+    "next": 1798665779
   }
 }
