@@ -1459,24 +1459,30 @@
         "at": 1798659900,
         "h": "PRS",
         "a": "RED",
-        "final": false,
-        "stopped": false
+        "final": true,
+        "stopped": false,
+        "hs": 73,
+        "as_": 80
       },
       "199": {
         "id": "199",
         "at": 1798659000,
         "h": "VIR",
         "a": "MIL",
-        "final": false,
-        "stopped": false
+        "final": true,
+        "stopped": false,
+        "hs": 84,
+        "as_": 100
       },
       "198": {
         "id": "198",
         "at": 1798657200,
         "h": "MUN",
         "a": "BES",
-        "final": false,
-        "stopped": false
+        "final": true,
+        "stopped": false,
+        "hs": 72,
+        "as_": 74
       },
       "196": {
         "id": "196",
@@ -3449,9 +3455,9 @@
         "as_": 77
       }
     },
-    "observed": "d5d59c19f775274a16fa8ecb26740c1866e7d4818a4f5bbfbad3f71c9e08873b",
+    "observed": "b2b56dee4eb43eac97f3f0b0c26722d5efe2fe496acfb0ec6cabf1467b6d8398",
     "attempt": 1,
-    "retryAt": 1798665779,
-    "next": 1798665779
+    "retryAt": 1798668222,
+    "next": 1798668222
   }
 }

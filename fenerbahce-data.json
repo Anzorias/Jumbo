@@ -1,5 +1,5 @@
 {
-  "u": 1798665481111,
+  "u": 1798667923774,
   "when": "31 Aralık 2026 Perşembe",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
@@ -611,10 +611,10 @@
       6,
       "RED",
       "Crvena Zvezda",
-      19,
-      12,
+      20,
+      13,
       7,
-      90
+      97
     ],
     [
       7,
@@ -627,24 +627,6 @@
     ],
     [
       8,
-      "VIR",
-      "Virtus Bologna",
-      19,
-      10,
-      9,
-      10
-    ],
-    [
-      9,
-      "PRS",
-      "Paris",
-      19,
-      10,
-      9,
-      -36
-    ],
-    [
-      10,
       "MAD",
       "Real Madrid",
       20,
@@ -653,13 +635,31 @@
       77
     ],
     [
-      11,
+      9,
       "HTA",
       "Hapoel TLV",
       20,
       10,
       10,
       34
+    ],
+    [
+      10,
+      "MIL",
+      "Milan",
+      20,
+      10,
+      10,
+      -1
+    ],
+    [
+      11,
+      "VIR",
+      "Virtus Bologna",
+      20,
+      10,
+      10,
+      -6
     ],
     [
       12,
@@ -672,12 +672,12 @@
     ],
     [
       13,
-      "MIL",
-      "Milan",
-      19,
-      9,
+      "PRS",
+      "Paris",
+      20,
       10,
-      -17
+      10,
+      -43
     ],
     [
       14,
@@ -701,10 +701,10 @@
       16,
       "BES",
       "Besiktas",
-      19,
-      6,
+      20,
+      7,
       13,
-      -139
+      -137
     ],
     [
       17,
@@ -717,21 +717,21 @@
     ],
     [
       18,
-      "MUN",
-      "Bayern Munich",
-      19,
-      5,
-      14,
-      -146
-    ],
-    [
-      19,
       "TEL",
       "Maccabi",
       20,
       5,
       15,
       -146
+    ],
+    [
+      19,
+      "MUN",
+      "Bayern Munich",
+      20,
+      5,
+      15,
+      -148
     ],
     [
       20,
@@ -751,18 +751,18 @@
     "PAN": 5,
     "RED": 6,
     "PAR": 7,
-    "VIR": 8,
-    "PRS": 9,
-    "MAD": 10,
-    "HTA": 11,
+    "MAD": 8,
+    "HTA": 9,
+    "MIL": 10,
+    "VIR": 11,
     "ZAL": 12,
-    "MIL": 13,
+    "PRS": 13,
     "BAR": 14,
     "IST": 15,
     "BES": 16,
     "BAS": 17,
-    "MUN": 18,
-    "TEL": 19,
+    "TEL": 18,
+    "MUN": 19,
     "ASV": 20
   },
   "football": {
@@ -2380,7 +2380,7 @@
     "PAN": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
   },
   "standingsSource": "computed",
-  "standingsUpdated": 1798665479330,
+  "standingsUpdated": 1798667922809,
   "standingsSeason": "E2026",
   "matchDetails": {
     "f|tur.1|401888219": {
