@@ -1,463 +1,1060 @@
 {
-  "u": 1798525118028,
-  "when": "29 Aralık 2026 Salı",
+  "u": 1798612566178,
+  "when": "30 Aralık 2026 Çarşamba",
   "prev": [
     [
-      "NOP",
-      "TOR",
+      "CHI",
+      "ATL",
       [
-        26,
-        26,
-        17,
-        26
-      ],
-      [
-        27,
         28,
-        31,
-        22
-      ]
-    ],
-    [
-      "CLE",
-      "BOS",
-      [
-        26,
-        30,
-        37,
-        27
-      ],
-      [
-        31,
-        29,
-        35,
+        22,
+        22,
         39
-      ]
-    ],
-    [
-      "GSW",
-      "PHX",
-      [
-        26,
-        21,
-        33,
-        27
-      ],
-      [
-        21,
-        39,
-        31,
-        19
-      ]
-    ],
-    [
-      "MIN",
-      "DEN",
-      [
-        31,
-        37,
-        18,
-        27
       ],
       [
         22,
-        27,
+        22,
+        33,
+        35
+      ]
+    ],
+    [
+      "ORL",
+      "CHA",
+      [
+        23,
+        23,
+        16,
+        17
+      ],
+      [
+        31,
+        19,
+        29,
+        23
+      ]
+    ],
+    [
+      "LAC",
+      "IND",
+      [
+        30,
+        37,
+        30,
+        21
+      ],
+      [
+        30,
+        18,
+        32,
+        40
+      ]
+    ],
+    [
+      "MIA",
+      "DAL",
+      [
+        17,
+        26,
+        34,
+        22
+      ],
+      [
+        41,
+        28,
+        23,
+        23
+      ]
+    ],
+    [
+      "SAS",
+      "MEM",
+      [
         24,
+        41,
+        29,
+        29
+      ],
+      [
+        17,
+        18,
+        41,
         28
+      ]
+    ],
+    [
+      "MIL",
+      "OKC",
+      [
+        25,
+        22,
+        30,
+        27
+      ],
+      [
+        30,
+        32,
+        26,
+        28
+      ]
+    ],
+    [
+      "BKN",
+      "POR",
+      [
+        28,
+        30,
+        34,
+        26
+      ],
+      [
+        29,
+        42,
+        29,
+        32
+      ]
+    ],
+    [
+      "PHI",
+      "SAC",
+      [
+        33,
+        29,
+        38,
+        28
+      ],
+      [
+        11,
+        21,
+        25,
+        28
+      ]
+    ],
+    [
+      "HOU",
+      "LAL",
+      [
+        27,
+        32,
+        24,
+        30
+      ],
+      [
+        36,
+        24,
+        34,
+        37
       ]
     ]
   ],
   "det": [
     {
-      "s": "Jakob Poeltl",
-      "gameDate": "2026-12-29T00:30Z",
+      "s": "Dyson Daniels",
+      "gameDate": "2026-12-30T00:00Z",
       "watch": {
-        "id": "401910207",
-        "date": "2026-12-29T00:30Z",
-        "a": "NOP",
-        "h": "TOR",
-        "as": 95,
-        "hs": 108,
+        "id": "401910211",
+        "date": "2026-12-30T00:00Z",
+        "a": "CHI",
+        "h": "ATL",
+        "as": 111,
+        "hs": 112,
         "periods": 4,
         "seasonType": 2,
         "timeline": true,
-        "deficit": 7,
+        "deficit": 13,
         "clutch30": false,
         "winningSeconds": null
       },
       "t": [
-        "35/75,9/23,16/21,38,21,21,8,9,48",
-        "42/90,10/36,14/25,47,27,17,11,3,60"
+        "41/95,15/41,14/18,46,32,21,7,6,44",
+        "40/98,15/43,17/23,49,25,14,17,8,50"
       ],
       "p": [
-        "Zion Williamson,30,12,3,2,0,0,4,4/6,0/0,4/5,-35,4395628,PF;Jeremiah Fears,29,14,4,6,0,1,5,5/12,0/3,4/5,-24,5144091,PG;Jalen Green,27,14,1,1,1,0,2,4/9,1/2,5/5,-14,4437244,PG;Michael Porter Jr.,25,10,0,2,0,0,1,4/6,2/3,0/0,-20,4278104,SF;Saddiq Bey,23,16,3,2,1,0,1,6/11,2/5,2/2,+7,4397136,SG;Herbert Jones,21,4,5,0,5,3,1,2/6,0/3,0/0,+7,4277813,SF;Derik Queen,20,6,9,5,0,1,2,3/10,0/0,0/2,+11,4869780,PF;Trendon Watford,16,3,2,1,0,1,0,1/2,1/1,0/0,+12,4431675,PF;DeAndre Jordan,15,0,6,0,1,0,3,0/1,0/0,0/0,-26,3442,C;Bennedict Mathurin,10,6,1,1,0,1,0,2/4,1/3,1/2,+3,4683634,SG;Terance Mann,8,6,1,1,0,0,0,2/2,2/2,0/0,+1,3907823,PG;Bryce McGowens,7,0,0,0,0,1,2,0/1,0/0,0/0,+2,4576086,PG;Yves Missi,6,2,2,0,0,1,0,1/3,0/0,0/0,+1,5061589,C;Karlo Matkovic,3,2,1,0,0,0,0,1/2,0/1,0/0,+10,4997538,PF",
-        "RJ Barrett,36,27,4,5,0,1,6,10/20,1/4,6/11,+18,4395625,SG;Immanuel Quickley,30,23,4,10,2,0,3,8/15,3/8,4/8,+29,4395724,PG;Collin Murray-Boyles,30,14,13,2,2,0,1,6/11,0/1,2/4,+37,5093267,PF;Jakob Poeltl,29,20,9,4,0,1,2,10/11,0/0,0/0,+33,3134908,C;Jamal Shead,25,2,3,5,2,0,3,0/6,0/3,2/2,-15,4432241,PG;Jamison Battle,22,5,5,0,0,0,0,2/6,1/3,0/0,-4,4431893,SF;Ja'Kobe Walter,21,9,1,0,1,0,1,3/9,3/8,0/0,+11,4684272,PG;Allen Graves,18,2,5,0,2,1,0,1/4,0/3,0/0,-16,5149115,SF;Alijah Martin,17,6,2,1,2,0,0,2/8,2/6,0/0,+8,4702656,SG;Nate Bittle,5,0,1,0,0,0,0,0/0,0/0,0/0,-6,4432586,C;Kyle Anderson,3,0,0,0,0,0,0,0/0,0/0,0/0,-10,2993874,SF;Malachi Smith,3,0,0,0,0,0,0,0/0,0/0,0/0,-10,4397784,PG;Jaden Bradley,3,0,0,0,0,0,0,0/0,0/0,0/0,-10,4432737,PG"
+        "Matas Buzelis,32,14,10,3,1,0,1,7/17,0/8,0/1,+9,4711294,PF;Josh Giddey,30,15,11,12,0,1,8,6/10,2/4,1/1,+1,4871145,PG;Norman Powell,27,17,3,0,0,1,0,6/16,3/7,2/3,-3,2595516,SG;Nic Claxton,27,12,10,5,0,1,3,3/6,0/0,6/6,-12,4278067,C;Buddy Hield,23,12,1,3,0,0,2,3/6,3/6,3/3,+7,2990984,SG;Isaac Okoro,22,6,0,2,0,1,3,3/7,0/3,0/0,+1,4432822,SG;Tre Jones,21,13,1,2,2,0,2,6/13,1/3,0/0,-10,4395626,PG;Caleb Wilson,19,8,4,2,1,1,1,3/11,2/4,0/0,-7,5095151,SF;Zach Collins,18,6,4,2,2,1,0,2/3,2/2,0/0,+4,4066650,PF;Noa Essengue,16,2,1,0,1,0,1,0/3,0/2,2/4,+3,5242496,SF;Patrick Williams,6,6,1,1,0,0,0,2/3,2/2,0/0,+2,4431687,SF",
+        "Dyson Daniels,36,18,15,7,5,1,1,9/14,0/0,0/0,+5,4869342,PG;Nickeil Alexander-Walker,32,28,3,3,1,2,1,7/22,6/15,8/10,+3,4278039,PG;Kingston Flemings,30,16,3,5,4,0,0,7/13,2/3,0/0,+5,5149077,PG;Onyeka Okongwu,29,15,8,0,1,1,3,5/14,2/6,3/4,+5,4431680,C;Luguentz Dort,29,8,3,1,1,0,1,1/8,0/4,6/6,+5,4397020,SG;Zuby Ejiofor,26,9,5,1,1,2,1,4/9,1/4,0/2,+4,5106262,PF;Corey Kispert,23,11,6,2,0,0,2,4/8,3/5,0/0,-10,4280151,SG;Jock Landale,18,5,3,5,3,1,0,2/4,1/3,0/0,-8,3146557,C;CJ McCollum,18,2,3,1,1,1,4,1/6,0/3,0/1,-4,2490149,PG"
       ],
       "dnp": [
         [
           [
-            "5170947",
-            "AJ Johnson",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4703115",
-            "Jaron Pierre Jr.",
+            "4683750",
+            "Jordan Hawkins",
             "SG",
             "cd",
             "Coach's Decision"
           ],
           [
-            "4683742",
-            "Julian Reese",
-            "PF",
+            "5044385",
+            "Leonard Miller",
+            "SF",
             "cd",
             "Coach's Decision"
           ],
           [
-            "4712862",
-            "Malik Dia",
+            "4397189",
+            "Jalen Smith",
             "PF",
+            "inj",
+            "Sol Baldır (Zorlanma)"
+          ]
+        ],
+        [
+          [
+            "2578185",
+            "Dorian Finney-Smith",
+            "SF",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4431714",
+            "Jalen Wilson",
+            "SG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4431941",
+            "RayJ Dennis",
+            "PG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4397183",
+            "Aaron Wiggins",
+            "PG",
+            "inj",
+            "Sol Aşil Tendonu (Tendinit)"
+          ],
+          [
+            "4873201",
+            "Asa Newell",
+            "PF",
+            "inj",
+            "Sol Ayak"
+          ],
+          [
+            "5105571",
+            "Henri Veesaar",
+            "C",
+            "inj",
+            "Sağ Diz"
+          ],
+          [
+            "4701230",
+            "Jalen Johnson",
+            "PF",
+            "inj",
+            "Sol Ayak Bileği (Burkulma)"
+          ],
+          [
+            "4712863",
+            "Mouhamed Gueye",
+            "PF",
+            "inj",
+            "Sol Ayak (Kırık)"
+          ]
+        ]
+      ]
+    },
+    {
+      "s": "Naz Reid",
+      "gameDate": "2026-12-30T00:00Z",
+      "watch": {
+        "id": "401910212",
+        "date": "2026-12-30T00:00Z",
+        "a": "ORL",
+        "h": "CHA",
+        "as": 79,
+        "hs": 102,
+        "periods": 4,
+        "seasonType": 2,
+        "timeline": true,
+        "deficit": 0,
+        "clutch30": false,
+        "winningSeconds": null
+      },
+      "t": [
+        "30/82,4/32,15/25,40,19,13,5,2,44",
+        "39/78,13/33,11/15,46,26,16,7,8,48"
+      ],
+      "p": [
+        "Tristan da Silva,35,10,8,1,0,1,1,4/17,2/10,0/0,-18,4702382,SF;Jalen Suggs,32,10,3,3,3,0,2,4/11,0/3,2/4,-27,4432165,PG;Anthony Black,30,5,5,6,0,0,3,1/7,0/2,3/4,-8,4712849,PG;Wendell Carter Jr.,28,6,6,1,0,0,0,2/5,0/3,2/4,-24,4277847,PF;Desmond Bane,27,3,3,1,1,0,3,1/10,0/6,1/1,-28,4066320,SG;Nikola Vucevic,25,11,7,1,1,1,0,4/8,2/5,1/2,-7,6478,PF;Kevin Porter Jr.,24,19,3,4,0,0,1,7/13,0/2,5/8,+4,4397140,PG;Jamal Cain,24,9,5,1,0,0,2,4/5,0/1,1/2,+1,4278572,SG;Colin Castleton,4,4,0,0,0,0,0,2/3,0/0,0/0,-2,4397204,PF;Jevon Carter,4,2,0,0,0,0,0,1/1,0/0,0/0,-2,3133635,PG;Alex Morales,4,0,0,0,0,0,0,0/0,0/0,0/0,-2,4593034,PG;Jase Richardson,4,0,0,1,0,0,0,0/2,0/0,0/0,-2,5239561,PG",
+        "Naz Reid,31,20,10,5,2,3,2,8/14,4/7,0/0,+18,4396971,PF;Moussa Diabate,31,12,5,3,0,2,0,6/10,0/0,0/2,+25,4433249,C;Dennis Schroder,28,13,4,5,0,0,2,6/10,1/3,0/0,+24,3032979,PG;Brandon Miller,26,18,7,4,0,1,3,6/13,2/7,4/4,+24,4433287,SG;Grayson Allen,26,11,4,3,2,0,3,4/8,3/7,0/0,+20,3135045,SG;Christian Anderson,25,18,0,1,2,0,2,4/10,3/6,7/8,+7,5060701,PG;Sion James,24,6,7,0,0,0,1,3/5,0/1,0/1,+4,4602025,SG;Grant Williams,23,2,2,1,1,1,1,1/2,0/1,0/0,0,4066218,SF;Ryan Kalkbrenner,12,2,3,3,0,1,0,1/4,0/0,0/0,-4,4576060,C;Tidjane Salaun,8,0,2,1,0,0,0,0/1,0/1,0/0,-4,5211176,SF;Hannes Steinbach,4,0,2,0,0,0,0,0/1,0/0,0/0,+2,5281370,PF;Liam McNeeley,3,0,0,0,0,0,0,0/0,0/0,0/0,-1,5239590,SG"
+      ],
+      "dnp": [
+        [
+          [
+            "4566434",
+            "Franz Wagner",
+            "SF",
+            "inj",
+            "Sol Ayak Bileği (Burkulma)"
+          ],
+          [
+            "4348700",
+            "Goga Bitadze",
+            "C",
+            "inj",
+            "Sol Sakatlık"
+          ],
+          [
+            "5107251",
+            "Izaiyah Nelson",
+            "PF",
+            "inj",
+            "Sol Ayak Bileği (Ameliyat)"
+          ],
+          [
+            "4065654",
+            "Jonathan Isaac",
+            "PF",
+            "inj",
+            "Sol Diz"
+          ],
+          [
+            "5214637",
+            "Noah Penda",
+            "SG",
+            "inj",
+            "Sağ Arka Adale (Zorlanma)"
+          ],
+          [
+            "4432573",
+            "Paolo Banchero",
+            "PF",
+            "inj",
+            "Sağ Ayak Bileği (Burkulma)"
+          ]
+        ],
+        [
+          [
+            "2583632",
+            "Royce O'Neale",
+            "SF",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4395651",
+            "Coby White",
+            "PG",
+            "inj",
+            "Sol Kasık (Zorlanma)"
+          ],
+          [
+            "5061575",
+            "Kon Knueppel",
+            "SG",
+            "inj",
+            "Sol Arka Adale (Zorlanma)"
+          ]
+        ]
+      ]
+    },
+    {
+      "s": "Pascal Siakam",
+      "gameDate": "2026-12-30T00:00Z",
+      "watch": {
+        "id": "401910213",
+        "date": "2026-12-30T00:00Z",
+        "a": "LAC",
+        "h": "IND",
+        "as": 118,
+        "hs": 120,
+        "periods": 4,
+        "seasonType": 2,
+        "timeline": true,
+        "deficit": 23,
+        "clutch30": true,
+        "winningSeconds": null
+      },
+      "t": [
+        "42/89,14/40,20/22,46,24,15,3,6,44",
+        "45/89,14/30,16/20,37,32,7,6,4,54"
+      ],
+      "p": [
+        "Brandon Ingram,35,18,4,6,0,1,0,7/19,0/4,4/4,-7,3913176,SG;Max Strus,31,14,5,4,0,0,1,5/11,4/7,0/0,+3,4065778,SG;Aaron Gordon,29,21,10,1,0,0,2,8/16,1/4,4/4,-9,3064290,PF;Keaton Wagler,29,21,3,1,0,0,2,6/9,4/6,5/5,+2,5254165,PG;Kobe Sanders,27,6,2,1,0,0,0,2/4,2/4,0/0,-13,4702352,SG;Brook Lopez,23,3,7,2,1,2,3,1/5,0/3,1/1,+12,3448,C;Baba Miller,19,19,5,2,1,1,1,7/9,1/3,4/6,-1,5075626,PF;Yanic Konan Niederhauser,17,6,7,0,1,2,1,2/4,0/1,2/2,0,5108024,C;Jalen Pickett,15,7,3,6,0,0,0,3/7,1/5,0/0,-1,4398390,PG;Gradey Dick,15,3,0,1,0,0,2,1/5,1/3,0/0,+4,5106258,SG",
+        "Aaron Nesmith,35,14,5,5,3,0,0,6/15,2/5,0/0,+14,4396909,SG;Pascal Siakam,33,26,3,3,0,0,0,11/16,2/3,2/2,+22,3149673,PF;Kelly Oubre Jr.,33,19,2,3,2,1,1,5/11,4/7,5/5,+10,3133603,SG;Andrew Nembhard,33,10,0,9,1,0,3,5/10,0/2,0/0,+14,4395712,PG;Ivica Zubac,25,11,11,0,0,0,1,4/9,0/0,3/5,-14,4017837,C;Obi Toppin,21,18,3,4,0,0,0,6/9,4/7,2/2,-7,4278355,PF;T.J. McConnell,15,0,3,5,0,1,2,0/5,0/1,0/0,-12,2530530,PG;Blake Wesley,14,12,3,2,0,0,0,4/6,2/3,2/2,-7,4683935,PG;Jalen Slawson,12,6,4,0,0,2,0,2/3,0/1,2/4,+3,4398207,SF;Johnny Furphy,9,4,1,0,0,0,0,2/3,0/0,0/0,-10,5157066,SG;Larry Nance Jr.,8,0,1,0,0,0,0,0/2,0/1,0/0,-7,2580365,PF;Jay Huff,3,0,1,1,0,0,0,0/0,0/0,0/0,+4,4065731,C"
+      ],
+      "dnp": [
+        [
+          [
+            "4845363",
+            "Cam Christie",
+            "SG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4432170",
+            "Isaiah Jackson",
+            "C",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4431690",
+            "Zeke Nnaji",
+            "C",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "6580",
+            "Bradley Beal",
+            "PG",
+            "inj",
+            "Sağ Diz (İltihaplanma)"
+          ],
+          [
+            "4396907",
+            "Darius Garland",
+            "PG",
+            "inj",
+            "Sol Ayak Bileği (Burkulma)"
+          ],
+          [
+            "4396818",
+            "Jordan Miller",
+            "PG",
+            "inj",
+            "Sol Omuz (Ameliyat)"
+          ]
+        ],
+        [
+          [
+            "5106060",
+            "Jarace Walker",
+            "SF",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4433076",
+            "Ben Sheppard",
+            "PG",
+            "inj",
+            "Sol Diz"
+          ],
+          [
+            "4592829",
+            "Quenton Jackson",
+            "PG",
+            "inj",
+            "Ayak (Kırık)"
+          ],
+          [
+            "4396993",
+            "Tyrese Haliburton",
+            "PG",
+            "inj",
+            "Sol Arka Adale (Zorlanma)"
+          ]
+        ]
+      ]
+    },
+    {
+      "s": "Cooper Flagg",
+      "gameDate": "2026-12-30T01:00Z",
+      "watch": {
+        "id": "401910214",
+        "date": "2026-12-30T01:00Z",
+        "a": "MIA",
+        "h": "DAL",
+        "as": 99,
+        "hs": 115,
+        "periods": 4,
+        "seasonType": 2,
+        "timeline": true,
+        "deficit": 0,
+        "clutch30": false,
+        "winningSeconds": null
+      },
+      "t": [
+        "34/74,17/37,14/22,35,26,21,11,3,28",
+        "39/81,16/30,21/27,43,25,18,13,8,42"
+      ],
+      "p": [
+        "Davion Mitchell,37,11,4,9,1,0,2,4/8,2/4,1/1,+1,4278053,PG;Bam Adebayo,36,17,6,3,2,0,4,6/12,1/2,4/6,+7,4066261,C;Giannis Antetokounmpo,34,12,9,4,2,0,5,4/15,0/2,4/10,-28,3032977,PF;Myron Gardner,26,17,7,1,3,0,2,5/9,5/9,2/2,+1,4431772,SG;Klay Thompson,26,13,1,1,0,3,1,4/9,4/8,1/1,-8,6475,SG;Nikola Jovic,22,6,4,4,0,0,1,2/4,1/2,1/1,+4,4997528,PF;Pelle Larsson,18,10,3,1,1,0,3,4/7,1/2,1/1,-8,4601025,SF;Tim Hardaway Jr.,18,8,0,1,1,0,0,3/6,2/5,0/0,+6,2528210,SG;Dru Smith,9,5,1,0,1,0,1,2/2,1/1,0/0,-7,4066993,PG;Andrew Wiggins,6,0,0,1,0,0,0,0/0,0/0,0/0,-19,3059319,SF;Bobby Portis,4,0,0,1,0,0,0,0/1,0/1,0/0,-15,3064482,PF;Ryan Conwell,4,0,0,0,0,0,2,0/1,0/1,0/0,-14,5107157,PG",
+        "Cooper Flagg,37,39,11,10,3,3,0,13/29,5/8,8/8,+24,5041939,PG;Santi Aldama,32,24,5,2,1,0,2,9/16,4/6,2/3,+20,4593125,SF;Daniel Gafford,32,4,4,2,0,2,2,1/5,0/1,2/4,-10,4278049,C;Zaccharie Risacher,27,13,4,1,3,0,2,4/8,2/4,3/4,+14,5211175,SG;Morez Johnson Jr.,27,9,6,0,2,1,3,3/5,1/2,2/2,+17,4873153,PF;Naji Marshall,24,15,3,4,2,0,2,5/8,2/3,3/3,+21,4278594,SF;Caleb Martin,23,3,5,2,0,1,1,1/4,1/2,0/0,-2,3138160,SG;Max Christie,19,3,3,2,1,1,1,1/3,1/3,0/0,+15,4432582,SG;Sergio de Larrea,9,4,1,2,0,0,1,2/2,0/0,0/1,-11,5279129,PG;Walter Clayton Jr.,9,1,1,0,1,0,1,0/1,0/1,1/2,-8,4896372,PG"
+      ],
+      "dnp": [
+        [
+          [
+            "4278076",
+            "Nick Richards",
+            "C",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "3899664",
+            "Simone Fontecchio",
+            "SG",
             "cd",
             "Coach's Decision"
           ]
         ],
         [
           [
-            "4411057",
-            "Kevin McCullar Jr.",
+            "4432107",
+            "Marcus Sasser",
+            "PG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4701208",
+            "Moussa Cisse",
+            "C",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "5148538",
+            "Tarik Biberovic",
             "SG",
             "cd",
             "Coach's Decision"
           ],
           [
-            "4279143",
-            "Tyreke Key",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "6450",
-            "Kawhi Leonard",
-            "SF",
-            "inj",
-            "Sol Diz (Ameliyat)"
-          ],
-          [
-            "4433134",
-            "Scottie Barnes",
-            "PG",
-            "inj",
-            "Sağ Diz"
-          ],
-          [
-            "4431684",
-            "Trayce Jackson-Davis",
+            "4683688",
+            "Dereck Lively II",
             "C",
             "inj",
-            "Sol Ayak Bileği (Burkulma)"
+            "Sağ Ayak (Ameliyat)"
+          ],
+          [
+            "5105806",
+            "Jett Howard",
+            "SG",
+            "inj",
+            "Sağ Diz (Burkulma)"
+          ],
+          [
+            "6442",
+            "Kyrie Irving",
+            "PG",
+            "inj",
+            "Sol Diz"
+          ],
+          [
+            "4278078",
+            "P.J. Washington",
+            "SF",
+            "inj",
+            "Sol El / Parmak (Burkulma)"
+          ],
+          [
+            "5106040",
+            "Tobi Lawal",
+            "SF",
+            "inj",
+            "Sağ Ayak Bileği"
           ]
         ]
       ]
     },
     {
-      "s": "Payton Pritchard",
-      "gameDate": "2026-12-29T01:00Z",
+      "s": "Stephon Castle",
+      "gameDate": "2026-12-30T01:00Z",
       "watch": {
-        "id": "401910208",
-        "date": "2026-12-29T01:00Z",
-        "a": "CLE",
-        "h": "BOS",
-        "as": 120,
-        "hs": 134,
+        "id": "401910215",
+        "date": "2026-12-30T01:00Z",
+        "a": "SAS",
+        "h": "MEM",
+        "as": 123,
+        "hs": 104,
         "periods": 4,
         "seasonType": 2,
         "timeline": true,
-        "deficit": 7,
+        "deficit": 1,
         "clutch30": false,
         "winningSeconds": null
       },
       "t": [
-        "39/84,16/45,26/33,39,24,13,7,3,44",
-        "47/94,21/51,19/29,42,33,13,10,3,42"
+        "43/87,16/39,21/23,48,33,9,3,11,42",
+        "33/94,10/35,28/35,47,23,5,5,4,38"
       ],
       "p": [
-        "James Harden,36,24,5,4,1,1,4,6/14,3/8,9/10,+1,3992,PG;Donovan Mitchell,36,24,3,5,2,0,1,7/19,2/10,8/9,-11,3908809,SG;Evan Mobley,34,21,8,5,1,0,0,6/12,2/6,7/10,-17,4432158,PF;Sam Merrill,32,15,6,3,0,0,0,5/11,5/10,0/0,0,4066757,SG;Peyton Watson,30,17,5,2,0,0,1,7/10,3/5,0/0,-1,4576087,SF;Jarrett Allen,27,10,6,4,1,0,2,4/7,0/0,2/4,0,4066328,C;Craig Porter Jr.,18,0,2,1,1,1,2,0/1,0/1,0/0,-7,4701233,PG;Tyrese Proctor,12,5,1,0,0,0,0,2/3,1/2,0/0,-18,5023693,PG;Thomas Bryant,11,2,1,0,0,0,0,1/4,0/2,0/0,-15,3934723,C;Meleek Thomas,6,2,2,0,1,1,2,1/3,0/1,0/0,-2,5041951,PG",
-        "Paul George,35,20,8,6,5,1,2,8/16,4/8,0/0,+20,4251,SF;Payton Pritchard,34,28,3,5,1,0,3,10/16,7/12,1/1,+10,4066354,PG;Jayson Tatum,34,22,4,7,0,0,5,6/17,2/8,8/10,+4,4065648,SF;Derrick White,33,12,3,7,0,0,1,4/10,2/5,2/2,+18,3078576,PG;Neemias Queta,23,16,7,1,0,1,0,7/9,0/0,2/2,+12,4397424,C;Mitchell Robinson,20,10,6,0,2,0,0,3/4,0/0,4/12,-2,4351852,C;Jordan Walsh,18,8,3,1,0,1,0,3/6,2/5,0/0,+17,4683689,SG;Sam Hauser,17,6,2,1,1,0,1,2/6,2/6,0/0,-2,4065804,SF;Baylor Scheierman,16,7,4,4,1,0,0,3/7,1/4,0/0,-12,4593841,SG;Luka Garza,5,3,1,1,0,0,0,1/2,1/2,0/0,+4,4277951,PF;Hugo Gonzalez,5,2,1,0,0,0,0,0/1,0/1,2/2,+1,5175647,SG"
+        "Dylan Harper,33,20,6,6,0,2,2,9/16,2/4,0/0,-5,5037871,PG;Stephon Castle,29,19,6,8,1,0,1,6/9,2/3,5/5,+23,4845367,SG;Devin Vassell,29,8,3,7,0,2,0,4/13,0/5,0/0,+27,4395630,SF;Victor Wembanyama,28,25,9,4,0,7,4,8/16,3/8,6/8,+14,5104157,C;Julian Champagnie,28,10,6,1,1,0,0,3/7,3/6,1/1,+15,4592479,SG;Tobias Harris,25,12,7,1,0,0,0,4/9,2/4,2/2,-1,6440,PF;Carter Bryant,21,18,3,1,1,0,1,6/10,3/6,3/3,+3,5061568,SF;Luke Kornet,20,8,6,0,0,0,0,2/3,0/0,4/4,+5,3064560,PF;Ja'Kobi Gillespie,18,3,0,3,0,0,0,1/3,1/3,0/0,+2,5107968,PG;Jordan McLaughlin,8,0,2,2,0,0,1,0/1,0/0,0/0,+12,3134916,PG",
+        "Cedric Coward,34,19,6,4,2,0,1,7/15,1/6,4/6,+8,4903027,SG;Cam Spencer,34,12,5,8,1,0,1,3/10,1/4,5/6,-13,4433083,PG;Jaylen Wells,25,15,7,0,1,0,0,4/7,3/3,4/4,-6,5112087,SF;Cameron Boozer,25,2,3,5,0,0,0,0/4,0/0,2/2,-10,5041935,PF;Taylor Hendricks,24,11,5,0,0,0,0,5/11,1/4,0/0,-6,4684806,SF;Zach Edey,21,11,5,0,0,1,0,5/12,0/0,1/3,-19,4600663,C;Jerami Grant,21,5,3,0,0,1,2,1/6,1/4,2/2,-4,2991070,SF;Scotty Pippen Jr.,18,7,5,1,0,0,0,1/8,0/4,5/6,-28,4431785,PG;Isaiah Stewart,17,16,5,0,0,2,0,5/10,3/5,3/4,-7,4432810,PF;Javon Small,14,2,2,3,1,0,0,1/6,0/1,0/0,-6,4781746,PG;Olivier-Maxence Prosper,7,4,1,2,0,0,0,1/5,0/4,2/2,-4,4595400,SF"
       ],
       "dnp": [
         [
           [
-            "4997530",
-            "Khalifa Diop",
+            "6578",
+            "Harrison Barnes",
+            "SG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "5105809",
+            "Tarris Reed Jr.",
             "C",
             "cd",
             "Coach's Decision"
           ],
           [
-            "2995706",
-            "Mario Hezonja",
-            "SF",
+            "4066259",
+            "De'Aaron Fox",
+            "PG",
+            "inj",
+            "Sağ Arka Adale (Zorlanma)"
+          ],
+          [
+            "5101845",
+            "Jayden Quaintance",
+            "PF",
+            "inj",
+            "Sağ Diz (Ameliyat)"
+          ],
+          [
+            "4395723",
+            "Keldon Johnson",
+            "SG",
+            "inj",
+            "Sağ Arka Adale (Zorlanma)"
+          ],
+          [
+            "5105337",
+            "Maliq Brown",
+            "PF",
+            "inj",
+            "Sol Sakatlık"
+          ]
+        ],
+        [
+          [
+            "4683934",
+            "Jahmai Mashack",
+            "PG",
             "cd",
             "Coach's Decision"
           ],
           [
-            "4683747",
-            "Jaylon Tyson",
-            "SG",
+            "5105550",
+            "GG Jackson",
+            "SF",
             "inj",
-            "Sağ Ayak Bileği"
+            "Sol Ayak (Ameliyat)"
           ],
           [
-            "5106268",
-            "Nae'Qwan Tomlin",
+            "5231919",
+            "Karim Lopez",
             "SF",
+            "inj",
+            "Sağ Arka Adale (Zorlanma)"
+          ],
+          [
+            "4594326",
+            "Kris Murray",
+            "SF",
+            "inj",
+            "Bel / Sırt (Ağrı)"
+          ],
+          [
+            "4596528",
+            "Lawson Lovering",
+            "C",
+            "inj",
+            "Sağ Ayak (Burkulma)"
+          ],
+          [
+            "4593016",
+            "Quinten Post",
+            "C",
+            "inj",
+            "Sol Ayak Bileği (Burkulma)"
+          ],
+          [
+            "5105462",
+            "Richie Saunders",
+            "SG",
+            "inj",
+            "Sağ Diz (Ameliyat)"
+          ],
+          [
+            "4065733",
+            "Ty Jerome",
+            "PG",
+            "inj",
+            "Sağ Arka Adale (Zorlanma)"
+          ]
+        ]
+      ]
+    },
+    {
+      "s": "Shai Gilgeous-Alexander",
+      "gameDate": "2026-12-30T01:00Z",
+      "watch": {
+        "id": "401910216",
+        "date": "2026-12-30T01:00Z",
+        "a": "MIL",
+        "h": "OKC",
+        "as": 104,
+        "hs": 116,
+        "periods": 4,
+        "seasonType": 2,
+        "timeline": true,
+        "deficit": 4,
+        "clutch30": false,
+        "winningSeconds": null
+      },
+      "t": [
+        "36/78,17/41,15/19,38,28,15,6,4,34",
+        "43/82,13/31,17/22,34,28,10,9,5,42"
+      ],
+      "p": [
+        "Brayden Burries,37,24,5,4,3,1,2,7/14,3/7,7/8,-7,5082206,PG;Tyler Herro,36,21,7,4,0,0,2,8/15,5/9,0/0,-12,4395725,SG;Kel'el Ware,36,17,10,4,0,1,2,7/15,0/4,3/4,-14,5105623,PF;AJ Green,33,6,1,5,1,0,0,2/6,2/5,0/0,-2,4397475,SG;Nate Ament,27,11,5,0,1,0,0,3/10,3/7,2/4,-4,5164559,SF;Ousmane Dieng,23,9,3,5,0,0,3,4/8,1/2,0/0,-9,4997526,SF;Kasparas Jakucionis,17,13,3,2,0,0,0,4/7,2/4,3/3,-4,5214640,PG;Jericho Sims,12,0,2,3,1,0,3,0/0,0/0,0/0,+2,4277922,PF;Pete Nance,11,3,2,0,0,1,1,1/2,1/2,0/0,-5,4397233,SF;Cormac Ryan,6,0,0,1,0,1,1,0/1,0/1,0/0,-5,4397114,PG",
+        "Shai Gilgeous-Alexander,35,40,2,9,3,1,1,17/25,3/3,3/4,+15,4278073,PG;Isaiah Hartenstein,32,16,8,4,1,1,1,7/8,2/3,0/0,+22,4222252,C;Jared McCain,32,16,1,2,0,0,2,5/13,3/8,3/3,+19,4683778,PG;Aday Mara,30,13,11,3,0,2,1,4/6,0/0,5/7,+7,5174983,PF;Alex Caruso,29,11,5,6,4,1,1,3/7,1/3,4/4,+21,2991350,SG;Bennett Stirtz,24,13,4,1,0,0,1,4/11,3/9,2/2,-1,5241364,PG;Kenrich Williams,23,5,1,0,0,0,1,2/4,1/3,0/0,+10,3133626,SF;Nikola Topic,17,2,1,2,1,0,1,1/7,0/2,0/2,-6,5159925,PG;Nique Clifford,13,0,1,1,0,0,1,0/1,0/0,0/0,-18,4702384,SG;Josh Dix,4,0,0,0,0,0,0,0/0,0/0,0/0,-5,5105800,SG;Brooks Barnhizer,1,0,0,0,0,0,0,0/0,0/0,0/0,-4,4684208,SF"
+      ],
+      "dnp": [
+        [
+          [
+            "5214989",
+            "Bogoljub Markovic",
+            "PF",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "2991043",
+            "Caris LeVert",
+            "PG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4432848",
+            "Jaime Jaquez Jr.",
+            "SF",
+            "inj",
+            "Sol Ayak Bileği (İltihaplanma)"
+          ],
+          [
+            "3134907",
+            "Kyle Kuzma",
+            "PF",
+            "inj",
+            "Sakatlık (Ağrı)"
+          ],
+          [
+            "3133628",
+            "Myles Turner",
+            "C",
+            "inj",
+            "Sağ Diz (Burkulma)"
+          ],
+          [
+            "4591725",
+            "Ryan Rollins",
+            "PG",
             "inj",
             "Bel / Sırt"
           ]
         ],
         [
           [
-            "5142621",
-            "Chris Cenac Jr.",
-            "PF",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "5106283",
-            "Dillon Mitchell",
+            "4432185",
+            "Micah Peavy",
             "SF",
             "cd",
             "Coach's Decision"
           ],
           [
-            "3195",
-            "Mike Conley",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "4397251",
-            "Ron Harper Jr.",
-            "SG",
-            "cd",
-            "Coach's Decision"
-          ]
-        ]
-      ]
-    },
-    {
-      "s": "Brandon Williams",
-      "gameDate": "2026-12-29T02:00Z",
-      "watch": {
-        "id": "401910209",
-        "date": "2026-12-29T02:00Z",
-        "a": "GSW",
-        "h": "PHX",
-        "as": 107,
-        "hs": 110,
-        "periods": 4,
-        "seasonType": 2,
-        "timeline": true,
-        "deficit": 5,
-        "clutch30": true,
-        "winningSeconds": null
-      },
-      "t": [
-        "39/83,10/28,19/24,43,28,17,8,4,54",
-        "43/92,12/40,12/18,37,25,11,12,4,48"
-      ],
-      "p": [
-        "Yaxel Lendeborg,32,16,4,4,2,0,6,7/20,1/7,1/2,-18,5175737,SF;Brandin Podziemski,31,15,0,1,1,0,1,6/12,3/7,0/0,-11,4709138,PG;Charles Bassey,30,6,12,3,0,2,1,3/6,0/0,0/0,-11,4397886,C;Gui Santos,28,5,3,8,0,1,2,2/7,0/2,1/3,-5,4997536,SG;Georges Niang,24,17,5,0,0,0,1,7/9,3/4,0/0,+15,2990969,SF;Brandon Williams,22,34,5,5,0,0,2,9/15,3/5,13/15,+24,4397040,PG;Malevy Leons,21,0,4,0,2,0,1,0/1,0/0,0/0,+5,4897449,SF;Gary Payton II,16,6,2,1,1,0,0,3/3,0/0,0/0,+4,3134903,SG;Graham Ike,16,4,5,3,1,0,0,1/5,0/1,2/2,-1,4703396,PF;Will Richard,15,4,2,1,1,1,2,1/3,0/1,2/2,-24,4897262,PG;LJ Cryer,6,0,1,2,0,0,1,0/2,0/1,0/0,+7,4433149,PG",
-        "Devin Booker,39,32,1,4,1,0,1,12/19,5/10,3/4,-2,3136193,PG;Miles Bridges,35,21,8,2,1,1,2,7/16,1/6,6/9,+22,4066383,PF;Dejounte Murray,30,23,2,6,3,0,2,10/18,3/6,0/0,+23,3907497,PG;Ryan Dunn,29,14,7,3,2,0,1,6/12,1/6,1/2,+19,4888725,SF;Khaman Maluach,29,2,9,2,1,1,2,1/2,0/0,0/0,+25,5203685,C;Jordan Goodwin,23,1,5,3,3,2,0,0/4,0/4,1/2,-7,4278402,PG;Oso Ighodaro,18,4,3,1,0,0,0,2/5,0/0,0/0,-21,4601023,C;Collin Gillespie,17,11,0,2,1,0,0,4/10,2/7,1/1,-10,4278585,PG;Luke Kennard,15,2,1,2,0,0,0,1/3,0/0,0/0,-14,3913174,PG;Rasheer Fleming,5,0,1,0,0,0,0,0/3,0/1,0/0,-14,5105977,SF;Jamaree Bouyea,2,0,0,0,0,0,0,0/0,0/0,0/0,-6,4280245,PG"
-      ],
-      "dnp": [
-        [
-          [
-            "3213",
-            "Al Horford",
-            "PF",
-            "inj",
-            "Dinlenme / Kişisel"
-          ],
-          [
-            "4066436",
-            "De'Anthony Melton",
+            "4900671",
+            "Ajay Mitchell",
             "PG",
             "inj",
-            "Sol Diz (Ağrı)"
+            "Sol Diz"
           ],
           [
-            "6589",
-            "Draymond Green",
+            "4683692",
+            "Cason Wallace",
+            "PG",
+            "inj",
+            "Sol Omuz (Ameliyat)"
+          ],
+          [
+            "4433255",
+            "Chet Holmgren",
             "PF",
             "inj",
-            "Dinlenme / Kişisel"
+            "Sağ Diz (Yırtık)"
           ],
           [
-            "6430",
-            "Jimmy Butler III",
+            "4593803",
+            "Jalen Williams",
             "SF",
             "inj",
-            "Sağ Diz (Ameliyat)"
+            "Sol Sakatlık (Kırık)"
           ],
           [
-            "3102531",
-            "Kristaps Porzingis",
+            "4432823",
+            "Jaylin Williams",
             "PF",
             "inj",
             "Hastalık"
           ],
           [
-            "4432171",
-            "Moses Moody",
-            "SG",
-            "inj",
-            "Sol Diz (Ameliyat)"
-          ],
-          [
-            "3975",
-            "Stephen Curry",
-            "PG",
-            "inj",
-            "Sağ Diz (Morarma)"
-          ]
-        ],
-        [
-          [
-            "4592714",
-            "Pat Spencer",
-            "PG",
-            "cd",
-            "Coach's Decision"
-          ],
-          [
-            "3155526",
-            "Dillon Brooks",
-            "SF",
-            "inj",
-            "Sol Diz (Zorlanma)"
-          ],
-          [
-            "5041953",
-            "Koa Peat",
-            "PF",
-            "inj",
-            "Sol Ayak Bileği"
-          ],
-          [
-            "4701232",
-            "Mark Williams",
+            "5061603",
+            "Thomas Sorber",
             "C",
             "inj",
-            "Sol Omuz (Ameliyat)"
+            "Diz"
           ]
         ]
       ]
     },
     {
-      "s": "Rudy Gobert",
-      "gameDate": "2026-12-29T03:30Z",
+      "s": "Deni Avdija",
+      "gameDate": "2026-12-30T03:00Z",
       "watch": {
-        "id": "401910210",
-        "date": "2026-12-29T03:30Z",
-        "a": "MIN",
-        "h": "DEN",
-        "as": 113,
-        "hs": 101,
+        "id": "401910217",
+        "date": "2026-12-30T03:00Z",
+        "a": "BKN",
+        "h": "POR",
+        "as": 118,
+        "hs": 132,
         "periods": 4,
         "seasonType": 2,
-        "timeline": false,
-        "deficit": null,
+        "timeline": true,
+        "deficit": 2,
         "clutch30": false,
         "winningSeconds": null
       },
       "t": [
-        "44/90,11/35,14/18,56,36,23,9,5,58",
-        "37/95,13/35,14/18,37,24,13,11,8,42"
+        "40/96,22/41,16/21,39,26,12,7,2,34",
+        "50/86,15/42,17/20,44,30,13,6,5,64"
       ],
       "p": [
-        "Rudy Gobert,36,17,20,6,1,0,2,5/7,0/0,7/11,+11,3032976,C;Jaden McDaniels,34,25,4,4,0,0,3,12/21,1/3,0/0,+17,4431671,SF;Ayo Dosunmu,33,16,9,4,1,3,4,6/15,2/6,2/2,+2,4397002,PG;LaMelo Ball,27,14,3,7,2,0,4,5/13,2/8,2/2,+11,4432816,PG;Trey Lyles,24,8,4,4,0,0,1,3/5,2/4,0/0,+16,3136196,PF;Cody Williams,24,7,5,1,1,1,1,2/5,0/0,3/3,-4,4895758,SG;Donte DiVincenzo,21,8,5,3,3,1,3,3/10,2/9,0/0,0,3934673,PG;Zyon Pullin,17,5,2,4,0,0,1,2/6,1/3,0/0,+3,4592979,PG;Johni Broome,12,10,3,1,1,0,1,5/6,0/1,0/0,+1,4433569,PF;Isaiah Evans,12,3,1,2,0,0,1,1/2,1/1,0/0,+3,5061585,PG",
-        "Jamal Murray,37,19,4,9,2,2,1,7/21,1/5,4/4,-5,3936299,PG;Nikola Jokic,36,32,7,2,2,0,4,12/26,4/8,4/5,-11,3112335,C;Christian Braun,35,16,4,3,1,2,1,6/12,4/4,0/0,-8,4431767,SG;Kris Dunn,30,7,4,3,3,0,1,3/8,1/3,0/0,-16,2991139,PG;Julian Strawther,26,9,1,3,1,1,2,3/8,2/6,1/3,-15,4432181,SG;Cameron Johnson,25,0,1,1,0,0,1,0/9,0/7,0/0,-7,3138196,SG;Marvin Bagley III,18,8,6,1,0,3,1,3/6,0/0,2/2,-10,4277848,PF;Bryce Hopkins,15,2,6,0,2,0,1,0/1,0/0,2/2,-11,4565698,SF;Derrick Jones Jr.,6,3,3,0,0,0,0,1/1,0/0,1/2,-2,3936099,SF;Alpha Diallo,3,3,0,0,0,0,0,1/1,1/1,0/0,+5,4065813,SF;DaRon Holmes II,3,2,1,0,0,0,0,1/1,0/0,0/0,+5,4433607,C;Cam Whitmore,3,0,0,0,0,0,0,0/0,0/0,0/0,+5,5105592,SF;Tyus Jones,3,0,0,0,0,0,0,0/0,0/0,0/0,+5,3135046,PG;Ryan Nembhard,3,0,0,2,0,0,1,0/1,0/1,0/0,+5,4433629,PG"
+        "Julius Randle,35,26,6,4,2,0,3,10/20,3/5,3/5,-24,3064514,PF;Trey Murphy III,29,10,6,1,2,0,2,3/10,2/5,2/2,-16,4397688,SG;Day'Ron Sharpe,29,5,9,5,1,1,0,2/12,1/3,0/0,-18,4432194,C;Mikel Brown Jr.,28,13,1,1,0,1,2,4/16,3/8,2/2,-16,5101761,PG;Danny Wolf,27,14,2,3,0,0,1,5/6,3/4,1/1,-20,5107173,SF;Jordan Poole,19,17,1,3,1,0,1,4/12,2/6,7/7,-1,4277956,PG;Joshua Jefferson,15,9,1,2,0,0,0,3/3,3/3,0/0,+9,4870564,PF;Tyler Bilodeau,15,6,4,0,1,0,1,2/4,2/3,0/0,+13,5105626,PF;Egor Demin,13,6,2,2,0,0,0,2/6,2/3,0/0,0,5175643,PG;Moritz Wagner,11,6,4,1,0,0,1,2/4,1/1,1/2,0,3150844,C;Grant Nelson,9,4,1,2,0,0,0,2/2,0/0,0/1,+4,4702670,C;Noah Clowney,8,2,2,2,0,0,1,1/1,0/0,0/1,-3,4712896,SF;Keon Ellis,3,0,0,0,0,0,0,0/0,0/0,0/0,+1,4702177,PG",
+        "Toumani Camara,37,8,4,4,2,0,2,3/9,2/6,0/0,+18,4431736,SF;Deni Avdija,36,34,9,7,1,0,4,13/18,3/7,5/6,+9,4683021,PG;Ja Morant,31,11,1,7,0,0,3,5/7,1/2,0/1,+11,4279888,PG;Jrue Holiday,30,23,4,3,1,0,1,8/16,5/11,2/2,+6,3995,PG;Donovan Clingan,29,13,16,1,0,2,1,5/6,0/0,3/4,+22,5105565,C;Damian Lillard,26,24,2,3,1,1,0,8/16,3/11,5/5,+21,6606,PG;Robert Williams III,17,12,4,2,0,1,0,6/7,0/0,0/0,-6,4066211,PF;Scoot Henderson,14,0,1,1,0,0,0,0/2,0/1,0/0,-4,4683678,PG;Sidy Cissoko,11,5,2,2,0,1,1,1/2,1/2,2/2,-4,5081727,SG;Gary Trent Jr.,10,2,1,0,1,0,1,1/3,0/2,0/0,-3,4277843,SG"
       ],
       "dnp": [
         [
           [
-            "5157587",
-            "Rocco Zikarsky",
+            "4687718",
+            "Josh Minott",
+            "SF",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "5279130",
+            "Nolan Traore",
+            "PG",
+            "inj",
+            "Sağ Arka Adale (Zorlanma)"
+          ]
+        ],
+        [
+          [
+            "4592435",
+            "Branden Carlson",
             "C",
             "cd",
             "Coach's Decision"
           ],
           [
-            "4594268",
-            "Anthony Edwards",
-            "SG",
+            "4066399",
+            "Micah Potter",
+            "PF",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "5217746",
+            "Yang Hansen",
+            "C",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4914336",
+            "Shaedon Sharpe",
+            "PG",
             "inj",
             "Sağ Diz (Ameliyat)"
           ],
           [
-            "4592492",
-            "Bones Hyland",
+            "4578893",
+            "Vit Krejci",
             "PG",
             "inj",
-            "Sağ Ayak Bileği (Burkulma)"
+            "Sol Ayak Bileği"
+          ]
+        ]
+      ]
+    },
+    {
+      "s": "LeBron James",
+      "gameDate": "2026-12-30T03:00Z",
+      "watch": {
+        "id": "401910218",
+        "date": "2026-12-30T03:00Z",
+        "a": "PHI",
+        "h": "SAC",
+        "as": 128,
+        "hs": 85,
+        "periods": 4,
+        "seasonType": 2,
+        "timeline": true,
+        "deficit": 1,
+        "clutch30": false,
+        "winningSeconds": null
+      },
+      "t": [
+        "44/93,17/45,23/28,52,33,7,13,9,50",
+        "32/100,9/36,12/18,56,22,19,5,3,40"
+      ],
+      "p": [
+        "VJ Edgecombe,30,16,4,4,3,2,0,6/12,2/6,2/2,+37,5124612,PG;Dominick Barlow,29,22,3,2,2,2,1,10/15,2/4,0/0,+31,4870562,PF;Joel Embiid,28,18,11,1,0,1,0,5/12,0/1,8/8,+33,3059318,C;Anfernee Simons,26,5,2,3,1,1,0,1/8,1/6,2/2,+13,4351851,PG;Tyrese Maxey,23,18,2,9,2,1,1,6/11,3/7,3/3,+36,4431678,PG;LeBron James,23,16,10,11,3,0,3,6/10,3/6,1/5,+34,1966,SF;Adem Bona,18,5,13,0,1,2,0,2/4,0/0,1/2,+16,5105637,PF;Labaron Philon Jr.,15,7,1,3,0,0,1,1/5,1/4,4/4,0,4873090,PG;Dean Wade,15,6,2,0,1,0,0,2/5,2/4,0/0,+17,3912848,SF;Jabari Walker,12,6,3,0,0,0,1,2/4,2/3,0/0,-3,4432446,SF;Justin Edwards,11,9,1,0,0,0,0,3/6,1/3,2/2,-6,4711297,SF;Kentavious Caldwell-Pope,9,0,0,0,0,0,0,0/1,0/1,0/0,+7,2581018,PG",
+        "Darius Acuff Jr.,30,14,6,5,0,1,4,4/15,2/6,4/6,-34,5142620,PG;De'Andre Hunter,30,4,2,0,0,0,1,1/8,1/5,1/1,-51,4065732,SF;Malik Monk,28,14,6,8,0,0,2,5/18,2/8,2/2,-9,4066262,PG;Maxime Raynaud,22,12,4,3,0,0,4,6/11,0/0,0/0,-22,4898371,C;Emanuel Sharp,22,0,0,0,1,0,0,0/4,0/3,0/0,-10,5106058,PG;Precious Achiuwa,21,5,5,0,2,0,0,2/3,0/0,1/2,-24,4431679,PF;Zach LaVine,20,7,5,0,0,0,1,2/9,1/5,2/2,-27,3064440,SG;Domantas Sabonis,20,5,11,2,0,0,3,2/10,0/0,1/2,-27,3155942,PF;Alex Karaban,16,8,4,1,0,1,0,3/6,2/4,0/0,-7,4917149,SF;Dylan Cardwell,15,8,9,1,0,0,0,4/5,0/0,0/2,-1,4433174,PF;Daeqwon Plowden,8,8,4,1,1,1,0,3/7,1/3,1/1,+5,4279318,SG;Gabe Vincent,7,0,0,1,1,0,2,0/4,0/2,0/0,-8,3137259,PG"
+      ],
+      "dnp": [
+        [
+          [
+            "4433144",
+            "Caleb Love",
+            "PG",
+            "cd",
+            "Coach's Decision"
           ],
           [
-            "4432247",
-            "Jaylen Clark",
+            "5099752",
+            "Rayan Rupert",
             "SG",
-            "inj",
-            "Sağ Arka Adale (Zorlanma)"
+            "cd",
+            "Coach's Decision"
           ],
           [
-            "5279133",
-            "Joan Beringer",
+            "3904625",
+            "Tacko Fall",
+            "C",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4871141",
+            "Ariel Hukporti",
             "C",
             "inj",
-            "Sol Diz (Burkulma)"
+            "Sağ Aşil Tendonu (Ameliyat)"
           ],
           [
-            "4433247",
-            "Jonathan Kuminga",
-            "SF",
+            "3917376",
+            "Jaylen Brown",
+            "SG",
             "inj",
-            "Sağ Omuz (Burkulma)"
-          ],
-          [
-            "4432847",
-            "Terrence Shannon Jr.",
-            "PG",
-            "inj",
-            "Sol El Bileği (Morarma)"
+            "Arka Adale"
           ]
         ],
         [
           [
-            "4066648",
-            "Rui Hachimura",
+            "5107897",
+            "Jonathan Mogbo",
             "PF",
-            "inj",
-            "Hastalık"
+            "cd",
+            "Coach's Decision"
           ],
           [
-            "4592427",
-            "Spencer Jones",
+            "4709131",
+            "Sean Pedulla",
+            "PG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "3907387",
+            "Ben Simmons",
+            "PG",
+            "inj",
+            "Sağ Aşil Tendonu (Ameliyat)"
+          ],
+          [
+            "4594327",
+            "Keegan Murray",
+            "SF",
+            "inj",
+            "Sol Ayak Bileği"
+          ],
+          [
+            "4395650",
+            "Leaky Black",
+            "SF",
+            "inj",
+            "Sol Ayak (Ağrı)"
+          ]
+        ]
+      ]
+    },
+    {
+      "s": "Luka Doncic",
+      "gameDate": "2026-12-30T03:30Z",
+      "watch": {
+        "id": "401910219",
+        "date": "2026-12-30T03:30Z",
+        "a": "HOU",
+        "h": "LAL",
+        "as": 113,
+        "hs": 131,
+        "periods": 4,
+        "seasonType": 2,
+        "timeline": true,
+        "deficit": 3,
+        "clutch30": false,
+        "winningSeconds": null
+      },
+      "t": [
+        "38/79,15/35,22/26,35,27,19,10,3,42",
+        "47/83,17/40,20/25,39,32,17,7,6,54"
+      ],
+      "p": [
+        "Alperen Sengun,38,28,8,6,1,0,6,8/13,1/2,11/12,-16,4871144,PF;Amen Thompson,37,15,8,8,1,0,1,7/13,0/1,1/2,-23,4684740,PG;Kevin Durant,33,16,3,5,1,1,2,4/13,0/5,8/8,-21,3202,SG;Jabari Smith Jr.,33,13,5,0,1,1,2,5/12,3/8,0/0,-10,4432639,SF;Fred VanVleet,30,8,2,3,1,0,3,3/8,2/6,0/0,-10,2991230,PG;Reed Sheppard,23,23,1,1,2,0,0,8/12,7/9,0/0,-11,4711272,PG;Marcus Smart,16,6,0,2,2,0,2,2/4,2/4,0/0,+3,2990992,PG;Steven Adams,13,2,3,0,0,0,1,1/1,0/0,0/0,-4,2991235,C;Isaiah Crawford,11,0,0,0,0,1,0,0/2,0/0,0/0,0,4592857,SF;Jae'Sean Tate,4,2,3,2,1,0,1,0/1,0/0,2/2,+1,3136777,SF;Clint Capela,4,0,2,0,0,0,0,0/0,0/0,0/2,+1,3102529,C",
+        "Luka Doncic,35,40,3,10,2,0,1,13/26,6/16,8/10,+21,3945274,PG;Austin Reaves,35,19,2,7,0,0,1,7/15,1/3,4/4,+16,4066457,PG;Walker Kessler,33,13,14,3,0,3,3,5/6,0/0,3/4,+14,4433136,C;Quentin Grimes,30,21,6,3,0,0,4,7/8,7/7,0/0,+11,4397014,SG;Matisse Thybulle,24,0,2,2,3,0,0,0/3,0/3,0/0,+21,3907498,SG;Sandro Mamukelashvili,20,8,5,2,0,0,2,4/7,0/3,0/1,-2,4278580,PF;Jake LaRavia,18,15,4,1,1,0,3,6/8,2/4,1/1,+8,4592691,SG;Ziaire Williams,16,2,1,0,0,1,0,0/3,0/3,2/2,+2,4433137,SG;Carson Cooper,15,4,1,1,0,1,1,1/2,0/0,2/3,+4,5105817,C;Collin Sexton,8,6,0,3,1,1,2,3/3,0/0,0/0,+4,4277811,PG;Jaden Hardy,2,3,1,0,0,0,0,1/1,1/1,0/0,-3,4868423,SG;Adou Thiero,2,0,0,0,0,0,0,0/0,0/0,0/0,-3,5060631,SF;Bronny James,2,0,0,0,0,0,0,0/1,0/0,0/0,-3,4683774,PG"
+      ],
+      "dnp": [
+        [
+          [
+            "3037789",
+            "Bogdan Bogdanovic",
+            "PG",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "4433192",
+            "Tari Eason",
             "SG",
             "inj",
-            "Sol El / Parmak (Burkulma)"
+            "Sol Üst Bacak"
+          ]
+        ],
+        [
+          [
+            "4278077",
+            "Jarred Vanderbilt",
+            "PF",
+            "cd",
+            "Coach's Decision"
           ],
           [
-            "4698719",
-            "Trevon Brazile",
-            "PF",
+            "3155535",
+            "Kevon Looney",
+            "C",
+            "cd",
+            "Coach's Decision"
+          ],
+          [
+            "5113969",
+            "Cameron Carr",
+            "SG",
             "inj",
-            "Sağ El / Parmak (Burkulma)"
+            "Sağ Kalça (Morarma)"
           ]
         ]
       ]
@@ -465,66 +1062,139 @@
   ],
   "watchEvidence": [
     {
-      "id": "401910207",
-      "date": "2026-12-29T00:30Z",
-      "a": "NOP",
-      "h": "TOR",
-      "as": 95,
-      "hs": 108,
+      "id": "401910211",
+      "date": "2026-12-30T00:00Z",
+      "a": "CHI",
+      "h": "ATL",
+      "as": 111,
+      "hs": 112,
       "periods": 4,
       "seasonType": 2,
       "timeline": true,
-      "deficit": 7,
+      "deficit": 13,
       "clutch30": false,
       "winningSeconds": null
     },
     {
-      "id": "401910208",
-      "date": "2026-12-29T01:00Z",
-      "a": "CLE",
-      "h": "BOS",
-      "as": 120,
-      "hs": 134,
+      "id": "401910212",
+      "date": "2026-12-30T00:00Z",
+      "a": "ORL",
+      "h": "CHA",
+      "as": 79,
+      "hs": 102,
       "periods": 4,
       "seasonType": 2,
       "timeline": true,
-      "deficit": 7,
+      "deficit": 0,
       "clutch30": false,
       "winningSeconds": null
     },
     {
-      "id": "401910209",
-      "date": "2026-12-29T02:00Z",
-      "a": "GSW",
-      "h": "PHX",
-      "as": 107,
-      "hs": 110,
+      "id": "401910213",
+      "date": "2026-12-30T00:00Z",
+      "a": "LAC",
+      "h": "IND",
+      "as": 118,
+      "hs": 120,
       "periods": 4,
       "seasonType": 2,
       "timeline": true,
-      "deficit": 5,
+      "deficit": 23,
       "clutch30": true,
       "winningSeconds": null
     },
     {
-      "id": "401910210",
-      "date": "2026-12-29T03:30Z",
-      "a": "MIN",
-      "h": "DEN",
-      "as": 113,
-      "hs": 101,
+      "id": "401910214",
+      "date": "2026-12-30T01:00Z",
+      "a": "MIA",
+      "h": "DAL",
+      "as": 99,
+      "hs": 115,
       "periods": 4,
       "seasonType": 2,
-      "timeline": false,
-      "deficit": null,
+      "timeline": true,
+      "deficit": 0,
+      "clutch30": false,
+      "winningSeconds": null
+    },
+    {
+      "id": "401910215",
+      "date": "2026-12-30T01:00Z",
+      "a": "SAS",
+      "h": "MEM",
+      "as": 123,
+      "hs": 104,
+      "periods": 4,
+      "seasonType": 2,
+      "timeline": true,
+      "deficit": 1,
+      "clutch30": false,
+      "winningSeconds": null
+    },
+    {
+      "id": "401910216",
+      "date": "2026-12-30T01:00Z",
+      "a": "MIL",
+      "h": "OKC",
+      "as": 104,
+      "hs": 116,
+      "periods": 4,
+      "seasonType": 2,
+      "timeline": true,
+      "deficit": 4,
+      "clutch30": false,
+      "winningSeconds": null
+    },
+    {
+      "id": "401910217",
+      "date": "2026-12-30T03:00Z",
+      "a": "BKN",
+      "h": "POR",
+      "as": 118,
+      "hs": 132,
+      "periods": 4,
+      "seasonType": 2,
+      "timeline": true,
+      "deficit": 2,
+      "clutch30": false,
+      "winningSeconds": null
+    },
+    {
+      "id": "401910218",
+      "date": "2026-12-30T03:00Z",
+      "a": "PHI",
+      "h": "SAC",
+      "as": 128,
+      "hs": 85,
+      "periods": 4,
+      "seasonType": 2,
+      "timeline": true,
+      "deficit": 1,
+      "clutch30": false,
+      "winningSeconds": null
+    },
+    {
+      "id": "401910219",
+      "date": "2026-12-30T03:30Z",
+      "a": "HOU",
+      "h": "LAL",
+      "as": 113,
+      "hs": 131,
+      "periods": 4,
+      "seasonType": 2,
+      "timeline": true,
+      "deficit": 3,
       "clutch30": false,
       "winningSeconds": null
     }
   ],
-  "nextDay": "30 Aralık Çarşamba",
-  "next": "03:00 CHI ATL,03:00 LAC IND,03:00 ORL CHA,04:00 MIA DAL,04:00 MIL OKC,04:00 SAS MEM,06:00 BKN POR,06:00 PHI SAC,06:30 HOU LAL",
+  "nextDay": "31 Aralık Perşembe",
+  "next": "03:00 NOP DET,03:30 WAS TOR,04:00 BOS CHI,05:00 NYK UTA,05:00 PHI PHX,06:00 HOU GSW",
   "trTv": {
-    "HOU@LAL": [
+    "PHI@PHX": [
+      "S Sport"
+    ],
+    "HOU@GSW": [
       "S Sport"
     ]
   },
@@ -548,6 +1218,48 @@
       "23:30",
       "OKC",
       "HOU",
+      "S Sport 2"
+    ],
+    [
+      "2026-12-08",
+      "01:00",
+      "SAS",
+      "WAS",
+      "S Sport 2"
+    ],
+    [
+      "2026-12-08",
+      "03:00",
+      "LAL",
+      "TOR",
+      "S Sport 2"
+    ],
+    [
+      "2026-12-08",
+      "03:00",
+      "SAS",
+      "MIN",
+      "S Sport 2"
+    ],
+    [
+      "2026-12-08",
+      "04:00",
+      "LAL",
+      "CHI",
+      "S Sport 2"
+    ],
+    [
+      "2026-12-08",
+      "04:30",
+      "DAL",
+      "HOU",
+      "S Sport 2"
+    ],
+    [
+      "2026-12-08",
+      "06:00",
+      "HOU",
+      "GSW",
       "S Sport 2"
     ],
     [
@@ -629,6 +1341,13 @@
     ],
     [
       "2026-12-31",
+      "06:00",
+      "HOU",
+      "GSW",
+      "S Sport"
+    ],
+    [
+      "2026-12-31",
       "21:00",
       "SAS",
       "CHA",
@@ -646,6 +1365,13 @@
       "21:00",
       "CLE",
       "CHA",
+      "S Sport Plus"
+    ],
+    [
+      "2027-01-04",
+      "03:00",
+      "CLE",
+      "HOU",
       "S Sport / S Sport Plus"
     ]
   ],
@@ -1416,21 +2142,30 @@
       ],
       [
         "PHI",
-        21,
+        22,
         11,
-        ".656",
-        "3",
-        "G2",
+        ".667",
+        "2.5",
+        "G3",
         "4-6"
       ],
       [
         "MIA",
         20,
-        12,
-        ".625",
-        "4",
-        "M3",
-        "6-4"
+        13,
+        ".606",
+        "4.5",
+        "M4",
+        "5-5"
+      ],
+      [
+        "ATL",
+        19,
+        13,
+        ".594",
+        "5",
+        "G1",
+        "5-5"
       ],
       [
         "DET",
@@ -1442,21 +2177,12 @@
         "5-5"
       ],
       [
-        "ATL",
-        18,
-        13,
-        ".581",
-        "5.5",
-        "M2",
-        "5-5"
-      ],
-      [
         "ORL",
         17,
-        14,
-        ".548",
-        "6.5",
-        "G2",
+        15,
+        ".531",
+        "7",
+        "M1",
         "6-4"
       ],
       [
@@ -1479,30 +2205,21 @@
       ],
       [
         "IND",
+        15,
+        18,
+        ".455",
+        "9.5",
+        "G1",
+        "6-4"
+      ],
+      [
+        "CHA",
         14,
         18,
         ".438",
         "10",
-        "M1",
-        "6-4"
-      ],
-      [
-        "CHI",
-        13,
-        18,
-        ".419",
-        "10.5",
-        "M1",
-        "5-5"
-      ],
-      [
-        "CHA",
-        13,
-        18,
-        ".419",
-        "10.5",
-        "G4",
-        "8-2"
+        "G5",
+        "9-1"
       ],
       [
         "TOR",
@@ -1514,13 +2231,22 @@
         "4-6"
       ],
       [
+        "CHI",
+        13,
+        19,
+        ".406",
+        "11",
+        "M2",
+        "5-5"
+      ],
+      [
         "BKN",
         12,
-        20,
-        ".375",
-        "12",
-        "M1",
-        "5-5"
+        21,
+        ".364",
+        "12.5",
+        "M2",
+        "4-6"
       ],
       [
         "WAS",
@@ -1534,101 +2260,101 @@
       [
         "MIL",
         5,
-        28,
-        ".152",
-        "19.5",
-        "M10",
+        29,
+        ".147",
+        "20",
+        "M11",
         "0-10"
       ]
     ],
     "west": [
       [
         "SAS",
-        28,
+        29,
         6,
-        ".824",
+        ".829",
         "-",
-        "G5",
+        "G6",
         "9-1"
       ],
       [
         "LAL",
-        24,
+        25,
         8,
-        ".750",
+        ".758",
         "3",
-        "G1",
+        "G2",
         "7-3"
       ],
       [
         "HOU",
         22,
-        9,
-        ".710",
-        "4.5",
-        "M1",
-        "6-4"
+        10,
+        ".688",
+        "5.5",
+        "M2",
+        "5-5"
       ],
       [
         "MIN",
         22,
         12,
         ".647",
-        "6",
+        "6.5",
         "G1",
         "4-6"
       ],
       [
-        "MEM",
-        22,
-        12,
-        ".647",
-        "6",
-        "M1",
-        "6-4"
+        "DAL",
+        20,
+        11,
+        ".645",
+        "7",
+        "G5",
+        "8-2"
       ],
       [
-        "DAL",
-        19,
-        11,
-        ".633",
+        "MEM",
+        22,
+        13,
+        ".629",
         "7",
-        "G4",
-        "7-3"
+        "M2",
+        "6-4"
       ],
       [
         "DEN",
         18,
         13,
         ".581",
-        "8.5",
+        "9",
         "M1",
         "6-4"
       ],
       [
         "OKC",
-        18,
+        19,
         14,
-        ".563",
+        ".576",
         "9",
-        "G3",
-        "7-3"
+        "G4",
+        "8-2"
       ],
       [
         "POR",
-        17,
+        18,
         15,
-        ".531",
+        ".545",
         "10",
-        "M4",
-        "2-8"
+        "G1",
+        "3-7"
       ],
       [
         "PHX",
         16,
         16,
         ".500",
-        "11",
+        "11.5",
         "G1",
         "6-4"
       ],
@@ -1637,7 +2363,7 @@
         16,
         17,
         ".485",
-        "11.5",
+        "12",
         "M1",
         "3-7"
       ],
@@ -1646,7 +2372,7 @@
         9,
         24,
         ".273",
-        "18.5",
+        "19",
         "G1",
         "4-6"
       ],
@@ -1655,65 +2381,32 @@
         8,
         26,
         ".235",
-        "20",
+        "20.5",
         "M8",
         "1-9"
       ],
       [
         "LAC",
         6,
-        25,
-        ".194",
-        "20.5",
-        "M2",
+        26,
+        ".188",
+        "21.5",
+        "M3",
         "1-9"
       ],
       [
         "SAC",
         4,
-        26,
-        ".133",
-        "22",
-        "M4",
+        27,
+        ".129",
+        "23",
+        "M5",
         "2-8"
       ]
     ]
   },
   "injuries": {
     "daily": [
-      [
-        "3945274",
-        "Luka Doncic",
-        "LAL",
-        "PG",
-        "Day to Day",
-        "dtd",
-        "Sağ Üst Bacak (Morarma)",
-        "muscle",
-        "~29 Ara"
-      ],
-      [
-        "5104157",
-        "Victor Wembanyama",
-        "SAS",
-        "C",
-        "Day to Day",
-        "dtd",
-        "Sol Ayak Bileği (Burkulma)",
-        "ankle",
-        "~29 Ara"
-      ],
-      [
-        "4432573",
-        "Paolo Banchero",
-        "ORL",
-        "PF",
-        "OUT",
-        "out",
-        "Sağ Ayak Bileği (Burkulma)",
-        "ankle",
-        "~5 Oca"
-      ],
       [
         "3975",
         "Stephen Curry",
@@ -1723,95 +2416,51 @@
         "out",
         "Sağ Diz (Morarma)",
         "knee",
+        "~2 Oca"
+      ],
+      [
+        "6583",
+        "Anthony Davis",
+        "GSW",
+        "C",
+        "OUT",
+        "out",
+        "Dinlenme / Kişisel",
+        "rest",
+        "~2 Oca"
+      ],
+      [
+        "3917376",
+        "Jaylen Brown",
+        "PHI",
+        "SG",
+        "Day to Day",
+        "dtd",
+        "Arka Adale",
+        "muscle",
         "~30 Ara"
       ],
       [
-        "3059318",
-        "Joel Embiid",
-        "PHI",
-        "C",
-        "Day to Day",
-        "dtd",
-        "Sol Ayak Bileği (Burkulma)",
-        "ankle",
-        "~29 Ara"
-      ],
-      [
-        "3149673",
-        "Pascal Siakam",
-        "IND",
-        "PF",
-        "Day to Day",
-        "dtd",
-        "Dinlenme / Kişisel",
-        "rest",
-        "~29 Ara"
-      ],
-      [
-        "1966",
-        "LeBron James",
-        "PHI",
-        "SF",
-        "Day to Day",
-        "dtd",
-        "Bel / Sırt",
-        "back",
-        "~29 Ara"
-      ],
-      [
-        "6606",
-        "Damian Lillard",
-        "POR",
-        "PG",
-        "OUT",
-        "out",
-        "Sağ Baldır (Ağrı)",
-        "muscle",
-        "~29 Ara"
-      ],
-      [
-        "6442",
-        "Kyrie Irving",
-        "DAL",
-        "PG",
-        "OUT",
-        "out",
-        "Sol Diz (Yük Yönetimi)",
-        "knee",
-        "~1 Oca"
-      ],
-      [
-        "4396907",
-        "Darius Garland",
-        "LAC",
+        "4395724",
+        "Immanuel Quickley",
+        "TOR",
         "PG",
         "Day to Day",
         "dtd",
-        "Sol Ayak Bileği (Burkulma)",
-        "ankle",
-        "~29 Ara"
+        "El / Parmak (Burkulma)",
+        "hand",
+        "~30 Ara"
       ],
       [
-        "4701230",
-        "Jalen Johnson",
-        "ATL",
+        "3102531",
+        "Kristaps Porzingis",
+        "WAS",
         "PF",
         "OUT",
         "out",
-        "Sol Ayak Bileği (Burkulma)",
-        "ankle",
-        "~7 Oca"
-      ],
-      [
-        "4396971",
-        "Naz Reid",
-        "CHA",
-        "PF",
-        "Day to Day",
-        "dtd",
-        "Sağ Diz (Tendinit)",
-        "knee",
-        "~29 Ara"
+        "Hastalık",
+        "illness",
+        "~15 Oca"
       ],
       [
         "5174563",
@@ -1825,40 +2474,95 @@
         "~30 Ara"
       ],
       [
-        "4395651",
-        "Coby White",
-        "CHA",
+        "4397136",
+        "Saddiq Bey",
+        "NOP",
+        "SG",
+        "Day to Day",
+        "dtd",
+        "Hastalık",
+        "illness",
+        "~30 Ara"
+      ],
+      [
+        "4433621",
+        "Jalen Duren",
+        "DET",
+        "C",
+        "OUT",
+        "out",
+        "Sağ Arka Adale",
+        "muscle",
+        "~30 Ara"
+      ],
+      [
+        "3102530",
+        "Jusuf Nurkic",
+        "UTA",
+        "C",
+        "OUT",
+        "out",
+        "Sağ Ayak",
+        "foot",
+        "~1 Oca"
+      ],
+      [
+        "3908845",
+        "John Collins",
+        "DET",
+        "PF",
+        "OUT",
+        "out",
+        "Sol Ayak Bileği (Burkulma)",
+        "ankle",
+        "~5 Oca"
+      ],
+      [
+        "4433192",
+        "Tari Eason",
+        "HOU",
+        "SG",
+        "Day to Day",
+        "dtd",
+        "Sol Üst Bacak",
+        "muscle",
+        "~30 Ara"
+      ],
+      [
+        "4066436",
+        "De'Anthony Melton",
+        "GSW",
         "PG",
         "OUT",
         "out",
-        "Sol Kasık (Zorlanma)",
+        "Sol Diz (Ağrı)",
+        "knee",
+        "~2 Oca"
+      ],
+      [
+        "3914044",
+        "Landry Shamet",
+        "NYK",
+        "SG",
+        "Day to Day",
+        "dtd",
+        "Sağ Baldır (Zorlanma)",
+        "muscle",
+        "~30 Ara"
+      ],
+      [
+        "3936099",
+        "Derrick Jones Jr.",
+        "DEN",
+        "SF",
+        "Day to Day",
+        "dtd",
+        "Sağ Kasık (Zorlanma)",
         "muscle",
         "~31 Ara"
       ]
     ],
     "stars": [
-      [
-        "3945274",
-        "Luka Doncic",
-        "LAL",
-        "PG",
-        "Day to Day",
-        "dtd",
-        "Sağ Üst Bacak (Morarma)",
-        "muscle",
-        "~29 Ara"
-      ],
-      [
-        "5104157",
-        "Victor Wembanyama",
-        "SAS",
-        "C",
-        "Day to Day",
-        "dtd",
-        "Sol Ayak Bileği (Burkulma)",
-        "ankle",
-        "~29 Ara"
-      ],
       [
         "4594268",
         "Anthony Edwards",
@@ -1912,7 +2616,7 @@
         "out",
         "Sağ Diz (Morarma)",
         "knee",
-        "~30 Ara"
+        "~2 Oca"
       ],
       [
         "4432166",
@@ -1926,15 +2630,15 @@
         "~10 Oca"
       ],
       [
-        "3059318",
-        "Joel Embiid",
-        "PHI",
+        "6583",
+        "Anthony Davis",
+        "GSW",
         "C",
-        "Day to Day",
-        "dtd",
-        "Sol Ayak Bileği (Burkulma)",
-        "ankle",
-        "~29 Ara"
+        "OUT",
+        "out",
+        "Dinlenme / Kişisel",
+        "rest",
+        "~2 Oca"
       ],
       [
         "4396993",
@@ -1948,37 +2652,15 @@
         "~9 Oca"
       ],
       [
-        "3149673",
-        "Pascal Siakam",
-        "IND",
-        "PF",
-        "Day to Day",
-        "dtd",
-        "Dinlenme / Kişisel",
-        "rest",
-        "~29 Ara"
-      ],
-      [
-        "1966",
-        "LeBron James",
+        "3917376",
+        "Jaylen Brown",
         "PHI",
-        "SF",
+        "SG",
         "Day to Day",
         "dtd",
-        "Bel / Sırt",
-        "back",
-        "~29 Ara"
-      ],
-      [
-        "6606",
-        "Damian Lillard",
-        "POR",
-        "PG",
-        "OUT",
-        "out",
-        "Sağ Baldır (Ağrı)",
+        "Arka Adale",
         "muscle",
-        "~29 Ara"
+        "~30 Ara"
       ],
       [
         "6442",
@@ -1990,6 +2672,50 @@
         "Sol Diz (Yük Yönetimi)",
         "knee",
         "~1 Oca"
+      ],
+      [
+        "4396907",
+        "Darius Garland",
+        "LAC",
+        "PG",
+        "OUT",
+        "out",
+        "Sol Ayak Bileği (Burkulma)",
+        "ankle",
+        "~31 Ara"
+      ],
+      [
+        "6450",
+        "Kawhi Leonard",
+        "TOR",
+        "SF",
+        "OUT",
+        "out",
+        "Sol Diz (Ameliyat)",
+        "knee",
+        "~26 Şub"
+      ],
+      [
+        "4066259",
+        "De'Aaron Fox",
+        "SAS",
+        "PG",
+        "OUT",
+        "out",
+        "Sağ Arka Adale (Zorlanma)",
+        "muscle",
+        "~6 Oca"
+      ],
+      [
+        "4593803",
+        "Jalen Williams",
+        "OKC",
+        "SF",
+        "OUT",
+        "out",
+        "Sol Ayak Bileği (Kırık)",
+        "ankle",
+        "~2 Mar"
       ]
     ]
   },
@@ -2030,24 +2756,16 @@
         ],
         [
           5,
-          "4065648",
-          "Jayson Tatum",
-          "BOS",
-          "27.8",
-          "SF"
+          "5041939",
+          "Cooper Flagg",
+          "DAL",
+          "27.6",
+          "PG"
         ]
       ],
       "ast": [
         [
           1,
-          "3112335",
-          "Nikola Jokic",
-          "DEN",
-          "9.2",
-          "C"
-        ],
-        [
-          2,
           "4277905",
           "Trae Young",
           "WAS",
@@ -2055,7 +2773,15 @@
           "PG"
         ],
         [
-          3,
+          2,
+          "3112335",
+          "Nikola Jokic",
+          "DEN",
+          "8.9",
+          "C"
+        ],
+        [
+          2,
           "4871145",
           "Josh Giddey",
           "CHI",
@@ -2162,7 +2888,7 @@
           "Anthony Davis",
           "WAS",
           "11.3",
-          "PF"
+          "C"
         ]
       ],
       "blk": [
@@ -2204,7 +2930,7 @@
           "Anthony Davis",
           "WAS",
           "1.6",
-          "PF"
+          "C"
         ]
       ],
       "stl": [
@@ -2237,7 +2963,7 @@
           "4251",
           "Paul George",
           "BOS",
-          "1.9",
+          "2.0",
           "SF"
         ],
         [
@@ -2245,7 +2971,7 @@
           "2991139",
           "Kris Dunn",
           "DEN",
-          "1.9",
+          "2.0",
           "PG"
         ]
       ]
@@ -2253,6 +2979,14 @@
   },
   "teamHist": {
     "ATL": [
+      [
+        "30 Ara",
+        "CHI",
+        1,
+        112,
+        111,
+        1
+      ],
       [
         "28 Ara",
         "SAS",
@@ -2770,6 +3504,14 @@
     ],
     "BKN": [
       [
+        "30 Ara",
+        "POR",
+        0,
+        118,
+        132,
+        0
+      ],
+      [
         "28 Ara",
         "NYK",
         0,
@@ -3028,6 +3770,14 @@
     ],
     "CHA": [
       [
+        "30 Ara",
+        "ORL",
+        1,
+        102,
+        79,
+        1
+      ],
+      [
         "28 Ara",
         "MIA",
         0,
@@ -3277,6 +4027,14 @@
       ]
     ],
     "CHI": [
+      [
+        "30 Ara",
+        "ATL",
+        0,
+        111,
+        112,
+        0
+      ],
       [
         "27 Ara",
         "DET",
@@ -3793,6 +4551,14 @@
       ]
     ],
     "DAL": [
+      [
+        "30 Ara",
+        "MIA",
+        1,
+        115,
+        99,
+        1
+      ],
       [
         "27 Ara",
         "PHX",
@@ -4810,6 +5576,14 @@
     ],
     "HOU": [
       [
+        "30 Ara",
+        "LAL",
+        0,
+        113,
+        131,
+        0
+      ],
+      [
         "27 Ara",
         "OKC",
         1,
@@ -5059,6 +5833,14 @@
       ]
     ],
     "IND": [
+      [
+        "30 Ara",
+        "LAC",
+        1,
+        120,
+        118,
+        1
+      ],
       [
         "28 Ara",
         "DEN",
@@ -5318,6 +6100,14 @@
     ],
     "LAC": [
       [
+        "30 Ara",
+        "IND",
+        0,
+        118,
+        120,
+        0
+      ],
+      [
         "28 Ara",
         "PHI",
         1,
@@ -5567,6 +6357,14 @@
       ]
     ],
     "LAL": [
+      [
+        "30 Ara",
+        "HOU",
+        1,
+        131,
+        113,
+        1
+      ],
       [
         "28 Ara",
         "MEM",
@@ -5825,6 +6623,14 @@
       ]
     ],
     "MEM": [
+      [
+        "30 Ara",
+        "SAS",
+        1,
+        104,
+        123,
+        0
+      ],
       [
         "28 Ara",
         "LAL",
@@ -6100,6 +6906,14 @@
     ],
     "MIA": [
       [
+        "30 Ara",
+        "DAL",
+        0,
+        99,
+        115,
+        0
+      ],
+      [
         "28 Ara",
         "CHA",
         1,
@@ -6357,6 +7171,14 @@
       ]
     ],
     "MIL": [
+      [
+        "30 Ara",
+        "OKC",
+        0,
+        104,
+        116,
+        0
+      ],
       [
         "28 Ara",
         "ORL",
@@ -7430,6 +8252,14 @@
     ],
     "OKC": [
       [
+        "30 Ara",
+        "MIL",
+        1,
+        116,
+        104,
+        1
+      ],
+      [
         "27 Ara",
         "HOU",
         0,
@@ -7688,6 +8518,14 @@
     ],
     "ORL": [
       [
+        "30 Ara",
+        "CHA",
+        0,
+        79,
+        102,
+        0
+      ],
+      [
         "28 Ara",
         "MIL",
         1,
@@ -7937,6 +8775,14 @@
       ]
     ],
     "PHI": [
+      [
+        "30 Ara",
+        "SAC",
+        0,
+        128,
+        85,
+        1
+      ],
       [
         "28 Ara",
         "LAC",
@@ -8454,6 +9300,14 @@
     ],
     "POR": [
       [
+        "30 Ara",
+        "BKN",
+        1,
+        132,
+        118,
+        1
+      ],
+      [
         "28 Ara",
         "DET",
         0,
@@ -8712,6 +9566,14 @@
     ],
     "SAC": [
       [
+        "30 Ara",
+        "PHI",
+        1,
+        85,
+        128,
+        0
+      ],
+      [
         "28 Ara",
         "UTA",
         1,
@@ -8953,6 +9815,14 @@
       ]
     ],
     "SAS": [
+      [
+        "30 Ara",
+        "MEM",
+        0,
+        123,
+        104,
+        1
+      ],
       [
         "28 Ara",
         "ATL",
@@ -10906,7 +11776,7 @@
       "PF",
       198,
       104,
-      "GSW"
+      "WAS"
     ],
     "3213": [
       "PF",
@@ -10939,10 +11809,10 @@
       "GSW"
     ],
     "4432171": [
-      "SG",
+      "SF",
       196,
       96,
-      "GSW"
+      "WAS"
     ],
     "2990969": [
       "SF",
@@ -10966,7 +11836,7 @@
       "PF",
       218,
       109,
-      "GSW"
+      "WAS"
     ],
     "4897262": [
       "PG",
@@ -11695,7 +12565,7 @@
       "MIN"
     ],
     "4431671": [
-      "SF",
+      "PF",
       206,
       84,
       "MIN"
@@ -12253,7 +13123,7 @@
       "POR"
     ],
     "4431736": [
-      "SG",
+      "SF",
       201,
       104,
       "POR"
@@ -12793,10 +13663,10 @@
       "WAS"
     ],
     "6583": [
-      "PF",
+      "C",
       208,
       115,
-      "WAS"
+      "GSW"
     ],
     "5142718": [
       "SF",
@@ -13205,6 +14075,12 @@
       201,
       107,
       "CHA"
+    ],
+    "4590360": [
+      "PG",
+      183,
+      88,
+      "UTA"
     ]
   },
   "playerHist": {
@@ -16000,6 +16876,20 @@
     ],
     "4278073": [
       [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "35",
+        "40",
+        "2",
+        "9",
+        "3",
+        "1",
+        "17/25",
+        "3/3"
+      ],
+      [
         "26 Ara",
         "@",
         "MIN",
@@ -16072,6 +16962,20 @@
     ],
     "4222252": [
       [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "32",
+        "16",
+        "8",
+        "4",
+        "1",
+        "1",
+        "7/8",
+        "2/3"
+      ],
+      [
         "26 Ara",
         "@",
         "MIN",
@@ -16143,6 +17047,20 @@
       ]
     ],
     "4683778": [
+      [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "32",
+        "16",
+        "1",
+        "2",
+        "0",
+        "0",
+        "5/13",
+        "3/8"
+      ],
       [
         "27 Ara",
         "@",
@@ -16244,6 +17162,20 @@
     ],
     "5174983": [
       [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "30",
+        "13",
+        "11",
+        "3",
+        "0",
+        "2",
+        "4/6",
+        "0/0"
+      ],
+      [
         "27 Ara",
         "@",
         "HOU",
@@ -16343,6 +17275,20 @@
       ]
     ],
     "3133626": [
+      [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "23",
+        "5",
+        "1",
+        "0",
+        "0",
+        "0",
+        "2/4",
+        "1/3"
+      ],
       [
         "27 Ara",
         "@",
@@ -16444,6 +17390,20 @@
     ],
     "5241364": [
       [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "24",
+        "13",
+        "4",
+        "1",
+        "0",
+        "0",
+        "4/11",
+        "3/9"
+      ],
+      [
         "27 Ara",
         "@",
         "HOU",
@@ -16543,6 +17503,20 @@
       ]
     ],
     "4702384": [
+      [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "13",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0/1",
+        "0/0"
+      ],
       [
         "27 Ara",
         "@",
@@ -16644,6 +17618,20 @@
     ],
     "5159925": [
       [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "17",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0",
+        "1/7",
+        "0/2"
+      ],
+      [
         "27 Ara",
         "@",
         "HOU",
@@ -16744,6 +17732,20 @@
     ],
     "5105800": [
       [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
+      [
         "27 Ara",
         "@",
         "HOU",
@@ -16830,6 +17832,20 @@
     ],
     "4684208": [
       [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
+      [
         "27 Ara",
         "@",
         "HOU",
@@ -16887,6 +17903,20 @@
       ]
     ],
     "5041939": [
+      [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "37",
+        "39",
+        "11",
+        "10",
+        "3",
+        "3",
+        "13/29",
+        "5/8"
+      ],
       [
         "28 Ara",
         "vs",
@@ -16974,6 +18004,20 @@
     ],
     "4278049": [
       [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "32",
+        "4",
+        "4",
+        "2",
+        "0",
+        "2",
+        "1/5",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "vs",
         "PHX",
@@ -17059,6 +18103,20 @@
       ]
     ],
     "4873153": [
+      [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "27",
+        "9",
+        "6",
+        "0",
+        "2",
+        "1",
+        "3/5",
+        "1/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -17146,6 +18204,20 @@
     ],
     "4432582": [
       [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "19",
+        "3",
+        "3",
+        "2",
+        "1",
+        "1",
+        "1/3",
+        "1/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "PHX",
@@ -17231,6 +18303,20 @@
       ]
     ],
     "5211175": [
+      [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "27",
+        "13",
+        "4",
+        "1",
+        "3",
+        "0",
+        "4/8",
+        "2/4"
+      ],
       [
         "28 Ara",
         "vs",
@@ -17318,6 +18404,20 @@
     ],
     "3138160": [
       [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "23",
+        "3",
+        "5",
+        "2",
+        "0",
+        "1",
+        "1/4",
+        "1/2"
+      ],
+      [
         "28 Ara",
         "vs",
         "PHX",
@@ -17403,6 +18503,20 @@
       ]
     ],
     "4593125": [
+      [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "32",
+        "24",
+        "5",
+        "2",
+        "1",
+        "0",
+        "9/16",
+        "4/6"
+      ],
       [
         "28 Ara",
         "vs",
@@ -17490,6 +18604,20 @@
     ],
     "4896372": [
       [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "9",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0/1",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "vs",
         "PHX",
@@ -17575,6 +18703,20 @@
       ]
     ],
     "4278594": [
+      [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "24",
+        "15",
+        "3",
+        "4",
+        "2",
+        "0",
+        "5/8",
+        "2/3"
+      ],
       [
         "28 Ara",
         "vs",
@@ -18784,6 +19926,20 @@
     ],
     "4278039": [
       [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "32",
+        "28",
+        "3",
+        "3",
+        "1",
+        "2",
+        "7/22",
+        "6/15"
+      ],
+      [
         "28 Ara",
         "@",
         "SAS",
@@ -18855,6 +20011,20 @@
       ]
     ],
     "4869342": [
+      [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "36",
+        "18",
+        "15",
+        "7",
+        "5",
+        "1",
+        "9/14",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -18928,6 +20098,20 @@
     ],
     "4397020": [
       [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "29",
+        "8",
+        "3",
+        "1",
+        "1",
+        "0",
+        "1/8",
+        "0/4"
+      ],
+      [
         "28 Ara",
         "@",
         "SAS",
@@ -19000,6 +20184,20 @@
     ],
     "4280151": [
       [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "23",
+        "11",
+        "6",
+        "2",
+        "0",
+        "0",
+        "4/8",
+        "3/5"
+      ],
+      [
         "28 Ara",
         "vs",
         "CHA",
@@ -19057,6 +20255,20 @@
       ]
     ],
     "4431680": [
+      [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "29",
+        "15",
+        "8",
+        "0",
+        "1",
+        "1",
+        "5/14",
+        "2/6"
+      ],
       [
         "28 Ara",
         "@",
@@ -19129,6 +20341,20 @@
       ]
     ],
     "5149077": [
+      [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "30",
+        "16",
+        "3",
+        "5",
+        "4",
+        "0",
+        "7/13",
+        "2/3"
+      ],
       [
         "28 Ara",
         "@",
@@ -19274,6 +20500,20 @@
     ],
     "5106262": [
       [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "26",
+        "9",
+        "5",
+        "1",
+        "1",
+        "2",
+        "4/9",
+        "1/4"
+      ],
+      [
         "28 Ara",
         "@",
         "SAS",
@@ -19345,6 +20585,20 @@
       ]
     ],
     "3146557": [
+      [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "18",
+        "5",
+        "3",
+        "5",
+        "3",
+        "1",
+        "2/4",
+        "1/3"
+      ],
       [
         "28 Ara",
         "@",
@@ -19462,6 +20716,20 @@
     ],
     "4433287": [
       [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "26",
+        "18",
+        "7",
+        "4",
+        "0",
+        "1",
+        "6/13",
+        "2/7"
+      ],
+      [
         "28 Ara",
         "@",
         "MIA",
@@ -19534,6 +20802,20 @@
     ],
     "4396971": [
       [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "31",
+        "20",
+        "10",
+        "5",
+        "2",
+        "3",
+        "8/14",
+        "4/7"
+      ],
+      [
         "28 Ara",
         "@",
         "ATL",
@@ -19591,6 +20873,20 @@
       ]
     ],
     "4576060": [
+      [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "12",
+        "2",
+        "3",
+        "3",
+        "0",
+        "1",
+        "1/4",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -19664,6 +20960,20 @@
     ],
     "4066218": [
       [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "23",
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "1/2",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "@",
         "MIA",
@@ -19735,6 +21045,20 @@
       ]
     ],
     "3032979": [
+      [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "28",
+        "13",
+        "4",
+        "5",
+        "0",
+        "0",
+        "6/10",
+        "1/3"
+      ],
       [
         "28 Ara",
         "@",
@@ -19808,6 +21132,20 @@
     ],
     "5060701": [
       [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "25",
+        "18",
+        "0",
+        "1",
+        "2",
+        "0",
+        "4/10",
+        "3/6"
+      ],
+      [
         "28 Ara",
         "@",
         "MIA",
@@ -19880,6 +21218,20 @@
     ],
     "5211176": [
       [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "8",
+        "0",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0/1",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "@",
         "MIA",
@@ -19951,6 +21303,20 @@
       ]
     ],
     "5281370": [
+      [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "4",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0/1",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -20054,6 +21420,20 @@
     ],
     "4602025": [
       [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "24",
+        "6",
+        "7",
+        "0",
+        "0",
+        "0",
+        "3/5",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "@",
         "MIA",
@@ -20126,6 +21506,20 @@
     ],
     "3135045": [
       [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "26",
+        "11",
+        "4",
+        "3",
+        "2",
+        "0",
+        "4/8",
+        "3/7"
+      ],
+      [
         "28 Ara",
         "@",
         "MIA",
@@ -20170,6 +21564,20 @@
     ],
     "5239590": [
       [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
+      [
         "25 Ara",
         "@",
         "ORL",
@@ -20199,6 +21607,20 @@
       ]
     ],
     "4066320": [
+      [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "27",
+        "3",
+        "3",
+        "1",
+        "1",
+        "0",
+        "1/10",
+        "0/6"
+      ],
       [
         "28 Ara",
         "vs",
@@ -20272,6 +21694,20 @@
     ],
     "4702382": [
       [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "35",
+        "10",
+        "8",
+        "1",
+        "0",
+        "1",
+        "4/17",
+        "2/10"
+      ],
+      [
         "28 Ara",
         "vs",
         "MIL",
@@ -20343,6 +21779,20 @@
       ]
     ],
     "4432165": [
+      [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "32",
+        "10",
+        "3",
+        "3",
+        "3",
+        "0",
+        "4/11",
+        "0/3"
+      ],
       [
         "28 Ara",
         "vs",
@@ -20416,6 +21866,20 @@
     ],
     "4277847": [
       [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "28",
+        "6",
+        "6",
+        "1",
+        "0",
+        "0",
+        "2/5",
+        "0/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "MIL",
@@ -20487,6 +21951,20 @@
       ]
     ],
     "4712849": [
+      [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "30",
+        "5",
+        "5",
+        "6",
+        "0",
+        "0",
+        "1/7",
+        "0/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -20560,6 +22038,20 @@
     ],
     "6478": [
       [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "25",
+        "11",
+        "7",
+        "1",
+        "1",
+        "1",
+        "4/8",
+        "2/5"
+      ],
+      [
         "28 Ara",
         "vs",
         "MIL",
@@ -20631,6 +22123,20 @@
       ]
     ],
     "4397140": [
+      [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "24",
+        "19",
+        "3",
+        "4",
+        "0",
+        "0",
+        "7/13",
+        "0/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -20704,6 +22210,20 @@
     ],
     "4397204": [
       [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "4",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2/3",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "vs",
         "MIL",
@@ -20747,6 +22267,20 @@
       ]
     ],
     "3133635": [
+      [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/1",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -20820,6 +22354,20 @@
     ],
     "4278572": [
       [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "24",
+        "9",
+        "5",
+        "1",
+        "0",
+        "0",
+        "4/5",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "vs",
         "MIL",
@@ -20891,6 +22439,20 @@
       ]
     ],
     "4593034": [
+      [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -21516,6 +23078,20 @@
     ],
     "4683021": [
       [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "36",
+        "34",
+        "9",
+        "7",
+        "1",
+        "0",
+        "13/18",
+        "3/7"
+      ],
+      [
         "28 Ara",
         "@",
         "DET",
@@ -21587,6 +23163,20 @@
       ]
     ],
     "4431736": [
+      [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "37",
+        "8",
+        "4",
+        "4",
+        "2",
+        "0",
+        "3/9",
+        "2/6"
+      ],
       [
         "28 Ara",
         "@",
@@ -21660,6 +23250,20 @@
     ],
     "4683678": [
       [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "14",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0/2",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "@",
         "DET",
@@ -21731,6 +23335,20 @@
       ]
     ],
     "3995": [
+      [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "30",
+        "23",
+        "4",
+        "3",
+        "1",
+        "0",
+        "8/16",
+        "5/11"
+      ],
       [
         "28 Ara",
         "@",
@@ -21804,6 +23422,20 @@
     ],
     "5105565": [
       [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "29",
+        "13",
+        "16",
+        "1",
+        "0",
+        "2",
+        "5/6",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "@",
         "DET",
@@ -21876,6 +23508,20 @@
     ],
     "5081727": [
       [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "11",
+        "5",
+        "2",
+        "2",
+        "0",
+        "1",
+        "1/2",
+        "1/2"
+      ],
+      [
         "28 Ara",
         "@",
         "DET",
@@ -21947,6 +23593,20 @@
       ]
     ],
     "4066211": [
+      [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "17",
+        "12",
+        "4",
+        "2",
+        "0",
+        "1",
+        "6/7",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -22702,6 +24362,20 @@
     ],
     "5037871": [
       [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "33",
+        "20",
+        "6",
+        "6",
+        "0",
+        "2",
+        "9/16",
+        "2/4"
+      ],
+      [
         "28 Ara",
         "vs",
         "ATL",
@@ -22760,6 +24434,20 @@
     ],
     "5104157": [
       [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "28",
+        "25",
+        "9",
+        "4",
+        "0",
+        "7",
+        "8/16",
+        "3/8"
+      ],
+      [
         "26 Ara",
         "@",
         "NYK",
@@ -22803,6 +24491,20 @@
       ]
     ],
     "4845367": [
+      [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "29",
+        "19",
+        "6",
+        "8",
+        "1",
+        "0",
+        "6/9",
+        "2/3"
+      ],
       [
         "28 Ara",
         "vs",
@@ -22862,6 +24564,20 @@
     ],
     "4592479": [
       [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "28",
+        "10",
+        "6",
+        "1",
+        "1",
+        "0",
+        "3/7",
+        "3/6"
+      ],
+      [
         "28 Ara",
         "vs",
         "ATL",
@@ -22919,6 +24635,20 @@
       ]
     ],
     "4395630": [
+      [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "29",
+        "8",
+        "3",
+        "7",
+        "0",
+        "2",
+        "4/13",
+        "0/5"
+      ],
       [
         "28 Ara",
         "vs",
@@ -22978,6 +24708,20 @@
     ],
     "6440": [
       [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "25",
+        "12",
+        "7",
+        "1",
+        "0",
+        "0",
+        "4/9",
+        "2/4"
+      ],
+      [
         "28 Ara",
         "vs",
         "ATL",
@@ -23036,6 +24780,20 @@
     ],
     "5061568": [
       [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "21",
+        "18",
+        "3",
+        "1",
+        "1",
+        "0",
+        "6/10",
+        "3/6"
+      ],
+      [
         "28 Ara",
         "vs",
         "ATL",
@@ -23093,6 +24851,20 @@
       ]
     ],
     "5107968": [
+      [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "18",
+        "3",
+        "0",
+        "3",
+        "0",
+        "0",
+        "1/3",
+        "1/3"
+      ],
       [
         "28 Ara",
         "vs",
@@ -23196,6 +24968,20 @@
     ],
     "3064560": [
       [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "20",
+        "8",
+        "6",
+        "0",
+        "0",
+        "0",
+        "2/3",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "vs",
         "ATL",
@@ -23253,6 +25039,20 @@
       ]
     ],
     "3134916": [
+      [
+        "30 Ara",
+        "@",
+        "MEM",
+        "G 123-104",
+        "8",
+        "0",
+        "2",
+        "2",
+        "0",
+        "0",
+        "0/1",
+        "0/0"
+      ],
       [
         "25 Ara",
         "@",
@@ -23328,6 +25128,20 @@
     ],
     "3064514": [
       [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "35",
+        "26",
+        "6",
+        "4",
+        "2",
+        "0",
+        "10/20",
+        "3/5"
+      ],
+      [
         "28 Ara",
         "@",
         "NYK",
@@ -23399,6 +25213,20 @@
       ]
     ],
     "5101761": [
+      [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "28",
+        "13",
+        "1",
+        "1",
+        "0",
+        "1",
+        "4/16",
+        "3/8"
+      ],
       [
         "28 Ara",
         "@",
@@ -23472,6 +25300,20 @@
     ],
     "4397688": [
       [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "29",
+        "10",
+        "6",
+        "1",
+        "2",
+        "0",
+        "3/10",
+        "2/5"
+      ],
+      [
         "28 Ara",
         "@",
         "NYK",
@@ -23543,6 +25385,20 @@
       ]
     ],
     "4432194": [
+      [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "29",
+        "5",
+        "9",
+        "5",
+        "1",
+        "1",
+        "2/12",
+        "1/3"
+      ],
       [
         "28 Ara",
         "@",
@@ -23616,6 +25472,20 @@
     ],
     "5107173": [
       [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "27",
+        "14",
+        "2",
+        "3",
+        "0",
+        "0",
+        "5/6",
+        "3/4"
+      ],
+      [
         "28 Ara",
         "@",
         "NYK",
@@ -23687,6 +25557,20 @@
       ]
     ],
     "5175643": [
+      [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "13",
+        "6",
+        "2",
+        "2",
+        "0",
+        "0",
+        "2/6",
+        "2/3"
+      ],
       [
         "28 Ara",
         "@",
@@ -23760,6 +25644,20 @@
     ],
     "5105626": [
       [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "15",
+        "6",
+        "4",
+        "0",
+        "1",
+        "0",
+        "2/4",
+        "2/3"
+      ],
+      [
         "28 Ara",
         "@",
         "NYK",
@@ -23831,6 +25729,20 @@
       ]
     ],
     "4702670": [
+      [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "9",
+        "4",
+        "1",
+        "2",
+        "0",
+        "0",
+        "2/2",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -23904,6 +25816,20 @@
     ],
     "3150844": [
       [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "11",
+        "6",
+        "4",
+        "1",
+        "0",
+        "0",
+        "2/4",
+        "1/1"
+      ],
+      [
         "28 Ara",
         "@",
         "NYK",
@@ -23975,6 +25901,20 @@
       ]
     ],
     "4277956": [
+      [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "19",
+        "17",
+        "1",
+        "3",
+        "1",
+        "0",
+        "4/12",
+        "2/6"
+      ],
       [
         "28 Ara",
         "@",
@@ -24048,6 +25988,20 @@
     ],
     "4870564": [
       [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "15",
+        "9",
+        "1",
+        "2",
+        "0",
+        "0",
+        "3/3",
+        "3/3"
+      ],
+      [
         "28 Ara",
         "@",
         "NYK",
@@ -24119,6 +26073,20 @@
       ]
     ],
     "4712896": [
+      [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "8",
+        "2",
+        "2",
+        "2",
+        "0",
+        "0",
+        "1/1",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -24192,6 +26160,20 @@
     ],
     "2595516": [
       [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "27",
+        "17",
+        "3",
+        "0",
+        "0",
+        "1",
+        "6/16",
+        "3/7"
+      ],
+      [
         "28 Ara",
         "vs",
         "DET",
@@ -24249,6 +26231,20 @@
       ]
     ],
     "4871145": [
+      [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "30",
+        "15",
+        "11",
+        "12",
+        "0",
+        "1",
+        "6/10",
+        "2/4"
+      ],
       [
         "28 Ara",
         "vs",
@@ -24308,6 +26304,20 @@
     ],
     "4395626": [
       [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "21",
+        "13",
+        "1",
+        "2",
+        "2",
+        "0",
+        "6/13",
+        "1/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "DET",
@@ -24365,6 +26375,20 @@
       ]
     ],
     "4711294": [
+      [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "32",
+        "14",
+        "10",
+        "3",
+        "1",
+        "0",
+        "7/17",
+        "0/8"
+      ],
       [
         "28 Ara",
         "vs",
@@ -24424,6 +26448,20 @@
     ],
     "4432822": [
       [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "22",
+        "6",
+        "0",
+        "2",
+        "0",
+        "1",
+        "3/7",
+        "0/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "DET",
@@ -24481,6 +26519,20 @@
       ]
     ],
     "4066650": [
+      [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "18",
+        "6",
+        "4",
+        "2",
+        "2",
+        "1",
+        "2/3",
+        "2/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -24570,6 +26622,20 @@
     ],
     "2990984": [
       [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "23",
+        "12",
+        "1",
+        "3",
+        "0",
+        "0",
+        "3/6",
+        "3/6"
+      ],
+      [
         "28 Ara",
         "vs",
         "DET",
@@ -24657,6 +26723,20 @@
       ]
     ],
     "4278067": [
+      [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "27",
+        "12",
+        "10",
+        "5",
+        "0",
+        "1",
+        "3/6",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -24836,6 +26916,20 @@
     ],
     "4278053": [
       [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "37",
+        "11",
+        "4",
+        "9",
+        "1",
+        "0",
+        "4/8",
+        "2/4"
+      ],
+      [
         "28 Ara",
         "vs",
         "CHA",
@@ -24893,6 +26987,20 @@
       ]
     ],
     "4066261": [
+      [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "36",
+        "17",
+        "6",
+        "3",
+        "2",
+        "0",
+        "6/12",
+        "1/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -24952,6 +27060,20 @@
     ],
     "3032977": [
       [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "34",
+        "12",
+        "9",
+        "4",
+        "2",
+        "0",
+        "4/15",
+        "0/2"
+      ],
+      [
         "28 Ara",
         "vs",
         "CHA",
@@ -25009,6 +27131,20 @@
       ]
     ],
     "4601025": [
+      [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "18",
+        "10",
+        "3",
+        "1",
+        "1",
+        "0",
+        "4/7",
+        "1/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -25068,6 +27204,20 @@
     ],
     "6475": [
       [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "26",
+        "13",
+        "1",
+        "1",
+        "0",
+        "3",
+        "4/9",
+        "4/8"
+      ],
+      [
         "28 Ara",
         "vs",
         "CHA",
@@ -25125,6 +27275,20 @@
       ]
     ],
     "4997528": [
+      [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "22",
+        "6",
+        "4",
+        "4",
+        "0",
+        "0",
+        "2/4",
+        "1/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -25184,6 +27348,20 @@
     ],
     "4431772": [
       [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "26",
+        "17",
+        "7",
+        "1",
+        "3",
+        "0",
+        "5/9",
+        "5/9"
+      ],
+      [
         "26 Ara",
         "@",
         "BOS",
@@ -25227,6 +27405,20 @@
       ]
     ],
     "3064482": [
+      [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "4",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0/1",
+        "0/1"
+      ],
       [
         "28 Ara",
         "vs",
@@ -25286,6 +27478,20 @@
     ],
     "3059319": [
       [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "6",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "vs",
         "CHA",
@@ -25344,6 +27550,20 @@
     ],
     "5107157": [
       [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/1",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "vs",
         "CHA",
@@ -25401,6 +27621,20 @@
       ]
     ],
     "2528210": [
+      [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "18",
+        "8",
+        "0",
+        "1",
+        "1",
+        "0",
+        "3/6",
+        "2/5"
+      ],
       [
         "26 Ara",
         "@",
@@ -25533,6 +27767,20 @@
       ]
     ],
     "4066993": [
+      [
+        "30 Ara",
+        "@",
+        "DAL",
+        "M 99-115",
+        "9",
+        "5",
+        "1",
+        "0",
+        "1",
+        "0",
+        "2/2",
+        "1/1"
+      ],
       [
         "28 Ara",
         "vs",
@@ -26822,6 +29070,20 @@
     ],
     "4871144": [
       [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "38",
+        "28",
+        "8",
+        "6",
+        "1",
+        "0",
+        "8/13",
+        "1/2"
+      ],
+      [
         "27 Ara",
         "vs",
         "OKC",
@@ -26879,6 +29141,20 @@
       ]
     ],
     "3202": [
+      [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "33",
+        "16",
+        "3",
+        "5",
+        "1",
+        "1",
+        "4/13",
+        "0/5"
+      ],
       [
         "27 Ara",
         "vs",
@@ -26938,6 +29214,20 @@
     ],
     "4684740": [
       [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "37",
+        "15",
+        "8",
+        "8",
+        "1",
+        "0",
+        "7/13",
+        "0/1"
+      ],
+      [
         "27 Ara",
         "vs",
         "OKC",
@@ -26995,6 +29285,20 @@
       ]
     ],
     "2990992": [
+      [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "16",
+        "6",
+        "0",
+        "2",
+        "2",
+        "0",
+        "2/4",
+        "2/4"
+      ],
       [
         "27 Ara",
         "vs",
@@ -27112,6 +29416,20 @@
     ],
     "2991230": [
       [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "30",
+        "8",
+        "2",
+        "3",
+        "1",
+        "0",
+        "3/8",
+        "2/6"
+      ],
+      [
         "27 Ara",
         "vs",
         "OKC",
@@ -27169,6 +29487,20 @@
       ]
     ],
     "4711272": [
+      [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "23",
+        "23",
+        "1",
+        "1",
+        "2",
+        "0",
+        "8/12",
+        "7/9"
+      ],
       [
         "27 Ara",
         "vs",
@@ -27286,6 +29618,20 @@
     ],
     "2991235": [
       [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "13",
+        "2",
+        "3",
+        "0",
+        "0",
+        "0",
+        "1/1",
+        "0/0"
+      ],
+      [
         "27 Ara",
         "vs",
         "OKC",
@@ -27343,6 +29689,20 @@
       ]
     ],
     "3136777": [
+      [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "4",
+        "2",
+        "3",
+        "2",
+        "1",
+        "0",
+        "0/1",
+        "0/0"
+      ],
       [
         "27 Ara",
         "vs",
@@ -27461,6 +29821,20 @@
       ]
     ],
     "4592857": [
+      [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "11",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0/2",
+        "0/0"
+      ],
       [
         "27 Ara",
         "vs",
@@ -27608,6 +29982,20 @@
     ],
     "4431678": [
       [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "23",
+        "18",
+        "2",
+        "9",
+        "2",
+        "1",
+        "6/11",
+        "3/7"
+      ],
+      [
         "28 Ara",
         "@",
         "LAC",
@@ -27665,6 +30053,20 @@
       ]
     ],
     "5124612": [
+      [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "30",
+        "16",
+        "4",
+        "4",
+        "3",
+        "2",
+        "6/12",
+        "2/6"
+      ],
       [
         "28 Ara",
         "@",
@@ -27724,6 +30126,20 @@
     ],
     "4351851": [
       [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "26",
+        "5",
+        "2",
+        "3",
+        "1",
+        "1",
+        "1/8",
+        "1/6"
+      ],
+      [
         "28 Ara",
         "@",
         "LAC",
@@ -27781,6 +30197,20 @@
       ]
     ],
     "3912848": [
+      [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "15",
+        "6",
+        "2",
+        "0",
+        "1",
+        "0",
+        "2/5",
+        "2/4"
+      ],
       [
         "28 Ara",
         "@",
@@ -27840,6 +30270,20 @@
     ],
     "4432446": [
       [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "12",
+        "6",
+        "3",
+        "0",
+        "0",
+        "0",
+        "2/4",
+        "2/3"
+      ],
+      [
         "26 Ara",
         "@",
         "LAL",
@@ -27883,6 +30327,20 @@
       ]
     ],
     "2581018": [
+      [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "9",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/1",
+        "0/1"
+      ],
       [
         "28 Ara",
         "@",
@@ -27942,6 +30400,20 @@
     ],
     "5105637": [
       [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "18",
+        "5",
+        "13",
+        "0",
+        "1",
+        "2",
+        "2/4",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "@",
         "LAC",
@@ -27999,6 +30471,20 @@
       ]
     ],
     "4870562": [
+      [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "29",
+        "22",
+        "3",
+        "2",
+        "2",
+        "2",
+        "10/15",
+        "2/4"
+      ],
       [
         "28 Ara",
         "@",
@@ -28102,6 +30588,20 @@
     ],
     "4711297": [
       [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "11",
+        "9",
+        "1",
+        "0",
+        "0",
+        "0",
+        "3/6",
+        "1/3"
+      ],
+      [
         "26 Ara",
         "@",
         "LAL",
@@ -28145,6 +30645,20 @@
       ]
     ],
     "4873090": [
+      [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "15",
+        "7",
+        "1",
+        "3",
+        "0",
+        "0",
+        "1/5",
+        "1/4"
+      ],
       [
         "26 Ara",
         "@",
@@ -28294,6 +30808,20 @@
     ],
     "4433083": [
       [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "34",
+        "12",
+        "5",
+        "8",
+        "1",
+        "0",
+        "3/10",
+        "1/4"
+      ],
+      [
         "28 Ara",
         "@",
         "LAL",
@@ -28365,6 +30893,20 @@
       ]
     ],
     "5112087": [
+      [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "25",
+        "15",
+        "7",
+        "0",
+        "1",
+        "0",
+        "4/7",
+        "3/3"
+      ],
       [
         "28 Ara",
         "@",
@@ -28438,6 +30980,20 @@
     ],
     "4903027": [
       [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "34",
+        "19",
+        "6",
+        "4",
+        "2",
+        "0",
+        "7/15",
+        "1/6"
+      ],
+      [
         "28 Ara",
         "@",
         "LAL",
@@ -28510,6 +31066,20 @@
     ],
     "4431785": [
       [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "18",
+        "7",
+        "5",
+        "1",
+        "0",
+        "0",
+        "1/8",
+        "0/4"
+      ],
+      [
         "28 Ara",
         "@",
         "LAL",
@@ -28581,6 +31151,20 @@
       ]
     ],
     "4600663": [
+      [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "21",
+        "11",
+        "5",
+        "0",
+        "0",
+        "1",
+        "5/12",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -28712,6 +31296,20 @@
     ],
     "5041935": [
       [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "25",
+        "2",
+        "3",
+        "5",
+        "0",
+        "0",
+        "0/4",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "@",
         "LAL",
@@ -28783,6 +31381,20 @@
       ]
     ],
     "2991070": [
+      [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "21",
+        "5",
+        "3",
+        "0",
+        "0",
+        "1",
+        "1/6",
+        "1/4"
+      ],
       [
         "28 Ara",
         "@",
@@ -28856,6 +31468,20 @@
     ],
     "4781746": [
       [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "14",
+        "2",
+        "2",
+        "3",
+        "1",
+        "0",
+        "1/6",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "@",
         "LAL",
@@ -28927,6 +31553,20 @@
       ]
     ],
     "4684806": [
+      [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "24",
+        "11",
+        "5",
+        "0",
+        "0",
+        "0",
+        "5/11",
+        "1/4"
+      ],
       [
         "28 Ara",
         "@",
@@ -29000,6 +31640,20 @@
     ],
     "4432810": [
       [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "17",
+        "16",
+        "5",
+        "0",
+        "0",
+        "2",
+        "5/10",
+        "3/5"
+      ],
+      [
         "28 Ara",
         "@",
         "LAL",
@@ -29071,6 +31725,20 @@
       ]
     ],
     "4595400": [
+      [
+        "30 Ara",
+        "vs",
+        "SAS",
+        "M 104-123",
+        "7",
+        "4",
+        "1",
+        "2",
+        "0",
+        "0",
+        "1/5",
+        "0/4"
+      ],
       [
         "28 Ara",
         "@",
@@ -29754,6 +32422,20 @@
     ],
     "5082206": [
       [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "37",
+        "24",
+        "5",
+        "4",
+        "3",
+        "1",
+        "7/14",
+        "3/7"
+      ],
+      [
         "28 Ara",
         "@",
         "ORL",
@@ -29798,6 +32480,20 @@
     ],
     "5105623": [
       [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "36",
+        "17",
+        "10",
+        "4",
+        "0",
+        "1",
+        "7/15",
+        "0/4"
+      ],
+      [
         "28 Ara",
         "@",
         "ORL",
@@ -29841,6 +32537,20 @@
       ]
     ],
     "4397475": [
+      [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "33",
+        "6",
+        "1",
+        "5",
+        "1",
+        "0",
+        "2/6",
+        "2/5"
+      ],
       [
         "28 Ara",
         "@",
@@ -29916,6 +32626,20 @@
     ],
     "4397233": [
       [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "11",
+        "3",
+        "2",
+        "0",
+        "0",
+        "1",
+        "1/2",
+        "1/2"
+      ],
+      [
         "28 Ara",
         "@",
         "ORL",
@@ -29960,6 +32684,20 @@
     ],
     "4997526": [
       [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "23",
+        "9",
+        "3",
+        "5",
+        "0",
+        "0",
+        "4/8",
+        "1/2"
+      ],
+      [
         "25 Ara",
         "vs",
         "MIN",
@@ -29989,6 +32727,20 @@
       ]
     ],
     "4277922": [
+      [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "12",
+        "0",
+        "2",
+        "3",
+        "1",
+        "0",
+        "0/0",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -30870,6 +33622,20 @@
     ],
     "4017837": [
       [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "25",
+        "11",
+        "11",
+        "0",
+        "0",
+        "0",
+        "4/9",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "@",
         "DEN",
@@ -30941,6 +33707,20 @@
       ]
     ],
     "4395712": [
+      [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "33",
+        "10",
+        "0",
+        "9",
+        "1",
+        "0",
+        "5/10",
+        "0/2"
+      ],
       [
         "28 Ara",
         "@",
@@ -31014,6 +33794,20 @@
     ],
     "4683935": [
       [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "14",
+        "12",
+        "3",
+        "2",
+        "0",
+        "0",
+        "4/6",
+        "2/3"
+      ],
+      [
         "28 Ara",
         "@",
         "DEN",
@@ -31086,6 +33880,20 @@
     ],
     "4396909": [
       [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "35",
+        "14",
+        "5",
+        "5",
+        "3",
+        "0",
+        "6/15",
+        "2/5"
+      ],
+      [
         "28 Ara",
         "@",
         "UTA",
@@ -31143,6 +33951,20 @@
       ]
     ],
     "3133603": [
+      [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "33",
+        "19",
+        "2",
+        "3",
+        "2",
+        "1",
+        "5/11",
+        "4/7"
+      ],
       [
         "28 Ara",
         "@",
@@ -31216,6 +34038,20 @@
     ],
     "3149673": [
       [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "33",
+        "26",
+        "3",
+        "3",
+        "0",
+        "0",
+        "11/16",
+        "2/3"
+      ],
+      [
         "28 Ara",
         "@",
         "UTA",
@@ -31273,6 +34109,20 @@
       ]
     ],
     "4278355": [
+      [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "21",
+        "18",
+        "3",
+        "4",
+        "0",
+        "0",
+        "6/9",
+        "4/7"
+      ],
       [
         "28 Ara",
         "@",
@@ -31346,6 +34196,20 @@
     ],
     "2530530": [
       [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "15",
+        "0",
+        "3",
+        "5",
+        "0",
+        "1",
+        "0/5",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "@",
         "DEN",
@@ -31417,6 +34281,20 @@
       ]
     ],
     "2580365": [
+      [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "8",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0/2",
+        "0/1"
+      ],
       [
         "28 Ara",
         "@",
@@ -31490,6 +34368,20 @@
     ],
     "5157066": [
       [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "9",
+        "4",
+        "1",
+        "0",
+        "0",
+        "0",
+        "2/3",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "@",
         "UTA",
@@ -31547,6 +34439,20 @@
       ]
     ],
     "4398207": [
+      [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "12",
+        "6",
+        "4",
+        "0",
+        "0",
+        "2",
+        "2/3",
+        "0/1"
+      ],
       [
         "28 Ara",
         "@",
@@ -31619,6 +34525,20 @@
       ]
     ],
     "4065731": [
+      [
+        "30 Ara",
+        "vs",
+        "LAC",
+        "G 120-118",
+        "3",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
       [
         "28 Ara",
         "@",
@@ -33358,6 +36278,20 @@
     ],
     "4066457": [
       [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "35",
+        "19",
+        "2",
+        "7",
+        "0",
+        "0",
+        "7/15",
+        "1/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "MEM",
@@ -33415,6 +36349,20 @@
       ]
     ],
     "4433136": [
+      [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "33",
+        "13",
+        "14",
+        "3",
+        "0",
+        "3",
+        "5/6",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -33474,6 +36422,20 @@
     ],
     "3945274": [
       [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "35",
+        "40",
+        "3",
+        "10",
+        "2",
+        "0",
+        "13/26",
+        "6/16"
+      ],
+      [
         "25 Ara",
         "vs",
         "DEN",
@@ -33503,6 +36465,20 @@
       ]
     ],
     "4397014": [
+      [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "30",
+        "21",
+        "6",
+        "3",
+        "0",
+        "0",
+        "7/8",
+        "7/7"
+      ],
       [
         "28 Ara",
         "vs",
@@ -33562,6 +36538,20 @@
     ],
     "4433137": [
       [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "16",
+        "2",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0/3",
+        "0/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "MEM",
@@ -33619,6 +36609,20 @@
       ]
     ],
     "4592691": [
+      [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "18",
+        "15",
+        "4",
+        "1",
+        "1",
+        "0",
+        "6/8",
+        "2/4"
+      ],
       [
         "28 Ara",
         "vs",
@@ -33678,6 +36682,20 @@
     ],
     "4278580": [
       [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "20",
+        "8",
+        "5",
+        "2",
+        "0",
+        "0",
+        "4/7",
+        "0/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "MEM",
@@ -33735,6 +36753,20 @@
       ]
     ],
     "5060631": [
+      [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -33794,6 +36826,20 @@
     ],
     "3907498": [
       [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "24",
+        "0",
+        "2",
+        "2",
+        "3",
+        "0",
+        "0/3",
+        "0/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "MEM",
@@ -33851,6 +36897,20 @@
       ]
     ],
     "4277811": [
+      [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "8",
+        "6",
+        "0",
+        "3",
+        "1",
+        "1",
+        "3/3",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -33998,6 +37058,20 @@
     ],
     "4683774": [
       [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/1",
+        "0/0"
+      ],
+      [
         "26 Ara",
         "vs",
         "PHI",
@@ -34072,6 +37146,20 @@
     ],
     "4868423": [
       [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "2",
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1/1",
+        "1/1"
+      ],
+      [
         "26 Ara",
         "vs",
         "PHI",
@@ -34115,6 +37203,20 @@
       ]
     ],
     "5279129": [
+      [
+        "30 Ara",
+        "vs",
+        "MIA",
+        "G 115-99",
+        "9",
+        "4",
+        "1",
+        "2",
+        "0",
+        "0",
+        "2/2",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -34204,6 +37306,20 @@
     ],
     "5142620": [
       [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "30",
+        "14",
+        "6",
+        "5",
+        "0",
+        "1",
+        "4/15",
+        "2/6"
+      ],
+      [
         "28 Ara",
         "vs",
         "UTA",
@@ -34247,6 +37363,20 @@
       ]
     ],
     "4431679": [
+      [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "21",
+        "5",
+        "5",
+        "0",
+        "2",
+        "0",
+        "2/3",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -34292,6 +37422,20 @@
     ],
     "3155942": [
       [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "20",
+        "5",
+        "11",
+        "2",
+        "0",
+        "0",
+        "2/10",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "vs",
         "UTA",
@@ -34335,6 +37479,20 @@
       ]
     ],
     "3064440": [
+      [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "20",
+        "7",
+        "5",
+        "0",
+        "0",
+        "0",
+        "2/9",
+        "1/5"
+      ],
       [
         "28 Ara",
         "vs",
@@ -34380,6 +37538,20 @@
     ],
     "4065732": [
       [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "30",
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "1/8",
+        "1/5"
+      ],
+      [
         "28 Ara",
         "vs",
         "UTA",
@@ -34423,6 +37595,20 @@
       ]
     ],
     "4066262": [
+      [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "28",
+        "14",
+        "6",
+        "8",
+        "0",
+        "0",
+        "5/18",
+        "2/8"
+      ],
       [
         "28 Ara",
         "vs",
@@ -34468,6 +37654,20 @@
     ],
     "5106058": [
       [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "22",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0/4",
+        "0/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "UTA",
@@ -34511,6 +37711,20 @@
       ]
     ],
     "4279318": [
+      [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "8",
+        "8",
+        "4",
+        "1",
+        "1",
+        "1",
+        "3/7",
+        "1/3"
+      ],
       [
         "28 Ara",
         "vs",
@@ -34556,6 +37770,20 @@
     ],
     "4898371": [
       [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "22",
+        "12",
+        "4",
+        "3",
+        "0",
+        "0",
+        "6/11",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "vs",
         "UTA",
@@ -34599,6 +37827,20 @@
       ]
     ],
     "3137259": [
+      [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "7",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0/4",
+        "0/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -34818,6 +38060,20 @@
     ],
     "4065778": [
       [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "31",
+        "14",
+        "5",
+        "4",
+        "0",
+        "0",
+        "5/11",
+        "4/7"
+      ],
+      [
         "28 Ara",
         "vs",
         "PHI",
@@ -34890,6 +38146,20 @@
     ],
     "3913176": [
       [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "35",
+        "18",
+        "4",
+        "6",
+        "0",
+        "1",
+        "7/19",
+        "0/4"
+      ],
+      [
         "28 Ara",
         "vs",
         "MEM",
@@ -34947,6 +38217,20 @@
       ]
     ],
     "3064290": [
+      [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "29",
+        "21",
+        "10",
+        "1",
+        "0",
+        "0",
+        "8/16",
+        "1/4"
+      ],
       [
         "28 Ara",
         "vs",
@@ -35020,6 +38304,20 @@
     ],
     "5075626": [
       [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "19",
+        "19",
+        "5",
+        "2",
+        "1",
+        "1",
+        "7/9",
+        "1/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "MEM",
@@ -35077,6 +38375,20 @@
       ]
     ],
     "4702352": [
+      [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "27",
+        "6",
+        "2",
+        "1",
+        "0",
+        "0",
+        "2/4",
+        "2/4"
+      ],
       [
         "28 Ara",
         "vs",
@@ -35150,6 +38462,20 @@
     ],
     "3448": [
       [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "23",
+        "3",
+        "7",
+        "2",
+        "1",
+        "2",
+        "1/5",
+        "0/3"
+      ],
+      [
         "28 Ara",
         "vs",
         "PHI",
@@ -35221,6 +38547,20 @@
       ]
     ],
     "4398390": [
+      [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "15",
+        "7",
+        "3",
+        "6",
+        "0",
+        "0",
+        "3/7",
+        "1/5"
+      ],
       [
         "28 Ara",
         "vs",
@@ -35294,6 +38634,20 @@
     ],
     "5108024": [
       [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "17",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2",
+        "2/4",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "vs",
         "PHI",
@@ -35365,6 +38719,20 @@
       ]
     ],
     "5106258": [
+      [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "15",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1/5",
+        "1/3"
+      ],
       [
         "28 Ara",
         "vs",
@@ -35664,6 +39032,20 @@
     ],
     "1966": [
       [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "23",
+        "16",
+        "10",
+        "11",
+        "3",
+        "0",
+        "6/10",
+        "3/6"
+      ],
+      [
         "26 Ara",
         "@",
         "LAL",
@@ -35679,6 +39061,20 @@
       ]
     ],
     "2991350": [
+      [
+        "30 Ara",
+        "vs",
+        "MIL",
+        "G 116-104",
+        "29",
+        "11",
+        "5",
+        "6",
+        "4",
+        "1",
+        "3/7",
+        "1/3"
+      ],
       [
         "26 Ara",
         "@",
@@ -35814,6 +39210,20 @@
     ],
     "4279888": [
       [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "31",
+        "11",
+        "1",
+        "7",
+        "0",
+        "0",
+        "5/7",
+        "1/2"
+      ],
+      [
         "28 Ara",
         "@",
         "DET",
@@ -35857,6 +39267,20 @@
       ]
     ],
     "4277843": [
+      [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "10",
+        "2",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1/3",
+        "0/2"
+      ],
       [
         "28 Ara",
         "@",
@@ -36240,6 +39664,20 @@
     ],
     "5095151": [
       [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "19",
+        "8",
+        "4",
+        "2",
+        "1",
+        "1",
+        "3/11",
+        "2/4"
+      ],
+      [
         "28 Ara",
         "vs",
         "DET",
@@ -36269,6 +39707,20 @@
       ]
     ],
     "5242496": [
+      [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "16",
+        "2",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0/3",
+        "0/2"
+      ],
       [
         "28 Ara",
         "vs",
@@ -36343,6 +39795,20 @@
       ]
     ],
     "5254165": [
+      [
+        "30 Ara",
+        "@",
+        "IND",
+        "M 118-120",
+        "29",
+        "21",
+        "3",
+        "1",
+        "0",
+        "0",
+        "6/9",
+        "4/6"
+      ],
       [
         "28 Ara",
         "vs",
@@ -36461,6 +39927,20 @@
       ]
     ],
     "4432639": [
+      [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "33",
+        "13",
+        "5",
+        "0",
+        "1",
+        "1",
+        "5/12",
+        "3/8"
+      ],
       [
         "27 Ara",
         "vs",
@@ -36584,6 +40064,20 @@
     ],
     "4702177": [
       [
+        "30 Ara",
+        "@",
+        "POR",
+        "M 118-132",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ],
+      [
         "28 Ara",
         "@",
         "NYK",
@@ -36648,6 +40142,20 @@
     ],
     "4395725": [
       [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "36",
+        "21",
+        "7",
+        "4",
+        "0",
+        "0",
+        "8/15",
+        "5/9"
+      ],
+      [
         "28 Ara",
         "@",
         "ORL",
@@ -36663,6 +40171,20 @@
       ]
     ],
     "5214640": [
+      [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "17",
+        "13",
+        "3",
+        "2",
+        "0",
+        "0",
+        "4/7",
+        "2/4"
+      ],
       [
         "28 Ara",
         "@",
@@ -36680,6 +40202,20 @@
     ],
     "5164559": [
       [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "27",
+        "11",
+        "5",
+        "0",
+        "1",
+        "0",
+        "3/10",
+        "3/7"
+      ],
+      [
         "28 Ara",
         "@",
         "ORL",
@@ -36695,6 +40231,20 @@
       ]
     ],
     "4397114": [
+      [
+        "30 Ara",
+        "@",
+        "OKC",
+        "M 104-116",
+        "6",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0/1",
+        "0/1"
+      ],
       [
         "28 Ara",
         "@",
@@ -36727,6 +40277,20 @@
       ]
     ],
     "4433174": [
+      [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "15",
+        "8",
+        "9",
+        "1",
+        "0",
+        "0",
+        "4/5",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -36914,6 +40478,20 @@
     ],
     "3059318": [
       [
+        "30 Ara",
+        "@",
+        "SAC",
+        "G 128-85",
+        "28",
+        "18",
+        "11",
+        "1",
+        "0",
+        "1",
+        "5/12",
+        "0/1"
+      ],
+      [
         "28 Ara",
         "@",
         "LAC",
@@ -36945,6 +40523,20 @@
       ]
     ],
     "5105817": [
+      [
+        "30 Ara",
+        "vs",
+        "HOU",
+        "G 131-113",
+        "15",
+        "4",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1/2",
+        "0/0"
+      ],
       [
         "28 Ara",
         "vs",
@@ -37023,73 +40615,185 @@
         "0/0",
         "0/0"
       ]
+    ],
+    "4431687": [
+      [
+        "30 Ara",
+        "@",
+        "ATL",
+        "M 111-112",
+        "6",
+        "6",
+        "1",
+        "1",
+        "0",
+        "0",
+        "2/3",
+        "2/2"
+      ]
+    ],
+    "2490149": [
+      [
+        "30 Ara",
+        "vs",
+        "CHI",
+        "G 112-111",
+        "18",
+        "2",
+        "3",
+        "1",
+        "1",
+        "1",
+        "1/6",
+        "0/3"
+      ]
+    ],
+    "5239561": [
+      [
+        "30 Ara",
+        "@",
+        "CHA",
+        "M 79-102",
+        "4",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0/2",
+        "0/0"
+      ]
+    ],
+    "4433249": [
+      [
+        "30 Ara",
+        "vs",
+        "ORL",
+        "G 102-79",
+        "31",
+        "12",
+        "5",
+        "3",
+        "0",
+        "2",
+        "6/10",
+        "0/0"
+      ]
+    ],
+    "6606": [
+      [
+        "30 Ara",
+        "vs",
+        "BKN",
+        "G 132-118",
+        "26",
+        "24",
+        "2",
+        "3",
+        "1",
+        "1",
+        "8/16",
+        "3/11"
+      ]
+    ],
+    "4917149": [
+      [
+        "30 Ara",
+        "vs",
+        "PHI",
+        "M 85-128",
+        "16",
+        "8",
+        "4",
+        "1",
+        "0",
+        "1",
+        "3/6",
+        "2/4"
+      ]
+    ],
+    "3102529": [
+      [
+        "30 Ara",
+        "@",
+        "LAL",
+        "M 113-131",
+        "4",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0/0",
+        "0/0"
+      ]
     ]
   },
   "news": [
     [
-      "Golden State Warriors vs. Phoenix Suns: Game Highlights",
-      "Golden State Warriors vs. Phoenix Suns: Game Highlights.",
+      "Brooklyn Nets vs. Portland Trail Blazers: Game Highlights",
+      "Brooklyn Nets vs. Portland Trail Blazers: Game Highlights.",
       "ESPN",
-      "https://www.espn.com/video/clip/_/id/50906759/game-highlights",
+      "https://www.espn.com/video/clip/_/id/50917430/game-highlights",
       "",
-      "Golden State Warriors vs. Phoenix Suns: Game Highlights."
+      "Brooklyn Nets vs. Portland Trail Blazers: Game Highlights."
     ],
     [
-      "Zaire Wade claims he’s getting death threats in evidence battle during attempted murder case",
-      "Zaire made the claims in an attempt to keep bodycam footage and other materials related to his arrest from becoming public, TMZ reported.",
+      "Tyler Bilodeau becomes latest piece of Jordi Fernandez’s Nets bench puzzle",
+      "Jordi Fernández is clearly searching for answers on his bench, reshuffling and rejiggering his rotations.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/general/articles/zaire-wade-claims-getting-death-043353823.html",
+      "https://sports.yahoo.com/nba/articles/tyler-bilodeau-becomes-latest-piece-055242236.html",
       "",
-      "Zaire made the claims in an attempt to keep bodycam footage and other materials related to his arrest from becoming public, TMZ reported."
+      "Jordi Fernández is clearly searching for answers on his bench, reshuffling and rejiggering his rotations."
     ],
     [
-      "Booker scores 32, Suns hold off Curry-less Warriors 110-107",
-      "— Devin Booker scored 32 points and the Phoenix Suns held off the short-handed Golden State Warriors 110-107 Monday night.",
+      "Philadelphia 76ers vs. Sacramento Kings: Game Highlights",
+      "Philadelphia 76ers vs. Sacramento Kings: Game Highlights.",
       "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910209",
+      "https://www.espn.com/video/clip/_/id/50917429/game-highlights",
       "",
-      "— Devin Booker scored 32 points and the Phoenix Suns held off the short-handed Golden State Warriors 110-107 Monday night."
+      "Philadelphia 76ers vs. Sacramento Kings: Game Highlights."
     ],
     [
-      "Michael Olise hanging with Real Madrid star Eduardo Camavinga, NBA sensation Victor Wembanyama",
-      "The FC Bayern stat monster has some famous friends.",
+      "Nets’ interior woes doom them in tough road loss to Trail Blazers",
+      "The Nets couldn’t finish at the rim. The Trail Blazers couldn’t miss.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/soccer/articles/michael-olise-hanging-real-madrid-213000614.html",
+      "https://sports.yahoo.com/nba/articles/nets-interior-woes-doom-them-055057187.html",
       "",
-      "The FC Bayern stat monster has some famous friends."
+      "The Nets couldn’t finish at the rim. The Trail Blazers couldn’t miss."
     ],
     [
-      "Pritchard hits 7 3-pointers, Celtics extend win streak to 12 games with 134-120 win over Cavaliers",
-      "— Payton Pritchard scored 28 points, including seven 3-pointers, and the Boston Celtics extended their NBA-best win streak to 12 games with an 134-120 victory over the Cleveland Cavaliers on Monday night.",
+      "LeBron James' triple-double leads the 76ers past the Kings 128-85",
+      "— LeBron James had a triple-double in his final game as a 41-year-old and the Philadelphia 76ers rolled to a 128-85 victory over the struggling...",
       "ESPN",
-      "http://www.espn.com/nba/recap?gameId=401910208",
+      "http://www.espn.com/nba/recap?gameId=401910218",
       "",
-      "— Payton Pritchard scored 28 points, including seven 3-pointers, and the Boston Celtics extended their NBA-best win streak to 12 games with an 134-120 victory over the Cleveland Cavaliers on Monday night."
+      "— LeBron James had a triple-double in his final game as a 41-year-old and the Philadelphia 76ers rolled to a 128-85 victory over the struggling..."
     ],
     [
-      "Knicks upcoming road trip could spark long-awaited season breakthrough",
-      "Starting Wednesday in Utah, they will play six games in six cities across 10 days. While the travel schedule may be daunting, the opponents are not.",
+      "Warriors become legitimate title contender after landing Anthony Davis in trade",
+      "The Golden State Warriors are going all-in with their acquisition of Anthony Davis. But has their championship window already closed?",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/knicks-upcoming-road-trip-could-020623112.html",
+      "https://sports.yahoo.com/nba/articles/warriors-become-legitimate-title-contender-035343538.html",
       "",
-      "Starting Wednesday in Utah, they will play six games in six cities across 10 days. While the travel schedule may be daunting, the opponents are not."
+      "The Golden State Warriors are going all-in with their acquisition of Anthony Davis. But has their championship window already closed?"
     ],
     [
-      "Cleveland Cavaliers vs. Boston Celtics: Game Highlights",
-      "Cleveland Cavaliers vs. Boston Celtics: Game Highlights.",
+      "Cooper Flagg hurts arm, then caps 39-point triple-double in Mavs' win over Heat",
+      "Cooper Flagg capped his 39-point triple-double by recording his 10th assist after injuring his right biceps in Dallas' fifth straight win. Coach Dusty May said X-rays were negative.",
       "ESPN",
-      "https://www.espn.com/video/clip/_/id/50906364/game-highlights",
+      "https://www.espn.com/nba/story/_/id/50916901/cooper-flagg-hurts-arm-caps-39-point-triple-double-mavs-win",
       "",
-      "Cleveland Cavaliers vs. Boston Celtics: Game Highlights."
+      "Cooper Flagg capped his 39-point triple-double by recording his 10th assist after injuring his right biceps in Dallas' fifth straight win. Coach Dusty May said X-rays were negative."
     ],
     [
-      "Steph Curry receives ‘good news’ after MRI in latest injury scare",
-      "Add another ailment to the list that Stephen Curry will attempt to play through.",
+      "Cooper Flagg breakout continues with historic 39-point triple-double, but appears to sustain late injury",
+      "Flagg posted 39 points, 11 rebounds and 10 assists. Plus 3 steals and 3 blocks. And 0 turnovers.",
       "Yahoo Sports",
-      "https://sports.yahoo.com/nba/articles/steph-curry-receives-good-news-014654978.html",
+      "https://sports.yahoo.com/nba/breaking-news/article/cooper-flagg-breakout-continues-with-historic-39-point-triple-double-but-appears-to-sustain-late-injury-040238391.html",
       "",
-      "Add another ailment to the list that Stephen Curry will attempt to play through."
+      "Flagg posted 39 points, 11 rebounds and 10 assists. Plus 3 steals and 3 blocks. And 0 turnovers."
     ]
   ],
-  "finalizedDay": "2026-12-29"
+  "finalizedDay": "2026-12-30"
 }
