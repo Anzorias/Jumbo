@@ -1,0 +1,31 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jumbo NBA</title></head>
+<body style="background:#0E1830;color:#F0E6D0;font:16px system-ui;padding:24px">Yükleniyor…
+<script>
+// Arkadaşının sayfasını her açılışta onun sitesinden alır; bu depoda kopyası tutulmaz.
+(async () => {
+  const SITE = 'https://djuliann.github.io/Gunluk-NBA-Guncelleme/';
+  let page = '';
+  try {
+    const t = await (await fetch(SITE + 'index.html?t=' + Date.now(), { cache: 'no-store' })).text();
+    if (t.trim().endsWith('</html>')) { page = t; localStorage.jumboNbaSayfa = t; } // yarım dosyayı alma
+  } catch (e) {}
+  try { page = page || localStorage.jumboNbaSayfa || ''; } catch (e) {}
+  if (!page) { document.body.innerHTML = '<a href="./" style="color:inherit">‹ Jumbo</a><p>NBA sayfasına ulaşılamadı. İnternetini kontrol edip tekrar dene.</p>'; return; }
+  const sub = (a, b) => { page = page.replace(a, b); };
+  sub(/<body[^>]*>/i, m => m + '<a href="./" style="display:block;padding:12px 16px;color:inherit;font-weight:700;text-decoration:none">‹ Jumbo</a>');
+  // ?m=SAS-NYK ile gelen maçı takımlarından bul
+  sub(/\blet\s+gm\s*=[^\n]*/, () => "let gm = null; let JUMBO_M = new URLSearchParams(location.search).get('m');");
+  sub(/([ \t]*)(const g = \(gm !== null && n\.prev\))/, (m, s, c) => s + "if (JUMBO_M && n.prev) { const i = n.prev.findIndex(p => p[0] + '-' + p[1] === JUMBO_M); gm = i < 0 ? null : i; }\n" + s + c);
+  sub(/([ \t]*)(const nextGm = t\.dataset\.gm)/, (m, s, c) => s + 'JUMBO_M = null;\n' + s + c);
+  page = page.split("'./nba-data.json?t='").join("'" + SITE + "nba-data.json?t='");
+  // senin depondaki veri daha yeniyse onu kullan
+  sub('const fresh = await r.json();', () => "let fresh = await r.json();\n try { const l = await (await fetch('./nba-data.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (l.prev && (+l.u || 0) > (+fresh.u || 0)) fresh = Object.assign({}, fresh, l); } catch (e) {}");
+  // ?s=puan: onun puan durumu bölümünü açıp oraya kaydır
+  if (new URLSearchParams(location.search).get('s') === 'puan') {
+    const js = "let n=0,done=0;const t=setInterval(()=>{const e=document.querySelector('[data-sec=standings]');if(e&&e.offsetHeight){if(e.classList.contains('closed'))e.querySelector('[data-toggle]').click();if(done++<8)e.scrollIntoView()}if(++n>40||done>=8)clearInterval(t)},250);addEventListener('touchstart',()=>clearInterval(t),{once:true})";
+    const i = page.lastIndexOf('</body>');
+    page = page.slice(0, i) + '<script>' + js + '<\/script>' + page.slice(i);
+  }
+  document.open(); document.write(page); document.close();
+})();
+</script></body></html>
