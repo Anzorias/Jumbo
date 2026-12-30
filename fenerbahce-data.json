@@ -1,5 +1,5 @@
 {
-  "u": 1798581730829,
+  "u": 1798659957760,
   "when": "30 Aralık 2026 Çarşamba",
   "season": "E2026",
   "team": "Fenerbahçe Beko",
@@ -672,15 +672,6 @@
     ],
     [
       13,
-      "BAR",
-      "FC Barcelona",
-      19,
-      9,
-      10,
-      -13
-    ],
-    [
-      14,
       "MIL",
       "Milan",
       19,
@@ -689,13 +680,22 @@
       -17
     ],
     [
+      14,
+      "BAR",
+      "FC Barcelona",
+      20,
+      9,
+      11,
+      -39
+    ],
+    [
       15,
       "IST",
       "Anadolu Efes",
-      19,
-      7,
+      20,
+      8,
       12,
-      -10
+      16
     ],
     [
       16,
@@ -756,8 +756,8 @@
     "MAD": 10,
     "HTA": 11,
     "ZAL": 12,
-    "BAR": 13,
-    "MIL": 14,
+    "MIL": 13,
+    "BAR": 14,
     "IST": 15,
     "BES": 16,
     "BAS": 17,
@@ -2380,7 +2380,7 @@
     "PAN": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
   },
   "standingsSource": "computed",
-  "standingsUpdated": 1798581729463,
+  "standingsUpdated": 1798659955726,
   "standingsSeason": "E2026",
   "matchDetails": {
     "f|tur.1|401888219": {
